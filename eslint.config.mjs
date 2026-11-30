@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Old static site, kept only as parity-test fixtures.
+    "tests/legacy-site/**",
+    // Plain CommonJS script (Node standard library only).
+    "tools/clean-chars.js",
   ]),
 ]);
 

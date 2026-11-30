@@ -4,12 +4,10 @@
  *
  *   node tools/brand/build-icons.mjs
  *
- * Favicons come from brand/original/favicon-transparent/ (supplied with
- * transparent corners). The first supplied set, in favicon-first-version/,
- * had opaque black corners; clearCorners() below can repair such files and is
- * used automatically if the transparent set is missing. The Apple touch icon
- * is made opaque (corners filled with the icon's edge violet) because iOS
- * shows transparency as black.
+ * Favicons come from brand/original/favicon-transparent/ and are used as
+ * they are (that set already matches the logo; see brand/README.md). The
+ * Apple touch icon is made opaque (corners filled with the logo icon's edge
+ * violet) because iOS shows transparency as black.
  *
  * Writes to public/: favicon.ico (16+32+48), favicon-16/32/48.png,
  * apple-touch-icon.png (180), icon-192.png, icon-512.png, logo.png and
@@ -123,40 +121,6 @@ function encodePng(img) {
 
 /* ------------------------------------------------------------ operations */
 
-/**
- * Turn the black corners outside the rounded square transparent. Pixels
- * reachable from the image corners through "not fully icon" pixels are
- * treated as a blend of black and the icon edge; their alpha is recovered
- * from the blue channel (the icon edge is a saturated violet, blue ~ 252).
- */
-function clearCorners(img) {
-  const { w, h, d } = img;
-  const EDGE_BLUE = 252;
-  const isBackgroundish = (i) => d[i * 4 + 2] < EDGE_BLUE - 8;
-  const seen = new Uint8Array(w * h);
-  const stack = [0, w - 1, (h - 1) * w, h * w - 1];
-  while (stack.length) {
-    const i = stack.pop();
-    if (seen[i] || !isBackgroundish(i)) continue;
-    seen[i] = 1;
-    const x = i % w, y = (i / w) | 0;
-    if (x > 0) stack.push(i - 1);
-    if (x < w - 1) stack.push(i + 1);
-    if (y > 0) stack.push(i - w);
-    if (y < h - 1) stack.push(i + w);
-  }
-  for (let i = 0; i < w * h; i++) {
-    if (!seen[i]) continue;
-    const a = Math.min(1, d[i * 4 + 2] / EDGE_BLUE);
-    if (a < 0.02) { d.set([0, 0, 0, 0], i * 4); continue; }
-    d[i * 4] = Math.min(255, d[i * 4] / a);
-    d[i * 4 + 1] = Math.min(255, d[i * 4 + 1] / a);
-    d[i * 4 + 2] = Math.min(255, d[i * 4 + 2] / a);
-    d[i * 4 + 3] = 255 * a;
-  }
-  return img;
-}
-
 /** Composite over a solid color (for opaque icons). */
 function flatten(img, [r, g, b]) {
   const { d } = img;
@@ -248,16 +212,11 @@ const write = (name, buf) => {
 };
 const src = (n) => path.join(SRC, n);
 
-// Icons from the matching original size (best detail).
-const TRANSPARENT = path.join(SRC, "favicon-transparent");
-const useTransparent = fs.existsSync(path.join(TRANSPARENT, "favicon-512.png"));
-const fav = (n) =>
-  useTransparent
-    ? decodePng(path.join(TRANSPARENT, `favicon-${n}.png`))
-    : clearCorners(decodePng(path.join(SRC, "favicon-first-version", `favicon-${n}.png`)));
-console.log(`favicons from ${useTransparent ? "favicon-transparent" : "favicon-first-version (corners cleared)"}`);
+// Icons from the matching original size (best detail), used as supplied.
+const FAVICONS = path.join(SRC, "favicon-transparent");
+const fav = (n) => decodePng(path.join(FAVICONS, `favicon-${n}.png`));
 const f32 = fav(32), f48 = fav(48), f192 = fav(192), f512 = fav(512);
-const f16 = useTransparent && fs.existsSync(path.join(TRANSPARENT, "favicon-16.png")) ? fav(16) : resize(f32, 16, 16);
+const f16 = fs.existsSync(path.join(FAVICONS, "favicon-16.png")) ? fav(16) : resize(f32, 16, 16);
 const png16 = encodePng(f16), png32 = encodePng(f32), png48 = encodePng(f48);
 
 console.log("public/:");
@@ -268,9 +227,9 @@ write("favicon-48.png", png48);
 write("icon-192.png", encodePng(f192));
 write("icon-512.png", encodePng(f512));
 
-// iOS: opaque, corners filled with the icon's own edge violet.
+// iOS: opaque, corners filled with the logo icon's edge violet (#4632F2).
 const apple = fav(180);
-write("apple-touch-icon.png", encodePng(flatten(apple, [105, 40, 252])));
+write("apple-touch-icon.png", encodePng(flatten(apple, [70, 50, 242])));
 
 // Header logo: crop the transparent padding, 2x of a 36 px display height.
 const logo = crop(decodePng(src("swiftfigure-logo.png")), 4);

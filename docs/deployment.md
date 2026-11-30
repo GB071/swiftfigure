@@ -24,22 +24,13 @@ is the first launch task, not the last.
 
 ### Swapping it
 
-```bash
-node tools/set-domain.js https://yourdomain.com
-node tools/build-sitemap.js
-```
-
-The script rewrites every occurrence across HTML, XML, TXT and the build
-scripts, so future regenerations use the new domain too. It validates the input
-looks like a real https domain and normalises a trailing slash.
-
-The placeholder is kept byte-identical everywhere precisely so this is a single
-safe operation. If you ever hand-edit a URL, keep the exact string.
+Change `url` in `src/site/config.ts`, then rebuild. Canonicals, Open Graph,
+JSON-LD, `sitemap.xml` and `robots.txt` are all generated from it.
 
 Verify afterwards:
 
 ```bash
-grep -rc 'calchub.example.com' --include=*.html . | grep -v ':0' || echo "clean"
+npm run build && grep -rlc 'calchub.example.com' out | head || echo "clean"
 ```
 
 ## Pre-launch checklist
@@ -47,17 +38,11 @@ grep -rc 'calchub.example.com' --include=*.html . | grep -v ':0' || echo "clean"
 ### Content and structure
 
 ```bash
-node tools/build-content.js        # everything regenerated from packs
-node tools/sync-sidebar.js         # pages outside a pack kept in step
-node tools/validate-pages.js       # 86 pages, must report 0 failed
-node tools/validate-tabs.js        # mode-tab wiring
-node tools/clean-chars.js --check . # typography, must report 0
-node tools/build-sitemap.js        # regenerate after any page change
+npm run check                      # typecheck, tests, build, validator: 0 failed
+node tools/clean-chars.js --check src # typography, must report 0
 ```
 
-Then the link check from
-[adding-a-calculator.md](adding-a-calculator.md#8-build-and-validate) - it must
-report zero broken links.
+The validator includes the link check; it must report zero broken links.
 
 ### Before going live
 
@@ -89,7 +74,7 @@ Any static host works. Things worth configuring:
 | Setting | Why |
 | --- | --- |
 | Gzip or Brotli compression | The CSS and JS are the only sizeable assets |
-| Long cache headers on `assets/` | They change rarely |
+| Long cache headers on `/_next/static/` | File names are content-hashed |
 | Short cache on HTML | So content updates appear promptly |
 | HTTP/2 or HTTP/3 | Many small requests, no bundling |
 | Trailing-slash consistency | Avoids duplicate URLs |

@@ -1,5 +1,11 @@
 # Architecture
 
+> **Historical.** This describes the old static site, removed 2026-11-30.
+> Its pages and `main.js` survive only as parity-test fixtures in
+> `tests/legacy-site/`; the build scripts and content packs it mentions are
+> gone. For the current site see [../porting-calculators.md](../porting-calculators.md)
+> and [../project/tech-stack.md](../project/tech-stack.md).
+
 ## Design decisions
 
 The site is deliberately plain. Three constraints drove every structural

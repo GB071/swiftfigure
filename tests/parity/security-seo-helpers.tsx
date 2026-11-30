@@ -20,7 +20,8 @@ import { expect } from "vitest";
 import { noopContext } from "../setup";
 import type { Case, Step } from "./harness";
 
-const ROOT = path.resolve(import.meta.dirname, "../..");
+// The old static pages, kept only as parity-test fixtures.
+const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
 const MAIN_JS = fs.readFileSync(path.join(ROOT, "assets/js/main.js"), "utf8");
 
 const sel = (s: string) => (/^[a-zA-Z][\w-]*$/.test(s) ? `#${s}` : s);

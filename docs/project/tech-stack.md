@@ -10,9 +10,9 @@
 | Database | Supabase or Cloudflare D1, **only if** a feature genuinely needs one | Not needed by any current tool |
 | Source control | GitHub `GB071/swiftfigure`; Cloudflare Pages builds from `main` | Repo created |
 
-The current site is plain static HTML (see [../architecture.md](../architecture.md)).
-It stays in the repo as the reference implementation until the Next.js version
-reaches parity, then it is removed.
+The site is now the Next.js version. The old plain static HTML site (see
+[../legacy/architecture.md](../legacy/architecture.md)) was removed on
+2026-11-30; its pages remain only as parity-test fixtures in `tests/legacy-site/`.
 
 ### Why this combination
 
@@ -72,8 +72,8 @@ counters) and only when such a feature is actually wanted.
 - **SEO markup.** Titles <= 65 chars, descriptions 110-165, canonical, Open
   Graph, Twitter, four JSON-LD types per tool page (WebApplication,
   BreadcrumbList, HowTo, FAQPage), breadcrumbs, FAQ.
-- **Validators.** Port the `validate-pages.js` checks to run against the
-  built output in `out/`.
+- **Validators.** `tools/validate-out.mjs` runs the old site's checks against
+  the built output in `out/`.
 - **Writing rules.** Plain ASCII punctuation, title/description limits,
   `num` class on numeric table columns (see [../style-guide.md](../style-guide.md)).
 
@@ -104,7 +104,8 @@ and never change it after launch.
 8. Port validators; run on `out/`.
 9. Connect Cloudflare Pages to GitHub; preview deployments on every push.
 10. When at parity, delete the static HTML, `assets/` and the old `tools/`
-    build scripts in one reviewed commit.
+    build scripts in one reviewed commit. **Done 2026-11-30**: the old pages
+    and `main.js` are kept only as parity fixtures in `tests/legacy-site/`.
 
 Add new tools (mortgage, pay calculators, etc.) only after step 5 exists, so
 nothing is built twice.

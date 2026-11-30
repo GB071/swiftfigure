@@ -1,5 +1,11 @@
 # Adding a calculator
 
+> **Historical.** This describes the old static site, removed 2026-11-30.
+> Its pages and `main.js` survive only as parity-test fixtures in
+> `tests/legacy-site/`; the build scripts and content packs it mentions are
+> gone. For the current site see [../porting-calculators.md](../porting-calculators.md)
+> and [../project/tech-stack.md](../project/tech-stack.md).
+
 End-to-end recipe for a new tool page. Allow for the article being the longest
 part: the calculator itself is usually an hour, the content a good deal more.
 

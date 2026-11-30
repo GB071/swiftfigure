@@ -1,5 +1,5 @@
 // Renders a tool page's article, FAQ and related grid from content data.
-// Output markup matches tools/build-content.js on the static site.
+// Output markup matches what the old static site's content builder produced.
 
 import Link from "next/link";
 import { Fragment } from "react";

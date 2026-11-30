@@ -25,7 +25,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [x] Port validators to run on the build output (`out/`)
 - [x] `sitemap.ts`, `robots.ts`, `not-found.tsx` (404)
 - [ ] Connect Cloudflare Pages to GitHub; preview deployments on every push
-- [ ] Fix the old-page bugs in [migration-notes.md](../migration-notes.md), then remove the old static HTML, `assets/` and build scripts in one reviewed commit
+- [x] Fix the old-page bugs in [migration-notes.md](../migration-notes.md), then remove the old static HTML, `assets/` and build scripts (2026-11-30; old pages kept as parity fixtures in `tests/legacy-site/`)
 
 ## Phase 2 - Retarget to US / UK / Europe
 
@@ -47,7 +47,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 ## Phase 3 - Launch
 
 - [ ] Buy `swiftfigure.com` (see [domain.md](domain.md)) - **unlocks the domain**
-- [x] Rebrand CalcHub to SwiftFigure in the Next.js site (old static site keeps CalcHub until removed)
+- [x] Rebrand CalcHub to SwiftFigure in the Next.js site (old static site removed 2026-11-30)
 - [ ] Swap the placeholder domain; regenerate sitemap
 - [ ] Hostinger nameservers to Cloudflare; add `swiftfigure.com` as the Cloudflare Pages custom domain
 - [ ] Cloudflare email routing, HTTPS, single canonical host

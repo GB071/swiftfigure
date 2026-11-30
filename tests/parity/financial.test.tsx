@@ -113,8 +113,9 @@ describe("financial parity: loans", { timeout: 120_000 }, () => {
   // compare the schedule, run the old script against a copy of the page with
   // an empty table injected.
   describe("mortgage schedule", () => {
-    const FIXTURE = "tests/parity/.home-loan-schedule.tmp.html";
-    const ROOT = path.resolve(import.meta.dirname, "../..");
+    const FIXTURE = "financial/.home-loan-schedule.tmp.html"; // inside tests/legacy-site
+    // The old static pages, kept only as parity-test fixtures.
+const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
     beforeAll(() => {
       const html = fs.readFileSync(path.join(ROOT, "financial/home-loan-calculator.html"), "utf8");
       const marker = '<div class="page-body">';

@@ -1,2 +1,3 @@
 # Supplied brand files must stay byte-for-byte as received.
 brand/original/** binary
+brand/archive/** binary

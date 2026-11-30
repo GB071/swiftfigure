@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ToolIcon } from "./tool-icon";
 import { absUrl, CATEGORIES, SITE } from "@/site/config";
-import { toolPath, toolsInCategory } from "@/site/registry";
+import { toolPath, toolsInHomeOrder } from "@/site/registry";
 import type { CategoryId } from "@/site/types";
 
 export function categoryMetadata(id: CategoryId): Metadata {
@@ -22,7 +22,7 @@ export function categoryMetadata(id: CategoryId): Metadata {
  */
 export function CategoryPage({ id }: { id: CategoryId }) {
   const c = CATEGORIES[id];
-  const tools = toolsInCategory(id);
+  const tools = toolsInHomeOrder(id);
   const others = (Object.keys(CATEGORIES) as CategoryId[]).filter((k) => k !== id);
   const breadcrumb = {
     "@context": "https://schema.org",

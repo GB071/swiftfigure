@@ -25,9 +25,10 @@ app. The two finished examples to copy are
 
 ## The steps
 
-1. Read the old page: the markup inside `<div class="calc-layout">` and the
-   inline `<script>` at the bottom. Read any `main.js` helpers it calls in
-   `assets/js/main.js`.
+1. Read the old page in `tests/legacy-site/`: the markup inside
+   `<div class="calc-layout">` and the inline `<script>` at the bottom. Read
+   any helpers it calls in `tests/legacy-site/assets/js/main.js`. (New tools
+   with no old page skip this and the parity test.)
 2. Put the maths in `src/formulas/<topic>.ts` as plain functions with no DOM
    or React. Port it exactly, including odd edge cases, `|| 0` fallbacks and
    rounding. The article-figure rule (CLAUDE.md) depends on the component and

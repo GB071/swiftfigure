@@ -93,7 +93,8 @@ function canvasContext(): unknown {
   return new Proxy({}, { get: (_t, prop) => (prop === "createLinearGradient" ? () => gradient : () => {}), set: () => true });
 }
 
-const ROOT = path.resolve(import.meta.dirname, "../..");
+// The old static pages, kept only as parity-test fixtures.
+const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
 
 /** legacyDriver from the harness, with canvasContext() instead of the no-op. */
 function canvasLegacyDriver(file: string) {

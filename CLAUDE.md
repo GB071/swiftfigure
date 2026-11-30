@@ -16,14 +16,14 @@ first - they hold decisions the code does not show:
 | [`docs/project/roadmap.md`](docs/project/roadmap.md) | Phased task list - tick items off as they are done |
 | [`docs/project/decisions.md`](docs/project/decisions.md) | Decision log and open questions |
 
-Before structural changes to the static site read
-[`docs/architecture.md`](docs/architecture.md); before touching article content
-read [`docs/content-system.md`](docs/content-system.md).
+Before adding or porting a calculator read
+[`docs/porting-calculators.md`](docs/porting-calculators.md). How the old
+static site worked is in [`docs/legacy/`](docs/legacy/) (historical).
 
 ## Hard stops
 
 - **The domain is locked.** `swiftfigure.com` is chosen but **not purchased**.
-  Do not run `tools/set-domain.js`, put the domain in canonical URLs, or set up
+  Do not change `url` in `src/site/config.ts`, put the domain in canonical URLs, or set up
   DNS/hosting for it until the owner confirms the purchase. The placeholder
   `https://calchub.example.com` stays until then.
 - **Do not commit or push without being asked.** Remote is
@@ -39,12 +39,11 @@ read [`docs/content-system.md`](docs/content-system.md).
 | | |
 | --- | --- |
 | Domain | `swiftfigure.com` - locked, not purchased (backup: `handyfigure.com`) |
-| Planned stack | Next.js (TypeScript, App Router, `output: 'export'`) on **Cloudflare Pages** (free); Supabase or D1 only if a feature needs a database |
+| Stack | Next.js (TypeScript, App Router, `output: 'export'`) on **Cloudflare Pages** (free); Supabase or D1 only if a feature needs a database |
 | URLs | Clean, no `.html`, category-first, no trailing slash: `/financial/mortgage-calculator` |
-| Current stack | Plain static HTML, one CSS file, one JS file, Node build scripts in `tools/` |
 | Budget | Rs 0-5,000 total; the domain should be the only recurring cost |
 | Revenue target | Rs 2-3 lakh/month from ads |
-| Local folder | `D:\xampp\htdocs\swiftfigure`, served at `http://localhost/swiftfigure/` |
+| Local folder | `D:\xampp\htdocs\swiftfigure`; run with `npm run dev`, or build and `node tools/dev/serve-out.mjs 4000` |
 | Backup | `D:\xampp\htdocs\calculators` is the pre-git copy. Do not edit it |
 
 Static export means no server features: no server actions, request-time
@@ -74,7 +73,7 @@ If a figure cannot be verified, do not publish it.
 ```bash
 npm run dev          # local dev server
 npm run check        # typecheck + parity tests + static build + validator
-npm test             # parity tests only (old page vs new component)
+npm test             # tests, incl. parity (old page vs new component)
 npm run build        # static export to out/
 npm run validate     # SEO/structure/link checks on out/
 node tools/figures/<slug>.mts   # print the figures used in that article
@@ -89,54 +88,30 @@ SCREENS_BASE=http://localhost:4000 for the built site). Below 1024px the site is
 app shell (`src/components/app-shell.tsx`); test phone and iPad after UI changes.
 On Git Bash prefix with `MSYS_NO_PATHCONV=1` so "/" arguments are not rewritten.
 
-```bash
-```
 
 Porting and adding calculators: [docs/porting-calculators.md](docs/porting-calculators.md).
 Each formula lives once in `src/formulas/`, used by the component and the
 figure script. Article content is in `src/content/<category>/<slug>.ts`.
 
-## Commands (old static site, kept as the parity reference)
+## The old static site
+
+Removed 2026-11-30. Its pages and `assets/js/main.js` live on only as
+parity-test fixtures in `tests/legacy-site/` (not served, not built). Do not
+edit them except to fix a test fixture; edit the Next.js code instead.
 
 ```bash
-node tools/build-content.js [pack]   # regenerate article + SEO markup
-node tools/build-sitemap.js          # rebuild sitemap.xml from disk
-node tools/sync-sidebar.js           # refresh sidebars outside content packs
-node tools/validate-pages.js [dir]   # structural + SEO checks, exit 1 on fail
-node tools/validate-tabs.js [dir]    # mode-tab wiring checks
-node tools/clean-chars.js [--check] .# normalise typography to ASCII
-node tools/set-domain.js https://... # domain swap - LOCKED until purchase
+node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 ```
-
-The old scripts use only the Node standard library.
-
-## What is generated vs hand-written (static site)
-
-`tools/build-content.js` rewrites, in every page listed in a content pack:
-
-- `<title>`, meta description/keywords/robots, canonical, `og:*`, `twitter:*`
-- all four `application/ld+json` blocks
-- the whole `<div class="page-body">` block: article, FAQ, related grid, sidebar
-
-It **never touches** the calculator markup in `.calc-layout` or the inline
-`<script>` at the bottom of the page. Edit calculator behaviour in the HTML;
-edit prose in the pack (`tools/content/*.js`). Editing generated regions
-directly is wasted work: the next build overwrites it.
-
-Exception: `financial/sip-calculator.html` predates the content system and is
-not in any pack. Its article is edited directly in the HTML.
 
 ## Conventions
 
-- Tool pages live exactly one directory deep. The builder and sidebar rely on
-  `../` to reach the root; a deeper page breaks every relative link.
 - Numeric table columns need `class="num"` on **both** `th` and `td`.
 - Plain ASCII punctuation. No em dashes, en dashes, Unicode minus, curly quotes
   or prose arrows; run `clean-chars.js` after content changes. Genuine maths
   notation and functional UI icons stay.
-- US spelling (analyze, optimize, color, behavior), decided 2026-11-30. The
-  existing pages are still British until the conversion is done; new content
-  is written in US English.
+- US spelling (analyze, optimize, color, behavior), decided 2026-11-30. Some
+  non-finance articles are still British until the conversion is done; new
+  content is written in US English.
 - Titles max 65 characters, meta descriptions 110-165. The validator enforces
   both.
 - Escape `<` and `>` in prose or they parse as markup.
@@ -155,22 +130,24 @@ not in any pack. Its article is edited directly in the HTML.
 - **`clean-chars.js` must not run over `tools/*.js`.** Those files contain
   replacement tables and regex character classes made of the characters being
   replaced; sweeping them once silently changed behaviour. The script skips
-  them now, and `build-content.js` writes those classes as `\u` escapes. Clean
-  build-script comments by hand.
+  them now. Clean their comments by hand.
 - **Blanket character replacement hits code as well as prose.** It once turned
   a search-result arrow icon into the word "to" and mangled a CSS
   `@keyframes to {` block. Check CSS and JS parse after any sweep.
 - **The validator must ignore `<script>` bodies.** Sample markup inside a JS
   string produced false "multiple `<h1>`" and unbalanced-tag failures.
-- **Deleting a page means more than deleting the file:** remove it from the
-  content pack, every `related` map, any sidebar override, the homepage grid,
-  and regenerate the sitemap. Then run the link check.
+- **Deleting a tool means more than deleting the route:** remove it from
+  `src/site/tools.ts`, `src/site/home.ts`, every `related` list in
+  `src/content/`, and its parity test. Then run `npm run check`.
+- **Category pages follow the homepage order** (`src/site/home.ts`), not
+  alphabetical; reorder there.
 
 ## Current state (2026-11-30)
 
-- Next.js 16 static export on branch `nextjs-migration` (not committed yet):
-  every tool from the old site ported with parity tests against the old
-  pages, plus new browser-only tools; `out/` validates clean.
+- Next.js 16 static export on branch `nextjs-migration` (pushed, not merged
+  to `main`): every tool from the old site ported with parity tests against
+  the old pages, plus new browser-only tools; `out/` validates clean. Old
+  static site removed from the root 2026-11-30.
 - Never state a tool count in site copy (it changes).
 - Renamed for US/UK: Investment (was SIP), Loan (EMI), Mortgage (Home Loan),
   CD (FD), Savings (RD). All 10 finance articles rewritten for US/UK/EU with
@@ -185,7 +162,7 @@ not in any pack. Its article is edited directly in the HTML.
 ## Working style
 
 - Verify claims against the code or a computation rather than asserting them.
-- Prefer fixing the generator over fixing every page.
+- Prefer fixing shared code (formula, registry, component) over fixing every page.
 - Run the validators after changes; each one caught a real bug.
 - Update `docs/project/roadmap.md` and `decisions.md` when something is done or
   decided, with the date.

@@ -13,7 +13,8 @@ The process:
 2. Verify it against a closed form or an independent implementation.
 3. Generate every table and worked-example figure from that same verified
    formula with a throwaway Node script.
-4. Paste the output into the content pack. Never type a plausible number.
+4. Paste the output into `src/content/<category>/<slug>.ts`. Keep the script
+   in `tools/figures/`. Never type a plausible number.
 
 Errors this caught during the initial build, all of which had been written as
 confident statements:
@@ -66,9 +67,7 @@ in CSS with borders rather than typed as a glyph.
 replacement tables and regex character classes built from the very characters
 being replaced, and sweeping them corrupts the code. A character class of
 en dash and em dash was rewritten into a class of two ASCII hyphens once,
-silently changing behaviour. Their comments are cleaned by hand, and the regex
-classes in `build-content.js` are now written as Unicode escape sequences
-rather than literal characters, so they cannot be matched at all.
+silently changing behaviour. Their comments are cleaned by hand.
 
 ## Writing
 

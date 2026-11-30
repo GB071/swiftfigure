@@ -14,7 +14,8 @@ import type { ComponentType } from "react";
 import { expect } from "vitest";
 import { noopContext } from "../setup";
 
-const ROOT = path.resolve(import.meta.dirname, "../..");
+// The old static pages, kept only as parity-test fixtures.
+const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
 const MAIN_JS = fs.readFileSync(path.join(ROOT, "assets/js/main.js"), "utf8");
 
 /** One interaction. Selectors are CSS; a bare id like "amount" means "#amount". */

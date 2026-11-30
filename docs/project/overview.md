@@ -55,9 +55,10 @@ country, RPM and revenue, organic clicks and keyword rankings.
 
 ## Where the site stands
 
-- 86 tool pages + 5 info pages, built as a plain static site (see
-  [../architecture.md](../architecture.md)). All validate clean; all internal
-  links resolve.
+- Next.js static export: every tool from the old static site ported (with
+  parity tests) plus new browser-only tools, and info pages. All pages
+  validate clean; all internal links resolve. The old static site was
+  removed 2026-11-30 (see [../legacy/architecture.md](../legacy/architecture.md)).
 - Long-form article on every tool page (1,000-2,390 words), 8-10 FAQs, four
   JSON-LD schema types.
 - Originally written India-first. Content that must change for the new market:

@@ -1,7 +1,7 @@
 # Domain
 
 > **LOCKED - NOT PURCHASED.** `swiftfigure.com` is the chosen domain but has
-> not been bought. Do **not** run `tools/set-domain.js`, write the domain into
+> not been bought. Do **not** change `url` in `src/site/config.ts`, write the domain into
 > canonical URLs, or configure DNS/hosting for it until the owner confirms the
 > purchase. Until then the site keeps the placeholder
 > `https://calchub.example.com`.
@@ -65,8 +65,7 @@ Planned addresses: `hello@swiftfigure.com` (contact page),
 
 ## Once purchased - checklist
 
-- [ ] Run `node tools/set-domain.js https://swiftfigure.com` (or the Next.js
-      equivalent after migration) and rebuild the sitemap
+- [ ] Set `url: "https://swiftfigure.com"` in `src/site/config.ts` and rebuild
 - [ ] Rebrand CalcHub to SwiftFigure (logo, titles, JSON-LD, about page)
 - [ ] Nameservers to Cloudflare; email routing set up and tested
 - [ ] Pick one canonical host (bare `swiftfigure.com` or `www`) and redirect the other

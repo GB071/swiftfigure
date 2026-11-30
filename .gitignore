@@ -55,3 +55,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Temporary parity-test fixture
+/tests/legacy-site/financial/.home-loan-schedule.tmp.html
