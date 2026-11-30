@@ -4,8 +4,8 @@
 // copy button that can be disabled, and a Blob download. Nothing leaves the
 // browser.
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { copyText } from "@/components/controls";
+import type { CSSProperties, ReactNode } from "react";
+import { CopyButton } from "@/components/controls";
 
 /** .tool-action-btn and .copy-btn have no :disabled rule in globals.css yet. */
 export const DISABLED: CSSProperties = { opacity: 0.5, cursor: "not-allowed" };
@@ -23,25 +23,10 @@ export function downloadText(text: string, type: string, name: string) {
 }
 
 export function CopyBtn({ getText, id, disabled, label = "Copy" }: { getText: () => string; id?: string; disabled?: boolean; label?: string }) {
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 1200);
-    return () => clearTimeout(t);
-  }, [copied]);
   return (
-    <button
-      type="button"
-      id={id}
-      className="copy-btn"
-      disabled={disabled}
-      style={disabled ? DISABLED : undefined}
-      onClick={async () => {
-        if (!disabled && (await copyText(getText()))) setCopied(true);
-      }}
-    >
-      {copied ? "Copied!" : label}
-    </button>
+    <CopyButton getText={getText} id={id} className="copy-btn" disabled={disabled}>
+      {label}
+    </CopyButton>
   );
 }
 

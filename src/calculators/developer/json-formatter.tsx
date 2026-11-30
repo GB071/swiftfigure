@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { formatJson, type JsonMode } from "@/formulas/data-convert";
-import { CopyBtn, TOP34 } from "./copy-btn";
+import { CopyBtn } from "./copy-btn";
 
 const ACTIONS: [JsonMode, string][] = [
   ["pretty2", "Pretty (2 spaces)"],
@@ -41,7 +41,7 @@ export default function Calculator() {
           <label className="form-label" htmlFor="out">
             Output
           </label>
-          <CopyBtn id="copy" style={TOP34} getText={() => out} />
+          <CopyBtn id="copy" getText={() => out} />
           <textarea id="out" className="tool-output" readOnly spellCheck={false} value={out} />
         </div>
       </div>

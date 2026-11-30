@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SITE } from "@/site/config";
+import { Search, Star } from "lucide-react";
+import { AppTopBar, openSearch } from "./app-shell";
 
 /** Brand logo: 2x PNG with a 3x source for the sharpest screens. */
 function Logo({ priority }: { priority?: boolean }) {
@@ -22,16 +24,63 @@ function Logo({ priority }: { priority?: boolean }) {
   );
 }
 
-const NAV = [
-  ["/#finance", "Finance"],
-  ["/#text", "Text"],
-  ["/#dev", "Dev"],
-  ["/#security", "Security"],
-  ["/#calculators", "More"],
-] as const;
+/** Header menu: each item links to its section and stays selected on every page in it. */
+/**
+ * Header menu: every item jumps to a section of the homepage (never another
+ * page). It is selected while that homepage section is on screen, and on
+ * pages that belong to it (e.g. Text on the word counter).
+ */
+const NAV: { anchor: string; label: string; sections: string[] }[] = [
+  { anchor: "finance", label: "Finance", sections: ["financial", "business"] },
+  { anchor: "text", label: "Text", sections: ["text"] },
+  { anchor: "dev", label: "Dev", sections: ["developer"] },
+  { anchor: "security", label: "Security", sections: ["security"] },
+  { anchor: "calculators", label: "More", sections: ["categories", "health", "math", "seo", "time", "generators", "productivity"] },
+];
+const HOME_ANCHORS = NAV.map((n) => n.anchor);
+
+/**
+ * Homepage only: which menu section is on screen. The last homepage section
+ * whose top has passed a line just below the header wins; sections without a
+ * menu item (e.g. General Calculators) clear the highlight.
+ */
+function useHomeSection(enabled: boolean) {
+  const [current, setCurrent] = useState<string | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = 120;
+      let id: string | null = null;
+      for (const el of document.querySelectorAll<HTMLElement>("main section[data-section]")) {
+        if (el.getBoundingClientRect().top <= line) id = el.id;
+      }
+      setCurrent(id && HOME_ANCHORS.includes(id) ? id : null);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("hashchange", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("hashchange", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [enabled]);
+  return enabled ? current : null;
+}
+
+/** First path segment: "/financial/loan-calculator" -> "financial". */
+const sectionOf = (path: string) => path.split("/")[1] ?? "";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const section = sectionOf(usePathname());
+  const onHome = section === "";
+  const homeSection = useHomeSection(onHome);
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -39,16 +88,47 @@ export function SiteHeader() {
           <Logo priority />
         </Link>
         <nav className={"nav" + (open ? " open" : "")} aria-label="Primary">
-          {NAV.map(([href, label]) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)}>
-              {label}
-            </Link>
-          ))}
+          {NAV.map(({ anchor, label, sections }) => {
+            const active = onHome ? homeSection === anchor : sections.includes(section);
+            return (
+              <Link
+                key={anchor}
+                href={onHome ? `#${anchor}` : `/#${anchor}`}
+                className={active ? "active" : undefined}
+                aria-current={active ? "location" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          <Link
+            href="/saved"
+            className={"nav-saved" + (section === "saved" ? " active" : "")}
+            aria-current={section === "saved" ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            <Star size={16} aria-hidden="true" /> Saved
+          </Link>
+          <button
+            type="button"
+            className="nav-search"
+            aria-label="Search tools"
+            title="Search tools (Ctrl+K)"
+            onClick={() => {
+              setOpen(false);
+              openSearch();
+            }}
+          >
+            <Search size={18} aria-hidden="true" />
+            <kbd>Ctrl K</kbd>
+          </button>
         </nav>
         <button className="nav-toggle" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           {"☰"}
         </button>
       </div>
+      <AppTopBar />
     </header>
   );
 }

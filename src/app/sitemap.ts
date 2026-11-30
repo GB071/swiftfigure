@@ -27,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: PAGE_PRIORITY[t.id] ?? CATEGORY_PRIORITY[t.category] ?? 0.5,
     })),
+    { url: absUrl("/categories"), lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 },
+    ...Object.keys(CATEGORY_PRIORITY).map((c) => ({ url: absUrl("/" + c), lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
     ...([["about", 0.5], ["contact", 0.4], ["privacy", 0.3], ["terms", 0.3]] as const).map(([p, priority]) => ({
       url: absUrl("/" + p),
       lastModified: now,

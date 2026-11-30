@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { BottomNav, SearchHost } from "@/components/app-shell";
+import { ShareHost } from "@/components/share";
 import { CurrencyProvider } from "@/lib/currency";
 import { SITE } from "@/site/config";
 import "./globals.css";
@@ -18,12 +20,20 @@ export const metadata: Metadata = {
     ],
     apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
+  // Installed to the home screen, it opens like an app (see manifest.ts).
+  appleWebApp: { capable: true, title: SITE.name, statusBarStyle: "default" },
   // Default share image; pages without their own image use this.
   openGraph: { images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE.name }] },
   twitter: { images: ["/og-image.png"] },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // Lets the layout use the full screen on notched phones (safe areas in CSS).
+  viewportFit: "cover",
+  themeColor: "#FFFFFF",
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -33,6 +43,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteHeader />
           {children}
           <SiteFooter year={new Date().getFullYear()} />
+          <BottomNav />
+          <SearchHost />
+          <ShareHost />
         </CurrencyProvider>
       </body>
     </html>

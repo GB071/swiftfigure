@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { urlTransform } from "@/formulas/text-tools";
-import { CopyBtn, TOP34 } from "./copy-btn";
+import { CopyBtn } from "./copy-btn";
 
 type Mode = "enc" | "dec";
 
@@ -48,7 +48,7 @@ export default function Calculator() {
           <label className="form-label" id="outL" htmlFor="out">
             {labelled ? (mode === "enc" ? "Encoded" : "Plain text") : "Output"}
           </label>
-          <CopyBtn id="copy" style={TOP34} getText={() => out} />
+          <CopyBtn id="copy" getText={() => out} />
           <textarea id="out" className="tool-output" readOnly value={out} />
         </div>
       </div>

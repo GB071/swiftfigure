@@ -2422,3 +2422,811 @@ div.contact-link { cursor: default; }
 
 /* Slightly larger donut (was 210px). */
 .chart-wrap { max-width: 240px; }
+
+/* ======================================================================
+   App mode (2026-11-30): phones and tablets in portrait (< 1024px) get an
+   app-style shell: top app bar, bottom tab bar, search sheet, list rows,
+   floating result bar. Desktop (>= 1024px) is unchanged.
+   ====================================================================== */
+
+/* Shared list and tile components (used on all sizes). */
+.list-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 22px 4px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.list-heading-row { justify-content: space-between; }
+.list-heading-row > span { display: inline-flex; align-items: center; gap: 6px; }
+.list-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 11px 14px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-soft);
+  transition: background var(--t-fast);
+}
+.list-group > :last-child, .list-group > :last-child .list-row { border-bottom: 0; }
+.list-row:hover { background: var(--bg-soft); color: var(--text); }
+.list-row:active { background: var(--surface-1); }
+.list-row-icon.calc-card-icon { width: 38px; height: 38px; border-radius: 10px; flex: none; }
+.list-row-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.list-row-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.list-row-desc { font-size: 13px; color: var(--text-muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.list-row-chevron { flex: none; color: var(--text-light); }
+.list-row-wrap { display: flex; align-items: center; border-bottom: 1px solid var(--border-soft); }
+.list-row-wrap .list-row { flex: 1; min-width: 0; border-bottom: 0; }
+.list-row-action { flex: none; width: 48px; height: 48px; display: grid; place-items: center; color: #F59E0B; border-radius: 12px; }
+.list-row-action:hover { background: var(--surface-1); }
+@media (min-width: 768px) {
+  .list-group-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .list-group-grid > .list-row:nth-child(odd) { border-right: 1px solid var(--border-soft); }
+  .list-group-grid > .list-row:nth-last-child(-n + 2):nth-child(odd),
+  .list-group-grid > .list-row:last-child { border-bottom: 0; }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 18px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 14.5px;
+}
+.empty-state svg { color: #F59E0B; }
+.empty-note { color: var(--text-muted); font-size: 14.5px; padding: 4px 4px 0; }
+.text-btn { color: var(--primary); font-weight: 600; font-size: 13px; text-transform: none; letter-spacing: 0; padding: 4px 6px; border-radius: 8px; }
+.saved-loading { min-height: 240px; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 14px; font-weight: 600;
+}
+.chip svg { color: var(--primary); }
+.chip:hover { border-color: var(--primary-soft); color: var(--primary); }
+
+.category-page { padding-bottom: 24px; }
+.category-page .calc-header { margin-top: 8px; }
+.category-header { display: flex; align-items: center; gap: 14px; }
+.category-header-icon.calc-card-icon { width: 52px; height: 52px; border-radius: 14px; flex: none; }
+.category-header h1 { margin-bottom: 4px; }
+.category-about { margin: 18px 4px 0; color: var(--text-muted); font-size: 15px; line-height: 1.6; max-width: 760px; }
+.category-tiles { display: grid; gap: 10px; }
+@media (min-width: 640px) { .category-tiles { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .category-tiles { grid-template-columns: repeat(3, 1fr); } }
+.category-tile {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-card);
+  color: var(--text);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.category-tile:hover { border-color: var(--primary-soft); box-shadow: 0 8px 24px -12px rgba(87, 56, 245, 0.25); color: var(--text); }
+.category-tile .calc-card-icon { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+
+.recent-row { padding: 18px 0 0; }
+.recent-row .list-heading { margin-top: 0; }
+.recent-scroller {
+  display: flex; gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.recent-scroller::-webkit-scrollbar { display: none; }
+.recent-card {
+  flex: none;
+  width: 92px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 14px 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-card);
+  color: var(--text);
+  scroll-snap-align: start;
+}
+.recent-card .calc-card-icon { width: 40px; height: 40px; border-radius: 11px; }
+.recent-card-title { font-size: 12.5px; font-weight: 600; text-align: center; line-height: 1.25; }
+
+/* App-only pieces are hidden on desktop. */
+.app-bar, .bottom-nav, .result-bar { display: none; }
+
+@media (max-width: 1023px) {
+  html { -webkit-tap-highlight-color: transparent; }
+  a, button, input, select, textarea, label { touch-action: manipulation; }
+  /* 16px stops iOS Safari zooming in when a field is focused. */
+  input, select, textarea, .chsel-btn { font-size: 16px !important; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
+  /* Overflow fix: grid items may shrink below their content width. */
+  .page-body > * { min-width: 0; }
+  .content-section { width: 100%; }
+
+  /* Header becomes the app bar. */
+  .site-header {
+    padding-top: env(safe-area-inset-top);
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+  .site-header .header-inner { display: none; }
+  .app-bar {
+    display: flex; align-items: center; gap: 2px;
+    height: 56px;
+    padding: 0 max(6px, env(safe-area-inset-right)) 0 max(4px, env(safe-area-inset-left));
+    position: relative;
+  }
+  .app-bar-logo { padding-left: 10px; display: flex; align-items: center; }
+  .app-bar-logo img { height: 28px; width: auto; display: block; }
+  .app-bar-title { flex: 1; min-width: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+  .app-bar-actions { margin-left: auto; display: flex; align-items: center; }
+  .app-bar-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--text); transition: background var(--t-fast); }
+  .app-bar-btn:active { background: var(--surface-1); }
+  .app-bar-btn.is-on { color: #F59E0B; }
+  .app-toast {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    background: #18181B; color: #FFFFFF;
+    font-size: 14px; font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 120;
+    animation: notice-in 0.18s ease-out;
+  }
+
+  /* Bottom tab bar. */
+  .bottom-nav {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding: 0 max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px, env(safe-area-inset-left));
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-top: 1px solid var(--border);
+  }
+  .bottom-nav-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: var(--text-muted);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.01em;
+    border-radius: 12px;
+  }
+  .bottom-nav-item.active { color: var(--primary); }
+  .bottom-nav-item:active { background: var(--surface-1); }
+
+  /* Floating live result on calculators. */
+  .result-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; z-index: 95;
+    left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: var(--gradient-brand);
+    color: #FFFFFF;
+    box-shadow: 0 12px 30px -10px rgba(59, 42, 236, 0.55);
+    text-align: left;
+    transform: translateY(16px); opacity: 0; pointer-events: none;
+    transition: transform var(--t-base), opacity var(--t-base);
+  }
+  .result-bar.show { transform: none; opacity: 1; pointer-events: auto; }
+  .result-bar-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+  .result-bar-value { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Homepage: compact hero, swipeable chips, sections as lists. */
+  .hero { padding: 18px 0 6px; text-align: left; }
+  .hero-badge { display: none; }
+  .hero h1 { font-size: 26px; margin-bottom: 6px; }
+  .hero h1 br { display: none; }
+  .hero h1 .accent { margin-left: 0.25em; }
+  .hero p { font-size: 15px; margin: 0 0 14px; padding: 0; max-width: none; }
+  .hero .search-box { max-width: none; }
+  .hero-chips {
+    flex-wrap: nowrap; justify-content: flex-start;
+    overflow-x: auto; scrollbar-width: none;
+    margin: 12px -16px 0; padding: 0 16px 4px;
+  }
+  .hero-chips::-webkit-scrollbar { display: none; }
+  .hero-chips a { flex: none; background: var(--bg-card); color: var(--text); }
+  section { padding: 22px 0; }
+  .hero + section, .hero + .ad-slot + section, .recent-row + section { padding-top: 18px; }
+  .section-head { text-align: left; margin-bottom: 10px; }
+  .section-head > div { max-width: none; margin: 0 4px; }
+  .cat-pill { display: none; }
+  .section-title { font-size: 20px; margin-bottom: 2px; }
+  .section-subtitle { font-size: 13.5px; margin-bottom: 0; }
+
+  /* Tool and category pages: app-style header area. */
+  .calc-page .breadcrumb, .category-page .breadcrumb { display: none; }
+  .calc-page > .container, .category-page > .container { padding-top: 14px; }
+  .calc-header { margin-bottom: 14px; }
+  .calc-header h1 { font-size: 24px; margin-bottom: 4px; }
+  .calc-header p { font-size: 14.5px; }
+  .content-section { margin-top: 32px; }
+
+  /* Footer: just the essentials above the tab bar. */
+  .site-footer { margin-top: 32px; padding: 24px 0 20px; }
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 18px !important; }
+  .footer-col.footer-about { grid-column: 1 / -1; }
+  .footer-col:not(.footer-about):not(:last-child) { display: none; }
+}
+
+/* Phones: tool cards as one grouped list. */
+@media (max-width: 639px) {
+  .calc-grid {
+    grid-template-columns: 1fr; gap: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .calc-card.tool-card {
+    flex-direction: row; align-items: center; gap: 12px;
+    padding: 11px 14px; min-height: 62px;
+    border: 0; border-bottom: 1px solid var(--border-soft); border-radius: 0;
+  }
+  .calc-card.tool-card:last-child { border-bottom: 0; }
+  .calc-card.tool-card:hover { transform: none; box-shadow: none; }
+  .calc-card.tool-card::before { display: none; }
+  .calc-card.tool-card:active { background: var(--surface-1); }
+  .calc-card.tool-card .calc-card-icon { width: 38px; height: 38px; flex: none; }
+  .calc-card.tool-card .calc-card-text { flex: 1; min-width: 0; }
+  .calc-card.tool-card .calc-card-title { font-size: 15px; }
+  .calc-card.tool-card .calc-card-desc { display: block; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tool-card-cta { margin: 0; padding: 0; font-size: 0; color: var(--text-light); }
+  .tool-card-cta svg { width: 18px; height: 18px; }
+}
+
+/* Tablets in portrait: two columns of row cards. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .calc-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .calc-card.tool-card { flex-direction: row; align-items: center; padding: 14px; gap: 12px; }
+  .calc-card.tool-card .calc-card-text { flex: 1; min-width: 0; }
+  .calc-card.tool-card .calc-card-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tool-card-cta { margin: 0; font-size: 0; color: var(--text-light); }
+  .tool-card-cta svg { width: 18px; height: 18px; }
+}
+
+/* Search sheet (opened from the tab bar or the homepage search box). */
+.search-sheet {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column;
+  background: var(--bg-soft);
+  animation: sheet-in 0.22s ease-out;
+}
+@keyframes sheet-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .search-sheet { animation: none; } }
+.search-sheet-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.search-sheet-field {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 10px 0 12px;
+  border-radius: 12px;
+  background: var(--surface-1);
+  color: var(--text-muted);
+}
+.search-sheet-field input {
+  flex: 1; min-width: 0;
+  border: 0; outline: none; background: transparent;
+  font: inherit; font-size: 16px; color: var(--text);
+  padding: 0;
+}
+.search-sheet-field input::-webkit-search-cancel-button { display: none; }
+.search-sheet-clear { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-3); color: #FFFFFF; }
+.search-sheet-cancel { padding: 8px 6px; color: var(--primary); font-weight: 600; font-size: 16px; }
+.search-sheet-body {
+  flex: 1; overflow-y: auto;
+  padding: 4px max(12px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  -webkit-overflow-scrolling: touch;
+}
+.search-sheet-body .list-heading:first-child { margin-top: 16px; }
+.search-sheet-body > .list-group:first-child { margin-top: 12px; }
+.search-sheet-empty { padding: 32px 12px; text-align: center; color: var(--text-muted); }
+@media (min-width: 1024px) {
+  .search-sheet { background: rgba(24, 24, 27, 0.35); padding: 8vh 0; }
+  .search-sheet-bar, .search-sheet-body { width: min(640px, 92vw); margin: 0 auto; }
+  .search-sheet-bar { border-radius: 16px 16px 0 0; }
+  .search-sheet-body { flex: none; max-height: 70vh; background: var(--bg-soft); border-radius: 0 0 16px 16px; }
+}
+
+/* Grid tiles may shrink below their one-line descriptions. */
+.category-tiles { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .category-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .category-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.list-group-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .list-group-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* App bar title fades in once the page heading scrolls away (large-title style). */
+@media (max-width: 1023px) {
+  .app-bar-title { opacity: 0; transform: translateY(4px); transition: opacity var(--t-base), transform var(--t-base); }
+  .app-bar-title.shown { opacity: 1; transform: none; }
+  .app-bar-spacer { width: 8px; flex: none; }
+}
+/* Phones: a little more room inside calculator cards. */
+@media (max-width: 639px) {
+  .calc-form, .calc-result { padding: 16px; border-radius: 16px; }
+  .form-group { margin-bottom: 18px; }
+}
+
+/* Next.js scrolls a new page's <main> into view on navigation; keep it
+   clear of the sticky header so pages open at the very top. */
+main { scroll-margin-top: 120px; }
+
+/* Phones and tablets: footer links in one centered row. */
+@media (max-width: 1023px) {
+  .footer-grid { grid-template-columns: 1fr !important; text-align: center; }
+  .footer-col:last-child h4 { display: none; }
+  .footer-col:last-child ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; list-style: none; padding: 0; }
+  .footer-col:last-child li { margin: 0; }
+}
+
+/* Tablets in portrait: inputs and result side by side, result stays in view. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .calc-layout:has(> .calc-result) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .calc-layout:has(> .calc-result) > .calc-result { position: sticky; top: 72px; }
+  .calc-layout:has(> .calc-result) .calc-form,
+  .calc-layout:has(> .calc-result) .calc-result { padding: 22px; }
+}
+
+/* ======================================================================
+   Calmer app home (2026-11-30): on phones and tablets the homepage is a
+   category grid, a short popular list and one swipeable row per category
+   (icon tiles with short names) instead of every tool as a long list.
+   ====================================================================== */
+.app-home, .see-all, .calc-card-short { display: none; }
+
+@media (max-width: 1023px) {
+  /* Header: heading and search only. */
+  .hero { padding: 14px 0 4px; }
+  .hero h1 { font-size: 22px; line-height: 1.2; margin-bottom: 12px; }
+  .hero p, .hero-chips { display: none; }
+
+  .app-home { display: block; padding: 6px 0 0; }
+  .app-home .list-heading { margin-top: 14px; }
+  .app-cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; }
+  .app-cat { display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--text); }
+  .app-cat:active .app-cat-icon { transform: scale(0.94); }
+  .app-cat-icon {
+    width: 56px; height: 56px;
+    display: grid; place-items: center;
+    border-radius: 17px;
+    background: var(--primary-light);
+    color: var(--primary);
+    transition: transform var(--t-fast);
+  }
+  .app-cat-all { background: var(--surface-1); color: var(--text-muted); }
+  .app-cat-label { font-size: 12.5px; font-weight: 600; text-align: center; line-height: 1.2; }
+
+  .list-row.list-row-compact { min-height: 52px; padding: 8px 14px; }
+  .list-row-compact .list-row-icon.calc-card-icon { width: 34px; height: 34px; border-radius: 9px; }
+  .list-row-compact .list-row-title { font-size: 15px; font-weight: 500; }
+
+  .recent-row { padding-top: 4px; }
+  .recent-row .list-heading { margin-top: 14px; }
+
+  /* Category sections: plain background, title with "See all". */
+  .home-section { background: none !important; padding: 18px 0 4px; }
+  .home-section .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .home-section .section-head > div { margin: 0 4px; min-width: 0; }
+  .home-section .section-title { font-size: 18px; margin: 0; }
+  .home-section .section-subtitle { display: none; }
+  .see-all { display: inline-block; flex: none; padding: 4px 4px; color: var(--primary); font-size: 14px; font-weight: 600; }
+
+  /* One swipeable row of icon tiles per category. */
+  .home-section .calc-grid {
+    display: flex; gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin: 0 -16px; padding: 2px 16px 8px;
+    background: none; border: 0; border-radius: 0;
+  }
+  .home-section .calc-grid::-webkit-scrollbar { display: none; }
+  .home-section .calc-card.tool-card {
+    flex: none;
+    width: 94px; min-height: 0;
+    flex-direction: column; align-items: center; gap: 8px;
+    padding: 12px 6px 10px;
+    border: 1px solid var(--border); border-radius: 14px;
+    background: var(--bg-card);
+    text-align: center;
+    scroll-snap-align: start;
+  }
+  .home-section .calc-card.tool-card:last-child { border-bottom: 1px solid var(--border); }
+  .home-section .calc-card.tool-card .calc-card-icon { width: 44px; height: 44px; border-radius: 12px; }
+  .home-section .calc-card.tool-card .calc-card-text { flex: none; width: 100%; }
+  .home-section .calc-card-title,
+  .home-section .calc-card.tool-card .calc-card-desc,
+  .home-section .tool-card-cta { display: none; }
+  .home-section .calc-card-short {
+    display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 12.5px; font-weight: 600; line-height: 1.25;
+  }
+}
+
+/* Tablets: all eight categories in one row. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .app-cat-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .home-section .calc-card.tool-card { width: 108px; }
+}
+
+/* Even line lengths for the phone heading (no lone last word). */
+@media (max-width: 1023px) { .hero h1 { text-wrap: balance; } }
+
+/* ======================================================================
+   Desktop hero as its own band (2026-11-30): tinted background with a
+   faint dot grid and a bottom border, plus a trust strip, so the hero
+   reads separately from the tool sections below it.
+   ====================================================================== */
+.hero-trust { display: none; }
+@media (min-width: 1024px) {
+  .hero {
+    padding: 72px 0 52px;
+    background:
+      radial-gradient(60% 70% at 50% 0%, rgba(138, 84, 250, 0.16) 0%, transparent 70%),
+      linear-gradient(180deg, #F3F0FF 0%, #FAF9FF 70%, #FFFFFF 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-bg::before {
+    width: auto; height: auto; inset: 0; top: 0; left: 0;
+    border-radius: 0; filter: none;
+    background-image: radial-gradient(rgba(87, 56, 245, 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(70% 80% at 50% 30%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(70% 80% at 50% 30%, #000 0%, transparent 75%);
+  }
+  .hero-bg::after { display: none; }
+  .hero-chips a { background: rgba(255, 255, 255, 0.85); }
+  .hero-trust {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px;
+    margin: 26px 0 0; padding: 0; list-style: none;
+    color: var(--text-muted); font-size: 14px; font-weight: 500;
+  }
+  .hero-trust li { display: inline-flex; align-items: center; gap: 7px; margin: 0; }
+  .hero-trust svg { color: var(--primary); }
+  /* First tool section starts clearly below the band. */
+  .hero + section, .hero + .app-home, .hero ~ .home-section:first-of-type { padding-top: 56px; }
+}
+
+/* "Recently used" is a phone and tablet feature; hidden on the desktop homepage. */
+@media (min-width: 1024px) { .recent-row { display: none; } }
+
+/* ======================================================================
+   Phone home v3 (2026-11-30): no hero search (search lives in the top bar
+   and tab bar), recent tools as slim chips, and each category as a fixed
+   grid of borderless app-style icons (no horizontal scrolling).
+   ====================================================================== */
+@media (max-width: 1023px) {
+  .hero { padding: 16px 0 0; background: none; }
+  .hero-bg, .hero .search-box, .hero p, .hero-chips, .hero-badge { display: none; }
+  .hero h1 { font-size: 24px; margin: 0; }
+
+  /* Recently used: slim chips in one swipeable line, aligned with the page edge. */
+  .recent-scroller {
+    gap: 8px;
+    margin: 0 -16px; padding: 2px 16px 4px;
+    scroll-padding-inline: 16px;
+  }
+  .recent-card {
+    width: auto;
+    flex-direction: row; align-items: center; gap: 8px;
+    padding: 5px 14px 5px 5px;
+    border-radius: var(--radius-full);
+  }
+  .recent-card .calc-card-icon { width: 30px; height: 30px; border-radius: 50%; }
+  .recent-card .calc-card-icon svg { width: 16px; height: 16px; }
+  .recent-card-title { font-size: 13.5px; white-space: nowrap; }
+
+  /* Category sections: four app icons, then "See all". */
+  .home-section { padding: 22px 0 0; }
+  .home-section .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px 8px;
+    overflow: visible;
+    margin: 0; padding: 0;
+    scroll-snap-type: none;
+  }
+  .home-section .calc-card.tool-card,
+  .home-section .calc-card.tool-card:last-child {
+    width: auto;
+    padding: 6px 2px;
+    gap: 7px;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    box-shadow: none;
+  }
+  .home-section .calc-card.tool-card:active { background: var(--surface-1); }
+  .home-section .calc-card.tool-card:nth-child(n + 5) { display: none; }
+  .home-section .calc-card.tool-card .calc-card-icon { width: 54px; height: 54px; border-radius: 16px; }
+  .home-section .calc-card.tool-card .calc-card-icon svg { width: 24px; height: 24px; }
+  .home-section .calc-card-short { font-size: 12.5px; font-weight: 500; color: var(--text); }
+  .home-section .section-title { font-size: 17px; }
+  .see-all { font-size: 14px; }
+}
+
+/* Tablets: six icons per category, in one row. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .home-section .calc-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .home-section .calc-card.tool-card:nth-child(n + 5) { display: flex; }
+  .home-section .calc-card.tool-card:nth-child(n + 7) { display: none; }
+  .home-section .calc-card.tool-card { width: auto; }
+}
+
+/* ======================================================================
+   Share sheet, desktop Save/Share buttons, Saved link (2026-11-30).
+   ====================================================================== */
+.share-backdrop {
+  position: fixed; inset: 0; z-index: 210;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(24, 24, 27, 0.4);
+  animation: notice-in 0.15s ease-out;
+}
+.share-sheet {
+  width: 100%;
+  background: var(--bg);
+  border-radius: 20px 20px 0 0;
+  padding: 16px max(18px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  box-shadow: var(--shadow-xl);
+  animation: sheet-in 0.2s ease-out;
+}
+@media (min-width: 640px) {
+  .share-backdrop { align-items: center; }
+  .share-sheet { width: min(440px, 92vw); border-radius: 18px; padding: 18px 20px 20px; }
+}
+.share-head { display: flex; align-items: center; justify-content: space-between; }
+.share-title { font-size: 17px; font-weight: 700; }
+.share-close { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--text-muted); }
+.share-close:hover { background: var(--surface-1); }
+.share-page { margin: 2px 0 16px; font-size: 14px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.share-targets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+.share-target { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text); padding: 4px 0; border-radius: 12px; }
+.share-target:hover { color: var(--text); background: var(--bg-soft); }
+.share-target-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: #FFFFFF; font-size: 18px; font-weight: 800; }
+.share-copy { display: flex; gap: 8px; }
+.share-copy input {
+  flex: 1; min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-soft); color: var(--text-muted);
+  font: inherit; font-size: 14px;
+}
+.share-copy .btn { flex: none; }
+
+/* Desktop: Save and Share beside the tool title. */
+.calc-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.tool-actions-bar { display: flex; gap: 8px; flex: none; padding-top: 6px; }
+.tool-actions-bar .btn { gap: 6px; }
+.tool-actions-bar .btn.is-saved { color: #B45309; border-color: #FCD34D; background: #FFFBEB; }
+.tool-actions-bar .btn.is-saved svg { color: #F59E0B; }
+@media (max-width: 1023px) { .tool-actions-bar { display: none; } }
+
+/* Desktop header: Saved link. */
+.nav-saved { display: inline-flex; align-items: center; gap: 6px; }
+.nav-saved svg { color: #F59E0B; }
+
+/* ======================================================================
+   Copy buttons as icons (2026-11-30): a square icon in the output box
+   corner, clear of the scrollbar; the label stays for screen readers.
+   ====================================================================== */
+.copy-btn {
+  display: grid; place-items: center;
+  top: 10px; right: 22px;
+  width: 36px; height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E2E8F0;
+  z-index: 2;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
+.copy-btn[data-copied] { background: #10B981; border-color: #10B981; color: #FFFFFF; }
+.copy-btn .copy-label {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+/* Text-style copy buttons (btn classes) show icon and label together. */
+.btn .copy-label { display: inline; }
+.btn[data-copied] { color: var(--success); border-color: var(--success); }
+
+/* Phone home: even space above each block's heading. */
+@media (max-width: 1023px) {
+  .app-home .list-heading, .recent-row .list-heading { margin-top: 26px; }
+  .app-home:first-of-type .list-heading { margin-top: 18px; }
+  .recent-row { padding-top: 0; }
+}
+
+/* Copy icon: solid so text never shows through, and outputs keep text
+   clear of it. */
+.copy-btn { background: #1E293B; border-color: rgba(255, 255, 255, 0.18); }
+.copy-btn:hover { background: #334155; }
+.io-block:has(> .copy-btn) textarea,
+.io-block:has(> .copy-btn) pre,
+.io-block:has(> .copy-btn) .tool-output { padding-right: 68px; }
+@media (max-width: 1023px) { .recent-row { padding: 0; } }
+
+/* Same gap above every phone-home heading. */
+@media (max-width: 1023px) { .app-home.app-popular, .recent-row + .app-home { padding-top: 0 !important; } }
+
+/* ======================================================================
+   Copy icon placement that does not depend on label height: the button
+   shares the output box's grid cell and sits in its top-right corner.
+   (Replaces fixed "top" offsets, which broke whenever a label was taller.)
+   ====================================================================== */
+.io-block:has(> .copy-btn) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "label" "box";
+}
+.io-block:has(> .copy-btn) > label,
+.io-block:has(> .copy-btn) > .form-label { grid-area: label; }
+.io-block:has(> .copy-btn) > textarea,
+.io-block:has(> .copy-btn) > pre,
+.io-block:has(> .copy-btn) > input,
+.io-block:has(> .copy-btn) > .tool-output,
+.io-block:has(> .copy-btn) > .copy-btn { grid-area: box; }
+.io-block:has(> .copy-btn) > .copy-btn {
+  position: relative !important;
+  top: auto !important; right: auto !important;
+  justify-self: end; align-self: start;
+  margin: 8px 22px 0 0;
+}
+/* Copy icons inside result rows (e.g. Unix timestamp): after the value. */
+.result-row .io-block:has(> .copy-btn) { display: flex; align-items: center; justify-content: flex-end; gap: 10px; grid-template-areas: none; }
+.result-row .io-block > .copy-btn { order: 2; margin: 0; width: 32px; height: 32px; }
+
+/* Desktop header search button (opens the search dialog; Ctrl+K or /). */
+.nav-search {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 10px 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 13px;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.nav-search:hover { border-color: var(--primary-soft); color: var(--primary); }
+.nav-search kbd {
+  font: inherit; font-size: 11px; font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text-light);
+}
+
+/* ======================================================================
+   Category pages (2026-11-30): desktop header band like the homepage hero
+   and the homepage tool cards; phones keep the compact list.
+   ====================================================================== */
+.category-hero { padding: 20px 0 8px; }
+.category-hero-body { display: flex; align-items: flex-start; gap: 16px; margin-top: 8px; }
+.category-hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 6px; }
+.category-tagline { font-size: 16px; color: var(--text-muted); line-height: 1.5; }
+.category-hero .category-about { display: none; }
+.category-tools { padding: 18px 0 32px; }
+.category-tools .list-heading { margin-top: 32px; }
+@media (min-width: 1024px) {
+  .category-hero {
+    padding: 28px 0 44px;
+    background:
+      radial-gradient(60% 80% at 50% 0%, rgba(138, 84, 250, 0.14) 0%, transparent 70%),
+      linear-gradient(180deg, #F3F0FF 0%, #FAF9FF 70%, #FFFFFF 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .category-hero-body { flex-direction: column; align-items: center; text-align: center; gap: 14px; margin-top: 18px; }
+  .category-hero-body .category-header-icon.calc-card-icon { width: 60px; height: 60px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 8px 24px -12px rgba(87, 56, 245, 0.35); }
+  .category-hero h1 { font-size: 44px; margin-bottom: 8px; }
+  .category-tagline { font-size: 18px; }
+  .category-hero .category-about { display: block; max-width: 680px; margin: 10px auto 0; font-size: 15px; color: var(--text-muted); }
+  .category-tools { padding: 48px 0 56px; }
+}
+
+/* Header menu: the current section stays selected (grey pill, dark text). */
+.nav a.active, .nav a[aria-current="page"] {
+  color: var(--text);
+  background: var(--surface-1);
+  font-weight: 600;
+}
+
+/* Homepage menu jumps: land with the section heading clear of the sticky header. */
+main section[data-section] { scroll-margin-top: 72px; }
+.nav a[aria-current="location"] { color: var(--text); background: var(--surface-1); font-weight: 600; }
+
+/* ======================================================================
+   Saved page (2026-11-30): phones get list rows, larger screens the
+   homepage tool cards with a corner star to remove a saved tool.
+   ====================================================================== */
+.saved-hero-icon.calc-card-icon { color: #F59E0B; }
+.saved-cards { display: none; }
+.saved-page .category-tools .list-heading:first-child { margin-top: 0; }
+@media (min-width: 640px) {
+  .saved-mobile { display: none; }
+  .saved-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (min-width: 1024px) {
+  .saved-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .saved-page .empty-state { max-width: 560px; }
+  .saved-page .category-tools .list-heading { margin-top: 36px; }
+  .saved-page .category-tools .list-heading:first-child { margin-top: 0; }
+}
+.saved-card { position: relative; display: flex; }
+.saved-card > .calc-card { flex: 1; min-width: 0; }
+.saved-card-unsave {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  color: #F59E0B;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  transition: background var(--t-fast);
+}
+.saved-card-unsave:hover { background: #FEF3C7; }
+/* Tablet cards are row-style; keep their text clear of the star. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .saved-card .calc-card.tool-card { padding-right: 52px; }
+}
+
+/* ======================================================================
+   Phone top bar v2 (2026-11-30): logo always visible (with back on inner
+   pages), search always on the right. More page (settings and info).
+   ====================================================================== */
+@media (max-width: 1023px) {
+  .app-bar-logo { padding-left: 10px; }
+  .app-bar-logo.with-back { padding-left: 0; }
+  .app-bar-back { margin-right: -2px; }
+  .app-bar-logo img { height: 26px; }
+}
+@media (max-width: 359px) {
+  .app-bar-logo img { height: 22px; }
+}
+
+.more-container { max-width: 720px; }
+.settings-card { padding: 16px; }
+.settings-currency .currency-picker-wrap { margin: 0 0 10px; }
+.settings-help { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin: 0; }
+.settings-privacy { margin: 14px 4px 0; }
+.settings-row { cursor: default; }
+.settings-row:hover { background: none; }
+.settings-row .btn { flex: none; gap: 6px; }
+.settings-danger { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
+.settings-danger:hover { background: #DC2626; color: #FFFFFF; }
+
+/* More page: the section heading already says "Currency". */
+.settings-currency .currency-label { display: none; }

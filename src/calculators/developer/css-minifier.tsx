@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { cssBeautify, cssMinify, sizeStats } from "@/formulas/minify";
-import { CopyBtn, TOP34, download } from "./copy-btn";
+import { CopyBtn, download } from "./copy-btn";
 
 type Mode = "minify" | "beautify";
 
@@ -53,7 +53,7 @@ export default function Calculator() {
           <label className="form-label" id="outLbl" htmlFor="out">
             {labelled ? (mode === "minify" ? "Minified" : "Beautified") : "Output"}
           </label>
-          <CopyBtn id="copy" style={TOP34} getText={() => out} />
+          <CopyBtn id="copy" getText={() => out} />
           <textarea id="out" className="tool-output" readOnly spellCheck={false} value={out} />
         </div>
       </div>

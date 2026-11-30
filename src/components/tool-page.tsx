@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AdSlot } from "./ad-slot";
+import { RecentTracker, ResultBar } from "./app-shell";
+import { ToolActions } from "./share";
 import { Article } from "./article";
 import { ToolIcon } from "./tool-icon";
 import { absUrl, CATEGORIES, fullTitle, plain, POPULAR, SITE, decode } from "@/site/config";
@@ -45,7 +47,7 @@ function jsonLd(id: string, c: ToolContent) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: absUrl("/") },
-        { "@type": "ListItem", position: 2, name: cat.breadcrumb, item: `${absUrl("/")}#${cat.home}` },
+        { "@type": "ListItem", position: 2, name: cat.breadcrumb, item: absUrl(`/${tool.category}`) },
         { "@type": "ListItem", position: 3, name: tool.name, item: url },
       ],
     },
@@ -115,15 +117,20 @@ export function ToolPage({ id, content, children }: { id: string; content: ToolC
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span className="sep">/</span>
-          <Link href={`/#${cat.home}`}>{cat.label}</Link>
+          <Link href={`/${tool.category}`}>{cat.label}</Link>
           <span className="sep">/</span>
           {tool.name}
         </nav>
         <header className="calc-header">
-          <h1 dangerouslySetInnerHTML={{ __html: content.h1 }} />
+          <div className="calc-header-row">
+            <h1 dangerouslySetInnerHTML={{ __html: content.h1 }} />
+            <ToolActions id={id} name={tool.name} />
+          </div>
           <p dangerouslySetInnerHTML={{ __html: content.intro }} />
         </header>
         {children}
+        <ResultBar />
+        <RecentTracker id={id} />
         <AdSlot placement="tool-below-calculator" />
         <div className="page-body">
           <Article content={content} />

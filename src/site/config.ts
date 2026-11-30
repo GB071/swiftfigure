@@ -14,18 +14,21 @@ export const SITE = {
 
 export const MAX_TITLE = 65;
 
-export const CATEGORIES: Record<CategoryId, { label: string; breadcrumb: string; rail: string; home: string }> = {
-  financial: { label: "Financial", breadcrumb: "Financial Calculators", rail: "More Financial Calculators", home: "finance" },
-  business: { label: "Business", breadcrumb: "Business Calculators", rail: "More Business Calculators", home: "finance" },
-  health: { label: "Health", breadcrumb: "Health Calculators", rail: "More Health Calculators", home: "calculators" },
-  math: { label: "Math", breadcrumb: "Math Calculators", rail: "More Math Calculators", home: "calculators" },
-  developer: { label: "Developer", breadcrumb: "Developer Tools", rail: "More Developer Tools", home: "dev" },
-  security: { label: "Security", breadcrumb: "Security Tools", rail: "More Security Tools", home: "security" },
-  text: { label: "Text", breadcrumb: "Text Tools", rail: "More Text Tools", home: "text" },
-  seo: { label: "SEO", breadcrumb: "SEO Tools", rail: "More SEO Tools", home: "seo" },
-  time: { label: "Time", breadcrumb: "Time Tools", rail: "More Time Tools", home: "time" },
-  generators: { label: "Generators", breadcrumb: "Generators", rail: "More Generators", home: "generators" },
-  productivity: { label: "Productivity", breadcrumb: "Productivity Tools", rail: "More Productivity Tools", home: "productivity" },
+export const CATEGORIES: Record<
+  CategoryId,
+  { label: string; breadcrumb: string; rail: string; home: string; title: string; description: string; tagline: string; icon: string }
+> = {
+  financial: { label: "Financial", breadcrumb: "Financial Calculators", rail: "More Financial Calculators", home: "finance", title: "Financial Calculators", description: "Free financial calculators for loans, mortgages, savings, CDs, investments and retirement. Clear monthly figures, with everything worked out in your browser.", tagline: "Loans, mortgages, savings and investing, worked out in seconds.", icon: "Landmark" },
+  business: { label: "Business", breadcrumb: "Business Calculators", rail: "More Business Calculators", home: "finance", title: "Business Calculators", description: "Free business calculators for profit margin, ROI, discounts, salary, tips and freelance rates. Quick answers for pricing, pay and everyday business sums.", tagline: "Pricing, pay, margins and returns for everyday business decisions.", icon: "Briefcase" },
+  health: { label: "Health", breadcrumb: "Health Calculators", rail: "More Health Calculators", home: "calculators", title: "Health Calculators", description: "Free health calculators for BMI, BMR, calories, body fat, ideal weight, water intake and pregnancy due dates. Estimates to understand, not medical advice.", tagline: "Body measures, calories and pregnancy dates. Estimates, not medical advice.", icon: "HeartPulse" },
+  math: { label: "Math", breadcrumb: "Math Calculators", rail: "More Math Calculators", home: "calculators", title: "Math Calculators and Converters", description: "Free math calculators and unit converters: percentages, age, dates, area, volume, length, weight, temperature, speed and a scientific calculator.", tagline: "Everyday maths, dates and unit conversions.", icon: "Calculator" },
+  developer: { label: "Developer", breadcrumb: "Developer Tools", rail: "More Developer Tools", home: "dev", title: "Developer Tools", description: "Free developer tools for JSON, CSV, XML, HTML, CSS and JavaScript, plus regex testing, URL encoding and color conversion. Your code never leaves the browser.", tagline: "Format, convert, validate and minify, privately in your browser.", icon: "Code" },
+  security: { label: "Security", breadcrumb: "Security Tools", rail: "More Security Tools", home: "security", title: "Security Tools", description: "Free security tools: password and PIN generators, password strength checker, hash generator, Base64, JWT decoder and UUIDs. Everything runs on your device.", tagline: "Passwords, hashes, tokens and encoding, generated on your device.", icon: "ShieldCheck" },
+  text: { label: "Text", breadcrumb: "Text Tools", rail: "More Text Tools", home: "text", title: "Text Tools", description: "Free text tools to count words and characters, change case, sort lines, remove duplicates, find and replace, compare texts and more. Fast and private.", tagline: "Count, clean, convert and compare text.", icon: "Type" },
+  seo: { label: "SEO", breadcrumb: "SEO Tools", rail: "More SEO Tools", home: "seo", title: "SEO Tools", description: "Free SEO tools for meta titles and descriptions, SERP and Open Graph previews, keyword density, robots.txt, XML sitemaps, schema markup and UTM links.", tagline: "Titles, previews, sitemaps and structured data for better search results.", icon: "Search" },
+  time: { label: "Time", breadcrumb: "Time Tools", rail: "More Time Tools", home: "time", title: "Time and Date Tools", description: "Free time and date tools: time zone converter, world clock, Unix timestamps, business days, time duration and countdown timer. Accurate in every time zone.", tagline: "Time zones, durations, timestamps and working days.", icon: "Clock3" },
+  generators: { label: "Generators", breadcrumb: "Generators", rail: "More Generators", home: "generators", title: "Generators", description: "Free generators for QR codes, business names, random names, quotes and quick decisions. Make what you need in a click, right in your browser.", tagline: "QR codes, names, quotes and quick decisions.", icon: "QrCode" },
+  productivity: { label: "Productivity", breadcrumb: "Productivity Tools", rail: "More Productivity Tools", home: "productivity", title: "Productivity Tools", description: "Free productivity tools: a Pomodoro focus timer, a simple to-do list and a pros and cons list. Your lists stay saved on your own device.", tagline: "Focus, plan and decide.", icon: "ListChecks" },
 };
 
 /** Cross-category "Popular Calculators" sidebar rail, in order. */

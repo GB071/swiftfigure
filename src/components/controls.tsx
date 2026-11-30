@@ -4,6 +4,7 @@
 // the ported stylesheet applies unchanged.
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { Check, Copy } from "lucide-react";
 import { CURRENCIES, useCurrency, type CurrencyCode } from "@/lib/currency";
 import { fmtMoney } from "@/lib/format";
 
@@ -362,11 +363,14 @@ export function CopyButton({
       className={className}
       disabled={disabled}
       style={style}
+      title={copied ? "Copied" : typeof children === "string" ? children : "Copy"}
+      data-copied={copied || undefined}
       onClick={async () => {
-        if (await copyText(getText())) setCopied(true);
+        if (!disabled && (await copyText(getText()))) setCopied(true);
       }}
     >
-      {copied ? "Copied!" : children}
+      {copied ? <Check size={16} strokeWidth={2.4} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+      <span className="copy-label">{copied ? "Copied!" : children}</span>
     </button>
   );
 }

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Notice } from "@/components/notice";
 import { metaTags, type MetaFields } from "@/formulas/text-tools";
-import { CopyBtn, TOP34 } from "./copy-btn";
+import { CopyBtn } from "./copy-btn";
 
 const FIELD_STYLE = { textAlign: "left", padding: 14 } as const;
 
@@ -58,7 +58,7 @@ export default function Calculator() {
         <label className="form-label" htmlFor="out">
           Generated tags
         </label>
-        <CopyBtn id="copy" style={TOP34} getText={() => out} />
+        <CopyBtn id="copy" getText={() => out} />
         <textarea id="out" className="tool-output" readOnly style={{ minHeight: 500, fontSize: 12 }} value={out} />
         {!out && (
           <div className="mt-2">

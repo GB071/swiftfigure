@@ -79,6 +79,17 @@ npm run build        # static export to out/
 npm run validate     # SEO/structure/link checks on out/
 node tools/figures/<slug>.mts   # print the figures used in that article
 node tools/brand/build-icons.mjs # favicons, logo, share image from brand/original/
+node tools/dev/serve-out.mjs 4000  # serve out/ with clean URLs, like Cloudflare
+node tools/dev/screens.mjs <dir> / /financial/loan-calculator   # device screenshots (local Chrome)
+node tools/dev/app-flow.mjs <dir>  # phone smoke test: star, search, Saved
+```
+
+Check layouts by eye with `tools/dev/screens.mjs` (SCREENS_DEVICES=phone,small,tablet,desktop;
+SCREENS_BASE=http://localhost:4000 for the built site). Below 1024px the site is an
+app shell (`src/components/app-shell.tsx`); test phone and iPad after UI changes.
+On Git Bash prefix with `MSYS_NO_PATHCONV=1` so "/" arguments are not rewritten.
+
+```bash
 ```
 
 Porting and adding calculators: [docs/porting-calculators.md](docs/porting-calculators.md).
@@ -133,6 +144,13 @@ not in any pack. Its article is edited directly in the HTML.
   crore, no India-specific schemes unless the page is explicitly about one.
 
 ## Gotchas that have already bitten
+
+- **Next.js 16 static export on Windows** writes prefetch files as folders
+  (`__next.financial/loan-calculator/__PAGE__.txt`) instead of the dotted names
+  the browser requests. Linux builds (Cloudflare) are fine; `serve-out.mjs`
+  maps the names for local testing.
+- **Headless Chrome `--window-size` is not a phone**: it ignores the viewport
+  meta and has a ~500px minimum. Use `tools/dev/screens.mjs` (real emulation).
 
 - **`clean-chars.js` must not run over `tools/*.js`.** Those files contain
   replacement tables and regex character classes made of the characters being

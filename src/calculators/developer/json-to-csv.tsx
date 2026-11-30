@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Select, type Option } from "@/components/controls";
 import { delimiter, jsonToCsv } from "@/formulas/data-convert";
-import { CopyBtn, TOP34, download } from "./copy-btn";
+import { CopyBtn, download } from "./copy-btn";
 
 // Tab is stored as a literal backslash-t, as in the old page.
 const SEPS: Option[] = [
@@ -36,7 +36,7 @@ export default function Calculator() {
           <label className="form-label" htmlFor="out">
             CSV
           </label>
-          <CopyBtn id="copy" style={TOP34} getText={() => out} />
+          <CopyBtn id="copy" getText={() => out} />
           <textarea id="out" className="tool-output" readOnly value={out} />
         </div>
       </div>

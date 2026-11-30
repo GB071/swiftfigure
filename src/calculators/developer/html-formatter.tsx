@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { Notice } from "@/components/notice";
 import { formatHtml, type HtmlIndent, type HtmlMode } from "@/formulas/html-format";
-import { CopyBtn, download, TOP34 } from "./copy-btn";
+import { CopyBtn, download } from "./copy-btn";
 
 const SAMPLE =
   '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sample page</title><style>body { font-family: sans-serif; }</style></head>' +
@@ -46,7 +46,7 @@ export default function Calculator() {
           <label className="form-label" htmlFor="out">
             {mode === "minify" ? "Minified HTML" : "Formatted HTML"}
           </label>
-          <CopyBtn id="copy" style={TOP34} getText={() => r.out} />
+          <CopyBtn id="copy" getText={() => r.out} />
           <textarea id="out" className="tool-output" readOnly spellCheck={false} wrap="off" value={r.out} />
         </div>
       </div>
