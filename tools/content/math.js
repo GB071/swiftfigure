@@ -16,7 +16,6 @@ const related = {
   rand:  { href: '../math/random-number.html', icon: '🎲', title: 'Random Number', color: '' },
   bdays: { href: '../time/business-days.html', icon: '🗓️', title: 'Business Days', color: 'blue' },
   ci:    { href: '../financial/compound-interest-calculator.html', icon: '🔢', title: 'Compound Interest', color: 'purple' },
-  gst:   { href: '../financial/gst-calculator.html', icon: '🧾', title: 'GST', color: 'orange' },
   tip:   { href: '../business/tip-calculator.html', icon: '🍽️', title: 'Tip', color: 'pink' },
   margin:{ href: '../business/profit-margin.html', icon: '📈', title: 'Profit Margin', color: '' },
   bmi:   { href: '../health/bmi-calculator.html', icon: '⚖️', title: 'BMI', color: 'blue' },
@@ -131,7 +130,7 @@ module.exports = {
             ['A 15% tip', 'What is X% of Y', '15% of 1,240 = 186'],
           ],
         } },
-        { callout: '<strong>Removing a percentage is not the same as subtracting it.</strong> To take 18% tax out of a 1,180 total, divide by 1.18 to get 1,000. Subtracting 18% from 1,180 gives 967.60, which is wrong - because the 18% was calculated on the smaller base, not the larger total. The <a href="../financial/gst-calculator.html">GST calculator</a> handles this automatically.' },
+        { callout: '<strong>Removing a percentage is not the same as subtracting it.</strong> To take 18% tax out of a 1,180 total, divide by 1.18 to get 1,000. Subtracting 18% from 1,180 gives 967.60, which is wrong - because the 18% was calculated on the smaller base, not the larger total.' },
 
         { h2: 'Stacked percentages do not add up', id: 'stacking' },
         { p: 'Two successive 10% discounts are not a 20% discount. Applying them to 1,000:' },
@@ -153,7 +152,7 @@ module.exports = {
         { q: 'How do I convert a percentage to a fraction or decimal?', a: 'For a decimal, divide by 100 - so 25 percent becomes 0.25. For a fraction, put the percentage over 100 and simplify - 25/100 reduces to 1/4. The conversion table above lists the most common ones.' },
         { q: 'Is X percent of Y the same as Y percent of X?', a: 'Yes, always, because both equal X times Y divided by 100. This makes awkward sums easy: 4 percent of 75 is hard to see, but 75 percent of 4 is obviously 3.' },
       ],
-      related: R('gst', 'ci', 'margin', 'tip', 'sci', 'age', 'date', 'bmi'),
+      related: R('ci', 'margin', 'tip', 'sci', 'age', 'date', 'bmi'),
     },
 
     /* ================================================== AGE ============== */

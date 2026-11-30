@@ -261,9 +261,9 @@ const CATEGORY_RAIL_TITLE = {
 const POPULAR = [
   ['SIP Calculator', 'financial/sip-calculator.html'],
   ['EMI Calculator', 'financial/emi-calculator.html'],
-  ['Income Tax Calculator', 'financial/income-tax-calculator.html'],
-  ['GST Calculator', 'financial/gst-calculator.html'],
+  ['Home Loan Calculator', 'financial/home-loan-calculator.html'],
   ['Compound Interest Calculator', 'financial/compound-interest-calculator.html'],
+  ['Time Zone Converter', 'time/timezone-converter.html'],
   ['Percentage Calculator', 'math/percentage-calculator.html'],
   ['Age Calculator', 'math/age-calculator.html'],
   ['BMI Calculator', 'health/bmi-calculator.html'],

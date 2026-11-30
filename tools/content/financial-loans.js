@@ -12,8 +12,6 @@ const related = {
   ci:       { href: '../financial/compound-interest-calculator.html', icon: '🔢', title: 'Compound Interest', color: 'purple' },
   sip:      { href: '../financial/sip-calculator.html', icon: '📈', title: 'SIP', color: '' },
   fd:       { href: '../financial/fd-calculator.html', icon: '🏦', title: 'Fixed Deposit', color: 'blue' },
-  tax:      { href: '../financial/income-tax-calculator.html', icon: '📋', title: 'Income Tax', color: '' },
-  hra:      { href: '../financial/hra-calculator.html', icon: '🏘️', title: 'HRA', color: 'purple' },
   salary:   { href: '../business/salary-calculator.html', icon: '💼', title: 'Salary', color: 'orange' },
 };
 const R = (...k) => k.map((x) => related[x]);
@@ -178,7 +176,7 @@ module.exports = {
         { q: 'Does this calculator include processing fees?', a: 'No. It computes the pure EMI from the loan amount, rate and tenure. Processing fees, insurance premiums, documentation charges and any prepayment penalties are separate and vary by lender, so add them yourself when comparing offers.' },
         { q: 'Is a fixed or floating interest rate better?', a: 'Fixed rates give certainty and usually start higher; floating rates start lower but move with the market. Floating generally suits borrowers who expect rates to fall or who plan to prepay, since floating-rate loans for personal use typically carry no prepayment penalty.' },
       ],
-      related: R('home', 'car', 'personal', 'ci', 'fd', 'sip', 'tax', 'salary'),
+      related: R('home', 'car', 'personal', 'ci', 'fd', 'sip', 'salary'),
     },
 
     /* ================================================== HOME LOAN ======== */
@@ -308,7 +306,7 @@ module.exports = {
         { q: 'What credit score do I need for a home loan?', a: 'Most lenders look for a score above 750 for the best rates, and will often still approve above 700 at a slightly higher rate. Below that, approval becomes harder and pricing worsens noticeably, so it is worth improving the score before applying.' },
         { q: 'Is it better to buy with a bigger down payment?', a: 'A larger down payment lowers both the EMI and the total interest, and can move you into a better rate tier. The counter-argument is liquidity: never empty your emergency fund to increase a down payment, because a home loan is much cheaper than the emergency borrowing you would otherwise need.' },
       ],
-      related: R('emi', 'car', 'personal', 'ci', 'hra', 'tax', 'sip', 'fd'),
+      related: R('emi', 'car', 'personal', 'ci', 'sip', 'fd', 'salary'),
     },
 
     /* ================================================== CAR LOAN ========= */
@@ -424,7 +422,7 @@ module.exports = {
         { q: 'What happens if my car is written off while the loan is outstanding?', a: 'Insurance pays the market value of the vehicle, which on a long-tenure loan with a small down payment can be less than your outstanding balance. You remain liable for the shortfall. Some insurers offer gap or return-to-invoice cover specifically for this situation.' },
         { q: 'How much car can I afford?', a: 'A common guideline is to keep the car EMI under about 15 percent of net monthly income and all transport costs, including fuel, insurance and servicing, under about 20 percent. Remember that the EMI is only part of what the car will cost you each month.' },
       ],
-      related: R('emi', 'home', 'personal', 'ci', 'salary', 'fd', 'sip', 'tax'),
+      related: R('emi', 'home', 'personal', 'ci', 'salary', 'fd', 'sip'),
     },
 
     /* ================================================== PERSONAL LOAN ==== */
@@ -544,7 +542,7 @@ module.exports = {
         { q: 'Should I take a personal loan to invest?', a: 'No. Borrowing at 14 percent to pursue an uncertain return of perhaps 12 percent is a losing proposition on average, and it converts market volatility into a fixed monthly obligation. The loan interest is certain; the investment return is not.' },
         { q: 'What happens if I default on a personal loan?', a: 'Late fees are charged immediately and the default is reported to credit bureaus, which damages your score for years. Because the loan is unsecured there is no asset to seize, but lenders can pursue recovery through collection agents and legal proceedings, and future borrowing becomes very difficult and expensive.' },
       ],
-      related: R('emi', 'home', 'car', 'ci', 'salary', 'tax', 'fd', 'sip'),
+      related: R('emi', 'home', 'car', 'ci', 'salary', 'fd', 'sip'),
     },
   ],
 };

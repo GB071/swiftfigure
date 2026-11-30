@@ -21,7 +21,6 @@ const DIR_PRIORITY = {
 const PAGE_PRIORITY = {
   'financial/emi-calculator.html': 0.95,
   'financial/sip-calculator.html': 0.95,
-  'financial/income-tax-calculator.html': 0.95,
   'financial/home-loan-calculator.html': 0.9,
   'health/bmi-calculator.html': 0.9,
   'math/percentage-calculator.html': 0.85,

@@ -7,10 +7,8 @@
 const related = {
   sip:      { href: '../financial/sip-calculator.html', icon: '📈', title: 'SIP', color: '' },
   mf:       { href: '../financial/mutual-fund-calculator.html', icon: '📊', title: 'Mutual Fund', color: '' },
-  ppf:      { href: '../financial/ppf-calculator.html', icon: '🛡️', title: 'PPF', color: '' },
   fd:       { href: '../financial/fd-calculator.html', icon: '🏦', title: 'Fixed Deposit', color: 'blue' },
   rd:       { href: '../financial/rd-calculator.html', icon: '🔁', title: 'Recurring Deposit', color: 'pink' },
-  nps:      { href: '../financial/nps-calculator.html', icon: '🏛️', title: 'NPS', color: 'orange' },
   ret:      { href: '../financial/retirement-calculator.html', icon: '🌴', title: 'Retirement', color: 'purple' },
   ci:       { href: '../financial/compound-interest-calculator.html', icon: '🔢', title: 'Compound Interest', color: 'purple' },
   emi:      { href: '../financial/emi-calculator.html', icon: '🏠', title: 'EMI', color: 'blue' },
@@ -131,7 +129,7 @@ module.exports = {
         { q: 'How long should I stay invested in a mutual fund?', a: 'Match the horizon to the fund type: liquid and short-duration debt funds for under three years, hybrid funds for three to five, and equity funds only for five years or more. Equity over short periods is closer to a coin toss than to compounding.' },
         { q: 'Can I stop or change my mutual fund investment?', a: 'Yes. Open-ended funds can be redeemed at any time, and SIPs can be paused, increased, reduced or cancelled. The exceptions are ELSS funds, which lock each instalment for three years, and any fund charging an exit load for early redemption.' },
       ],
-      related: R('sip', 'ppf', 'nps', 'ret', 'fd', 'ci', 'rd'),
+      related: R('sip', 'ret', 'fd', 'ci', 'rd', 'emi'),
     },
 
     /* ================================================== FD =============== */
@@ -254,7 +252,7 @@ module.exports = {
         { q: 'Do senior citizens get a higher FD rate?', a: 'Most banks offer senior citizens a premium of roughly 0.25 to 0.75 percentage points over the standard rate. Enter that higher rate in the calculator to see the difference it makes.' },
         { q: 'Can I take a loan against my fixed deposit?', a: 'Usually yes. Banks commonly lend up to 90 percent of the deposit value at a rate one to two percentage points above the FD rate. It is often cheaper than breaking the deposit, since the FD keeps earning its original rate.' },
       ],
-      related: R('rd', 'ci', 'ppf', 'sip', 'mf', 'nps', 'ret'),
+      related: R('rd', 'ci', 'sip', 'mf', 'ret', 'emi'),
     },
 
     /* ================================================== RD =============== */
@@ -365,118 +363,7 @@ module.exports = {
         { q: 'What is the difference between an RD and a SIP?', a: 'Both invest a fixed amount every month, but an RD pays a guaranteed bank interest rate with no risk to your capital, while a SIP buys mutual fund units whose value moves with the market. An RD is the safer choice for short horizons; a SIP has historically produced more over long ones.' },
         { q: 'What is the minimum and maximum RD tenure?', a: 'Most banks offer recurring deposits from six months up to ten years, usually in multiples of three months. Rates vary by tenure, so it is worth comparing several before choosing.' },
       ],
-      related: R('fd', 'sip', 'ci', 'ppf', 'mf', 'ret', 'nps'),
-    },
-
-    /* ================================================== PPF ============== */
-    {
-      file: 'financial/ppf-calculator.html',
-      name: 'PPF Calculator',
-      title: 'PPF Calculator - Public Provident Fund Maturity | CalcHub',
-      ogTitle: 'PPF Calculator - Public Provident Fund Maturity',
-      description: 'Free PPF calculator to find your Public Provident Fund maturity amount, total interest and year-wise balance for a 15-year or extended term.',
-      keywords: 'PPF calculator, public provident fund calculator, PPF maturity calculator, PPF interest calculator, PPF 15 years, PPF returns',
-      features: 'Yearly contribution modelling, 15-year and extended tenures, interest and maturity breakdown',
-      howto: [
-        { name: 'Enter your yearly investment', text: 'Type the amount you plan to deposit into the PPF account each year, up to the statutory annual limit.' },
-        { name: 'Enter the interest rate', text: 'Use the current PPF rate notified by the government.' },
-        { name: 'Set the tenure', text: 'A PPF account runs for 15 years and can be extended in blocks of 5 years.' },
-        { name: 'Read the maturity amount', text: 'The calculator shows total invested, interest earned and the maturity value.' },
-      ],
-      body: [
-        { h2: 'What is the Public Provident Fund?', id: 'what' },
-        { lead: 'The Public Provident Fund (PPF) is a long-term, government-backed savings scheme in India. It runs for fifteen years, pays a rate notified by the government each quarter, and is one of very few instruments where the contribution, the interest and the maturity amount all receive favourable tax treatment.' },
-        { p: 'That combination - sovereign backing plus a tax-friendly structure - is why PPF remains a fixture of Indian financial planning despite a modest headline rate. A 7.1% tax-free return is worth considerably more than a 7.1% taxable one: for someone in a 30% tax bracket, matching it with a taxable deposit would need a rate above 10%.' },
-        { p: 'The trade-off is liquidity. PPF is deliberately difficult to exit. Partial withdrawals only begin from the seventh year, and loans only from the third. It is designed for money you genuinely will not need until retirement or a child\'s education.' },
-
-        { takeaways: [
-          'PPF has a 15-year term, extendable indefinitely in 5-year blocks.',
-          'Interest is compounded annually at a rate the government revises quarterly.',
-          'Contributions, interest and maturity proceeds all enjoy tax benefits in India (the EEE structure).',
-          'There is a statutory minimum and maximum you can deposit each financial year.',
-          'Deposit early in the year - interest is calculated on the lowest balance between the 5th and the last day of each month.',
-        ] },
-
-        { h2: 'How to use this PPF calculator', id: 'how-to-use' },
-        { steps: [
-          '<strong>Enter your yearly investment.</strong> Use the full annual limit if you can - PPF is one of the few places where the tax-free compounding justifies locking money up.',
-          '<strong>Enter the current PPF interest rate.</strong> The government notifies this each quarter; the field defaults to a recent rate.',
-          '<strong>Set the tenure.</strong> Start at 15 years, then try 20, 25 and 30 to see the effect of extending the account.',
-          '<strong>Compare the invested and interest figures.</strong> Beyond about year twenty, interest starts contributing more than your own deposits.',
-        ] },
-
-        { h2: 'How PPF interest is calculated', id: 'formula' },
-        { p: 'PPF interest compounds annually on the accumulated balance. If you deposit the same amount P at the start of every year:' },
-        { formula: 'M<sub>k</sub> = (M<sub>k-1</sub> + P) × (1 + r)', where: [
-          'M<sub>k</sub> = Balance at the end of year k',
-          'M<sub>0</sub> = 0 at the start',
-          'P = Yearly deposit',
-          'r = Annual interest rate ÷ 100',
-        ] },
-        { p: 'Applied repeatedly for the full tenure, this is the future value of an annuity-due - the same structure as a SIP, but compounded yearly instead of monthly and at a guaranteed rate instead of an assumed one.' },
-        { callout: '<strong>Timing matters more than most people realise.</strong> Monthly interest is credited on the <em>lowest</em> balance in the account between the 5th and the last day of the month. A deposit made on the 6th earns nothing for that month. Depositing the full year\'s amount before the 5th of April, rather than in March of the following year, can add a meaningful amount over fifteen years.' },
-
-        { h2: 'Worked example', id: 'example' },
-        { p: 'Depositing 1,50,000 a year at 7.1% for the full 15-year term:' },
-        { ul: [
-          'Total invested = 1,50,000 × 15 = <strong>22,50,000</strong>',
-          'Maturity amount ≈ <strong>40,68,209</strong>',
-          'Interest earned ≈ <strong>18,18,209</strong>, entirely tax-free',
-        ] },
-        { p: 'Extending the same account by a further fifteen years, still contributing, takes it past 1.5 crore - and the extra contributions account for less than half of that increase.' },
-
-        { h2: 'PPF maturity at 7.1% with a 1,50,000 yearly deposit', id: 'growth' },
-        { table: {
-          head: ['Tenure', 'Total invested', 'Interest earned', 'Maturity amount'],
-          num: [1, 2, 3],
-          rows: [
-            ['15 years', '22,50,000', '18,18,209', '40,68,209'],
-            ['20 years', '30,00,000', '36,58,288', '66,58,288'],
-            ['25 years', '37,50,000', '65,58,015', '1,03,08,015'],
-            ['30 years', '45,00,000', '1,09,50,911', '1,54,50,911'],
-          ],
-          note: 'Assumes a constant 7.1% rate and a deposit at the start of every year. The actual rate is revised quarterly.',
-        } },
-
-        { h2: 'Rules you should know', id: 'rules' },
-        { ul: [
-          '<strong>Tenure.</strong> Fifteen financial years from the end of the year the account is opened, extendable in five-year blocks, with or without further contributions.',
-          '<strong>Deposit limits.</strong> There is a small statutory minimum each year to keep the account active, and an annual maximum. Exceeding the maximum earns no interest on the excess.',
-          '<strong>Deposit frequency.</strong> You can pay in one instalment or several across the year, within the annual cap.',
-          '<strong>Loans.</strong> Available from the third year to the sixth, against the balance, at a small spread over the PPF rate.',
-          '<strong>Partial withdrawal.</strong> Permitted from the seventh year, subject to a limit based on the earlier balance.',
-          '<strong>Premature closure.</strong> Only in specific circumstances such as serious illness or higher education, and with an interest penalty.',
-          '<strong>Dormant accounts.</strong> If you miss the annual minimum, the account is deactivated and needs a small fee per missed year to revive.',
-          '<strong>One account per person.</strong> You may also open one on behalf of a minor, but the combined limit still applies.',
-        ] },
-        { callout: '<strong>Rules and rates change.</strong> Deposit limits, the interest rate and withdrawal conditions are set by government notification and are revised periodically. Confirm current figures with your bank, the post office, or the official scheme notification before making a decision.' },
-
-        { h2: 'PPF compared with other long-term options', id: 'compare' },
-        { table: {
-          head: ['', 'PPF', 'Equity SIP', 'Bank FD'],
-          rows: [
-            ['Return', 'Fixed, government-notified', 'Market-linked, not guaranteed', 'Fixed, contractual'],
-            ['Risk to capital', 'None (sovereign backing)', 'Yes, in the short term', 'Very low'],
-            ['Tax on interest / gains', 'Exempt', 'Capital gains tax applies', 'Taxed at slab rate'],
-            ['Lock-in', '15 years, limited early access', 'None (except ELSS)', 'Chosen tenure'],
-            ['Best used for', 'The safe core of a long-term plan', 'Long-term growth', 'Short-term certainty'],
-          ],
-        } },
-        { p: 'Most planners treat PPF as the debt anchor of a long-term portfolio rather than the whole of it: predictable, tax-efficient, and a useful counterweight to the volatility of an equity SIP.' },
-      ],
-      faq: [
-        { q: 'What is a PPF calculator?', a: 'A PPF calculator estimates the maturity value of a Public Provident Fund account. You enter your yearly deposit, the current interest rate and the tenure, and it compounds the balance annually to show your total investment, the interest earned and the final maturity amount.' },
-        { q: 'How is PPF interest calculated?', a: 'Interest compounds annually on the accumulated balance. Each year the previous balance plus the new deposit is multiplied by one plus the annual rate. Within each month, however, interest is computed on the lowest balance held between the 5th and the last day of that month.' },
-        { q: 'What is the PPF tenure?', a: 'A PPF account matures after 15 financial years, counted from the end of the year in which it was opened. After that it can be extended indefinitely in blocks of five years, either with fresh contributions or with the balance simply left to compound.' },
-        { q: 'Is PPF interest tax-free?', a: 'In India, PPF follows an exempt-exempt-exempt structure: the contribution qualifies for a deduction, the interest accrues tax-free, and the maturity amount is not taxed. This is what makes its headline rate more valuable than an equivalent taxable deposit rate.' },
-        { q: 'When is the best time to deposit into PPF?', a: 'As early in the financial year as possible, and before the 5th of the month in any case. Monthly interest is calculated on the lowest balance between the 5th and the end of the month, so a deposit made on the 4th of April earns a full year of interest while one made in March earns almost none.' },
-        { q: 'Can I withdraw money from PPF before 15 years?', a: 'Partial withdrawals are allowed from the seventh year, subject to a cap based on your earlier balance. Loans against the balance are available from the third to the sixth year. Full premature closure is permitted only in specific circumstances such as serious illness or higher education, and carries an interest penalty.' },
-        { q: 'What happens if I do not deposit in a year?', a: 'The account becomes dormant. You cannot take a loan or make a partial withdrawal from a dormant account, and reviving it requires paying a small penalty plus the minimum subscription for each missed year.' },
-        { q: 'Can I have more than one PPF account?', a: 'No. An individual may hold only one PPF account in their own name. You can additionally open one on behalf of a minor child, but the annual deposit limit applies across all accounts taken together.' },
-        { q: 'Is PPF better than a fixed deposit?', a: 'For long-horizon money, usually yes on a post-tax basis, because PPF interest is exempt while FD interest is taxed at your slab rate. The trade-off is liquidity: an FD can be broken with a modest penalty, whereas PPF is genuinely locked for years.' },
-        { q: 'What return does PPF give?', a: 'The rate is notified by the government and revised quarterly. It has historically sat in the 7 to 8 percent range in recent years. Because that return is tax-free, its effective value for a higher-rate taxpayer is considerably above the headline number.' },
-      ],
-      related: R('sip', 'nps', 'fd', 'ret', 'ci', 'mf', 'rd'),
+      related: R('fd', 'sip', 'ci', 'mf', 'ret', 'emi'),
     },
 
     /* ================================================== COMPOUND ========= */
@@ -606,7 +493,7 @@ module.exports = {
         { q: 'Is compound interest good or bad?', a: 'It depends on which side of it you are on. Compounding builds savings and investments, and it also builds debt. A credit card at 36 percent compounded daily has an effective rate above 43 percent, which is why paying off high-interest debt usually beats investing the same money.' },
         { q: 'What is the effective annual rate?', a: 'The effective annual rate is what a nominal rate actually works out to once compounding is taken into account. Eight percent compounded quarterly has an effective annual yield of about 8.24 percent. It is the number to use when comparing products with different compounding frequencies.' },
       ],
-      related: R('fd', 'sip', 'rd', 'ppf', 'emi', 'mf', 'ret'),
+      related: R('fd', 'sip', 'rd', 'emi', 'mf', 'ret'),
     },
   ],
 };

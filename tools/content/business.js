@@ -8,13 +8,10 @@ const related = {
   salary: { href: '../business/salary-calculator.html', icon: '💼', title: 'Salary', color: 'orange' },
   free:   { href: '../business/freelance-rate.html', icon: '🧑‍💻', title: 'Freelance Rate', color: 'blue' },
   tip:    { href: '../business/tip-calculator.html', icon: '🍽️', title: 'Tip', color: 'pink' },
-  gst:    { href: '../financial/gst-calculator.html', icon: '🧾', title: 'GST', color: 'orange' },
-  tax:    { href: '../financial/income-tax-calculator.html', icon: '📋', title: 'Income Tax', color: '' },
   pct:    { href: '../math/percentage-calculator.html', icon: '％', title: 'Percentage', color: 'pink' },
   ci:     { href: '../financial/compound-interest-calculator.html', icon: '🔢', title: 'Compound Interest', color: 'purple' },
   sip:    { href: '../financial/sip-calculator.html', icon: '📈', title: 'SIP', color: '' },
   emi:    { href: '../financial/emi-calculator.html', icon: '🧮', title: 'EMI', color: 'blue' },
-  hra:    { href: '../financial/hra-calculator.html', icon: '🏘️', title: 'HRA', color: 'purple' },
 };
 const R = (...k) => k.map((x) => related[x]);
 
@@ -146,7 +143,7 @@ module.exports = {
         { q: 'Why does a small discount hurt profit so much?', a: 'Because the discount comes entirely out of profit rather than out of cost. On a 33.3 percent margin, a 10 percent discount removes 30 percent of your profit, and a 33.3 percent discount removes all of it. You would need roughly 43 percent more sales to break even on a 10 percent discount.' },
         { q: 'Can margin be more than 100 percent?', a: 'No. Margin is profit divided by selling price, and profit can never exceed the selling price, so margin approaches but never reaches 100 percent. Markup, however, has no upper limit - an item costing 10 and selling for 100 has a 900 percent markup.' },
       ],
-      related: R('roi', 'gst', 'pct', 'free', 'salary', 'tax', 'ci', 'tip'),
+      related: R('roi', 'pct', 'free', 'salary', 'ci', 'tip', 'emi', 'sip'),
     },
 
     /* ================================================== ROI ============== */
@@ -257,7 +254,7 @@ module.exports = {
         { q: 'Should I use ROI or CAGR to compare investments?', a: 'CAGR, almost always. It puts investments of different durations on the same footing. Total ROI is only meaningful when comparing two investments held for exactly the same period.' },
         { q: 'Does ROI include fees and taxes?', a: 'Not unless you build them in. Brokerage, management fees and transaction costs should be deducted from the final value or added to the initial investment, and capital gains tax applies when you sell. Gross ROI can look considerably better than what you actually keep.' },
       ],
-      related: R('margin', 'ci', 'sip', 'pct', 'salary', 'free', 'tax'),
+      related: R('margin', 'ci', 'sip', 'pct', 'salary', 'free', 'emi'),
     },
 
     /* ================================================== SALARY =========== */
@@ -325,7 +322,7 @@ module.exports = {
           '<strong>Health insurance premiums</strong> where deducted at source.',
           '<strong>Pension contributions,</strong> voluntary or mandatory.',
         ] },
-        { p: 'Use the <a href="../financial/income-tax-calculator.html">income tax calculator</a> to estimate what remains, and the <a href="../financial/hra-calculator.html">HRA calculator</a> if part of your package is a housing allowance.' },
+        { p: 'Check the current rates published by your tax authority to estimate what remains after income tax and other deductions.' },
 
         { h2: 'CTC is not salary', id: 'ctc' },
         { p: 'Cost to Company is the total an employer spends on you, which is considerably more than what you are paid. It typically includes:' },
@@ -360,7 +357,7 @@ module.exports = {
         { q: 'Should I use 48 or 52 weeks per year?', a: 'Use 52 if you are a salaried employee whose holiday is paid, since you are paid for all 52 weeks. Use 46 to 48 if you are a contractor or freelancer paid only for days actually worked, because unpaid leave reduces your billable weeks.' },
         { q: 'Is a quick way to estimate annual salary from an hourly rate?', a: 'Double the hourly rate and add three zeros. A rate of 25 an hour is roughly 50,000 a year. The shortcut works because full-time hours of 2,080 are close to 2,000.' },
       ],
-      related: R('free', 'tax', 'hra', 'roi', 'margin', 'pct', 'emi', 'sip'),
+      related: R('free', 'roi', 'margin', 'pct', 'emi', 'sip', 'ci', 'tip'),
     },
 
     /* ================================================== FREELANCE ======== */
@@ -485,7 +482,7 @@ module.exports = {
         { q: 'How much should I set aside for tax?', a: 'It depends on your jurisdiction and income, but 25 to 35 percent of gross is a common working assumption for self-employed people once income tax and social contributions are included. Set it aside in a separate account as invoices are paid rather than finding it at year end.' },
         { q: 'How often should I raise my rate?', a: 'At least annually. Your costs rise every year and your skills improve, so a static rate is a real-terms pay cut. Apply the new rate to new clients immediately and give existing clients 30 to 60 days notice. If no client ever objects, your rate was too low.' },
       ],
-      related: R('salary', 'margin', 'tax', 'roi', 'pct', 'gst', 'ci', 'sip'),
+      related: R('salary', 'margin', 'roi', 'pct', 'ci', 'sip', 'emi', 'tip'),
     },
 
     /* ================================================== TIP ============== */
@@ -599,7 +596,7 @@ module.exports = {
         { q: 'Is it rude not to tip?', a: 'In the United States, yes - servers are frequently paid a reduced base wage on the assumption that tips make up the difference. In Japan, offering a tip can cause genuine offence. In most of Europe and Australia it is appreciated but entirely optional.' },
         { q: 'What should I do about an awkward remainder when splitting?', a: 'Round up rather than down. If the split comes to 707.65 each, having everyone pay 710 adds a little to the tip and avoids the group hunting for small change.' },
       ],
-      related: R('pct', 'gst', 'salary', 'margin', 'roi', 'free', 'tax', 'ci'),
+      related: R('pct', 'salary', 'margin', 'roi', 'free', 'ci', 'emi', 'sip'),
     },
   ],
 };
