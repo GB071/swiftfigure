@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { validateJson } from "@/formulas/data-convert";
+import { StatusIcon } from "@/components/status-icon";
 
 const LOOK: Record<"empty" | "valid" | "invalid", CSSProperties> = {
   empty: { background: "var(--bg-soft)", color: "var(--text-muted)", borderColor: "var(--border-soft)" },
@@ -41,7 +42,8 @@ export default function Calculator() {
         className="mt-2"
         style={{ padding: 14, borderRadius: 8, fontWeight: 600, borderWidth: 1, borderStyle: "solid", ...LOOK[v.state] }}
       >
-        {v.state === "empty" ? "Paste JSON to validate" : v.state === "valid" ? "✓ Valid JSON" : v.message}
+        <StatusIcon ok={v.state === "empty" ? null : v.state === "valid"} />
+        {v.state === "empty" ? "Paste JSON to validate" : v.state === "valid" ? "Valid JSON" : v.message}
       </div>
       <div className="tool-stats mt-2">
         <div className="tool-stat">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Select } from "@/components/controls";
 import { businessNames } from "@/formulas/generators";
+import { RefreshCw } from "lucide-react";
 
 const INDUSTRIES = [
   { value: "tech", label: "Tech / SaaS" },
@@ -72,7 +73,7 @@ export default function Calculator() {
       </div>
       <div style={{ marginTop: 14, textAlign: "center" }}>
         <button type="button" className="btn btn-primary" id="gen" onClick={() => setNames(businessNames(kw, industry))}>
-          ↻ Generate 20 names
+          <RefreshCw size={16} aria-hidden="true" /> Generate 20 names
         </button>
       </div>
       <div id="names" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(180px,1fr))", gap: 8, marginTop: 24 }}>

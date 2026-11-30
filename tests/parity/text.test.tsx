@@ -45,7 +45,8 @@ type Step = { set: string; value: string } | { click: string } | { seed: number 
 type Case = { name?: string; steps: Step[] };
 
 const sel = (s: string) => (/^[a-zA-Z][\w-]*$/.test(s) ? `#${s}` : s);
-const norm = (s: string) => s.replace(/\s+/g, " ").trim();
+// Status glyphs on the old pages are icons on the new site; compare the words.
+const norm = (s: string) => s.replace(/[✓✗]\s?/g, "").replace(/\s+/g, " ").trim();
 
 /** Small deterministic PRNG (mulberry32) so random tools can be compared. */
 function seeded(seed: number) {

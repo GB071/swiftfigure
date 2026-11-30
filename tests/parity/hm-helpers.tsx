@@ -13,7 +13,8 @@ import { legacyDriver, reactDriver, type Case, type Step } from "./harness";
 import { react, run as runX, type Options, type Step as XStep } from "./legacy-tools";
 
 const sel = (s: string) => (/^[a-zA-Z][\w-]*$/.test(s) ? `#${s}` : s);
-const norm = (s: string) => s.replace(/\s+/g, " ").trim();
+// Status glyphs on the old pages are icons on the new site; compare the words.
+const norm = (s: string) => s.replace(/[✓✗]\s?/g, "").replace(/\s+/g, " ").trim();
 
 function read(doc: Document, out: string): string {
   const isValue = out.startsWith("value:");

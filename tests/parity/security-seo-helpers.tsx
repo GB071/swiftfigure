@@ -25,7 +25,8 @@ const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
 const MAIN_JS = fs.readFileSync(path.join(ROOT, "assets/js/main.js"), "utf8");
 
 const sel = (s: string) => (/^[a-zA-Z][\w-]*$/.test(s) ? `#${s}` : s);
-const norm = (s: string) => s.replace(/\s+/g, " ").trim();
+// Status glyphs on the old pages are icons on the new site; compare the words.
+const norm = (s: string) => s.replace(/[✓✗]\s?/g, "").replace(/\s+/g, " ").trim();
 
 export function readOut(root: ParentNode, out: string): string {
   const [s, attr] = out.split("@");

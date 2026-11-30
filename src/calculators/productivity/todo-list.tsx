@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 
 type Task = { text: string; done: boolean; [k: string]: unknown };
 
@@ -75,17 +76,19 @@ export default function Calculator() {
         <div id="list">
           {tasks.map((t, i) => (
             <div key={i + ":" + t.text} className={"todo-item" + (t.done ? " done" : "")}>
-              <input
-                type="checkbox"
-                checked={!!t.done}
-                data-i={i}
-                data-act="toggle"
-                aria-label={"Done: " + t.text}
-                onChange={(e) => update(tasks.map((x, j) => (j === i ? { ...x, done: e.target.checked } : x)))}
-              />
-              <div className="todo-text">{t.text}</div>
+              {/* The label wraps box and text, so clicking the words ticks the task. */}
+              <label className="todo-label">
+                <input
+                  type="checkbox"
+                  checked={!!t.done}
+                  data-i={i}
+                  data-act="toggle"
+                  onChange={(e) => update(tasks.map((x, j) => (j === i ? { ...x, done: e.target.checked } : x)))}
+                />
+                <span className="todo-text">{t.text}</span>
+              </label>
               <button type="button" className="todo-rm" data-i={i} data-act="rm" aria-label="Remove task" onClick={() => update(tasks.filter((_, j) => j !== i))}>
-                ×
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
           ))}

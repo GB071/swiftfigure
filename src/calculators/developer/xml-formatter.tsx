@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { formatXml, type XmlMode } from "@/formulas/text-tools";
 import { CopyBtn } from "./copy-btn";
+import { StatusIcon } from "@/components/status-icon";
 
 const ACTIONS: [XmlMode, string][] = [
   ["pretty2", "Pretty (2 spaces)"],
@@ -59,6 +60,7 @@ export default function Calculator() {
         ))}
       </div>
       <div id="status" className="mt-2" style={{ fontSize: 14, color: status ? (status.ok ? "var(--success)" : "var(--danger)") : undefined }}>
+        <StatusIcon ok={status?.ok} />
         {status?.text ?? ""}
       </div>
     </>

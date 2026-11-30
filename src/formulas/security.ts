@@ -173,10 +173,10 @@ export function decodeJwt(raw: string, now: number = Date.now()): JwtResult {
   const t = raw.trim();
   if (!t) return res;
   const parts = t.split(".");
-  if (parts.length !== 3) return { ...res, status: "✗ Not a valid JWT (expected 3 parts)", ok: false };
+  if (parts.length !== 3) return { ...res, status: "Not a valid JWT (expected 3 parts)", ok: false };
   const head = b64urlDecode(parts[0]),
     pay = b64urlDecode(parts[1]);
-  if (!head || !pay) return { ...res, status: "✗ Could not decode", ok: false };
+  if (!head || !pay) return { ...res, status: "Could not decode", ok: false };
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const ho: any = JSON.parse(head),
@@ -185,7 +185,7 @@ export function decodeJwt(raw: string, now: number = Date.now()): JwtResult {
     res.head = JSON.stringify(ho, null, 2);
     res.pay = JSON.stringify(po, null, 2);
     res.sig = parts[2];
-    res.status = "✓ Decoded successfully";
+    res.status = "Decoded successfully";
     res.ok = true;
     const info: JwtInfo[] = [];
     if (po.exp) info.push({ label: "Expires", value: new Date(po.exp * 1000).toLocaleString(), expired: po.exp * 1000 < now });
@@ -195,7 +195,7 @@ export function decodeJwt(raw: string, now: number = Date.now()): JwtResult {
     if (ho.alg) info.push({ label: "Algorithm", value: "" + ho.alg });
     res.info = info;
   } catch (e) {
-    res.status = "✗ Invalid JSON in token: " + (e as Error).message;
+    res.status = "Invalid JSON in token: " + (e as Error).message;
     res.ok = false;
   }
   return res;

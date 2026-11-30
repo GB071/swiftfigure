@@ -5,6 +5,7 @@ import { CopyButton, Select } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { countProblem, MAX_ITEMS } from "@/formulas/generators";
 import { generatePins } from "@/formulas/security";
+import { RefreshCw } from "lucide-react";
 
 const LENGTHS = ["4", "6", "8", "10", "12"].map((v) => ({ value: v, label: v }));
 
@@ -58,7 +59,7 @@ export default function Calculator() {
       )}
       <div style={{ textAlign: "center", marginTop: 16 }}>
         <button type="button" className="btn btn-primary" id="gen" disabled={!!problem} onClick={() => setNonce((n) => n + 1)}>
-          {"↻"} Generate
+          <RefreshCw size={16} aria-hidden="true" /> Generate
         </button>
       </div>
       <div className="io-block mt-3">

@@ -59,7 +59,10 @@ describe("generators parity", () => {
       for (const n of ["1", "10", "100", "250", "1000"])
         for (const fmt of ["full", "lf", "initial"])
           cases.push({ steps: [{ set: "gender", value: g }, { set: "count", value: n }, { set: "format", value: fmt }, { reseed: 21 }, { click: "gen" }] });
-    expectParityX({ legacy: "generators/random-name.html", Component: RandomName, outputs, cases, options: { seed: 5 } });
+    // Deliberate change: Patel, Khan and Singh were removed from the surname
+    // list; remove them from the old page too so the rest still matches.
+    const patchHtml = (h: string) => h.replace("'Patel','Khan','Singh',", "");
+    expectParityX({ legacy: "generators/random-name.html", Component: RandomName, outputs, cases, options: { seed: 5, patchHtml } });
   }, 120000);
 
   it("random name rejects counts that are not whole numbers from 1 to 1,000", () => {

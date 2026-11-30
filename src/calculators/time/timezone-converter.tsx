@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Select } from "@/components/controls";
 import { DateInput } from "@/components/date-input";
 import { CONVERTER_ZONES, clockHHMM, convertZoned, nowInZone, zoneCity } from "@/formulas/time";
+import { ArrowLeftRight } from "lucide-react";
 
 const OPTIONS = CONVERTER_ZONES.map((z) => ({ value: z, label: z }));
 const FIELD = { textAlign: "left", padding: 14, fontSize: 16 } as const;
@@ -106,7 +107,7 @@ export default function Calculator() {
             calc(dt1, tz2, tz1);
           }}
         >
-          ⇄ Swap
+          <ArrowLeftRight size={16} aria-hidden="true" /> Swap
         </button>{" "}
         <button type="button" className="btn btn-outline" id="now" onClick={() => setToNow(tz1, tz2)}>
           Use current time

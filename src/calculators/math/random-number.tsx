@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { randomIntegers } from "@/formulas/random";
+import { Dices } from "lucide-react";
 
 type Params = { min: string; max: string; count: string; unique: boolean };
 
@@ -89,7 +90,7 @@ export default function Calculator() {
       )}
       <div style={{ textAlign: "center", marginTop: 20 }}>
         <button className="btn btn-primary" id="gen" type="button" disabled={!!problem} onClick={() => gen(p)}>
-          🎲 Generate
+          <Dices size={16} aria-hidden="true" /> Generate
         </button>
       </div>
       <div className="io-block mt-3">

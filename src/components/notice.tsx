@@ -5,10 +5,11 @@
 // to a form, and useFlash() for one that should fade after a few seconds.
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { CircleAlert, CircleCheck, Info, X, type LucideIcon } from "lucide-react";
 
 export type NoticeTone = "info" | "success" | "warning" | "error";
 
-const ICON: Record<NoticeTone, string> = { info: "i", success: "✓", warning: "!", error: "!" };
+const ICON: Record<NoticeTone, LucideIcon> = { info: Info, success: CircleCheck, warning: CircleAlert, error: CircleAlert };
 
 export function Notice({
   tone = "info",
@@ -24,12 +25,15 @@ export function Notice({
   return (
     <div id={id} className={`notice notice-${tone}`} role={tone === "error" || tone === "warning" ? "alert" : "status"}>
       <span className="notice-icon" aria-hidden="true">
-        {ICON[tone]}
+        {(() => {
+          const Icon = ICON[tone];
+          return <Icon size={18} strokeWidth={2.2} />;
+        })()}
       </span>
       <div className="notice-body">{children}</div>
       {onClose && (
         <button type="button" className="notice-close" aria-label="Dismiss" onClick={onClose}>
-          {"×"}
+          <X size={16} aria-hidden="true" />
         </button>
       )}
     </div>

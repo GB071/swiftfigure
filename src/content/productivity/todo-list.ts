@@ -99,7 +99,7 @@ const content: ToolContent = {
     },
     {
       "ol": [
-        "<strong>Start with a verb.</strong> \"Email Priya about the Q3 figures\" is actionable; \"Q3 figures\" is not.",
+        "<strong>Start with a verb.</strong> \"Email Sarah about the Q3 figures\" is actionable; \"Q3 figures\" is not.",
         "<strong>Make it the next physical action.</strong> If you cannot picture yourself doing it, it is a project rather than a task.",
         "<strong>Break large items down.</strong> \"Write the report\" stalls; \"Draft the report outline\" starts.",
         "<strong>Keep it to one thing.</strong> A task containing \"and\" is two tasks.",
@@ -190,7 +190,7 @@ const content: ToolContent = {
     },
     {
       "q": "How should I write a good task?",
-      "a": "Start with a verb and describe the next physical action. \"Email Priya about the Q3 figures\" is actionable; \"Q3 figures\" is not. If you cannot picture yourself doing it, it is a project that needs breaking down."
+      "a": "Start with a verb and describe the next physical action. \"Email Sarah about the Q3 figures\" is actionable; \"Q3 figures\" is not. If you cannot picture yourself doing it, it is a project that needs breaking down."
     },
     {
       "q": "How many tasks should be on my list?",

@@ -16,6 +16,7 @@ Read these first. They hold the decisions that are not visible in the code.
 | [project/tech-stack.md](project/tech-stack.md) | Next.js static export on Cloudflare Pages, constraints, URL scheme, migration plan |
 | [project/roadmap.md](project/roadmap.md) | Phased task list, from foundations to growth |
 | [project/decisions.md](project/decisions.md) | Decision log and open questions |
+| [project/privacy-compliance.md](project/privacy-compliance.md) | Cookies, consent and privacy: current state and steps before ads |
 
 ## Building the site
 

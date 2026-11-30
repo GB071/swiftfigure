@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { generatedStrength, generatePassword, type Strength } from "@/formulas/security";
+import { RefreshCw } from "lucide-react";
 
 type Flags = { upper: boolean; lower: boolean; num: boolean; sym: boolean; amb: boolean; similar: boolean };
 type Result = { out: string; strength: Strength | null };
@@ -80,7 +81,7 @@ export default function Calculator() {
         </Notice>
       )}
       <button type="button" className="btn btn-primary mt-3" id="gen" disabled={noSets} onClick={() => setNonce((n) => n + 1)}>
-        ↻ Generate New Password
+        <RefreshCw size={16} aria-hidden="true" /> Generate New Password
       </button>
     </>
   );

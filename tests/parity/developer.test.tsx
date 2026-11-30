@@ -71,7 +71,8 @@ function read(root: ParentNode, spec: string): string {
     const el = root.querySelector(sel(spec));
     if (!el) throw new Error(`no element ${spec}`);
     if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") return (el as HTMLInputElement).value;
-    return el.textContent || "";
+    // Status glyphs on the old pages are icons on the new site; compare the words.
+    return (el.textContent || "").replace(/^[✓✗] /, "");
   }
   const s = spec.slice(0, at),
     what = spec.slice(at + 1);
@@ -360,11 +361,11 @@ describe("developer parity", { timeout: 120000 }, () => {
     // Fixed: the old page kept the last valid input's key, depth and type figures.
     const outputs = ["status", "size", "keys", "depth", "type"];
     const valid = '{"a":[1,{"b":2}]}';
-    expect(await reactRun(JsonValidator, [{ set: "in", value: valid }], outputs)).toEqual(["✓ Valid JSON", "17", "2", "3", "object"]);
+    expect(await reactRun(JsonValidator, [{ set: "in", value: valid }], outputs)).toEqual(["Valid JSON", "17", "2", "3", "object"]);
     expect(await reactRun(JsonValidator, [{ set: "in", value: valid }, { set: "in", value: "" }], outputs)).toEqual(["Paste JSON to validate", "0", "0", "0", "-"]);
     const bad = await reactRun(JsonValidator, [{ set: "in", value: valid }, { set: "in", value: "{bad" }], outputs);
     expect(bad.slice(1)).toEqual(["4", "0", "0", "-"]);
-    expect(bad[0].startsWith("✗ ")).toBe(true);
+    expect(bad[0].length > 0 && !/[\u2713\u2717]/.test(bad[0])).toBe(true);
   });
 
   it("csv to json matches csv-to-json.html", async () => {
@@ -389,7 +390,7 @@ describe("developer parity", { timeout: 120000 }, () => {
   it("csv to json keeps a __proto__ column", async () => {
     // Fixed: the old page assigned o["__proto__"], which hit the prototype setter and dropped the column.
     const steps: Step[] = [{ set: "in", value: "__proto__,constructor,x\nfoo,bar,baz" }, { set: "sep", value: "," }, { set: "hdr", value: "1" }, { set: "indent", value: "0" }];
-    expect(await reactRun(CsvToJson, steps, ["out", "status"])).toEqual(['[{"__proto__":"foo","constructor":"bar","x":"baz"}]', "✓ Converted 1 rows"]);
+    expect(await reactRun(CsvToJson, steps, ["out", "status"])).toEqual(['[{"__proto__":"foo","constructor":"bar","x":"baz"}]', "Converted 1 rows"]);
   });
 
   it("json to csv matches json-to-csv.html", async () => {

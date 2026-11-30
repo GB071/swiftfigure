@@ -5,6 +5,7 @@ import { CopyButton, Select } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { countProblem, MAX_ITEMS } from "@/formulas/generators";
 import { generateUuids } from "@/formulas/security";
+import { RefreshCw } from "lucide-react";
 
 const FORMATS = [
   { value: "standard", label: "Standard" },
@@ -49,7 +50,7 @@ export default function Calculator() {
           <Select id="fmt" value={fmt} onChange={setFmt} options={FORMATS} ariaLabel="Format" />
         </div>
         <button type="button" className="btn btn-primary" id="gen" disabled={!!problem} onClick={() => setNonce((n) => n + 1)}>
-          {"↻"} Generate
+          <RefreshCw size={16} aria-hidden="true" /> Generate
         </button>
       </div>
       {problem && (

@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { Select, type Option } from "@/components/controls";
 import { num } from "@/lib/format";
+import { ArrowLeftRight } from "lucide-react";
 
 export function Converter({
   options,
@@ -101,7 +102,7 @@ export function Converter({
             fromLeft(v1, u2, u1);
           }}
         >
-          ⇄ Swap
+          <ArrowLeftRight size={16} aria-hidden="true" /> Swap
         </button>
       </div>
     </div>

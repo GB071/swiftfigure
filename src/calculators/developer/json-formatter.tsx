@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { formatJson, type JsonMode } from "@/formulas/data-convert";
 import { CopyBtn } from "./copy-btn";
+import { StatusIcon } from "@/components/status-icon";
 
 const ACTIONS: [JsonMode, string][] = [
   ["pretty2", "Pretty (2 spaces)"],
@@ -53,6 +54,7 @@ export default function Calculator() {
         ))}
       </div>
       <div id="status" className="mt-2 text-muted" style={{ fontSize: 14, color: status ? (status.ok ? "var(--success)" : "var(--danger)") : undefined }}>
+        <StatusIcon ok={status?.ok} />
         {status?.text ?? ""}
       </div>
     </>

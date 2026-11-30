@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CopyButton, Select } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { generateStrings, MAX_STRING_CHARS, STRING_SETS, stringProblem } from "@/formulas/security";
+import { RefreshCw } from "lucide-react";
 
 const CHARSETS = [
   { value: "alphanum", label: "Alphanumeric (A-Z, a-z, 0-9)" },
@@ -77,7 +78,7 @@ export default function Calculator() {
         </Notice>
       )}
       <button type="button" className="btn btn-primary" id="gen" disabled={!!problem} onClick={() => setNonce((n) => n + 1)}>
-        {"↻"} Generate
+        <RefreshCw size={16} aria-hidden="true" /> Generate
       </button>
       <div className="io-block mt-3">
         <CopyButton id="copy" className="copy-btn" getText={() => out}>

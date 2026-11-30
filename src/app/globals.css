@@ -911,10 +911,15 @@ section { padding: 40px 0; }
   font-weight: 600;
 }
 .chsel-opt.selected::after {
-  content: "✓";
+  /* Check mark drawn as an SVG mask (no text glyph). */
+  content: "";
   float: right;
-  color: var(--primary);
-  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  background: var(--primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .chsel-empty {
   padding: 24px;
@@ -1907,10 +1912,18 @@ div.contact-link { cursor: default; }
   color: var(--text-muted);
   background: transparent;
   transition: color var(--t-base), background var(--t-base), box-shadow var(--t-base);
-  white-space: nowrap;
+  /* Long labels wrap rather than push the page wider than a phone screen. */
+  min-width: 0;
+  line-height: 1.25;
+  text-wrap: balance;
   letter-spacing: -0.01em;
 }
-@media (min-width: 768px) { .mode-tab { padding: 11px 16px; font-size: 14.5px; } }
+.mode-tabs:has(.mode-tab:nth-child(3)) { border-radius: 18px; }
+.mode-tabs:has(.mode-tab:nth-child(3)) .mode-tab { border-radius: 14px; }
+@media (min-width: 768px) {
+  .mode-tab { padding: 11px 16px; font-size: 14.5px; white-space: nowrap; }
+  .mode-tabs:has(.mode-tab:nth-child(3)), .mode-tabs:has(.mode-tab:nth-child(3)) .mode-tab { border-radius: var(--radius-full); }
+}
 .mode-tab:hover { color: var(--text); }
 .mode-tab[aria-selected="true"] {
   background: var(--bg);
@@ -2134,7 +2147,7 @@ div.contact-link { cursor: default; }
 .pomo-display{font-family:ui-monospace,monospace;font-size:96px;font-weight:800;text-align:center;color:var(--primary);letter-spacing:-2px;padding:40px 20px;background:var(--bg-soft);border-radius:14px;line-height:1}.pomo-mode{text-align:center;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:600;margin-bottom:8px}.pomo-controls{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}.pomo-btn{padding:14px 32px;font-size:16px;font-weight:600;border-radius:999px;cursor:pointer;border:none;font-family:inherit}.pomo-btn.primary{background:var(--primary);color:white}.pomo-btn.primary:hover{background:var(--primary-dark)}.pomo-btn.outline{background:var(--bg);border:1px solid var(--border);color:var(--text)}.pomo-modes{display:flex;gap:6px;justify-content:center;margin-bottom:20px}.pomo-mode-btn{padding:8px 16px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;color:var(--text)}.pomo-mode-btn.active{background:var(--primary);color:white;border-color:var(--primary)}@media (max-width:600px){.pomo-display{font-size:64px}}
 
 /* ===== To-do list (productivity/todo-list) ===== */
-.todo-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-soft);border:1px solid var(--border-soft);border-radius:8px;margin-bottom:6px;transition:all .15s}.todo-item.done{opacity:0.5}.todo-item.done .todo-text{text-decoration:line-through}.todo-text{flex:1;font-size:15px}.todo-rm{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;padding:4px}.todo-rm:hover{color:var(--danger)}
+.todo-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-soft);border:1px solid var(--border-soft);border-radius:8px;margin-bottom:6px;transition:all .15s}.todo-item.done{opacity:0.5}.todo-item.done .todo-text{text-decoration:line-through}.todo-label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;cursor:pointer}.todo-label input{flex:none;cursor:pointer}.todo-text{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.todo-rm{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;padding:4px}.todo-rm:hover{color:var(--danger)}
 
 /* ===== Notices (in-page messages; the site never uses alert/confirm) ===== */
 .notice {
@@ -3230,3 +3243,12 @@ main section[data-section] { scroll-margin-top: 72px; }
 
 /* More page: the section heading already says "Currency". */
 .settings-currency .currency-label { display: none; }
+
+/* Privacy settings (shared by /privacy-settings and the phone More page) */
+.privacy-settings .list-row-desc { white-space: normal; overflow: visible; text-overflow: clip; }
+/* Only the first heading on the page sits flush; after other settings it needs space. */
+.saved-page .category-tools * + .privacy-settings > .list-heading:first-child { margin-top: 32px; }
+@media (min-width: 768px) {
+  .saved-page .category-tools * + .privacy-settings > .list-heading:first-child { margin-top: 36px; }
+}
+.privacy-settings + .settings-help { margin-top: 14px; }

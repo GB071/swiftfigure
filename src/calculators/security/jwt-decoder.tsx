@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { decodeJwt } from "@/formulas/security";
+import { StatusIcon } from "@/components/status-icon";
 
 const SAMPLE =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
@@ -28,6 +29,7 @@ export default function Calculator() {
         className="mt-2"
         style={{ fontSize: 14, color: r.ok === null ? undefined : r.ok ? "var(--success)" : "var(--danger)" }}
       >
+        <StatusIcon ok={r.ok} />
         {r.status}
       </div>
 

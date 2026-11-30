@@ -96,7 +96,8 @@ export function reactDriver(Component: ComponentType): Driver {
   };
 }
 
-const norm = (s: string) => s.replace(/\s+/g, " ").trim();
+// Status glyphs on the old pages are icons on the new site; compare the words.
+const norm = (s: string) => s.replace(/[\u2713\u2717]\s?/g, "").replace(/\s+/g, " ").trim();
 
 /** Visible text: `.value` for form fields (a textarea's live value is not its textContent), else textContent. */
 function readText(el: Element) {

@@ -54,12 +54,14 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [ ] Real contact/privacy addresses; review about, privacy, terms
 - [ ] Phone spot-check; link check; validators clean
 - [ ] Google Search Console + Bing Webmaster Tools; submit sitemap
-- [ ] Google Analytics 4
+- [ ] Analytics: Cloudflare Web Analytics (cookieless, no consent needed) recommended over GA4, which would need consent; decide
 
 ## Phase 4 - Monetisation
 
-- [ ] Rewrite privacy policy for advertising cookies and analytics
-- [ ] Google-certified consent banner for UK/EEA (AdSense "Privacy & messaging", free)
+- [x] Privacy Policy rewritten for the current site; Cookie Policy and Privacy settings pages added (2026-11-30)
+- [ ] Update privacy and cookie policies for ads and analytics (draft points in [privacy-compliance.md](privacy-compliance.md))
+- [ ] Google-certified consent banner for UK/EEA/Switzerland (AdSense "Privacy & messaging", free) plus its US state message; check the "Change choices" button on Privacy settings
+- [ ] Operator name and address in the privacy policy; ask an adviser whether a UK/EU representative is needed
 - [ ] Design ad slots into the layout without pushing calculators below the fold
 - [ ] `ads.txt`
 - [ ] Apply to AdSense

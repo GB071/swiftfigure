@@ -157,7 +157,9 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
   [docs/migration-notes.md](docs/migration-notes.md)). No alert/confirm/prompt:
   in-page notices only (`src/components/notice.tsx`), enforced by a test.
 - Not yet launched: no domain, no ads, no analytics; placeholder
-  `example.com` emails; privacy policy says no ad cookies (rewrite before ads).
+  `example.com` emails. Privacy/Cookie policies describe a cookie-free site;
+  update them before ads (see `docs/project/privacy-compliance.md`). Any new
+  localStorage key goes in `src/lib/site-storage.ts` (a test enforces it).
 
 ## Working style
 

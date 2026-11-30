@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SITE } from "@/site/config";
-import { Search, Star } from "lucide-react";
+import { Menu, Search, Star } from "lucide-react";
 import { AppTopBar, openSearch } from "./app-shell";
 
 /** Brand logo: 2x PNG with a 3x source for the sharpest screens. */
@@ -125,7 +125,7 @@ export function SiteHeader() {
           </button>
         </nav>
         <button className="nav-toggle" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          {"☰"}
+          <Menu size={22} aria-hidden="true" />
         </button>
       </div>
       <AppTopBar />
@@ -134,9 +134,9 @@ export function SiteHeader() {
 }
 
 const FOOTER_COLS: [string, [string, string][]][] = [
-  ["Finance", [["/financial/loan-calculator", "Loan"], ["/financial/investment-calculator", "Investment"], ["/financial/cd-calculator", "CD"], ["/financial/mortgage-calculator", "Mortgage"]]],
-  ["Developer", [["/developer/json-formatter", "JSON"], ["/developer/regex-tester", "Regex"], ["/developer/color-picker", "Color"], ["/security/password-generator", "Password"]]],
-  ["Company", [["/about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/terms", "Terms"]]],
+  ["Finance", [["/financial/loan-calculator", "Loan"], ["/financial/investment-calculator", "Investment"], ["/financial/cd-calculator", "CD"], ["/financial/mortgage-calculator", "Mortgage"], ["/financial/savings-calculator", "Savings"], ["/financial/retirement-calculator", "Retirement"]]],
+  ["Developer", [["/developer/json-formatter", "JSON"], ["/developer/regex-tester", "Regex"], ["/developer/color-picker", "Color"], ["/security/password-generator", "Password"], ["/developer/csv-to-json", "CSV to JSON"], ["/security/base64", "Base64"]]],
+  ["Company", [["/about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/cookies", "Cookies"], ["/terms", "Terms"], ["/privacy-settings", "Privacy settings"]]],
 ];
 
 export function SiteFooter({ year }: { year: number }) {

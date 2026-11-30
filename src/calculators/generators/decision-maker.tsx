@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { decisionOptions, pick } from "@/formulas/generators";
 import { useFlash } from "@/components/notice";
+import { Dices } from "lucide-react";
 
 const DEFAULT = "Pizza\nBurger\nSushi\nPasta\nSalad";
 
@@ -40,7 +41,7 @@ export default function Calculator() {
 
       <div style={{ textAlign: "center", marginTop: 20 }}>
         <button type="button" className="btn btn-primary" id="decide" style={{ padding: "18px 48px", fontSize: 18 }} onClick={decide}>
-          🎲 Decide for me
+          <Dices size={16} aria-hidden="true" /> Decide for me
         </button>
       </div>
       {notice}

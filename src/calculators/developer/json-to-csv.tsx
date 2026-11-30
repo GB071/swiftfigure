@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Select, type Option } from "@/components/controls";
 import { delimiter, jsonToCsv } from "@/formulas/data-convert";
 import { CopyBtn, download } from "./copy-btn";
+import { StatusIcon } from "@/components/status-icon";
 
 // Tab is stored as a literal backslash-t, as in the old page.
 const SEPS: Option[] = [
@@ -58,6 +59,7 @@ export default function Calculator() {
         </button>
       </div>
       <div id="status" className="mt-2 text-muted" style={{ fontSize: 14, color: status.ok ? "var(--success)" : "var(--danger)" }}>
+        <StatusIcon ok={status.ok} />
         {status.text}
       </div>
     </>

@@ -112,7 +112,8 @@ describe("productivity parity", () => {
   }, 120000);
 
   it("to-do list matches todo-list.html", () => {
-    const outputs = ["counts", "list", "classes:#list .todo-item", "checked:#list input[type=checkbox]", "value:newTask", "storage:todo_v1"];
+    // Task words only: the old remove button is a "×" character, the new one an icon.
+    const outputs = ["counts", "texts:#list .todo-text", "classes:#list .todo-item", "checked:#list input[type=checkbox]", "value:newTask", "storage:todo_v1"];
     const add = (t: string) => [{ set: "newTask", value: t }, { click: "add" }];
     const toggle = (i: number) => ({ click: `[data-act="toggle"][data-i="${i}"]` });
     const rm = (i: number) => ({ click: `[data-act="rm"][data-i="${i}"]` });

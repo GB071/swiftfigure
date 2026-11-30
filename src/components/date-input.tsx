@@ -6,6 +6,7 @@
 // "YYYY-MM-DD", or "YYYY-MM-DDTHH:mm" with `withTime`.
 
 import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -118,7 +119,7 @@ export function DateInput({
           <>
             <div className="chdate-head">
               <button type="button" className="chdate-nav" aria-label="Previous month" onClick={() => shiftMonth(-1)}>
-                {"‹"}
+                <ChevronLeft size={18} aria-hidden="true" />
               </button>
               <div style={{ display: "flex", gap: 6, flex: 1, justifyContent: "center" }}>
                 <select className="chdate-month" aria-label="Month" value={month} onChange={(e) => setView(new Date(year, +e.target.value, 1))}>
@@ -137,7 +138,7 @@ export function DateInput({
                 </select>
               </div>
               <button type="button" className="chdate-nav" aria-label="Next month" onClick={() => shiftMonth(1)}>
-                {"›"}
+                <ChevronRight size={18} aria-hidden="true" />
               </button>
             </div>
             <div className="chdate-grid">

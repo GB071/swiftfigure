@@ -23,7 +23,8 @@ const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
 const MAIN_JS = fs.readFileSync(path.join(ROOT, "assets/js/main.js"), "utf8");
 
 const sel = (s: string) => (/^[a-zA-Z][\w-]*$/.test(s) ? `#${s}` : s);
-const norm = (s: string) => s.replace(/\s+/g, " ").trim();
+// Status glyphs on the old pages are icons on the new site; compare the words.
+const norm = (s: string) => s.replace(/[✓✗]\s?/g, "").replace(/\s+/g, " ").trim();
 
 /* ------------------------------------------------------------- Randomness */
 
@@ -139,6 +140,8 @@ function reader(q: (s: string) => Element, doc: Document, getStorage: (k: string
     if (spec.startsWith("classes:")) return Array.from(doc.querySelectorAll(spec.slice(8)), (e) => e.className).join("|");
     if (spec.startsWith("values:")) return Array.from(doc.querySelectorAll(spec.slice(7)), (e) => (e as HTMLInputElement).value).join("|");
     if (spec.startsWith("checked:")) return Array.from(doc.querySelectorAll(spec.slice(8)), (e) => String((e as HTMLInputElement).checked)).join("|");
+    // "texts:<sel>": the words of every match (icons and glyphs aside).
+    if (spec.startsWith("texts:")) return Array.from(doc.querySelectorAll(spec.slice(6)), (e) => norm(e.textContent || "")).join("|");
     if (spec.startsWith("storage:")) return String(getStorage(spec.slice(8)));
     if (spec.startsWith("value:")) return (q(spec.slice(6)) as HTMLInputElement).value;
     if (spec.startsWith("attr:")) {

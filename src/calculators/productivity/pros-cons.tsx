@@ -158,8 +158,8 @@ export default function Calculator() {
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
-        {column("pro", "✓ Pros", "var(--success)", "newPro", "Add a pro...")}
-        {column("con", "✗ Cons", "var(--danger)", "newCon", "Add a con...")}
+        {column("pro", "Pros", "var(--success)", "newPro", "Add a pro...")}
+        {column("con", "Cons", "var(--danger)", "newCon", "Add a con...")}
       </div>
 
       <aside className="calc-result mt-3">

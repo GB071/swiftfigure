@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { description, html, title } from "@/content/info/privacy";
+import Link from "next/link";
+import { description, title, updated } from "@/content/info/privacy";
 import { SITE } from "@/site/config";
 
 export const metadata: Metadata = {
@@ -9,5 +10,117 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <main dangerouslySetInnerHTML={{ __html: html }} />;
+  return (
+    <main>
+      <section className="info-hero">
+        <div className="container">
+          <h1>Privacy Policy</h1>
+          <p>What happens to your data when you use {SITE.name}.</p>
+        </div>
+      </section>
+      <div className="container">
+        <div className="info-body">
+          <p className="text-muted" style={{ marginBottom: 24 }}>
+            <strong>Last updated:</strong> {updated}
+          </p>
+
+          <h2>The short version</h2>
+          <ul>
+            <li>Every tool runs in your browser. What you type into a calculator or tool is never sent to us.</li>
+            <li>We do not set cookies, show ads or use analytics.</li>
+            <li>A few features remember things on your own device, such as your saved tools. You can see and clear them on the <Link href="/privacy-settings">Privacy settings</Link> page.</li>
+          </ul>
+
+          <h2>Who we are</h2>
+          <p>
+            {SITE.name} (&quot;we&quot;, &quot;us&quot;) runs this website of free online calculators and tools. For anything about
+            this policy or your data, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          </p>
+
+          <h2>What you type into the tools</h2>
+          <p>
+            Calculations, conversions, formatting and generators all work inside your browser. The numbers, text, files
+            and images you enter are processed on your device and are not uploaded to us or to anyone else.
+          </p>
+
+          <h2>What is stored on your device</h2>
+          <p>
+            Some features save information in your browser&apos;s local storage so it is there next time: your saved and
+            recently used tools, your currency, and the contents of the to-do list, pros and cons list, world clock and
+            Pomodoro timer. This stays on your device and is never sent to us. It is needed for features you choose to
+            use, so it does not require consent. The full list is in our <Link href="/cookies">Cookie Policy</Link>, and
+            you can clear any of it on the <Link href="/privacy-settings">Privacy settings</Link> page or in your browser
+            settings.
+          </p>
+
+          <h2>Hosting</h2>
+          <p>
+            The site is delivered by Cloudflare, our hosting provider. Like any web host, Cloudflare processes technical
+            details such as your IP address and browser type in order to deliver pages and protect the site against
+            attacks. We do not use this to identify you. Our legal basis is our legitimate interest in running a secure,
+            working website. See{" "}
+            <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">
+              Cloudflare&apos;s privacy policy
+            </a>
+            .
+          </p>
+
+          <h2>If you email us</h2>
+          <p>
+            The contact form opens your own email app; nothing is sent until you send the email yourself. When you write
+            to us we receive your email address and your message. We use them only to reply, and delete them when they
+            are no longer needed for that. Our legal basis is our legitimate interest in answering you.
+          </p>
+
+          <h2>Sharing a page</h2>
+          <p>
+            The Share button uses your device&apos;s share menu or opens the service you pick (for example WhatsApp,
+            X, Facebook, LinkedIn or email). From then on that service&apos;s own privacy policy applies.
+          </p>
+
+          <h2>Ads and analytics</h2>
+          <p>
+            We do not show ads or use analytics at the moment. If we add them, we will update this policy first and, for
+            visitors in the UK, the EU and Switzerland, ask for your consent before any advertising or analytics cookies
+            are used. You will be able to change that choice at any time on the Privacy settings page.
+          </p>
+
+          <h2>International transfers</h2>
+          <p>
+            Our hosting provider may process data outside the UK and the European Economic Area. Where it does, it uses
+            the safeguards the law requires, such as standard contractual clauses.
+          </p>
+
+          <h2>Your rights</h2>
+          <p>
+            If you are in the UK or the EU, you have the right to ask for a copy of the personal data we hold about you,
+            to have it corrected or deleted, to restrict or object to how we use it, and to withdraw consent at any time.
+            Because the tools do not send us what you type, in practice the only personal data we may hold is an email
+            you sent us. To use any of these rights, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          </p>
+          <p>
+            You can also complain to a data protection authority: in the UK the{" "}
+            <a href="https://ico.org.uk/make-a-complaint/" rel="noopener" target="_blank">
+              Information Commissioner&apos;s Office
+            </a>
+            , and in the EU the{" "}
+            <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" rel="noopener" target="_blank">
+              authority in your country
+            </a>
+            .
+          </p>
+          <p>We do not sell or share personal information, as those terms are used in US state privacy laws.</p>
+
+          <h2>Children</h2>
+          <p>The site is not aimed at children under 13, and we do not knowingly collect personal data from them.</p>
+
+          <h2>Changes to this policy</h2>
+          <p>
+            If we change how we handle data, we will update this page and the date at the top before the change takes
+            effect.
+          </p>
+        </div>
+      </div>
+    </main>
+  );
 }

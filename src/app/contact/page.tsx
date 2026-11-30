@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
 import { description, title } from "@/content/info/contact";
 import { SITE } from "@/site/config";
+import { Bug, Lightbulb, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} - ${SITE.name}` },
@@ -26,21 +27,27 @@ export default function Page() {
           <aside className="contact-aside">
             <h3>Other ways to reach us</h3>
             <a className="contact-link" href={`mailto:${SITE.email}`}>
-              <div className="icon">{"✉️"}</div>
+              <div className="icon">
+                <Mail size={18} aria-hidden="true" />
+              </div>
               <div className="text">
                 <div className="label">Email</div>
                 <div className="value">{SITE.email}</div>
               </div>
             </a>
             <a className="contact-link" href={`mailto:${SITE.email}?subject=${encodeURIComponent("Tool request")}`}>
-              <div className="icon">{"💡"}</div>
+              <div className="icon">
+                <Lightbulb size={18} aria-hidden="true" />
+              </div>
               <div className="text">
                 <div className="label">Suggest a tool</div>
                 <div className="value">What&apos;s missing?</div>
               </div>
             </a>
             <a className="contact-link" href={`mailto:${SITE.email}?subject=${encodeURIComponent("Bug report")}`}>
-              <div className="icon">{"🐛"}</div>
+              <div className="icon">
+                <Bug size={18} aria-hidden="true" />
+              </div>
               <div className="text">
                 <div className="label">Report a bug</div>
                 <div className="value">Found something off?</div>

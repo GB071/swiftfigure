@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/controls";
 import { QUOTES, pick, quoteText } from "@/formulas/generators";
+import { RefreshCw } from "lucide-react";
 
 export default function Calculator() {
   // Picked after mount so pre-rendered markup does not depend on chance.
@@ -39,7 +40,7 @@ export default function Calculator() {
       </div>
       <div style={{ textAlign: "center", marginTop: 20, display: "flex", justifyContent: "center", gap: 8 }}>
         <button type="button" className="btn btn-primary" id="next" onClick={() => setQuote(pick(QUOTES))}>
-          ↻ Next quote
+          <RefreshCw size={16} aria-hidden="true" /> Next quote
         </button>{" "}
         <CopyButton id="copy" className="btn btn-outline" getText={() => (quote ? quoteText(quote) : "")} />
       </div>

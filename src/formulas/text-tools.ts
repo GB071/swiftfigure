@@ -38,8 +38,8 @@ export function formatXml(input: string, mode: XmlMode, Parser: typeof DOMParser
   const t = input.trim();
   if (!t) return { out: "", status: null };
   const v = validateXml(t, Parser);
-  if (!v.ok) return { out: "", status: { ok: false, text: "✗ " + v.msg } };
-  return { out: mode === "minify" ? minifyXml(t) : prettyXml(t, mode === "pretty4" ? "    " : "  "), status: { ok: true, text: "✓ Valid XML" } };
+  if (!v.ok) return { out: "", status: { ok: false, text: v.msg } };
+  return { out: mode === "minify" ? minifyXml(t) : prettyXml(t, mode === "pretty4" ? "    " : "  "), status: { ok: true, text: "Valid XML" } };
 }
 
 /* ------------------------------------------------------------------ URL */

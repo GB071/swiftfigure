@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, FileText, Info, Mail, Menu, Shield } from "lucide-react";
+import { ChevronRight, Cookie, FileText, Info, Mail, Menu, Shield } from "lucide-react";
 import { MoreSettings } from "@/components/more-settings";
 import { SITE } from "@/site/config";
 
@@ -16,6 +16,7 @@ const LINKS = [
   { href: "/about", label: "About SwiftFigure", Icon: Info },
   { href: "/contact", label: "Contact us", Icon: Mail },
   { href: "/privacy", label: "Privacy policy", Icon: Shield },
+  { href: "/cookies", label: "Cookie policy", Icon: Cookie },
   { href: "/terms", label: "Terms of use", Icon: FileText },
 ];
 
