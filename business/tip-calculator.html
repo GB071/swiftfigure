@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tip Calculator - Split the Bill &amp; Work Out Gratuity | CalcHub</title>
+<meta name="description" content="Free tip calculator. Work out the gratuity on any bill, see the total and split it evenly between any number of people, instantly.">
+<meta name="keywords" content="tip calculator, gratuity calculator, split the bill, restaurant tip, how much to tip, bill splitter">
+<link rel="canonical" href="https://calchub.example.com/business/tip-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/business/tip-calculator.html">
+<meta property="og:title" content="Tip Calculator - Split the Bill">
+<meta property="og:description" content="Free tip calculator. Work out the gratuity on any bill, see the total and split it evenly between any number of people, instantly.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tip Calculator - Split the Bill">
+<meta name="twitter:description" content="Free tip calculator. Work out the gratuity on any bill, see the total and split it evenly between any number of people, instantly.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tip Calculator",
+  "url": "https://calchub.example.com/business/tip-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free tip calculator. Work out the gratuity on any bill, see the total and split it evenly between any number of people, instantly.",
+  "featureList": "Any tip percentage, bill splitting between any number of people, instant totals"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Business Calculators",
+      "item": "https://calchub.example.com/#business"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tip Calculator",
+      "item": "https://calchub.example.com/business/tip-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Tip Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter the bill amount",
+      "text": "Type the total before tip."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose a tip percentage",
+      "text": "Set the gratuity rate you want to leave."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Enter the number of people",
+      "text": "Set how many ways the bill should be split."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Read the result",
+      "text": "The calculator shows the tip, the total and the amount per person."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate a tip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the bill by the tip percentage divided by 100. An 18 percent tip on a 2,400 bill is 2,400 × 0.18 = 432, making the total 2,832."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much should I tip at a restaurant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends entirely on the country. In the United States 18 to 22 percent is standard and effectively expected. In the UK 10 to 15 percent is normal, in most of Europe 5 to 10 percent or simply rounding up, and in Japan tipping is not practised at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out 15 percent in my head?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Move the decimal point one place left to get 10 percent, halve that to get 5 percent, and add them together. On a 2,400 bill, 10 percent is 240 and 5 percent is 120, so 15 percent is 360."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I tip on the pre-tax or post-tax amount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tipping on the pre-tax amount is technically correct, since tax is not part of the service you received. Tipping on the total is simpler and slightly more generous. Both are perfectly acceptable and the difference is usually small."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still tip if a service charge is included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually not, or only a small additional amount for exceptional service. Many restaurants add 10 percent automatically, so check the bill before adding more. Be aware that a service charge does not always reach the staff - leaving cash directly is more reliable if that matters to you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I split a bill when people ordered different amounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Either split evenly for simplicity, which works when orders were broadly similar, or itemise so each person pays for what they ordered plus a proportional share of tip and tax. Splitting by couples is often the practical compromise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it rude not to tip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the United States, yes - servers are frequently paid a reduced base wage on the assumption that tips make up the difference. In Japan, offering a tip can cause genuine offence. In most of Europe and Australia it is appreciated but entirely optional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do about an awkward remainder when splitting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Round up rather than down. If the split comes to 707.65 each, having everyone pay 710 adds a little to the tip and avoids the group hunting for small change."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#finance">Finance</a><span class="sep">/</span>Tip Calculator</nav>
+<header class="calc-header"><h1>Tip Calculator</h1><p>Calculate tip and split the bill between people.</p></header>
+
+<div class="calc-layout">
+<div class="calc-form">
+<div class="currency-picker-wrap"><span class="currency-label">Currency</span><div data-currency-picker></div></div>
+<div class="form-group"><label class="form-label" for="bill">Bill amount</label><div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="bill" value="50" min="0" step="0.01"></div></div>
+<div class="form-group"><label class="form-label" for="tipPct">Tip %</label><div class="input-wrap"><input type="number" id="tipPct" value="15" min="0" max="100" step="1"><span class="suffix">%</span></div>
+<div class="tool-actions mt-2">
+<button class="tool-action-btn" data-tip="10">10%</button>
+<button class="tool-action-btn active" data-tip="15">15%</button>
+<button class="tool-action-btn" data-tip="18">18%</button>
+<button class="tool-action-btn" data-tip="20">20%</button>
+<button class="tool-action-btn" data-tip="25">25%</button>
+</div>
+</div>
+<div class="form-group"><label class="form-label" for="people">Split between</label><div class="input-wrap"><input type="number" id="people" value="2" min="1" max="100"><span class="suffix">people</span></div></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Total per person</div><div class="value" id="perPerson"><span data-currency-symbol>$</span>0</div></div>
+<div class="chart-wrap"><canvas id="chart"></canvas></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">Bill</div><div class="value" id="billR"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row interest"><div class="key">Tip</div><div class="value" id="tip"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row total"><div class="key">Total</div><div class="value" id="total"><span data-currency-symbol>$</span>0</div></div>
+</div>
+</aside>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Working out a tip</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#reference">Quick tip reference</a></li>
+          <li><a href="#customs">Tipping customs around the world</a></li>
+          <li><a href="#splitting">Splitting the bill fairly</a></li>
+          <li><a href="#service-charge">Service charge, tax and what you tip on</a></li>
+          <li><a href="#other">Tipping outside restaurants</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Working out a tip</h2>
+
+      <p class="lead">Tipping arithmetic is simple in principle and awkward in practice, particularly across a table of people who have all had different things. This calculator handles the percentage and the split at the same time.</p>
+
+      <div class="formula-box"><strong>Tip = Bill × (Tip % ÷ 100)<br><br>Total = Bill + Tip<br><br>Per person = Total ÷ Number of people</strong>
+      </div>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Tip = bill × percentage ÷ 100; the total is bill plus tip.</li>
+          <li>To find 15% mentally: take 10%, halve it, and add the two together.</li>
+          <li>Tipping norms vary enormously between countries - 20% in the US, often nothing in Japan.</li>
+          <li>Check whether service charge is already included before adding a tip.</li>
+          <li>Tip on the pre-tax amount if you want to be precise; on the total if you want to be generous.</li>
+        </ul>
+      </div>
+
+      <h2 id="example">Worked example</h2>
+
+      <p>A bill of 2,400 with an 18% tip, split between 4 people:</p>
+
+      <ul>
+        <li>Tip = 2,400 × 0.18 = <strong>432</strong></li>
+        <li>Total = 2,400 + 432 = <strong>2,832</strong></li>
+        <li>Per person = 2,832 ÷ 4 = <strong>708</strong></li>
+      </ul>
+
+      <h2 id="reference">Quick tip reference</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th class="num">Bill</th><th class="num">10%</th><th class="num">15%</th><th class="num">18%</th><th class="num">20%</th></tr></thead>
+          <tbody>
+            <tr><td class="num">500</td><td class="num">50</td><td class="num">75</td><td class="num">90</td><td class="num">100</td></tr>
+            <tr><td class="num">1,000</td><td class="num">100</td><td class="num">150</td><td class="num">180</td><td class="num">200</td></tr>
+            <tr><td class="num">1,500</td><td class="num">150</td><td class="num">225</td><td class="num">270</td><td class="num">300</td></tr>
+            <tr><td class="num">2,000</td><td class="num">200</td><td class="num">300</td><td class="num">360</td><td class="num">400</td></tr>
+            <tr><td class="num">2,500</td><td class="num">250</td><td class="num">375</td><td class="num">450</td><td class="num">500</td></tr>
+            <tr><td class="num">5,000</td><td class="num">500</td><td class="num">750</td><td class="num">900</td><td class="num">1,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Mental arithmetic for tips.</strong> Move the decimal one place left to get 10%. Halve that for 5%. Add them for 15%; double the 10% for 20%. On a 2,400 bill: 10% is 240, 5% is 120, so 15% is 360 and 20% is 480.</div>
+
+      <h2 id="customs">Tipping customs around the world</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Country / region</th><th>Restaurant norm</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>United States</td><td>18-22%</td><td>Effectively obligatory; servers rely on tips for income</td></tr>
+            <tr><td>Canada</td><td>15-20%</td><td>Similar to the US</td></tr>
+            <tr><td>United Kingdom</td><td>10-15%</td><td>Often a discretionary service charge on the bill already</td></tr>
+            <tr><td>Most of Europe</td><td>5-10%</td><td>Service usually included; rounding up is common</td></tr>
+            <tr><td>Japan</td><td>None</td><td>Tipping can cause genuine offence</td></tr>
+            <tr><td>China</td><td>None to minimal</td><td>Not customary outside international hotels</td></tr>
+            <tr><td>Australia / NZ</td><td>0-10%</td><td>Not expected; staff receive a full wage</td></tr>
+            <tr><td>India</td><td>5-10%</td><td>Common in restaurants; check for an included service charge</td></tr>
+            <tr><td>Middle East</td><td>10-15%</td><td>Service charge is common but often does not reach staff</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Customs change and vary by establishment and city. When travelling, a quick check for current local practice is worthwhile - over-tipping in Japan is as awkward as under-tipping in New York.</p>
+
+      <h2 id="splitting">Splitting the bill fairly</h2>
+
+      <ul>
+        <li><strong>Even split.</strong> Simplest and works well when everyone ordered similarly. What this calculator does by default.</li>
+        <li><strong>Itemised split.</strong> Each person pays for what they ordered, plus a proportional share of tip and tax. Fairer when orders differ a lot.</li>
+        <li><strong>Split by pairs or couples,</strong> which is often the practical middle ground.</li>
+        <li><strong>Rotating payment,</strong> where one person pays each time in a regular group - it evens out and avoids the arithmetic entirely.</li>
+      </ul>
+
+      <div class="callout"><strong>The awkward-remainder problem.</strong> When the per-person amount does not divide neatly, round up rather than down. Rounding 707.65 to 710 each adds a small amount to the tip and avoids everyone hunting for coins.</div>
+
+      <h2 id="service-charge">Service charge, tax and what you tip on</h2>
+
+      <ul>
+        <li><strong>Check for an included service charge</strong> before tipping. Many restaurants add 10% automatically, and tipping again on top is optional rather than expected.</li>
+        <li><strong>Tipping on the pre-tax amount</strong> is technically correct, since tax is not part of the service.</li>
+        <li><strong>Tipping on the total including tax</strong> is simpler and slightly more generous. Either is perfectly acceptable.</li>
+        <li><strong>Large groups</strong> frequently have a mandatory gratuity applied - usually stated on the menu.</li>
+        <li><strong>A service charge does not always reach staff.</strong> If you want to be sure, leave cash directly.</li>
+      </ul>
+
+      <h2 id="other">Tipping outside restaurants</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Service</th><th>Common in tipping cultures</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Taxi or ride-share</td><td>10-15%, or round up</td><td>Rounding up is widely acceptable</td></tr>
+            <tr><td>Food delivery</td><td>10-15% or a flat amount</td><td>Weather and distance justify more</td></tr>
+            <tr><td>Hotel housekeeping</td><td>A small amount per night</td><td>Leave daily rather than at the end</td></tr>
+            <tr><td>Hotel porter</td><td>Per bag</td><td>A small fixed amount each</td></tr>
+            <tr><td>Hairdresser or barber</td><td>10-20%</td><td>Common where tipping is customary</td></tr>
+            <tr><td>Bartender</td><td>Per drink or 15-20% of the tab</td><td>Per drink is usual for simple orders</td></tr>
+            <tr><td>Tour guide</td><td>10-20%</td><td>Often shared with a driver</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">These conventions apply in tipping cultures such as the US. In Japan, Australia and much of Asia none of them apply.</p>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How do I calculate a tip?</summary><p>Multiply the bill by the tip percentage divided by 100. An 18 percent tip on a 2,400 bill is 2,400 × 0.18 = 432, making the total 2,832.</p></details>
+        <details><summary>How much should I tip at a restaurant?</summary><p>It depends entirely on the country. In the United States 18 to 22 percent is standard and effectively expected. In the UK 10 to 15 percent is normal, in most of Europe 5 to 10 percent or simply rounding up, and in Japan tipping is not practised at all.</p></details>
+        <details><summary>How do I work out 15 percent in my head?</summary><p>Move the decimal point one place left to get 10 percent, halve that to get 5 percent, and add them together. On a 2,400 bill, 10 percent is 240 and 5 percent is 120, so 15 percent is 360.</p></details>
+        <details><summary>Should I tip on the pre-tax or post-tax amount?</summary><p>Tipping on the pre-tax amount is technically correct, since tax is not part of the service you received. Tipping on the total is simpler and slightly more generous. Both are perfectly acceptable and the difference is usually small.</p></details>
+        <details><summary>Do I still tip if a service charge is included?</summary><p>Usually not, or only a small additional amount for exceptional service. Many restaurants add 10 percent automatically, so check the bill before adding more. Be aware that a service charge does not always reach the staff - leaving cash directly is more reliable if that matters to you.</p></details>
+        <details><summary>How do I split a bill when people ordered different amounts?</summary><p>Either split evenly for simplicity, which works when orders were broadly similar, or itemise so each person pays for what they ordered plus a proportional share of tip and tax. Splitting by couples is often the practical compromise.</p></details>
+        <details><summary>Is it rude not to tip?</summary><p>In the United States, yes - servers are frequently paid a reduced base wage on the assumption that tips make up the difference. In Japan, offering a tip can cause genuine offence. In most of Europe and Australia it is appreciated but entirely optional.</p></details>
+        <details><summary>What should I do about an awkward remainder when splitting?</summary><p>Round up rather than down. If the split comes to 707.65 each, having everyone pay 710 adds a little to the tip and avoids the group hunting for small change.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../math/percentage-calculator.html"><div class="calc-card-icon pink">％</div><div class="calc-card-text"><div class="calc-card-title">Percentage</div></div></a>
+        <a class="calc-card" href="../financial/gst-calculator.html"><div class="calc-card-icon orange">🧾</div><div class="calc-card-text"><div class="calc-card-title">GST</div></div></a>
+        <a class="calc-card" href="../business/salary-calculator.html"><div class="calc-card-icon orange">💼</div><div class="calc-card-text"><div class="calc-card-title">Salary</div></div></a>
+        <a class="calc-card" href="../business/profit-margin.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">Profit Margin</div></div></a>
+        <a class="calc-card" href="../business/roi-calculator.html"><div class="calc-card-icon purple">💹</div><div class="calc-card-text"><div class="calc-card-title">ROI</div></div></a>
+        <a class="calc-card" href="../business/freelance-rate.html"><div class="calc-card-icon blue">🧑‍💻</div><div class="calc-card-text"><div class="calc-card-title">Freelance Rate</div></div></a>
+        <a class="calc-card" href="../financial/income-tax-calculator.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Income Tax</div></div></a>
+        <a class="calc-card" href="../financial/compound-interest-calculator.html"><div class="calc-card-icon purple">🔢</div><div class="calc-card-text"><div class="calc-card-title">Compound Interest</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Business Calculators">
+          <h2>More Business Calculators</h2>
+          <ul>
+            <li><a href="../business/freelance-rate.html">Freelance Rate Calculator</a></li>
+            <li><a href="../business/profit-margin.html">Profit Margin Calculator</a></li>
+            <li><a href="../business/roi-calculator.html">ROI Calculator</a></li>
+            <li><a href="../business/salary-calculator.html">Salary Calculator</a></li>
+            <li><a href="../business/tip-calculator.html" aria-current="page">Tip Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $b=document.getElementById('bill'),$tp=document.getElementById('tipPct'),$pp=document.getElementById('people');
+  function calc(){var b=+$b.value||0,tp=+$tp.value||0,pp=+$pp.value||1;var tip=b*tp/100,total=b+tip,each=total/pp;
+    document.getElementById('billR').textContent=fmtMoney(b,2);
+    document.getElementById('tip').textContent=fmtMoney(tip,2);
+    document.getElementById('total').textContent=fmtMoney(total,2);
+    document.getElementById('perPerson').textContent=fmtMoney(each,2);
+    drawDonut(document.getElementById('chart'),[{value:b,color:'#6366F1'},{value:Math.max(tip,0),color:'#F59E0B'}]);
+  }
+  document.querySelectorAll('[data-tip]').forEach(function(b){b.addEventListener('click',function(){$tp.value=b.dataset.tip;document.querySelectorAll('[data-tip]').forEach(function(x){x.classList.toggle('active',x===b);});calc();});});
+  [$b,$tp,$pp].forEach(function(e){e.addEventListener('input',calc);});window.addEventListener('currencychange',calc);window.addEventListener('resize',calc);calc();
+})();
+</script>
+</body>
+</html>

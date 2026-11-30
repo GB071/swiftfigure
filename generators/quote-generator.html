@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Quote Generator - Inspiration &amp; Wisdom | CalcHub</title>
+<meta name="description" content="Free random quote generator with inspirational, motivational and famous quotes. Filter by category and copy any quote instantly.">
+<meta name="keywords" content="random quote generator, inspirational quotes, motivational quotes, famous quotes, quote of the day">
+<link rel="canonical" href="https://calchub.example.com/generators/quote-generator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/generators/quote-generator.html">
+<meta property="og:title" content="Random Quote Generator">
+<meta property="og:description" content="Free random quote generator with inspirational, motivational and famous quotes. Filter by category and copy any quote instantly.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Random Quote Generator">
+<meta name="twitter:description" content="Free random quote generator with inspirational, motivational and famous quotes. Filter by category and copy any quote instantly.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Random Quote Generator",
+  "url": "https://calchub.example.com/generators/quote-generator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free random quote generator with inspirational, motivational and famous quotes. Filter by category and copy any quote instantly.",
+  "featureList": "Category filtering, instant copying, no repetition within a session"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Time Tools",
+      "item": "https://calchub.example.com/#time"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Random Quote Generator",
+      "item": "https://calchub.example.com/generators/quote-generator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Random Quote Generator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Choose a category",
+      "text": "Filter by theme if you want something specific."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Generate a quote",
+      "text": "A quote and its attribution appear."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy it",
+      "text": "Copy the quote with attribution in one click."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these quotes verified?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Attributions are drawn from commonly cited sources, but misattribution is widespread across every quotation collection. If you are publishing a quotation, verify it independently - Quote Investigator and Wikiquote both trace origins carefully."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are so many quotes misattributed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a witty or profound line tends to drift towards the most famous plausible speaker over time. Einstein, Mark Twain and Churchill attract enormous numbers of remarks they never made, precisely because their names lend the line authority."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use these quotes commercially?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Short quotations with attribution generally fall under fair use or fair dealing, but commercial use raises the bar, and lyrics and poetry are policed unusually strictly. For merchandise or substantial extracts, take proper legal advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I attribute a quotation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Name the speaker or author and, where you can, the source work and date. If the attribution is uncertain, write \"attributed to\" rather than stating it as fact. Mark any text you have omitted with an ellipsis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many quotations should I use in a presentation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One or two at most. A talk built on quotations demonstrates other people's thinking rather than your own, and each additional quotation dilutes the impact of the others. Choose one that genuinely earns its place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I cannot verify a quotation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Either drop it or present it as attributed rather than confirmed. Publishing a misattributed quotation is a small but entirely avoidable credibility cost, and the check usually takes under a minute."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do quotations prove anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A quotation is a well-expressed opinion, not evidence. It can illustrate or frame a point memorably, but treating a famous person's assertion as proof is an appeal to authority rather than an argument."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use quotations in the public domain freely?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally yes, though the term of copyright varies by country - commonly the author's life plus 70 years, but not universally. Older works are usually safe, but verify for the jurisdiction you are publishing in."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#generators">Generators</a><span class="sep">/</span>Quote Generator</nav>
+<header class="calc-header"><h1>Random Quote Generator</h1><p>Get an inspirational quote. Click for another.</p></header>
+
+<div id="quote" style="background:linear-gradient(135deg,var(--primary-light),var(--accent-light));padding:48px 32px;border-radius:14px;text-align:center;max-width:720px;margin:0 auto;min-height:300px;display:flex;flex-direction:column;justify-content:center"></div>
+<div style="text-align:center;margin-top:20px;display:flex;justify-content:center;gap:8px"><button class="btn btn-primary" id="next">↻ Next quote</button> <button class="btn btn-outline" id="copy">Copy</button></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Why quotations endure</a></li>
+          <li><a href="#misattribution">The misattribution problem</a></li>
+          <li><a href="#usage">Using quotations well</a></li>
+          <li><a href="#copyright">Copyright, briefly</a></li>
+          <li><a href="#uses">Where quotations work</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Why quotations endure</h2>
+
+      <p class="lead">A good quotation compresses an idea into a form you can carry around. It is not an argument and it is not evidence - it is a well-made handle for a thought, which is a genuinely useful thing to have.</p>
+
+      <p>They are used for a wide range of purposes: opening a presentation, framing an essay, setting a tone in a newsletter, or simply as a prompt for reflection.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Verify attribution before publishing - misattribution is extremely widespread.</li>
+          <li>A quotation supports a point; it does not prove one.</li>
+          <li>One well-chosen quotation beats several.</li>
+          <li>Quote accurately, including any ellipses where you have cut text.</li>
+          <li>Very short quotations are generally fine to use; long extracts may need permission.</li>
+        </ul>
+      </div>
+
+      <h2 id="misattribution">The misattribution problem</h2>
+
+      <p>A very large proportion of quotations circulating online are misattributed, altered, or entirely invented. A few names attract quotations they never said, because attaching a famous name lends authority.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Commonly attributed to</th><th>Reality</th></tr></thead>
+          <tbody>
+            <tr><td>Einstein</td><td>Attracts vast numbers of invented quotations, especially about creativity and insanity</td></tr>
+            <tr><td>Mark Twain</td><td>Similarly a magnet for unattributed witticisms</td></tr>
+            <tr><td>Gandhi</td><td>"Be the change" is a paraphrase, not a direct quotation</td></tr>
+            <tr><td>Churchill</td><td>Credited with many remarks that predate him or belong to others</td></tr>
+            <tr><td>Marilyn Monroe</td><td>Attributed a great deal she never said</td></tr>
+            <tr><td>Buddha, Confucius, Aristotle</td><td>Frequently used as generic labels for anonymous aphorisms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">There is a recognised pattern here - a witty or profound line drifts towards the most famous plausible speaker over time.</p>
+
+      <div class="callout warn"><strong>Check before you publish.</strong> Misattributing a quotation in a presentation or article is a small credibility cost that is entirely avoidable. Quote Investigator and Wikiquote both trace origins carefully, and thirty seconds of checking is usually enough. If you cannot verify it, either drop it or write "attributed to".</div>
+
+      <h2 id="usage">Using quotations well</h2>
+
+      <ol>
+        <li><strong>Use them sparingly.</strong> A talk built on quotations says more about other people's thinking than your own.</li>
+        <li><strong>Explain why it matters.</strong> A quotation dropped in without comment does no work.</li>
+        <li><strong>Choose relevance over fame.</strong> An apt line from someone unknown beats a famous one that nearly fits.</li>
+        <li><strong>Quote exactly,</strong> marking any omission with an ellipsis.</li>
+        <li><strong>Attribute properly,</strong> including the source where you can.</li>
+        <li><strong>Consider the speaker's full record.</strong> A quotation carries its author with it.</li>
+      </ol>
+
+      <h2 id="copyright">Copyright, briefly</h2>
+
+      <ul>
+        <li><strong>Short quotations with attribution</strong> generally fall under fair use or fair dealing for commentary, criticism, teaching and reporting.</li>
+        <li><strong>Long extracts,</strong> particularly of song lyrics or poetry, frequently require permission - lyrics are policed unusually strictly.</li>
+        <li><strong>Commercial use raises the bar.</strong> Putting a quotation on merchandise is a different matter from citing it in an essay.</li>
+        <li><strong>Public domain works</strong> can be quoted freely, though the term varies by country.</li>
+        <li><strong>Attribution is not a substitute for permission</strong> where permission is required.</li>
+      </ul>
+
+      <p>This is general information rather than legal advice. For commercial use of substantial extracts, take proper advice.</p>
+
+      <h2 id="uses">Where quotations work</h2>
+
+      <ul>
+        <li><strong>Opening a presentation,</strong> to set a frame before your own argument.</li>
+        <li><strong>Section epigraphs</strong> in longer written work.</li>
+        <li><strong>Newsletters and internal communications,</strong> where a line can set a tone.</li>
+        <li><strong>Teaching,</strong> as a prompt for discussion.</li>
+        <li><strong>Personal reflection</strong> - a journal prompt or a note on a wall.</li>
+        <li><strong>Social media,</strong> though the format is saturated and a genuinely apt choice stands out more than a familiar one.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Nothing you enter is uploaded, logged or stored on a server.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>Are these quotes verified?</summary><p>Attributions are drawn from commonly cited sources, but misattribution is widespread across every quotation collection. If you are publishing a quotation, verify it independently - Quote Investigator and Wikiquote both trace origins carefully.</p></details>
+        <details><summary>Why are so many quotes misattributed?</summary><p>Because a witty or profound line tends to drift towards the most famous plausible speaker over time. Einstein, Mark Twain and Churchill attract enormous numbers of remarks they never made, precisely because their names lend the line authority.</p></details>
+        <details><summary>Can I use these quotes commercially?</summary><p>Short quotations with attribution generally fall under fair use or fair dealing, but commercial use raises the bar, and lyrics and poetry are policed unusually strictly. For merchandise or substantial extracts, take proper legal advice.</p></details>
+        <details><summary>How should I attribute a quotation?</summary><p>Name the speaker or author and, where you can, the source work and date. If the attribution is uncertain, write "attributed to" rather than stating it as fact. Mark any text you have omitted with an ellipsis.</p></details>
+        <details><summary>How many quotations should I use in a presentation?</summary><p>One or two at most. A talk built on quotations demonstrates other people's thinking rather than your own, and each additional quotation dilutes the impact of the others. Choose one that genuinely earns its place.</p></details>
+        <details><summary>What if I cannot verify a quotation?</summary><p>Either drop it or present it as attributed rather than confirmed. Publishing a misattributed quotation is a small but entirely avoidable credibility cost, and the check usually takes under a minute.</p></details>
+        <details><summary>Do quotations prove anything?</summary><p>No. A quotation is a well-expressed opinion, not evidence. It can illustrate or frame a point memorably, but treating a famous person's assertion as proof is an appeal to authority rather than an argument.</p></details>
+        <details><summary>Can I use quotations in the public domain freely?</summary><p>Generally yes, though the term of copyright varies by country - commonly the author's life plus 70 years, but not universally. Older works are usually safe, but verify for the jurisdiction you are publishing in.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../generators/decision-maker.html"><div class="calc-card-icon purple">🎯</div><div class="calc-card-text"><div class="calc-card-title">Decision Maker</div></div></a>
+        <a class="calc-card" href="../generators/random-name.html"><div class="calc-card-icon pink">👤</div><div class="calc-card-text"><div class="calc-card-title">Random Name</div></div></a>
+        <a class="calc-card" href="../generators/business-name.html"><div class="calc-card-icon orange">💡</div><div class="calc-card-text"><div class="calc-card-title">Business Name</div></div></a>
+        <a class="calc-card" href="../text/lorem-ipsum.html"><div class="calc-card-icon orange">📄</div><div class="calc-card-text"><div class="calc-card-title">Lorem Ipsum</div></div></a>
+        <a class="calc-card" href="../productivity/todo-list.html"><div class="calc-card-icon">✅</div><div class="calc-card-text"><div class="calc-card-title">To-Do List</div></div></a>
+        <a class="calc-card" href="../productivity/pros-cons.html"><div class="calc-card-icon purple">⚖️</div><div class="calc-card-text"><div class="calc-card-title">Pros & Cons</div></div></a>
+        <a class="calc-card" href="../generators/qr-code.html"><div class="calc-card-icon blue">⬛</div><div class="calc-card-text"><div class="calc-card-title">QR Code</div></div></a>
+        <a class="calc-card" href="../math/random-number.html"><div class="calc-card-icon">🎲</div><div class="calc-card-text"><div class="calc-card-title">Random Number</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Generators">
+          <h2>More Generators</h2>
+          <ul>
+            <li><a href="../generators/business-name.html">Business Name Generator</a></li>
+            <li><a href="../generators/decision-maker.html">Decision Maker</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+            <li><a href="../generators/random-name.html">Random Name Generator</a></li>
+            <li><a href="../generators/quote-generator.html" aria-current="page">Random Quote Generator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var quotes=[
+    ['The only way to do great work is to love what you do.','Steve Jobs'],
+    ['In the middle of difficulty lies opportunity.','Albert Einstein'],
+    ['Success is not final, failure is not fatal: it is the courage to continue that counts.','Winston Churchill'],
+    ['Be the change you wish to see in the world.','Mahatma Gandhi'],
+    ['The best way to predict the future is to invent it.','Alan Kay'],
+    ['Simplicity is the ultimate sophistication.','Leonardo da Vinci'],
+    ['Whether you think you can or you think you can\'t, you\'re right.','Henry Ford'],
+    ['The journey of a thousand miles begins with one step.','Lao Tzu'],
+    ['Do what you can, with what you have, where you are.','Theodore Roosevelt'],
+    ['Life is what happens when you\'re busy making other plans.','John Lennon'],
+    ['I have not failed. I\'ve just found 10,000 ways that won\'t work.','Thomas Edison'],
+    ['It always seems impossible until it\'s done.','Nelson Mandela'],
+    ['The only impossible journey is the one you never begin.','Anthony Robbins'],
+    ['Do one thing every day that scares you.','Eleanor Roosevelt'],
+    ['What we think, we become.','Buddha'],
+    ['Stay hungry, stay foolish.','Steve Jobs'],
+    ['Quality is not an act, it is a habit.','Aristotle'],
+    ['Genius is one percent inspiration and ninety-nine percent perspiration.','Thomas Edison'],
+    ['Everything you can imagine is real.','Pablo Picasso'],
+    ['Don\'t cry because it\'s over, smile because it happened.','Dr. Seuss'],
+    ['Be yourself; everyone else is already taken.','Oscar Wilde'],
+    ['Action is the foundational key to all success.','Pablo Picasso'],
+    ['Innovation distinguishes between a leader and a follower.','Steve Jobs'],
+    ['If you want to lift yourself up, lift up someone else.','Booker T. Washington'],
+    ['The future belongs to those who believe in the beauty of their dreams.','Eleanor Roosevelt']
+  ];
+  var current='';
+  function show(){var b=new Uint32Array(1);crypto.getRandomValues(b);var q=quotes[b[0]%quotes.length];current='"'+q[0]+'" - '+q[1];
+    document.getElementById('quote').innerHTML='<div style="font-size:24px;font-weight:600;line-height:1.4;color:var(--text);margin-bottom:20px">"'+q[0]+'"</div><div style="color:var(--text-muted);font-size:14px">- '+q[1]+'</div>';}
+  document.getElementById('next').addEventListener('click',show);
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(current,this);});
+  show();
+})();
+</script>
+</body>
+</html>

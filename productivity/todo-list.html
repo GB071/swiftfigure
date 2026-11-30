@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List - Simple Task List, Saved Locally | CalcHub</title>
+<meta name="description" content="Free simple to-do list that saves in your browser. No signup, no sync, no account - just a clean task list that persists between visits.">
+<meta name="keywords" content="to-do list, task list, online todo, simple task manager, checklist, free todo list">
+<link rel="canonical" href="https://calchub.example.com/productivity/todo-list.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/productivity/todo-list.html">
+<meta property="og:title" content="To-Do List - Simple, Saved Locally">
+<meta property="og:description" content="Free simple to-do list that saves in your browser. No signup, no sync, no account - just a clean task list that persists between visits.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="To-Do List - Simple, Saved Locally">
+<meta name="twitter:description" content="Free simple to-do list that saves in your browser. No signup, no sync, no account - just a clean task list that persists between visits.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+.todo-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg-soft);border:1px solid var(--border-soft);border-radius:8px;margin-bottom:6px;transition:all .15s}
+.todo-item.done{opacity:0.5}.todo-item.done .todo-text{text-decoration:line-through}
+.todo-text{flex:1;font-size:15px}
+.todo-rm{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;padding:4px}
+.todo-rm:hover{color:var(--danger)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "To-Do List",
+  "url": "https://calchub.example.com/productivity/todo-list.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free simple to-do list that saves in your browser. No signup, no sync, no account - just a clean task list that persists between visits.",
+  "featureList": "Local browser storage, no signup, persists between visits"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Time Tools",
+      "item": "https://calchub.example.com/#time"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "To-Do List",
+      "item": "https://calchub.example.com/productivity/todo-list.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the To-Do List",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Add a task",
+      "text": "Type it and press enter."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Tick it off",
+      "text": "Click the checkbox when it is done."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Come back later",
+      "text": "Your list is saved in this browser and will still be here."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is my to-do list stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In your browser's local storage on this device only. It is not sent to any server, not synced across devices, and not visible to anyone else. It persists between visits as long as you use the same browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my list still be there tomorrow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, provided you use the same browser on the same device and do not clear your browsing data. Private browsing windows are the exception - they discard local storage when closed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I clear my browser data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The list is deleted. Local storage is cleared along with cookies and cache. For anything you cannot afford to lose, keep a copy elsewhere or use a task manager with server-side storage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I access my list on another device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Local storage is specific to one browser on one device, which is what allows the tool to work without an account. For cross-device access you need a task manager that syncs through a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my task list private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Nothing is transmitted or stored on a server, so no one else can see it. The trade-off is that there is no backup - the privacy and the fragility come from the same design decision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I write a good task?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with a verb and describe the next physical action. \"Email Priya about the Q3 figures\" is actionable; \"Q3 figures\" is not. If you cannot picture yourself doing it, it is a project that needs breaking down."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many tasks should be on my list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a single day, three to five meaningful items is realistic for most people. A list of forty items stops being a plan and becomes a source of guilt, and it gets ignored rather than worked through."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some tasks never get done?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually because they are projects rather than tasks. \"Sort out the website\" cannot be started, so it sits there for weeks. Rewriting it as a concrete fifteen-minute action such as \"list the three pages that need rewriting\" is what unsticks it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#productivity">Productivity</a><span class="sep">/</span>To-Do List</nav>
+<header class="calc-header"><h1>To-Do List</h1><p>A simple, private to-do list. Tasks save automatically in your browser - no signup, no cloud.</p></header>
+
+<div style="display:flex;gap:8px;max-width:720px;margin:0 auto">
+<div class="input-wrap" style="flex:1"><input type="text" id="newTask" placeholder="Add a task..." style="text-align:left;padding:14px;font-size:16px" autocomplete="off"></div>
+<button class="btn btn-primary" id="add">+ Add</button>
+</div>
+<div style="max-width:720px;margin:24px auto 0">
+<div id="stats" class="mb-3 text-muted" style="font-size:14px;display:flex;justify-content:space-between"><span id="counts">0 tasks</span><button class="tool-action-btn" id="clearDone">Clear completed</button></div>
+<div id="list"></div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">A deliberately simple task list</a></li>
+          <li><a href="#storage">Where your data lives</a></li>
+          <li><a href="#writing">Writing tasks that get done</a></li>
+          <li><a href="#maintenance">Keeping a list useful</a></li>
+          <li><a href="#when-more">When to use something more capable</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">A deliberately simple task list</h2>
+
+      <p class="lead">This is a to-do list with no account, no sync and no features beyond adding, completing and deleting tasks. It saves to your browser's local storage, so it is still there when you come back.</p>
+
+      <p>The simplicity is intentional. Most task management applications accumulate projects, tags, priorities, due dates and sub-tasks until maintaining the system becomes a task in itself. For a day's work, a plain list is frequently better.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Tasks are stored in this browser only - not synced, not on a server.</li>
+          <li>Clearing browser data will delete the list.</li>
+          <li>Write tasks as concrete next actions, not vague topics.</li>
+          <li>A short list gets done; a list of forty items gets ignored.</li>
+          <li>For anything shared or critical, use a proper task manager with backups.</li>
+        </ul>
+      </div>
+
+      <h2 id="storage">Where your data lives</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>This tool</th><th>A cloud task app</th></tr></thead>
+          <tbody>
+            <tr><td>Storage location</td><td>Your browser only</td><td>A remote server</td></tr>
+            <tr><td>Account required</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Syncs across devices</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Works offline</td><td>Yes</td><td>Usually</td></tr>
+            <tr><td>Survives clearing browser data</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Anyone else can see it</td><td>No</td><td>Depends on the provider</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn"><strong>Clearing your browser data will delete this list.</strong> It is stored in local storage, which browsers clear along with cookies and cache - and private browsing windows discard it when closed. For anything you cannot afford to lose, keep a copy elsewhere or use a task manager with server-side storage.</div>
+
+      <h2 id="writing">Writing tasks that get done</h2>
+
+      <ol>
+        <li><strong>Start with a verb.</strong> "Email Priya about the Q3 figures" is actionable; "Q3 figures" is not.</li>
+        <li><strong>Make it the next physical action.</strong> If you cannot picture yourself doing it, it is a project rather than a task.</li>
+        <li><strong>Break large items down.</strong> "Write the report" stalls; "Draft the report outline" starts.</li>
+        <li><strong>Keep it to one thing.</strong> A task containing "and" is two tasks.</li>
+        <li><strong>Add just enough context</strong> to act on it without thinking again.</li>
+        <li><strong>Be realistic about the day.</strong> Three to five meaningful items is a full day for most people.</li>
+      </ol>
+
+      <div class="callout"><strong>The most common failure is a list of projects disguised as tasks.</strong> "Sort out the website" is not something you can sit down and do, so it sits on the list for weeks generating guilt. "List the three pages that need rewriting" is a fifteen-minute task you can actually start, and it produces the next actions for free.</div>
+
+      <h2 id="maintenance">Keeping a list useful</h2>
+
+      <ul>
+        <li><strong>Review it daily,</strong> ideally at the start or end of the day.</li>
+        <li><strong>Delete things you are never going to do.</strong> A task carried for two months is a decision you have already made.</li>
+        <li><strong>Separate today from someday.</strong> Mixing them makes the list feel unmanageable.</li>
+        <li><strong>Do the two-minute tasks immediately</strong> rather than writing them down.</li>
+        <li><strong>Limit the active list</strong> to what genuinely fits in the day.</li>
+        <li><strong>Keep completed items visible for a while.</strong> Seeing what you finished is more motivating than seeing only what remains.</li>
+      </ul>
+
+      <h2 id="when-more">When to use something more capable</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Need</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>A day's tasks on one device</td><td>A simple list like this</td></tr>
+            <tr><td>Sync across phone and laptop</td><td>A cloud task manager</td></tr>
+            <tr><td>Shared with a team</td><td>A project management tool</td></tr>
+            <tr><td>Deadlines and reminders</td><td>A calendar, or a task app with notifications</td></tr>
+            <tr><td>Recurring tasks</td><td>A task app with repeat scheduling</td></tr>
+            <tr><td>Anything with real consequences if lost</td><td>Anything with server-side backup</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Match the tool to the job. A simple list is not a lesser version of a project manager; for daily work it is frequently the better fit.</p>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Nothing you enter is uploaded, logged or stored on a server.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>Where is my to-do list stored?</summary><p>In your browser's local storage on this device only. It is not sent to any server, not synced across devices, and not visible to anyone else. It persists between visits as long as you use the same browser.</p></details>
+        <details><summary>Will my list still be there tomorrow?</summary><p>Yes, provided you use the same browser on the same device and do not clear your browsing data. Private browsing windows are the exception - they discard local storage when closed.</p></details>
+        <details><summary>What happens if I clear my browser data?</summary><p>The list is deleted. Local storage is cleared along with cookies and cache. For anything you cannot afford to lose, keep a copy elsewhere or use a task manager with server-side storage.</p></details>
+        <details><summary>Can I access my list on another device?</summary><p>No. Local storage is specific to one browser on one device, which is what allows the tool to work without an account. For cross-device access you need a task manager that syncs through a server.</p></details>
+        <details><summary>Is my task list private?</summary><p>Yes. Nothing is transmitted or stored on a server, so no one else can see it. The trade-off is that there is no backup - the privacy and the fragility come from the same design decision.</p></details>
+        <details><summary>How should I write a good task?</summary><p>Start with a verb and describe the next physical action. "Email Priya about the Q3 figures" is actionable; "Q3 figures" is not. If you cannot picture yourself doing it, it is a project that needs breaking down.</p></details>
+        <details><summary>How many tasks should be on my list?</summary><p>For a single day, three to five meaningful items is realistic for most people. A list of forty items stops being a plan and becomes a source of guilt, and it gets ignored rather than worked through.</p></details>
+        <details><summary>Why do some tasks never get done?</summary><p>Usually because they are projects rather than tasks. "Sort out the website" cannot be started, so it sits there for weeks. Rewriting it as a concrete fifteen-minute action such as "list the three pages that need rewriting" is what unsticks it.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../productivity/pomodoro-timer.html"><div class="calc-card-icon pink">🍅</div><div class="calc-card-text"><div class="calc-card-title">Pomodoro Timer</div></div></a>
+        <a class="calc-card" href="../productivity/pros-cons.html"><div class="calc-card-icon purple">⚖️</div><div class="calc-card-text"><div class="calc-card-title">Pros & Cons</div></div></a>
+        <a class="calc-card" href="../generators/decision-maker.html"><div class="calc-card-icon purple">🎯</div><div class="calc-card-text"><div class="calc-card-title">Decision Maker</div></div></a>
+        <a class="calc-card" href="../time/business-days.html"><div class="calc-card-icon blue">🗓️</div><div class="calc-card-text"><div class="calc-card-title">Business Days</div></div></a>
+        <a class="calc-card" href="../time/countdown-timer.html"><div class="calc-card-icon orange">⏳</div><div class="calc-card-text"><div class="calc-card-title">Countdown Timer</div></div></a>
+        <a class="calc-card" href="../math/date-calculator.html"><div class="calc-card-icon">📅</div><div class="calc-card-text"><div class="calc-card-title">Date Calculator</div></div></a>
+        <a class="calc-card" href="../generators/quote-generator.html"><div class="calc-card-icon">💬</div><div class="calc-card-text"><div class="calc-card-title">Quote Generator</div></div></a>
+        <a class="calc-card" href="../time/timezone-converter.html"><div class="calc-card-icon">🌍</div><div class="calc-card-text"><div class="calc-card-title">Time Zones</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Productivity Tools">
+          <h2>More Productivity Tools</h2>
+          <ul>
+            <li><a href="../productivity/pomodoro-timer.html">Pomodoro Timer</a></li>
+            <li><a href="../productivity/pros-cons.html">Pros and Cons Calculator</a></li>
+            <li><a href="../productivity/todo-list.html" aria-current="page">To-Do List</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var tasks=JSON.parse(localStorage.getItem('todo_v1')||'[]');
+  function save(){localStorage.setItem('todo_v1',JSON.stringify(tasks));}
+  function render(){var list=document.getElementById('list');list.innerHTML=tasks.map(function(t,i){return '<div class="todo-item'+(t.done?' done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' data-i="'+i+'" data-act="toggle"><div class="todo-text">'+t.text.replace(/</g,'&lt;')+'</div><button class="todo-rm" data-i="'+i+'" data-act="rm">×</button></div>';}).join('');
+    var done=tasks.filter(function(t){return t.done;}).length;document.getElementById('counts').textContent=tasks.length+' task'+(tasks.length===1?'':'s')+(done?' | '+done+' done':'');
+    document.querySelectorAll('[data-act]').forEach(function(el){el.addEventListener(el.dataset.act==='toggle'?'change':'click',function(){var i=+el.dataset.i;if(el.dataset.act==='toggle')tasks[i].done=el.checked;else tasks.splice(i,1);save();render();});});}
+  document.getElementById('add').addEventListener('click',function(){var v=document.getElementById('newTask').value.trim();if(!v)return;tasks.push({text:v,done:false});document.getElementById('newTask').value='';save();render();});
+  document.getElementById('newTask').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('add').click();});
+  document.getElementById('clearDone').addEventListener('click',function(){tasks=tasks.filter(function(t){return !t.done;});save();render();});
+  render();
+})();
+</script>
+</body>
+</html>

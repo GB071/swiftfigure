@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Validator - Find Syntax Errors With Line Numbers | CalcHub</title>
+<meta name="description" content="Free JSON validator that pinpoints syntax errors with line numbers and explains what went wrong, all processed in your browser.">
+<meta name="keywords" content="JSON validator, validate JSON, JSON syntax checker, JSON error, JSON lint, check JSON online">
+<link rel="canonical" href="https://calchub.example.com/developer/json-validator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/json-validator.html">
+<meta property="og:title" content="JSON Validator - Find Syntax Errors">
+<meta property="og:description" content="Free JSON validator that pinpoints syntax errors with line numbers and explains what went wrong, all processed in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON Validator - Find Syntax Errors">
+<meta name="twitter:description" content="Free JSON validator that pinpoints syntax errors with line numbers and explains what went wrong, all processed in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON Validator",
+  "url": "https://calchub.example.com/developer/json-validator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free JSON validator that pinpoints syntax errors with line numbers and explains what went wrong, all processed in your browser.",
+  "featureList": "Syntax validation with line numbers, error explanation, browser-only"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JSON Validator",
+      "item": "https://calchub.example.com/developer/json-validator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the JSON Validator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your JSON",
+      "text": "Drop in the JSON you want to check."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Read the result",
+      "text": "Valid JSON is confirmed; invalid JSON gets an error with its position."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Fix and re-check",
+      "text": "Correct the reported issue and validate again."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does a JSON validator check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It checks that the document follows the JSON grammar - balanced brackets, properly quoted strings, legal value types and correct comma placement. It validates syntax only, not whether the data itself makes sense."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does \"Unexpected token < in JSON at position 0\" mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That your code tried to parse HTML as JSON. The response was almost certainly a 404 page, a login redirect or a server error page returned where an API response was expected. Check the HTTP status and the raw response body rather than your parsing code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the error point to a line that looks fine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a parser reports where it could no longer continue, not where the mistake was made. A brace left unclosed on line 5 is only detected at the end of the file. Look above the reported position for unbalanced brackets or quotes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My JSON looks perfect but still fails at position 0. Why?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost certainly a byte order mark - an invisible three-byte prefix some Windows editors add when saving UTF-8. The file looks identical everywhere but the parser sees an unexpected character. Re-save as UTF-8 without BOM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between JSON validation and JSON Schema?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Syntax validation checks that the document parses. JSON Schema checks that it has the right shape - required fields present, values of the correct type, strings matching expected formats. A document can be perfectly valid JSON and still be completely wrong for your application."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my JSON fail with \"bad control character\"?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a literal newline, tab or carriage return appears inside a string. Control characters below U+0020 must be escaped - use \\n for a newline and \\t for a tab rather than the raw character."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I validate very large JSON files here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, subject to your device's memory. Validation runs in your browser, so very large files of many megabytes may be slow but will generally work. For files that large, a command-line tool is usually more comfortable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my JSON uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Validation runs entirely in your browser and nothing is transmitted or stored, which matters when the payload contains real customer or production data."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>JSON Validator</nav>
+<header class="calc-header"><h1>JSON Validator</h1><p>Paste your JSON and instantly see whether it's valid. Errors include line numbers when possible.</p></header>
+
+<label class="form-label">JSON</label>
+<textarea id="in" class="tool-textarea" spellcheck="false" placeholder='{"hello":"world"}'></textarea>
+<div id="status" class="mt-2" style="padding:14px;border-radius:8px;font-weight:600;border:1px solid var(--border-soft)"></div>
+<div class="tool-stats mt-2">
+<div class="tool-stat"><div class="num" id="size">0</div><div class="lbl">Characters</div></div>
+<div class="tool-stat"><div class="num" id="keys">0</div><div class="lbl">Keys</div></div>
+<div class="tool-stat"><div class="num" id="depth">0</div><div class="lbl">Max depth</div></div>
+<div class="tool-stat"><div class="num" id="type" style="font-size:14px">-</div><div class="lbl">Root type</div></div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What validation checks</a></li>
+          <li><a href="#errors">Error messages and what they mean</a></li>
+          <li><a href="#positions">Why the error position can mislead</a></li>
+          <li><a href="#invisible">Invisible causes of failure</a></li>
+          <li><a href="#schema">Syntax validation versus schema validation</a></li>
+          <li><a href="#prevention">Avoiding invalid JSON in the first place</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What validation checks</h2>
+
+      <p class="lead">A JSON validator confirms that a document conforms to the JSON grammar. It checks syntax only - that brackets balance, strings are properly quoted, and values are of legal types. It cannot tell you whether the data is correct, complete or sensible.</p>
+
+      <p>That distinction matters. <code>{"age": "forty"}</code> is perfectly valid JSON, and also probably a bug. Validating structure is the job of JSON Schema, which is a separate layer.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Validation checks grammar, not meaning.</li>
+          <li>The reported error position is where parsing failed, not always where the mistake is.</li>
+          <li>Unbalanced brackets are typically reported far from the actual problem.</li>
+          <li>JSON Schema validates structure and types; syntax validation does not.</li>
+          <li>A byte order mark at the start of a file is a classic invisible cause of failure.</li>
+        </ul>
+      </div>
+
+      <h2 id="errors">Error messages and what they mean</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Error</th><th>Usual cause</th></tr></thead>
+          <tbody>
+            <tr><td>Unexpected token } in JSON</td><td>A trailing comma before the closing brace</td></tr>
+            <tr><td>Unexpected end of JSON input</td><td>A bracket or brace was never closed</td></tr>
+            <tr><td>Unexpected token ' in JSON</td><td>Single quotes used instead of double</td></tr>
+            <tr><td>Expected property name or }</td><td>An unquoted key, or a stray comma</td></tr>
+            <tr><td>Unexpected non-whitespace character after JSON</td><td>Two JSON documents concatenated, or trailing content</td></tr>
+            <tr><td>Unexpected token < in JSON</td><td>The response was HTML - often an error page, not JSON</td></tr>
+            <tr><td>Bad control character in string literal</td><td>A literal newline or tab inside a string</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>"Unexpected token &lt; in JSON at position 0" is the most-searched JSON error for a reason.</strong> It almost never indicates a JSON problem. It means your code tried to parse an HTML page as JSON - usually a 404 page, a login redirect, or a server error page returned where an API response was expected. Check the actual HTTP status and response body before looking at your parsing code.</div>
+
+      <h2 id="positions">Why the error position can mislead</h2>
+
+      <p>A parser reports where it could no longer continue, which is not necessarily where the mistake is. If you forget a closing brace on line 5, the parser happily reads on and only fails at the end of the file - reporting line 500 for a problem on line 5.</p>
+
+      <ul>
+        <li><strong>For "unexpected end of input",</strong> look for an unclosed bracket, brace or quote somewhere <em>before</em> the reported point.</li>
+        <li><strong>For a reported line that looks fine,</strong> check the lines immediately above it.</li>
+        <li><strong>Use a formatter</strong> - pretty-printing makes unbalanced structure visually obvious.</li>
+        <li><strong>Bisect large documents.</strong> Cut the file in half and validate each part to narrow the search.</li>
+      </ul>
+
+      <h2 id="invisible">Invisible causes of failure</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Problem</th><th>Symptom</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Byte order mark (U+FEFF)</td><td>Fails at position 0 despite looking valid</td><td>Save the file as UTF-8 without BOM</td></tr>
+            <tr><td>Smart quotes from a word processor</td><td>Unexpected token error</td><td>Replace with straight double quotes</td></tr>
+            <tr><td>Non-breaking space</td><td>Unexpected token error</td><td>Replace with a normal space</td></tr>
+            <tr><td>Literal tab inside a string</td><td>Bad control character</td><td>Escape it as \t</td></tr>
+            <tr><td>Windows line endings inside strings</td><td>Bad control character</td><td>Escape as \r\n</td></tr>
+            <tr><td>Truncated response</td><td>Unexpected end of input</td><td>Check for a size or timeout limit upstream</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn"><strong>The BOM problem is genuinely maddening.</strong> A byte order mark is an invisible three-byte prefix that some Windows editors add when saving UTF-8. The file looks identical in every viewer, but the parser sees an unexpected character at position 0. If your JSON looks perfect and still fails immediately, this is the first thing to check.</div>
+
+      <h2 id="schema">Syntax validation versus schema validation</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>Syntax validation</th><th>JSON Schema validation</th></tr></thead>
+          <tbody>
+            <tr><td>Checks</td><td>Grammar and structure</td><td>Types, required fields, formats, ranges</td></tr>
+            <tr><td>Catches a missing bracket</td><td>Yes</td><td>Yes, indirectly</td></tr>
+            <tr><td>Catches a missing required field</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Catches a string where a number belongs</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Catches an invalid email format</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Needs a schema definition</td><td>No</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This tool does syntax validation. If you need to guarantee that an API payload has the right shape, JSON Schema is the appropriate tool and is supported by libraries in every major language.</p>
+
+      <h2 id="prevention">Avoiding invalid JSON in the first place</h2>
+
+      <ol>
+        <li><strong>Never build JSON by string concatenation.</strong> Use your language's serialiser, which escapes correctly every time.</li>
+        <li><strong>Validate at API boundaries,</strong> not deep inside business logic where the error context is lost.</li>
+        <li><strong>Wrap parsing in error handling</strong> and log the raw response when it fails - that is how you discover you were sent HTML.</li>
+        <li><strong>Check the content type and status code</strong> before parsing.</li>
+        <li><strong>Add a linter to CI</strong> for JSON files kept in version control.</li>
+        <li><strong>Use an editor with JSON syntax highlighting,</strong> which catches most mistakes as you type.</li>
+      </ol>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your data is processed entirely on your own device - nothing is uploaded, logged or stored. That matters when the payload you are debugging contains customer records, API responses or anything else you should not be pasting into a remote service.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What does a JSON validator check?</summary><p>It checks that the document follows the JSON grammar - balanced brackets, properly quoted strings, legal value types and correct comma placement. It validates syntax only, not whether the data itself makes sense.</p></details>
+        <details><summary>What does "Unexpected token < in JSON at position 0" mean?</summary><p>That your code tried to parse HTML as JSON. The response was almost certainly a 404 page, a login redirect or a server error page returned where an API response was expected. Check the HTTP status and the raw response body rather than your parsing code.</p></details>
+        <details><summary>Why does the error point to a line that looks fine?</summary><p>Because a parser reports where it could no longer continue, not where the mistake was made. A brace left unclosed on line 5 is only detected at the end of the file. Look above the reported position for unbalanced brackets or quotes.</p></details>
+        <details><summary>My JSON looks perfect but still fails at position 0. Why?</summary><p>Almost certainly a byte order mark - an invisible three-byte prefix some Windows editors add when saving UTF-8. The file looks identical everywhere but the parser sees an unexpected character. Re-save as UTF-8 without BOM.</p></details>
+        <details><summary>What is the difference between JSON validation and JSON Schema?</summary><p>Syntax validation checks that the document parses. JSON Schema checks that it has the right shape - required fields present, values of the correct type, strings matching expected formats. A document can be perfectly valid JSON and still be completely wrong for your application.</p></details>
+        <details><summary>Why does my JSON fail with "bad control character"?</summary><p>Because a literal newline, tab or carriage return appears inside a string. Control characters below U+0020 must be escaped - use \n for a newline and \t for a tab rather than the raw character.</p></details>
+        <details><summary>Can I validate very large JSON files here?</summary><p>Yes, subject to your device's memory. Validation runs in your browser, so very large files of many megabytes may be slow but will generally work. For files that large, a command-line tool is usually more comfortable.</p></details>
+        <details><summary>Is my JSON uploaded anywhere?</summary><p>No. Validation runs entirely in your browser and nothing is transmitted or stored, which matters when the payload contains real customer or production data.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../developer/json-to-csv.html"><div class="calc-card-icon purple">📊</div><div class="calc-card-text"><div class="calc-card-title">JSON to CSV</div></div></a>
+        <a class="calc-card" href="../developer/csv-to-json.html"><div class="calc-card-icon orange">📋</div><div class="calc-card-text"><div class="calc-card-title">CSV to JSON</div></div></a>
+        <a class="calc-card" href="../developer/xml-formatter.html"><div class="calc-card-icon pink">📄</div><div class="calc-card-text"><div class="calc-card-title">XML Formatter</div></div></a>
+        <a class="calc-card" href="../developer/regex-tester.html"><div class="calc-card-icon purple">⚡</div><div class="calc-card-text"><div class="calc-card-title">Regex Tester</div></div></a>
+        <a class="calc-card" href="../security/jwt-decoder.html"><div class="calc-card-icon pink">🎫</div><div class="calc-card-text"><div class="calc-card-title">JWT Decoder</div></div></a>
+        <a class="calc-card" href="../developer/url-encode-decode.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">URL Encode</div></div></a>
+        <a class="calc-card" href="../security/base64.html"><div class="calc-card-icon orange">🔤</div><div class="calc-card-text"><div class="calc-card-title">Base64</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html" aria-current="page">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var inp=document.getElementById('in'),st=document.getElementById('status');
+  function countKeys(o){if(Array.isArray(o)){return o.reduce(function(a,x){return a+countKeys(x);},0);}if(o&&typeof o==='object'){return Object.keys(o).length+Object.values(o).reduce(function(a,x){return a+countKeys(x);},0);}return 0;}
+  function depth(o){if(Array.isArray(o)){return o.length?1+Math.max.apply(null,o.map(depth)):1;}if(o&&typeof o==='object'){var v=Object.values(o);return v.length?1+Math.max.apply(null,v.map(depth)):1;}return 0;}
+  function calc(){var t=inp.value;document.getElementById('size').textContent=t.length;
+    if(!t.trim()){st.textContent='Paste JSON to validate';st.style.background='var(--bg-soft)';st.style.color='var(--text-muted)';st.style.borderColor='var(--border-soft)';return;}
+    try{var j=JSON.parse(t);st.textContent='✓ Valid JSON';st.style.background='#ecfdf5';st.style.color='var(--success)';st.style.borderColor='var(--success)';
+      document.getElementById('keys').textContent=countKeys(j);document.getElementById('depth').textContent=depth(j);document.getElementById('type').textContent=Array.isArray(j)?'array':typeof j;
+    }catch(e){var msg=e.message;var pos=msg.match(/position (\d+)/);var line=pos?t.slice(0,+pos[1]).split('\n').length:'?';
+      st.textContent='✗ '+msg+(pos?' (line '+line+')':'');st.style.background='#fef2f2';st.style.color='var(--danger)';st.style.borderColor='var(--danger)';
+      document.getElementById('keys').textContent='0';document.getElementById('depth').textContent='0';document.getElementById('type').textContent='-';
+    }
+  }
+  inp.addEventListener('input',calc);calc();
+})();
+</script>
+</body>
+</html>

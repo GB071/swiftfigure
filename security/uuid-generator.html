@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UUID Generator - Random v4 UUIDs in Bulk | CalcHub</title>
+<meta name="description" content="Free UUID v4 generator using cryptographically secure randomness. Generate one or many unique identifiers instantly in your browser.">
+<meta name="keywords" content="UUID generator, GUID generator, UUID v4, unique identifier, random UUID, bulk UUID generator">
+<link rel="canonical" href="https://calchub.example.com/security/uuid-generator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/security/uuid-generator.html">
+<meta property="og:title" content="UUID Generator - Random v4 UUIDs">
+<meta property="og:description" content="Free UUID v4 generator using cryptographically secure randomness. Generate one or many unique identifiers instantly in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UUID Generator - Random v4 UUIDs">
+<meta name="twitter:description" content="Free UUID v4 generator using cryptographically secure randomness. Generate one or many unique identifiers instantly in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UUID Generator",
+  "url": "https://calchub.example.com/security/uuid-generator.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free UUID v4 generator using cryptographically secure randomness. Generate one or many unique identifiers instantly in your browser.",
+  "featureList": "Cryptographically secure v4 UUIDs, bulk generation, browser-only"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Security Tools",
+      "item": "https://calchub.example.com/#security"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "UUID Generator",
+      "item": "https://calchub.example.com/security/uuid-generator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the UUID Generator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Choose how many",
+      "text": "Generate a single UUID or a batch."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Generate",
+      "text": "New UUIDs are created instantly."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy",
+      "text": "Copy individual values or the whole list."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a UUID?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Universally Unique Identifier - a 128-bit value written as 32 hexadecimal digits in five hyphen-separated groups. It lets any system generate an identifier independently, without a central authority, and be confident it will not collide with any other."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a UUID and a GUID?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing meaningful. GUID is Microsoft's name for the same 128-bit identifier standard. The terms are used interchangeably, though UUID is the name used in the formal specification."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is UUID v4?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The random variant. After the version and variant bits are fixed, 122 bits are filled with random data, giving about 5.3 × 10³⁶ possible values. It is the right default for most purposes because it requires no coordination and leaks no information."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can two UUIDs ever be the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In theory yes, in practice no. You would need to generate roughly 2.7 quintillion v4 UUIDs before reaching a 50 percent chance of a single collision. Real-world collisions come from weak random sources, such as cloned virtual machines sharing a seed, not from the mathematics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these UUIDs cryptographically secure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The randomness is - this generator uses the browser's cryptographically secure random source. That does not make a UUID suitable as a secret, however. Use a purpose-built random token for security purposes rather than a UUID."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use UUIDs as database primary keys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends. They are excellent in distributed systems where several nodes create records simultaneously, and they avoid exposing how many records you have. But random v4 UUIDs fragment B-tree indexes badly on large tables. UUID v7, which prefixes a timestamp, avoids that problem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do random UUIDs slow down databases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because B-tree indexes perform best when new keys append at the end. Random UUIDs insert at arbitrary positions, causing page splits throughout the index and destroying cache locality. Sequential integers or time-ordered UUID v7 avoid this."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a UUID as a password reset token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Better not to. UUIDs are designed for uniqueness rather than secrecy, and some versions leak information - a v1 UUID embeds a timestamp and the generating machine's MAC address. Use a cryptographically secure random string generated specifically as a token."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my generated UUIDs stored anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Generation happens entirely in your browser and nothing is transmitted or recorded. Refreshing the page discards everything."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#security">Security</a><span class="sep">/</span>UUID Generator</nav>
+<header class="calc-header"><h1>UUID Generator (v4)</h1><p>Generate cryptographically random UUIDs. Useful as primary keys, request IDs, file names.</p></header>
+
+<div style="display:grid;grid-template-columns:auto auto auto 1fr;gap:12px;align-items:end">
+<div><label class="form-label" for="count">Count</label><div class="input-wrap"><input type="number" id="count" value="1" min="1" max="500"></div></div>
+<div><label class="form-label" for="fmt">Format</label><select class="form-select" id="fmt"><option value="standard" selected>Standard</option><option value="upper">UPPERCASE</option><option value="braces">With {braces}</option><option value="nohyphen">No hyphens</option></select></div>
+<button class="btn btn-primary" id="gen">↻ Generate</button>
+</div>
+<div class="io-block mt-3"><button class="copy-btn" id="copy">Copy all</button><textarea id="out" class="tool-output" readonly></textarea></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is a UUID?</a></li>
+          <li><a href="#versions">UUID versions</a></li>
+          <li><a href="#collisions">How unique is "unique"?</a></li>
+          <li><a href="#uses">Where UUIDs are used</a></li>
+          <li><a href="#database">UUIDs as database keys: the trade-offs</a></li>
+          <li><a href="#security">UUIDs are not secrets</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is a UUID?</h2>
+
+      <p class="lead">A UUID - Universally Unique Identifier, also called a GUID - is a 128-bit value used to identify something uniquely without needing a central authority to hand out numbers. Any system can generate one independently and be confident it will never collide with any other.</p>
+
+      <div class="formula-box"><strong>xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx<br><br>Example: 550e8400-e29b-41d4-a716-446655440000</strong>
+      </div>
+
+      <p>The format is 32 hexadecimal digits in five hyphen-separated groups. The M position indicates the version, and the N position encodes the variant.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>A UUID is 128 bits, written as 36 characters including four hyphens.</li>
+          <li>Version 4 UUIDs are random - 122 bits of randomness after version and variant bits.</li>
+          <li>Collision probability is negligible: you could generate billions with no realistic risk.</li>
+          <li>UUIDs are identifiers, not secrets - do not use them as security tokens.</li>
+          <li>Random UUIDs make poor database primary keys because they fragment indexes.</li>
+        </ul>
+      </div>
+
+      <h2 id="versions">UUID versions</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Version</th><th>Based on</th><th>Sortable?</th><th>Common use</th></tr></thead>
+          <tbody>
+            <tr><td>v1</td><td>Timestamp + MAC address</td><td>Roughly</td><td>Legacy; leaks the machine address</td></tr>
+            <tr><td>v3</td><td>MD5 of a namespace + name</td><td>No</td><td>Deterministic IDs from known names</td></tr>
+            <tr><td>v4</td><td>Random data</td><td>No</td><td>The general-purpose default</td></tr>
+            <tr><td>v5</td><td>SHA-1 of a namespace + name</td><td>No</td><td>Deterministic IDs, preferred over v3</td></tr>
+            <tr><td>v7</td><td>Unix timestamp + random</td><td>Yes</td><td>Modern choice for database keys</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This generator produces v4 UUIDs, which is the right default for most purposes. Version 7 is worth knowing about if you are choosing database primary keys.</p>
+
+      <h2 id="collisions">How unique is "unique"?</h2>
+
+      <p>A v4 UUID has 122 random bits, giving about 5.3 × 10³⁶ possible values. The chance of a collision is governed by the birthday problem, but the numbers involved are so large that it stops being a practical concern.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>UUIDs generated</th><th>Probability of any collision</th></tr></thead>
+          <tbody>
+            <tr><td>1 million</td><td>About 1 in 10²⁵</td></tr>
+            <tr><td>1 billion</td><td>About 1 in 10¹⁹</td></tr>
+            <tr><td>103 trillion</td><td>About 1 in a billion</td></tr>
+            <tr><td>2.7 × 10¹⁸</td><td>About 50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">To reach a 50% chance of a single collision you would need to generate roughly 2.7 quintillion UUIDs. At a billion per second that takes about 85 years.</p>
+
+      <div class="callout"><strong>The real risk is not mathematics, it is implementation.</strong> Collisions in practice come from weak random number sources - a virtual machine cloned with an identical random seed, or an embedded device with no entropy at startup. This generator uses the browser's cryptographically secure source, which avoids that class of problem.</div>
+
+      <h2 id="uses">Where UUIDs are used</h2>
+
+      <ul>
+        <li><strong>Database primary keys,</strong> particularly in distributed systems where rows are created in several places at once.</li>
+        <li><strong>Distributed system correlation IDs,</strong> tracing a request across many services.</li>
+        <li><strong>Idempotency keys,</strong> so a retried API call is not processed twice.</li>
+        <li><strong>File and object names</strong> where collisions must be impossible.</li>
+        <li><strong>Session and transaction identifiers</strong> in logging.</li>
+        <li><strong>Message IDs</strong> in queues and event streams.</li>
+      </ul>
+
+      <h2 id="database">UUIDs as database keys: the trade-offs</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>Auto-increment integer</th><th>UUID v4</th><th>UUID v7</th></tr></thead>
+          <tbody>
+            <tr><td>Generated by</td><td>The database</td><td>Anywhere</td><td>Anywhere</td></tr>
+            <tr><td>Storage size</td><td>4-8 bytes</td><td>16 bytes</td><td>16 bytes</td></tr>
+            <tr><td>Index locality</td><td>Excellent - sequential</td><td>Poor - random inserts</td><td>Good - time-ordered</td></tr>
+            <tr><td>Reveals record count?</td><td>Yes</td><td>No</td><td>Partially (timing)</td></tr>
+            <tr><td>Safe to expose publicly?</td><td>Not ideal</td><td>Yes</td><td>Mostly</td></tr>
+            <tr><td>Sortable by creation</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Why random UUIDs hurt database performance.</strong> B-tree indexes work best when new keys are appended at the end. Random UUIDs insert at arbitrary positions, causing page splits and fragmentation throughout the index, and destroying cache locality. On large tables this is measurable. UUID v7, which prefixes a timestamp, restores sequential ordering while keeping global uniqueness.</div>
+
+      <h2 id="security">UUIDs are not secrets</h2>
+
+      <div class="callout warn"><strong>Do not use a UUID as a security token.</strong> A v4 UUID is unguessable in practice, but it is designed for uniqueness rather than secrecy, and other versions leak information - a v1 UUID contains a timestamp and the generating machine's MAC address. Password reset links, API keys and session tokens should use a purpose-built cryptographically secure random string.</div>
+
+      <p>If you need an unguessable token, the <a href="../security/random-string.html">random string generator</a> is the appropriate tool.</p>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> This tool is implemented entirely in client-side JavaScript. Nothing you enter is transmitted to a server, logged or stored, which matters a great deal for anything security-related. You can verify this yourself by opening your browser's network tab and watching it stay empty while you work.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is a UUID?</summary><p>A Universally Unique Identifier - a 128-bit value written as 32 hexadecimal digits in five hyphen-separated groups. It lets any system generate an identifier independently, without a central authority, and be confident it will not collide with any other.</p></details>
+        <details><summary>What is the difference between a UUID and a GUID?</summary><p>Nothing meaningful. GUID is Microsoft's name for the same 128-bit identifier standard. The terms are used interchangeably, though UUID is the name used in the formal specification.</p></details>
+        <details><summary>What is UUID v4?</summary><p>The random variant. After the version and variant bits are fixed, 122 bits are filled with random data, giving about 5.3 × 10³⁶ possible values. It is the right default for most purposes because it requires no coordination and leaks no information.</p></details>
+        <details><summary>Can two UUIDs ever be the same?</summary><p>In theory yes, in practice no. You would need to generate roughly 2.7 quintillion v4 UUIDs before reaching a 50 percent chance of a single collision. Real-world collisions come from weak random sources, such as cloned virtual machines sharing a seed, not from the mathematics.</p></details>
+        <details><summary>Are these UUIDs cryptographically secure?</summary><p>The randomness is - this generator uses the browser's cryptographically secure random source. That does not make a UUID suitable as a secret, however. Use a purpose-built random token for security purposes rather than a UUID.</p></details>
+        <details><summary>Should I use UUIDs as database primary keys?</summary><p>It depends. They are excellent in distributed systems where several nodes create records simultaneously, and they avoid exposing how many records you have. But random v4 UUIDs fragment B-tree indexes badly on large tables. UUID v7, which prefixes a timestamp, avoids that problem.</p></details>
+        <details><summary>Why do random UUIDs slow down databases?</summary><p>Because B-tree indexes perform best when new keys append at the end. Random UUIDs insert at arbitrary positions, causing page splits throughout the index and destroying cache locality. Sequential integers or time-ordered UUID v7 avoid this.</p></details>
+        <details><summary>Can I use a UUID as a password reset token?</summary><p>Better not to. UUIDs are designed for uniqueness rather than secrecy, and some versions leak information - a v1 UUID embeds a timestamp and the generating machine's MAC address. Use a cryptographically secure random string generated specifically as a token.</p></details>
+        <details><summary>Are my generated UUIDs stored anywhere?</summary><p>No. Generation happens entirely in your browser and nothing is transmitted or recorded. Refreshing the page discards everything.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../security/random-string.html"><div class="calc-card-icon purple">🎰</div><div class="calc-card-text"><div class="calc-card-title">Random String</div></div></a>
+        <a class="calc-card" href="../security/password-generator.html"><div class="calc-card-icon">🔑</div><div class="calc-card-text"><div class="calc-card-title">Password Generator</div></div></a>
+        <a class="calc-card" href="../security/hash-generator.html"><div class="calc-card-icon purple">#️⃣</div><div class="calc-card-text"><div class="calc-card-title">Hash Generator</div></div></a>
+        <a class="calc-card" href="../security/pin-generator.html"><div class="calc-card-icon blue">🔢</div><div class="calc-card-text"><div class="calc-card-title">PIN Generator</div></div></a>
+        <a class="calc-card" href="../security/base64.html"><div class="calc-card-icon orange">🔤</div><div class="calc-card-text"><div class="calc-card-title">Base64</div></div></a>
+        <a class="calc-card" href="../security/jwt-decoder.html"><div class="calc-card-icon pink">🎫</div><div class="calc-card-text"><div class="calc-card-title">JWT Decoder</div></div></a>
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../math/random-number.html"><div class="calc-card-icon">🎲</div><div class="calc-card-text"><div class="calc-card-title">Random Number</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Security Tools">
+          <h2>More Security Tools</h2>
+          <ul>
+            <li><a href="../security/base64.html">Base64 Encoder and Decoder</a></li>
+            <li><a href="../security/hash-generator.html">Hash Generator</a></li>
+            <li><a href="../security/jwt-decoder.html">JWT Decoder</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../security/password-strength.html">Password Strength Checker</a></li>
+            <li><a href="../security/pin-generator.html">PIN Generator</a></li>
+            <li><a href="../security/random-string.html">Random String Generator</a></li>
+            <li><a href="../security/uuid-generator.html" aria-current="page">UUID Generator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  function uuid(){
+    if(crypto.randomUUID)return crypto.randomUUID();
+    var b=new Uint8Array(16);crypto.getRandomValues(b);
+    b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;
+    var h=Array.from(b).map(function(x){return x.toString(16).padStart(2,'0');}).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+  function fmt(u,m){if(m==='upper')return u.toUpperCase();if(m==='braces')return '{'+u+'}';if(m==='nohyphen')return u.replace(/-/g,'');return u;}
+  function gen(){var n=Math.min(500,+document.getElementById('count').value||1),m=document.getElementById('fmt').value,a=[];for(var i=0;i<n;i++)a.push(fmt(uuid(),m));document.getElementById('out').value=a.join('\n');}
+  document.getElementById('gen').addEventListener('click',gen);
+  document.getElementById('count').addEventListener('input',gen);
+  document.getElementById('fmt').addEventListener('change',gen);
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(document.getElementById('out').value,this);});
+  gen();
+})();
+</script>
+</body>
+</html>

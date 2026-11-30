@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calorie Calculator - Daily Calorie Needs &amp; Macros | CalcHub</title>
+<meta name="description" content="Free daily calorie calculator. Find how many calories you need to maintain, lose or gain weight, based on your age, size and activity level.">
+<meta name="keywords" content="calorie calculator, daily calorie needs, calorie deficit calculator, weight loss calories, maintenance calories, how many calories">
+<link rel="canonical" href="https://calchub.example.com/health/calorie-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/health/calorie-calculator.html">
+<meta property="og:title" content="Calorie Calculator - Daily Calorie Needs">
+<meta property="og:description" content="Free daily calorie calculator. Find how many calories you need to maintain, lose or gain weight, based on your age, size and activity level.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calorie Calculator - Daily Calorie Needs">
+<meta name="twitter:description" content="Free daily calorie calculator. Find how many calories you need to maintain, lose or gain weight, based on your age, size and activity level.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calorie Calculator",
+  "url": "https://calchub.example.com/health/calorie-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free daily calorie calculator. Find how many calories you need to maintain, lose or gain weight, based on your age, size and activity level.",
+  "featureList": "Maintenance, deficit and surplus targets, five activity levels, Mifflin-St Jeor basis"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Health Calculators",
+      "item": "https://calchub.example.com/#health"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Calorie Calculator",
+      "item": "https://calchub.example.com/health/calorie-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Calorie Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your details",
+      "text": "Select gender and enter age, height in centimetres and weight in kilograms."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose your activity level",
+      "text": "Select the option that reflects a typical week including rest days."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Choose your goal",
+      "text": "Pick maintenance, gentle loss, faster loss or weight gain."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Read your target",
+      "text": "The calculator shows the daily calorie target for the goal you selected."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many calories should I eat a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your size, age, sex and activity level. This calculator estimates your maintenance level using the Mifflin-St Jeor equation and an activity multiplier, then adjusts it for your goal. A lightly active 30-year-old man of 175 cm and 70 kg needs roughly 2,267 calories to maintain weight."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calories should I cut to lose weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A deficit of about 500 calories a day produces roughly 0.5 kg of loss per week, since around 7,700 calories correspond to a kilogram of body fat. Deficits of 300 to 500 are sustainable for most people; larger ones tend to cost muscle and are harder to maintain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 1,200 calories a day safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For many adults it is below their basal metabolic rate, which makes it hard to meet nutritional needs and risks muscle loss. Very low calorie intakes are sometimes used clinically but should be medically supervised rather than self-prescribed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why am I not losing weight in a calorie deficit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common reasons are under-reporting intake, water retention masking real fat loss, and a genuine fall in energy expenditure as you get lighter and move less. Judge progress on a weekly average rather than daily readings, and if four weeks show no trend, lower the target by 100 to 200 calories."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to count macros as well as calories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Total calories determine whether you lose or gain weight. Macros influence how much of that change is muscle versus fat, and how full you feel. Getting adequate protein - roughly 1.6 to 2.2 g per kg while dieting - matters most; the rest can be flexible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is a calorie calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It typically lands within about 10 percent of your true requirement, which is a good starting point but not a precise prescription. The reliable method is to eat at the calculated number for two to three weeks, track your weight trend and adjust from what actually happens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to recalculate as I lose weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A lighter body burns fewer calories, so a target set at 90 kg will be too generous at 80 kg. Re-run the calculation every four to five kilograms, or whenever progress stalls for several weeks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I eat back the calories I burn exercising?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually not fully, because activity trackers and gym machines tend to overestimate calorie burn substantially. Choosing an activity multiplier that already reflects your training is more reliable than adding exercise calories back on top."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are all calories equal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For weight change, calories are what count. For health, satiety and body composition the source matters a great deal - protein preserves muscle and keeps you fuller, and whole foods with fibre are far more filling per calorie than refined ones. Both statements are true at the same time."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#health">Health</a><span class="sep">/</span>Calorie Calculator</nav>
+<header class="calc-header"><h1>Calorie Calculator</h1><p>Find out how many calories you need each day to maintain, lose or gain weight.</p></header>
+<div class="calc-layout">
+<div class="calc-form">
+<div class="form-group"><label class="form-label" for="gender">Gender</label><select class="form-select" id="gender"><option value="male" selected>Male</option><option value="female">Female</option></select></div>
+<div class="form-group"><label class="form-label" for="age">Age</label><div class="input-wrap"><input type="number" id="age" value="30" min="15" max="100"><span class="suffix">Yr</span></div></div>
+<div class="form-group"><label class="form-label" for="height">Height (cm)</label><div class="input-wrap"><input type="number" id="height" value="170" min="100" max="250"><span class="suffix">cm</span></div></div>
+<div class="form-group"><label class="form-label" for="weight">Weight (kg)</label><div class="input-wrap"><input type="number" id="weight" value="70" min="30" max="250"><span class="suffix">kg</span></div></div>
+<div class="form-group"><label class="form-label" for="activity">Activity level</label><select class="form-select" id="activity">
+<option value="1.2">Sedentary</option>
+<option value="1.375" selected>Lightly active</option>
+<option value="1.55">Moderately active</option>
+<option value="1.725">Very active</option>
+<option value="1.9">Extra active</option>
+</select></div>
+<div class="form-group"><label class="form-label" for="goal">Goal</label><select class="form-select" id="goal">
+<option value="0">Maintain weight</option>
+<option value="-500" selected>Lose weight (0.5 kg/week)</option>
+<option value="-1000">Aggressive loss (1 kg/week)</option>
+<option value="500">Gain weight</option>
+</select></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Target daily calories</div><div class="value" id="cal">0</div></div>
+<div class="chart-wrap"><canvas id="chart"></canvas></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">Carbs (50%)</div><div class="value" id="carbs">0 g</div></div>
+<div class="result-row interest"><div class="key">Protein (25%)</div><div class="value" id="prot">0 g</div></div>
+<div class="result-row tax"><div class="key">Fats (25%)</div><div class="value" id="fat">0 g</div></div>
+<div class="result-row total"><div class="key">Water (estimate)</div><div class="value" id="water">0 L</div></div>
+</div>
+</aside>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">How many calories do you need a day?</a></li>
+          <li><a href="#how-to-use">How to use this calorie calculator</a></li>
+          <li><a href="#formula">How the target is calculated</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#goals">Calorie targets by goal</a></li>
+          <li><a href="#macros">Macronutrients: dividing up the calories</a></li>
+          <li><a href="#plateau">Why the scale does not always agree</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">How many calories do you need a day?</h2>
+
+      <p class="lead">Your daily calorie requirement is your Total Daily Energy Expenditure - the energy your body uses at rest plus everything you do on top of that. Eat around that number and your weight holds steady; eat consistently under it and you lose weight; over it and you gain.</p>
+
+      <p>This calculator estimates your requirement from the Mifflin-St Jeor equation, applies an activity multiplier, and then adjusts for the goal you choose. It gives you a concrete starting number instead of a guess.</p>
+
+      <p>A word of realism before you use it: no equation can know your exact metabolism. The output is a well-founded estimate, and the way to turn it into your true number is to eat at it consistently for two to three weeks and see what the scale does.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Your maintenance level is BMR × an activity multiplier.</li>
+          <li>About 7,700 calories correspond to roughly 1 kg of body fat.</li>
+          <li>A 500-calorie daily deficit gives roughly 0.5 kg of loss per week.</li>
+          <li>Recalculate every few kilograms - a lighter body needs fewer calories.</li>
+          <li>Protein intake and resistance training determine how much of the loss is fat rather than muscle.</li>
+        </ul>
+      </div>
+
+      <h2 id="how-to-use">How to use this calorie calculator</h2>
+
+      <ol class="step-list">
+        <li><strong>Enter your details</strong> - gender, age, height and current weight.</li>
+        <li><strong>Choose an activity level</strong> that describes an average week, rest days included.</li>
+        <li><strong>Choose your goal.</strong> Gentle loss is more sustainable than aggressive loss for almost everyone.</li>
+        <li><strong>Use the target for two to three weeks,</strong> tracking honestly.</li>
+        <li><strong>Adjust from real results.</strong> If your weight has not moved, lower the target by around 100-200 calories rather than assuming the calculator is broken.</li>
+      </ol>
+
+      <h2 id="formula">How the target is calculated</h2>
+
+      <div class="formula-box"><strong>Target = BMR × activity multiplier + goal adjustment</strong><br><br>
+        BMR from the Mifflin-St Jeor equation<br>
+        Activity multiplier from 1.2 (sedentary) to 1.9 (extra active)<br>
+        Goal adjustment: 0 to maintain, -500 or -1,000 to lose, +500 to gain
+      </div>
+
+      <p>The Mifflin-St Jeor equation itself is (10 × kg) + (6.25 × cm) - (5 × age), plus 5 for men or minus 161 for women. See the <a href="../health/bmr-calculator.html">BMR calculator</a> for a full explanation of that step.</p>
+
+      <h2 id="example">Worked example</h2>
+
+      <p>A 30-year-old man, 175 cm, 70 kg, lightly active, aiming to lose 0.5 kg a week:</p>
+
+      <ul>
+        <li>BMR ≈ 1,649 calories</li>
+        <li>TDEE = 1,649 × 1.375 ≈ <strong>2,267 calories</strong> (maintenance)</li>
+        <li>Target = 2,267 - 500 ≈ <strong>1,767 calories a day</strong></li>
+      </ul>
+
+      <h2 id="goals">Calorie targets by goal</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Goal</th><th>Adjustment</th><th class="num">Target for the example</th><th>Expected change per week</th></tr></thead>
+          <tbody>
+            <tr><td>Maintain weight</td><td>0</td><td class="num">2,267</td><td>No change</td></tr>
+            <tr><td>Lose weight</td><td>-500</td><td class="num">1,767</td><td>About 0.5 kg</td></tr>
+            <tr><td>Aggressive loss</td><td>-1,000</td><td class="num">1,267</td><td>About 1 kg</td></tr>
+            <tr><td>Gain weight</td><td>+500</td><td class="num">2,767</td><td>About 0.5 kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Note that the aggressive target of 1,267 sits below this person's BMR of 1,649 - which is exactly the situation to avoid sustaining for long.</p>
+
+      <div class="callout warn"><strong>Faster is not better.</strong> Very large deficits reliably produce faster scale movement in the first fortnight, mostly water. After that they tend to cost muscle, worsen adherence and reduce spontaneous movement. A deficit you can hold for six months beats one you abandon in three weeks.</div>
+
+      <h2 id="macros">Macronutrients: dividing up the calories</h2>
+
+      <p>Total calories decide whether you lose or gain weight. Macronutrient split influences body composition, satiety and how you feel while doing it.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Macronutrient</th><th class="num">Calories per gram</th><th>Common range</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td>Protein</td><td class="num">4</td><td>25-35% of calories</td><td>Preserves muscle in a deficit and is the most filling</td></tr>
+            <tr><td>Fat</td><td class="num">9</td><td>20-35% of calories</td><td>Needed for hormones and absorbing vitamins A, D, E and K</td></tr>
+            <tr><td>Carbohydrate</td><td class="num">4</td><td>The remainder</td><td>The body's preferred fuel, especially for hard training</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">A widely used protein guideline while dieting is roughly 1.6-2.2 g per kg of body weight - for the 70 kg example, about 112-154 g a day.</p>
+
+      <h2 id="plateau">Why the scale does not always agree</h2>
+
+      <ul>
+        <li><strong>Water retention</strong> from salt, carbohydrates, hard training or hormonal cycles can mask several weeks of real fat loss.</li>
+        <li><strong>Under-reporting intake</strong> is extremely common - cooking oil, drinks and untracked bites add up quickly.</li>
+        <li><strong>Adaptive changes.</strong> As you lose weight your TDEE genuinely falls, both because the body is smaller and because people move less when in a deficit.</li>
+        <li><strong>Digestive contents</strong> can swing scale weight by a kilogram or more day to day.</li>
+        <li><strong>Muscle gain</strong> can offset fat loss on the scale, especially for beginners training seriously.</li>
+      </ul>
+
+      <p>Weigh yourself at the same time under the same conditions, and judge progress on a weekly average rather than any single reading.</p>
+
+      <div class="callout"><strong>This is general information, not medical advice.</strong> Every formula here is a population-level estimate built from averages, and no calculator can account for your medical history, medication, body composition or individual circumstances. Talk to a doctor or a registered dietitian before making significant changes to your diet, exercise or weight.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How many calories should I eat a day?</summary><p>It depends on your size, age, sex and activity level. This calculator estimates your maintenance level using the Mifflin-St Jeor equation and an activity multiplier, then adjusts it for your goal. A lightly active 30-year-old man of 175 cm and 70 kg needs roughly 2,267 calories to maintain weight.</p></details>
+        <details><summary>How many calories should I cut to lose weight?</summary><p>A deficit of about 500 calories a day produces roughly 0.5 kg of loss per week, since around 7,700 calories correspond to a kilogram of body fat. Deficits of 300 to 500 are sustainable for most people; larger ones tend to cost muscle and are harder to maintain.</p></details>
+        <details><summary>Is 1,200 calories a day safe?</summary><p>For many adults it is below their basal metabolic rate, which makes it hard to meet nutritional needs and risks muscle loss. Very low calorie intakes are sometimes used clinically but should be medically supervised rather than self-prescribed.</p></details>
+        <details><summary>Why am I not losing weight in a calorie deficit?</summary><p>The most common reasons are under-reporting intake, water retention masking real fat loss, and a genuine fall in energy expenditure as you get lighter and move less. Judge progress on a weekly average rather than daily readings, and if four weeks show no trend, lower the target by 100 to 200 calories.</p></details>
+        <details><summary>Do I need to count macros as well as calories?</summary><p>Not necessarily. Total calories determine whether you lose or gain weight. Macros influence how much of that change is muscle versus fat, and how full you feel. Getting adequate protein - roughly 1.6 to 2.2 g per kg while dieting - matters most; the rest can be flexible.</p></details>
+        <details><summary>How accurate is a calorie calculator?</summary><p>It typically lands within about 10 percent of your true requirement, which is a good starting point but not a precise prescription. The reliable method is to eat at the calculated number for two to three weeks, track your weight trend and adjust from what actually happens.</p></details>
+        <details><summary>Do I need to recalculate as I lose weight?</summary><p>Yes. A lighter body burns fewer calories, so a target set at 90 kg will be too generous at 80 kg. Re-run the calculation every four to five kilograms, or whenever progress stalls for several weeks.</p></details>
+        <details><summary>Should I eat back the calories I burn exercising?</summary><p>Usually not fully, because activity trackers and gym machines tend to overestimate calorie burn substantially. Choosing an activity multiplier that already reflects your training is more reliable than adding exercise calories back on top.</p></details>
+        <details><summary>Are all calories equal?</summary><p>For weight change, calories are what count. For health, satiety and body composition the source matters a great deal - protein preserves muscle and keeps you fuller, and whole foods with fibre are far more filling per calorie than refined ones. Both statements are true at the same time.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../health/bmr-calculator.html"><div class="calc-card-icon orange">🔥</div><div class="calc-card-text"><div class="calc-card-title">BMR & TDEE</div></div></a>
+        <a class="calc-card" href="../health/bmi-calculator.html"><div class="calc-card-icon blue">⚖️</div><div class="calc-card-text"><div class="calc-card-title">BMI</div></div></a>
+        <a class="calc-card" href="../health/body-fat-calculator.html"><div class="calc-card-icon purple">📏</div><div class="calc-card-text"><div class="calc-card-title">Body Fat</div></div></a>
+        <a class="calc-card" href="../health/ideal-weight-calculator.html"><div class="calc-card-icon pink">🎯</div><div class="calc-card-text"><div class="calc-card-title">Ideal Weight</div></div></a>
+        <a class="calc-card" href="../health/water-intake.html"><div class="calc-card-icon blue">💧</div><div class="calc-card-text"><div class="calc-card-title">Water Intake</div></div></a>
+        <a class="calc-card" href="../math/weight-converter.html"><div class="calc-card-icon orange">🏋️</div><div class="calc-card-text"><div class="calc-card-title">Weight Converter</div></div></a>
+        <a class="calc-card" href="../math/age-calculator.html"><div class="calc-card-icon blue">🎂</div><div class="calc-card-text"><div class="calc-card-title">Age</div></div></a>
+        <a class="calc-card" href="../health/pregnancy-due-date-calculator.html"><div class="calc-card-icon pink">👶</div><div class="calc-card-text"><div class="calc-card-title">Due Date</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Health Calculators">
+          <h2>More Health Calculators</h2>
+          <ul>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../health/bmr-calculator.html">BMR Calculator</a></li>
+            <li><a href="../health/body-fat-calculator.html">Body Fat Calculator</a></li>
+            <li><a href="../health/calorie-calculator.html" aria-current="page">Calorie Calculator</a></li>
+            <li><a href="../health/ideal-weight-calculator.html">Ideal Weight Calculator</a></li>
+            <li><a href="../health/pregnancy-due-date-calculator.html">Pregnancy Due Date Calculator</a></li>
+            <li><a href="../health/water-intake.html">Water Intake Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $g=document.getElementById('gender'),$a=document.getElementById('age'),$h=document.getElementById('height'),$w=document.getElementById('weight'),$ac=document.getElementById('activity'),$go=document.getElementById('goal');
+  var $c=document.getElementById('cal'),$cb=document.getElementById('carbs'),$pr=document.getElementById('prot'),$fa=document.getElementById('fat'),$wt=document.getElementById('water');
+  function calc(){
+    var w=+$w.value||0,h=+$h.value||0,a=+$a.value||0,g=$g.value,act=+$ac.value||1.2,goal=+$go.value||0;
+    var bmr=10*w+6.25*h-5*a+(g==='male'?5:-161);
+    var cal=Math.max(1000,bmr*act+goal);
+    $c.textContent=Math.round(cal)+' kcal';
+    $cb.textContent=Math.round(cal*0.5/4)+' g';
+    $pr.textContent=Math.round(cal*0.25/4)+' g';
+    $fa.textContent=Math.round(cal*0.25/9)+' g';
+    $wt.textContent=(w*0.033).toFixed(1)+' L';
+    drawDonut(document.getElementById('chart'),[
+      {value:cal*0.5,color:'#F59E0B'},
+      {value:cal*0.25,color:'#6366F1'},
+      {value:cal*0.25,color:'#10B981'}
+    ]);
+  }
+  [$g,$a,$h,$w,$ac,$go].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+  window.addEventListener('resize',calc);calc();
+})();
+</script>
+</body>
+</html>

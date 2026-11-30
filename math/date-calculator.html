@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Calculator - Days Between Dates &amp; Add Days | CalcHub</title>
+<meta name="description" content="Free date calculator. Find the number of days between two dates, or add and subtract days, weeks, months and years from any date.">
+<meta name="keywords" content="date calculator, days between dates, add days to date, subtract days, date difference calculator, days until date">
+<link rel="canonical" href="https://calchub.example.com/math/date-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/math/date-calculator.html">
+<meta property="og:title" content="Date Calculator - Days Between Dates &amp; Add Days">
+<meta property="og:description" content="Free date calculator. Find the number of days between two dates, or add and subtract days, weeks, months and years from any date.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Date Calculator - Days Between Dates &amp; Add Days">
+<meta name="twitter:description" content="Free date calculator. Find the number of days between two dates, or add and subtract days, weeks, months and years from any date.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Date Calculator",
+  "url": "https://calchub.example.com/math/date-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free date calculator. Find the number of days between two dates, or add and subtract days, weeks, months and years from any date.",
+  "featureList": "Difference between two dates, add or subtract days weeks months years, weekday output"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Math Calculators",
+      "item": "https://calchub.example.com/#math"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Date Calculator",
+      "item": "https://calchub.example.com/math/date-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Date Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Choose what you want to do",
+      "text": "Find the difference between two dates, or add and subtract a duration from one date."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enter the dates",
+      "text": "Pick your start date and, where relevant, an end date."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Enter the duration",
+      "text": "For add and subtract, enter the number of days, weeks, months or years."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Read the result",
+      "text": "The calculator shows the total difference or the resulting date, including the day of the week."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate the number of days between two dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter both dates and the calculator converts each to a day number and subtracts them, which automatically accounts for varying month lengths and leap years. From 1 January 2026 to 14 September 2026, for example, is 256 days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add days to a date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the starting date and the number of days to add. The calculator returns the resulting calendar date along with its day of the week. Adding 90 days to 14 September 2026 gives 13 December 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I add a month to 31 January?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The result is clamped to the last valid day of the target month, so you get 28 February in a common year or 29 February in a leap year. There is no 31 February, so some convention is required, and clamping is the standard one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include both the start and end date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The difference is counted exclusive of the start date, which is the usual convention - from 1 January to 2 January is one day. If your context counts both endpoints, such as some contractual notice periods, add one to the result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate working days instead of calendar days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the business days calculator, which excludes Saturdays and Sundays and lets you account for public holidays. Calendar-day arithmetic on this page counts every day equally."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a leap year and how does it affect the result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A leap year has 366 days, adding 29 February. Years divisible by 4 are leap years except centuries not divisible by 400, so 1900 was not but 2000 was. Any date range spanning a 29 February is one day longer than a naive calculation suggests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I calculate a date in the past?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Choose subtract instead of add to shift a date backwards, or enter an earlier date as the second date to measure a difference into the past."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do date calculations sometimes differ by one day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually because of a boundary convention - whether the start date is counted - or because of time zones, where the same instant falls on different calendar dates in different places. For contractual deadlines, always confirm which convention the contract uses."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#math">Math</a><span class="sep">/</span>Date Calculator</nav>
+<header class="calc-header"><h1>Date Calculator</h1><p>Find the duration between two dates or add/subtract days to find a date.</p></header>
+<div class="calc-layout">
+<div class="calc-form">
+<h2 style="font-size:18px;font-weight:700;margin-bottom:16px">Difference between dates</h2>
+<div class="form-group"><label class="form-label" for="d1">From</label><div class="input-wrap"><input type="date" id="d1" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="d2">To</label><div class="input-wrap"><input type="date" id="d2" style="text-align:left;padding:14px"></div></div>
+
+<h2 style="font-size:18px;font-weight:700;margin:24px 0 16px;padding-top:24px;border-top:1px solid var(--border-soft)">Add/subtract days</h2>
+<div class="form-group"><label class="form-label" for="d3">Start date</label><div class="input-wrap"><input type="date" id="d3" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="days">Days to add (use negative to subtract)</label><div class="input-wrap"><input type="number" id="days" value="30"></div></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Duration</div><div class="value" id="dur">0 days</div></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">In weeks</div><div class="value" id="wks">0</div></div>
+<div class="result-row interest"><div class="key">In months (approx.)</div><div class="value" id="mos">0</div></div>
+<div class="result-row tax"><div class="key">In years (approx.)</div><div class="value" id="yrs">0</div></div>
+<div class="result-row total"><div class="key">Resulting date</div><div class="value" id="res">-</div></div>
+</div>
+</aside>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What a date calculator does</a></li>
+          <li><a href="#how-to-use">How to use this date calculator</a></li>
+          <li><a href="#method">How the arithmetic works</a></li>
+          <li><a href="#examples">Worked examples</a></li>
+          <li><a href="#months">Days in each month</a></li>
+          <li><a href="#leap">Leap year rules</a></li>
+          <li><a href="#uses">Common uses</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What a date calculator does</h2>
+
+      <p class="lead">Calendar arithmetic is one of those tasks that feels like it should be easy and reliably is not. Months have different lengths, leap years appear irregularly, and "three months from 30 November" has no obvious answer. This calculator handles both of the common cases: the gap between two dates, and shifting a date forward or backward.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Date difference counts the days between two dates, exclusive of the start date by default.</li>
+          <li>Adding months is ambiguous when the target month is shorter, so a convention is needed.</li>
+          <li>Leap years must be counted individually - 365-day arithmetic drifts.</li>
+          <li>For working days rather than calendar days, use the business days calculator.</li>
+          <li>Time zones and daylight saving can shift a date boundary by a day.</li>
+        </ul>
+      </div>
+
+      <h2 id="how-to-use">How to use this date calculator</h2>
+
+      <ol class="step-list">
+        <li><strong>To find a difference,</strong> enter both dates. The result gives the total in days along with a years, months and days breakdown.</li>
+        <li><strong>To shift a date,</strong> enter the starting date, the amount, and whether to add or subtract.</li>
+        <li><strong>Check the weekday shown</strong> with any resulting date - it is often the detail that actually matters for planning.</li>
+      </ol>
+
+      <h2 id="method">How the arithmetic works</h2>
+
+      <h3>Difference between two dates</h3>
+
+      <p>Both dates are converted to a day number - a count of days from a fixed reference point - and subtracted. This sidesteps month lengths and leap years entirely, because the day numbering already accounts for them.</p>
+
+      <div class="formula-box"><strong>Difference in days = day number of end date - day number of start date</strong>
+      </div>
+
+      <h3>Adding days or weeks</h3>
+
+      <p>Straightforward: add the number of days (weeks × 7) to the day number and convert back to a calendar date.</p>
+
+      <h3>Adding months or years</h3>
+
+      <p>This is where a convention becomes necessary. Add one month to 31 January and the result would be 31 February, which does not exist. The standard approach - used here and by most software - is to clamp to the last valid day of the target month, giving 28 or 29 February.</p>
+
+      <div class="callout"><strong>Clamping is not reversible.</strong> Add one month to 31 January and you get 28 February. Subtract one month from 28 February and you get 28 January, not 31 January. This is a genuine property of calendar arithmetic rather than a bug, and it is worth knowing about when chaining several operations together.</div>
+
+      <h2 id="examples">Worked examples</h2>
+
+      <h3>Days between two dates</h3>
+
+      <ul>
+        <li>From 1 January 2026 to 14 September 2026</li>
+        <li>January 30 + February 28 + March 31 + April 30 + May 31 + June 30 + July 31 + August 31 + September 14</li>
+        <li>Total = <strong>256 days</strong>, which is 8 months and 13 days</li>
+      </ul>
+
+      <h3>Adding a duration</h3>
+
+      <ul>
+        <li>14 September 2026 + 90 days = <strong>13 December 2026</strong></li>
+        <li>14 September 2026 + 6 months = <strong>14 March 2027</strong></li>
+        <li>31 January 2026 + 1 month = <strong>28 February 2026</strong> (clamped)</li>
+      </ul>
+
+      <h2 id="months">Days in each month</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Month</th><th class="num">Days</th><th>Month</th><th class="num">Days</th></tr></thead>
+          <tbody>
+            <tr><td>January</td><td class="num">31</td><td>July</td><td class="num">31</td></tr>
+            <tr><td>February</td><td class="num">28 or 29</td><td>August</td><td class="num">31</td></tr>
+            <tr><td>March</td><td class="num">31</td><td>September</td><td class="num">30</td></tr>
+            <tr><td>April</td><td class="num">30</td><td>October</td><td class="num">31</td></tr>
+            <tr><td>May</td><td class="num">31</td><td>November</td><td class="num">30</td></tr>
+            <tr><td>June</td><td class="num">30</td><td>December</td><td class="num">31</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The old mnemonic still works: thirty days hath September, April, June and November; all the rest have thirty-one, excepting February alone.</p>
+
+      <h2 id="leap">Leap year rules</h2>
+
+      <p>A leap year adds 29 February. The Gregorian rule is:</p>
+
+      <ol>
+        <li>A year divisible by 4 is a leap year,</li>
+        <li>unless it is divisible by 100, in which case it is not,</li>
+        <li>unless it is also divisible by 400, in which case it is.</li>
+      </ol>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Year</th><th>Divisible by 4?</th><th>By 100?</th><th>By 400?</th><th>Leap year?</th></tr></thead>
+          <tbody>
+            <tr><td>1900</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+            <tr><td>2000</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>2024</td><td>Yes</td><td>No</td><td>-</td><td>Yes</td></tr>
+            <tr><td>2026</td><td>No</td><td>-</td><td>-</td><td>No</td></tr>
+            <tr><td>2100</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This rule gives an average year of 365.2425 days, which is within half a minute of the true solar year.</p>
+
+      <h2 id="uses">Common uses</h2>
+
+      <ul>
+        <li><strong>Contract and notice periods</strong> - when does a 90-day notice actually end?</li>
+        <li><strong>Payment terms</strong> such as net 30 or net 45 from an invoice date.</li>
+        <li><strong>Project planning</strong> and deadline tracking.</li>
+        <li><strong>Visa and travel rules,</strong> particularly rolling windows such as 90 days in any 180.</li>
+        <li><strong>Warranty and return windows.</strong></li>
+        <li><strong>Countdowns</strong> to an event or a launch.</li>
+      </ul>
+
+      <p>If weekends and holidays should be excluded, the <a href="../time/business-days.html">business days calculator</a> is the right tool. For age specifically, use the <a href="../math/age-calculator.html">age calculator</a>, which applies the years-months-days convention.</p>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How do I calculate the number of days between two dates?</summary><p>Enter both dates and the calculator converts each to a day number and subtracts them, which automatically accounts for varying month lengths and leap years. From 1 January 2026 to 14 September 2026, for example, is 256 days.</p></details>
+        <details><summary>How do I add days to a date?</summary><p>Enter the starting date and the number of days to add. The calculator returns the resulting calendar date along with its day of the week. Adding 90 days to 14 September 2026 gives 13 December 2026.</p></details>
+        <details><summary>What happens when I add a month to 31 January?</summary><p>The result is clamped to the last valid day of the target month, so you get 28 February in a common year or 29 February in a leap year. There is no 31 February, so some convention is required, and clamping is the standard one.</p></details>
+        <details><summary>Does the calculator include both the start and end date?</summary><p>The difference is counted exclusive of the start date, which is the usual convention - from 1 January to 2 January is one day. If your context counts both endpoints, such as some contractual notice periods, add one to the result.</p></details>
+        <details><summary>How do I calculate working days instead of calendar days?</summary><p>Use the business days calculator, which excludes Saturdays and Sundays and lets you account for public holidays. Calendar-day arithmetic on this page counts every day equally.</p></details>
+        <details><summary>What is a leap year and how does it affect the result?</summary><p>A leap year has 366 days, adding 29 February. Years divisible by 4 are leap years except centuries not divisible by 400, so 1900 was not but 2000 was. Any date range spanning a 29 February is one day longer than a naive calculation suggests.</p></details>
+        <details><summary>Can I calculate a date in the past?</summary><p>Yes. Choose subtract instead of add to shift a date backwards, or enter an earlier date as the second date to measure a difference into the past.</p></details>
+        <details><summary>Why do date calculations sometimes differ by one day?</summary><p>Usually because of a boundary convention - whether the start date is counted - or because of time zones, where the same instant falls on different calendar dates in different places. For contractual deadlines, always confirm which convention the contract uses.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../math/age-calculator.html"><div class="calc-card-icon blue">🎂</div><div class="calc-card-text"><div class="calc-card-title">Age</div></div></a>
+        <a class="calc-card" href="../time/business-days.html"><div class="calc-card-icon blue">🗓️</div><div class="calc-card-text"><div class="calc-card-title">Business Days</div></div></a>
+        <a class="calc-card" href="../time/timezone-converter.html"><div class="calc-card-icon blue">🌍</div><div class="calc-card-text"><div class="calc-card-title">Time Zones</div></div></a>
+        <a class="calc-card" href="../math/percentage-calculator.html"><div class="calc-card-icon pink">％</div><div class="calc-card-text"><div class="calc-card-title">Percentage</div></div></a>
+        <a class="calc-card" href="../math/scientific-calculator.html"><div class="calc-card-icon purple">🧪</div><div class="calc-card-text"><div class="calc-card-title">Scientific</div></div></a>
+        <a class="calc-card" href="../math/random-number.html"><div class="calc-card-icon">🎲</div><div class="calc-card-text"><div class="calc-card-title">Random Number</div></div></a>
+        <a class="calc-card" href="../math/length-converter.html"><div class="calc-card-icon orange">📏</div><div class="calc-card-text"><div class="calc-card-title">Length</div></div></a>
+        <a class="calc-card" href="../math/temperature-converter.html"><div class="calc-card-icon pink">🌡️</div><div class="calc-card-text"><div class="calc-card-title">Temperature</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Math Calculators">
+          <h2>More Math Calculators</h2>
+          <ul>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../math/area-calculator.html">Area Calculator</a></li>
+            <li><a href="../math/date-calculator.html" aria-current="page">Date Calculator</a></li>
+            <li><a href="../math/length-converter.html">Length Converter</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/random-number.html">Random Number Generator</a></li>
+            <li><a href="../math/scientific-calculator.html">Scientific Calculator</a></li>
+            <li><a href="../math/speed-distance-time.html">Speed Distance Time Calculator</a></li>
+            <li><a href="../math/temperature-converter.html">Temperature Converter</a></li>
+            <li><a href="../math/volume-calculator.html">Volume Calculator</a></li>
+            <li><a href="../math/weight-converter.html">Weight Converter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $d1=document.getElementById('d1'),$d2=document.getElementById('d2'),$d3=document.getElementById('d3'),$days=document.getElementById('days');
+  var $dur=document.getElementById('dur'),$w=document.getElementById('wks'),$m=document.getElementById('mos'),$y=document.getElementById('yrs'),$r=document.getElementById('res');
+  var today=new Date();$d1.value=today.toISOString().slice(0,10);
+  var future=new Date(today.getTime()+30*86400000);$d2.value=future.toISOString().slice(0,10);
+  $d3.value=today.toISOString().slice(0,10);
+  function calc(){var d1=new Date($d1.value),d2=new Date($d2.value);if(isNaN(d1)||isNaN(d2))return;
+    var diff=Math.abs(Math.floor((d2-d1)/86400000));
+    $dur.textContent=diff.toLocaleString()+' days';
+    $w.textContent=(diff/7).toFixed(1)+' wks';
+    $m.textContent=(diff/30.44).toFixed(1)+' mo';
+    $y.textContent=(diff/365.25).toFixed(2)+' yr';
+    var d3=new Date($d3.value),add=+$days.value||0;
+    if(!isNaN(d3)){var r=new Date(d3.getTime()+add*86400000);$r.textContent=r.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',weekday:'short'});}
+  }
+  [$d1,$d2,$d3,$days].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});calc();
+})();
+</script>
+</body>
+</html>

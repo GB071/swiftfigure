@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URL Encoder &amp; Decoder - Percent Encoding | CalcHub</title>
+<meta name="description" content="Free URL encoder and decoder. Percent-encode strings for safe use in URLs and query parameters, or decode them back, in your browser.">
+<meta name="keywords" content="URL encoder, URL decoder, percent encoding, encodeURIComponent, urlencode, query string encoder">
+<link rel="canonical" href="https://calchub.example.com/developer/url-encode-decode.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/url-encode-decode.html">
+<meta property="og:title" content="URL Encoder &amp; Decoder - Percent Encoding">
+<meta property="og:description" content="Free URL encoder and decoder. Percent-encode strings for safe use in URLs and query parameters, or decode them back, in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="URL Encoder &amp; Decoder - Percent Encoding">
+<meta name="twitter:description" content="Free URL encoder and decoder. Percent-encode strings for safe use in URLs and query parameters, or decode them back, in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "URL Encoder and Decoder",
+  "url": "https://calchub.example.com/developer/url-encode-decode.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free URL encoder and decoder. Percent-encode strings for safe use in URLs and query parameters, or decode them back, in your browser.",
+  "featureList": "Full-URI and component encoding modes, decoding, browser-only"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "URL Encoder and Decoder",
+      "item": "https://calchub.example.com/developer/url-encode-decode.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the URL Encoder and Decoder",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your text or URL",
+      "text": "Enter the string you want to encode or decode."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose the mode",
+      "text": "Encode a whole URI, or encode a single component such as a query value."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the result",
+      "text": "The converted string appears immediately."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is URL encoding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Also called percent encoding, it replaces characters that have special meaning in a URL, or that cannot appear in one, with a percent sign followed by their hexadecimal byte value. A space becomes %20 and an ampersand becomes %26."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between encodeURI and encodeURIComponent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "encodeURI is for a complete URL and deliberately leaves structural characters such as colon, slash, question mark and ampersand alone. encodeURIComponent is for a single value and encodes those characters too. Using encodeURI on a query value is the most common URL encoding bug."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which one should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "encodeURIComponent, almost always. If you are encoding something a user typed, a filename or an ID that will sit inside a URL, that is the right function. Only use encodeURI when you already have a complete URL and want to make it safe without destroying its structure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a plus sign become a space?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the older form-encoding convention uses plus to mean a space. A literal plus must be encoded as %2B. This is why email addresses using plus addressing break so often - the plus arrives at the server as a space."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which characters need encoding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The reserved characters that have structural meaning - space, ampersand, question mark, hash, slash, colon, equals, plus, at and several others. Letters, digits, hyphen, underscore, full stop and tilde are unreserved and never need encoding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does one accented character become several percent codes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because encoding operates on UTF-8 bytes, not characters. An accented Latin letter is two bytes, a CJK character three, and an emoji four, so each produces that many percent triplets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is double encoding and why is it a problem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It happens when an already-encoded value is encoded again, turning %20 into %2520. The receiving end decodes once and gets %20 as literal text rather than a space. It usually occurs when a value passes through several layers each applying encoding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Encoding and decoding happen entirely in your browser and nothing is transmitted or stored."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>URL Encode/Decode</nav>
+<header class="calc-header"><h1>URL Encoder / Decoder</h1><p>Convert special characters to percent-encoding (e.g., space becomes %20) and back.</p></header>
+
+<div class="tool-actions"><button class="tool-action-btn active" data-m="enc">Encode</button><button class="tool-action-btn" data-m="dec">Decode</button></div>
+<div class="tool-grid mt-3">
+<div><label class="form-label" id="inL">Input</label><textarea id="in" class="tool-textarea">Hello World & special=characters?</textarea></div>
+<div class="io-block"><label class="form-label" id="outL">Output</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div>
+</div>
+<div style="margin-top:14px"><label style="display:inline-flex;align-items:center;gap:8px"><input type="checkbox" id="component" checked> Encode/decode URI component (recommended)</label></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is URL encoding?</a></li>
+          <li><a href="#reserved">Reserved characters</a></li>
+          <li><a href="#which">encodeURI versus encodeURIComponent</a></li>
+          <li><a href="#plus">The plus sign problem</a></li>
+          <li><a href="#unicode">Non-ASCII characters</a></li>
+          <li><a href="#practice">Practical guidance</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is URL encoding?</h2>
+
+      <p class="lead">URL encoding, also called percent encoding, replaces characters that have special meaning in a URL - or that cannot appear in one at all - with a percent sign followed by their hexadecimal byte value. A space becomes %20, an ampersand becomes %26.</p>
+
+      <p>It exists because URLs have a restricted character set and a grammar in which certain characters are structural. An unencoded ampersand inside a query value would be read as the start of a new parameter, silently truncating your data.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Percent encoding replaces a character with % followed by its hex byte value.</li>
+          <li>A space becomes %20, or + in the older form-encoded style.</li>
+          <li>encodeURIComponent is for individual values; encodeURI is for whole URLs.</li>
+          <li>Using the wrong one of those two is the most common URL encoding bug.</li>
+          <li>Non-ASCII characters are encoded per UTF-8 byte, so one character can become several triplets.</li>
+        </ul>
+      </div>
+
+      <h2 id="reserved">Reserved characters</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Character</th><th>Encoded</th><th>Structural meaning in a URL</th></tr></thead>
+          <tbody>
+            <tr><td>space</td><td>%20</td><td>Not permitted at all</td></tr>
+            <tr><td>!</td><td>%21</td><td>Sub-delimiter</td></tr>
+            <tr><td>#</td><td>%23</td><td>Starts the fragment</td></tr>
+            <tr><td>$</td><td>%24</td><td>Sub-delimiter</td></tr>
+            <tr><td>&</td><td>%26</td><td>Separates query parameters</td></tr>
+            <tr><td>'</td><td>%27</td><td>Sub-delimiter</td></tr>
+            <tr><td>+</td><td>%2B</td><td>Means a space in form encoding</td></tr>
+            <tr><td>,</td><td>%2C</td><td>Sub-delimiter</td></tr>
+            <tr><td>/</td><td>%2F</td><td>Separates path segments</td></tr>
+            <tr><td>:</td><td>%3A</td><td>Separates scheme and port</td></tr>
+            <tr><td>=</td><td>%3D</td><td>Separates parameter name and value</td></tr>
+            <tr><td>?</td><td>%3F</td><td>Starts the query string</td></tr>
+            <tr><td>@</td><td>%40</td><td>Separates userinfo from host</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Unreserved characters - A-Z, a-z, 0-9, hyphen, underscore, full stop and tilde - never need encoding.</p>
+
+      <h2 id="which">encodeURI versus encodeURIComponent</h2>
+
+      <p>This is the distinction that causes most URL encoding bugs.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>encodeURI</th><th>encodeURIComponent</th></tr></thead>
+          <tbody>
+            <tr><td>Purpose</td><td>Encode a complete URL</td><td>Encode one value within a URL</td></tr>
+            <tr><td>Leaves : / ? # & = alone?</td><td>Yes</td><td>No - encodes them</td></tr>
+            <tr><td>Use for</td><td>Tidying a whole URL</td><td>Query values, path segments, form data</td></tr>
+            <tr><td>Encodes a space</td><td>Yes, as %20</td><td>Yes, as %20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula-box"><strong>Wrong:<br>"/search?q=" + encodeURI("cats & dogs")<br>gives /search?q=cats%20&%20dogs&nbsp;&nbsp;(the & splits the parameter)<br><br>Right:<br>"/search?q=" + encodeURIComponent("cats & dogs")<br>gives /search?q=cats%20%26%20dogs</strong>
+      </div>
+
+      <div class="callout"><strong>The rule of thumb.</strong> If you are encoding a <em>value</em> - something a user typed, a filename, an ID - use encodeURIComponent. Only use encodeURI when you have a complete URL and want to make its existing structure safe without destroying it. When in doubt, encodeURIComponent is the safer default.</div>
+
+      <h2 id="plus">The plus sign problem</h2>
+
+      <p>There are two conventions for encoding a space, and they are not compatible:</p>
+
+      <ul>
+        <li><strong>%20</strong> - the standard percent encoding, valid anywhere in a URL.</li>
+        <li><strong>+</strong> - the older application/x-www-form-urlencoded convention, used in HTML form submissions.</li>
+      </ul>
+
+      <p>This means a literal plus sign in a query value must be encoded as %2B, or it will be decoded as a space. Email addresses using plus addressing - <code>user+tag@example.com</code> - break constantly for exactly this reason: the plus arrives at the server as a space.</p>
+
+      <div class="callout warn"><strong>If a form keeps losing the plus in email addresses,</strong> this is why. The value needs to be percent-encoded as %2B before submission, or the server needs to handle the form-encoding convention consistently.</div>
+
+      <h2 id="unicode">Non-ASCII characters</h2>
+
+      <p>Characters outside ASCII are encoded byte by byte after conversion to UTF-8, so a single character can become several percent triplets.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Character</th><th class="num">UTF-8 bytes</th><th>Encoded</th></tr></thead>
+          <tbody>
+            <tr><td>é</td><td class="num">2</td><td>%C3%A9</td></tr>
+            <tr><td>日</td><td class="num">3</td><td>%E6%97%A5</td></tr>
+            <tr><td>😀</td><td class="num">4</td><td>%F0%9F%98%80</td></tr>
+            <tr><td>café</td><td class="num">5 total</td><td>caf%C3%A9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This is why an encoded URL containing non-English text looks so much longer than the original.</p>
+
+      <h2 id="practice">Practical guidance</h2>
+
+      <ul>
+        <li><strong>Never encode twice.</strong> Double encoding turns %20 into %2520 and is a common bug when a value passes through several layers.</li>
+        <li><strong>Encode values, not separators.</strong> Build the URL structure first, then encode each value as you insert it.</li>
+        <li><strong>Use your platform's URL builder</strong> where one exists - URLSearchParams in JavaScript, or the equivalent in your language - rather than concatenating strings.</li>
+        <li><strong>Decode exactly once,</strong> and be wary of frameworks that decode automatically before your code sees the value.</li>
+        <li><strong>Watch for encoded slashes.</strong> Some servers reject or normalise %2F in a path, which breaks values containing slashes.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your data is processed entirely on your own device - nothing is uploaded, logged or stored. That matters when the payload you are debugging contains customer records, API responses or anything else you should not be pasting into a remote service.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is URL encoding?</summary><p>Also called percent encoding, it replaces characters that have special meaning in a URL, or that cannot appear in one, with a percent sign followed by their hexadecimal byte value. A space becomes %20 and an ampersand becomes %26.</p></details>
+        <details><summary>What is the difference between encodeURI and encodeURIComponent?</summary><p>encodeURI is for a complete URL and deliberately leaves structural characters such as colon, slash, question mark and ampersand alone. encodeURIComponent is for a single value and encodes those characters too. Using encodeURI on a query value is the most common URL encoding bug.</p></details>
+        <details><summary>Which one should I use?</summary><p>encodeURIComponent, almost always. If you are encoding something a user typed, a filename or an ID that will sit inside a URL, that is the right function. Only use encodeURI when you already have a complete URL and want to make it safe without destroying its structure.</p></details>
+        <details><summary>Why does a plus sign become a space?</summary><p>Because the older form-encoding convention uses plus to mean a space. A literal plus must be encoded as %2B. This is why email addresses using plus addressing break so often - the plus arrives at the server as a space.</p></details>
+        <details><summary>Which characters need encoding?</summary><p>The reserved characters that have structural meaning - space, ampersand, question mark, hash, slash, colon, equals, plus, at and several others. Letters, digits, hyphen, underscore, full stop and tilde are unreserved and never need encoding.</p></details>
+        <details><summary>Why does one accented character become several percent codes?</summary><p>Because encoding operates on UTF-8 bytes, not characters. An accented Latin letter is two bytes, a CJK character three, and an emoji four, so each produces that many percent triplets.</p></details>
+        <details><summary>What is double encoding and why is it a problem?</summary><p>It happens when an already-encoded value is encoded again, turning %20 into %2520. The receiving end decodes once and gets %20 as literal text rather than a space. It usually occurs when a value passes through several layers each applying encoding.</p></details>
+        <details><summary>Is my data sent anywhere?</summary><p>No. Encoding and decoding happen entirely in your browser and nothing is transmitted or stored.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../security/base64.html"><div class="calc-card-icon orange">🔤</div><div class="calc-card-text"><div class="calc-card-title">Base64</div></div></a>
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../text/extract-urls.html"><div class="calc-card-icon blue">🌐</div><div class="calc-card-text"><div class="calc-card-title">Extract URLs</div></div></a>
+        <a class="calc-card" href="../developer/regex-tester.html"><div class="calc-card-icon purple">⚡</div><div class="calc-card-text"><div class="calc-card-title">Regex Tester</div></div></a>
+        <a class="calc-card" href="../security/jwt-decoder.html"><div class="calc-card-icon pink">🎫</div><div class="calc-card-text"><div class="calc-card-title">JWT Decoder</div></div></a>
+        <a class="calc-card" href="../security/hash-generator.html"><div class="calc-card-icon purple">#️⃣</div><div class="calc-card-text"><div class="calc-card-title">Hash Generator</div></div></a>
+        <a class="calc-card" href="../developer/xml-formatter.html"><div class="calc-card-icon pink">📄</div><div class="calc-card-text"><div class="calc-card-title">XML Formatter</div></div></a>
+        <a class="calc-card" href="../text/extract-emails.html"><div class="calc-card-icon pink">📧</div><div class="calc-card-text"><div class="calc-card-title">Extract Emails</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html" aria-current="page">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var mode='enc';var inp=document.getElementById('in'),out=document.getElementById('out'),inL=document.getElementById('inL'),outL=document.getElementById('outL'),cp=document.getElementById('component');
+  function calc(){try{var v=inp.value;if(mode==='enc')out.value=cp.checked?encodeURIComponent(v):encodeURI(v);else out.value=cp.checked?decodeURIComponent(v):decodeURI(v);}catch(e){out.value='Error: '+e.message;}}
+  document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('active',x===b);});inL.textContent=mode==='enc'?'Plain text':'Encoded';outL.textContent=mode==='enc'?'Encoded':'Plain text';calc();});});
+  [inp,cp].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  calc();
+})();
+</script>
+</body>
+</html>

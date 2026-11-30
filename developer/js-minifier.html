@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Minifier &amp; Beautifier - Compress JS | CalcHub</title>
+<meta name="description" content="Free JavaScript minifier and beautifier. Strip comments and whitespace for production, or reformat minified JS, entirely in your browser.">
+<meta name="keywords" content="JavaScript minifier, minify JS, JS compressor, JavaScript beautifier, format JavaScript, uglify">
+<link rel="canonical" href="https://calchub.example.com/developer/js-minifier.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/js-minifier.html">
+<meta property="og:title" content="JavaScript Minifier &amp; Beautifier">
+<meta property="og:description" content="Free JavaScript minifier and beautifier. Strip comments and whitespace for production, or reformat minified JS, entirely in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JavaScript Minifier &amp; Beautifier">
+<meta name="twitter:description" content="Free JavaScript minifier and beautifier. Strip comments and whitespace for production, or reformat minified JS, entirely in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JavaScript Minifier",
+  "url": "https://calchub.example.com/developer/js-minifier.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free JavaScript minifier and beautifier. Strip comments and whitespace for production, or reformat minified JS, entirely in your browser.",
+  "featureList": "Minification and beautification, comment stripping, size comparison"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JavaScript Minifier",
+      "item": "https://calchub.example.com/developer/js-minifier.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the JavaScript Minifier",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your JavaScript",
+      "text": "Drop in the code you want to process."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose minify or beautify",
+      "text": "Compress for production, or expand minified code for reading."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the result",
+      "text": "The processed code is ready to use."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does minifying JavaScript do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It removes comments and unnecessary whitespace, and in full-featured minifiers renames local variables to single characters. The code behaves identically and is typically 30 to 60 percent smaller before compression."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool rename variables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It performs the safe transformations - whitespace and comment removal - which cannot change behaviour. Renaming requires full scope analysis and can break code using eval or reflection. Use Terser or esbuild in your build pipeline for production."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does minification change how my code behaves?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It should not. Whitespace and comment removal is entirely safe. More aggressive transformations such as renaming and dead code elimination are safe in almost all cases, but can break code that inspects function names or uses eval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a source map?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A file linking minified code back to the original source, so browser developer tools show readable code, correct line numbers and original variable names while debugging. Without one, a production stack trace pointing to line 1 column 4823 tells you almost nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I deploy source maps publicly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a trade-off. Public maps make debugging production issues straightforward and also expose your original source to anyone who looks. A common compromise is uploading maps to your error tracking service without serving them from the site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does JavaScript size matter more than image size?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because JavaScript must be parsed, compiled and executed on the main thread, not merely downloaded and decoded. On a mid-range phone, processing can take several times longer than downloading, which is why bundle size hurts mobile performance disproportionately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What reduces bundle size more than minification?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Auditing dependencies and code splitting. A single convenience library can outweigh all your own code, and shipping every route's JavaScript to every visitor is far more costly than any amount of whitespace. Use a bundle analyser - the biggest contributors are rarely the expected ones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I recover the original code from minified JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only partially. Beautifying restores indentation and line breaks, but comments are gone permanently and renamed variables stay as single letters. Module structure is generally unrecoverable after bundling."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>JS Minifier</nav>
+<header class="calc-header"><h1>JS Minifier & Beautifier</h1><p>Minify JavaScript by removing comments and whitespace, or beautify minified JS with indentation.</p></header>
+
+<div class="tool-actions"><button class="tool-action-btn active" data-m="minify">Minify</button><button class="tool-action-btn" data-m="beautify">Beautify (Un-minify)</button></div>
+
+<div class="tool-grid mt-3">
+<div><label class="form-label">Input</label><textarea id="in" class="tool-textarea" spellcheck="false"></textarea></div>
+<div class="io-block"><label class="form-label" id="outLbl">Output</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly spellcheck="false"></textarea></div>
+</div>
+<div id="stats" class="text-muted mt-2" style="font-size:13px"></div>
+<div class="mt-2"><button class="btn btn-outline" id="dl">Download .js</button></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What JavaScript minification does</a></li>
+          <li><a href="#operations">What a minifier does</a></li>
+          <li><a href="#cost">Why JavaScript size matters more than other assets</a></li>
+          <li><a href="#source-maps">Source maps</a></li>
+          <li><a href="#strategy">Reducing bundle size properly</a></li>
+          <li><a href="#beautify">Beautifying minified code</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What JavaScript minification does</h2>
+
+      <p class="lead">Minifying JavaScript removes comments and unnecessary whitespace, and - in full-featured minifiers - renames local variables to single letters. The code behaves identically and can be dramatically smaller.</p>
+
+      <p>JavaScript benefits from minification more than CSS does, because identifier renaming has no CSS equivalent. A descriptive local variable name appearing fifty times becomes a single character fifty times.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Minification strips comments and whitespace; full minifiers also rename local variables.</li>
+          <li>Typical savings are 30-60% before compression.</li>
+          <li>JavaScript is the most expensive asset on a page - it must be parsed and executed, not just painted.</li>
+          <li>Source maps let you debug minified code as if it were the original.</li>
+          <li>This tool performs safe whitespace and comment removal, not identifier renaming.</li>
+        </ul>
+      </div>
+
+      <h2 id="operations">What a minifier does</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Operation</th><th>Before</th><th>After</th><th>Done here?</th></tr></thead>
+          <tbody>
+            <tr><td>Remove comments</td><td>// explanation</td><td>(removed)</td><td>Yes</td></tr>
+            <tr><td>Remove whitespace</td><td>let x = 1;</td><td>let x=1</td><td>Yes</td></tr>
+            <tr><td>Collapse line breaks</td><td>Multiple lines</td><td>Fewer lines</td><td>Yes</td></tr>
+            <tr><td>Rename local variables</td><td>let userCount</td><td>let a</td><td>No</td></tr>
+            <tr><td>Remove dead code</td><td>if (false) { ... }</td><td>(removed)</td><td>No</td></tr>
+            <tr><td>Inline single-use constants</td><td>const x = 5; use(x)</td><td>use(5)</td><td>No</td></tr>
+            <tr><td>Tree shaking</td><td>Unused exports</td><td>(removed)</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Identifier renaming and dead code elimination require full parsing and scope analysis. Use a build-time tool such as Terser or esbuild for production.</p>
+
+      <div class="callout"><strong>This tool does the safe transformations only.</strong> Removing whitespace and comments cannot change behaviour. Renaming variables and eliminating dead code require understanding scope, and a naive implementation will break code that uses <code>eval</code>, <code>with</code>, or reflection on function names. For production builds, use a real minifier in your pipeline.</div>
+
+      <h2 id="cost">Why JavaScript size matters more than other assets</h2>
+
+      <p>A kilobyte of JavaScript is more expensive than a kilobyte of any other resource, because it is not merely downloaded - it must be parsed, compiled and executed on the main thread.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Asset</th><th>Download</th><th>Parse</th><th>Execute</th><th>Blocks rendering?</th></tr></thead>
+          <tbody>
+            <tr><td>Image</td><td>Yes</td><td>Decode</td><td>No</td><td>No</td></tr>
+            <tr><td>CSS</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+            <tr><td>JavaScript</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes, unless deferred</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">On a mid-range phone, parsing and executing JavaScript can take several times longer than downloading it. This is why bundle size matters disproportionately on mobile.</p>
+
+      <h2 id="source-maps">Source maps</h2>
+
+      <p>A source map is a file linking minified code back to the original, so browser developer tools can show you readable source, correct line numbers and original variable names while you debug production code.</p>
+
+      <ul>
+        <li><strong>Generate them in your build,</strong> which every modern bundler does by default.</li>
+        <li><strong>Reference them</strong> with a <code>//# sourceMappingURL=</code> comment at the end of the file.</li>
+        <li><strong>Decide deliberately whether to deploy them publicly.</strong> Public maps make debugging easy for you and also expose your original source to anyone.</li>
+        <li><strong>A common compromise</strong> is uploading maps to your error tracking service without serving them from the site.</li>
+      </ul>
+
+      <div class="callout"><strong>Without a source map, a production stack trace is close to useless.</strong> "TypeError at a.js:1:4823" tells you almost nothing. Error tracking services accept uploaded source maps and translate stack traces automatically, which is worth setting up before you need it rather than after.</div>
+
+      <h2 id="strategy">Reducing bundle size properly</h2>
+
+      <ol>
+        <li><strong>Audit your dependencies.</strong> A single convenience library can outweigh all of your own code.</li>
+        <li><strong>Enable tree shaking</strong> and import only what you use, not whole namespaces.</li>
+        <li><strong>Code-split by route</strong> so a visitor downloads only what the current page needs.</li>
+        <li><strong>Lazy-load anything below the fold</strong> or behind an interaction.</li>
+        <li><strong>Prefer modern syntax</strong> and avoid shipping transpiled code with polyfills to browsers that do not need them.</li>
+        <li><strong>Minify and compress</strong> as the last step, not the first.</li>
+        <li><strong>Measure with a bundle analyser</strong> - the largest contributors are frequently not the ones you expect.</li>
+      </ol>
+
+      <h2 id="beautify">Beautifying minified code</h2>
+
+      <p>Beautifying restores formatting to minified JavaScript, which is useful for reading a third-party library or investigating something in production. It restores structure, not information:</p>
+
+      <ul>
+        <li><strong>Indentation and line breaks</strong> come back.</li>
+        <li><strong>Comments do not.</strong> They were removed permanently.</li>
+        <li><strong>Original variable names do not</strong> if the code was renamed - <code>a</code>, <code>b</code>, <code>c</code> is what you get.</li>
+        <li><strong>Module structure</strong> is generally unrecoverable after bundling.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your code and files are processed entirely on your own device - nothing is uploaded, logged or stored.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What does minifying JavaScript do?</summary><p>It removes comments and unnecessary whitespace, and in full-featured minifiers renames local variables to single characters. The code behaves identically and is typically 30 to 60 percent smaller before compression.</p></details>
+        <details><summary>Does this tool rename variables?</summary><p>No. It performs the safe transformations - whitespace and comment removal - which cannot change behaviour. Renaming requires full scope analysis and can break code using eval or reflection. Use Terser or esbuild in your build pipeline for production.</p></details>
+        <details><summary>Does minification change how my code behaves?</summary><p>It should not. Whitespace and comment removal is entirely safe. More aggressive transformations such as renaming and dead code elimination are safe in almost all cases, but can break code that inspects function names or uses eval.</p></details>
+        <details><summary>What is a source map?</summary><p>A file linking minified code back to the original source, so browser developer tools show readable code, correct line numbers and original variable names while debugging. Without one, a production stack trace pointing to line 1 column 4823 tells you almost nothing.</p></details>
+        <details><summary>Should I deploy source maps publicly?</summary><p>It is a trade-off. Public maps make debugging production issues straightforward and also expose your original source to anyone who looks. A common compromise is uploading maps to your error tracking service without serving them from the site.</p></details>
+        <details><summary>Why does JavaScript size matter more than image size?</summary><p>Because JavaScript must be parsed, compiled and executed on the main thread, not merely downloaded and decoded. On a mid-range phone, processing can take several times longer than downloading, which is why bundle size hurts mobile performance disproportionately.</p></details>
+        <details><summary>What reduces bundle size more than minification?</summary><p>Auditing dependencies and code splitting. A single convenience library can outweigh all your own code, and shipping every route's JavaScript to every visitor is far more costly than any amount of whitespace. Use a bundle analyser - the biggest contributors are rarely the expected ones.</p></details>
+        <details><summary>Can I recover the original code from minified JavaScript?</summary><p>Only partially. Beautifying restores indentation and line breaks, but comments are gone permanently and renamed variables stay as single letters. Module structure is generally unrecoverable after bundling.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../developer/css-minifier.html"><div class="calc-card-icon blue">💅</div><div class="calc-card-text"><div class="calc-card-title">CSS Minifier</div></div></a>
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../developer/regex-tester.html"><div class="calc-card-icon purple">⚡</div><div class="calc-card-text"><div class="calc-card-title">Regex Tester</div></div></a>
+        <a class="calc-card" href="../developer/color-picker.html"><div class="calc-card-icon purple">🎨</div><div class="calc-card-text"><div class="calc-card-title">Color Picker</div></div></a>
+        <a class="calc-card" href="../developer/meta-tag-generator.html"><div class="calc-card-icon">🏷️</div><div class="calc-card-text"><div class="calc-card-title">Meta Tags</div></div></a>
+        <a class="calc-card" href="../developer/image-base64.html"><div class="calc-card-icon orange">🖼️</div><div class="calc-card-text"><div class="calc-card-title">Image to Base64</div></div></a>
+        <a class="calc-card" href="../developer/hex-rgb.html"><div class="calc-card-icon pink">🔴</div><div class="calc-card-text"><div class="calc-card-title">HEX to RGB</div></div></a>
+        <a class="calc-card" href="../security/base64.html"><div class="calc-card-icon orange">🔤</div><div class="calc-card-text"><div class="calc-card-title">Base64</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html" aria-current="page">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var mode='minify',inp=document.getElementById('in'),out=document.getElementById('out'),outLbl=document.getElementById('outLbl'),stats=document.getElementById('stats');
+
+  // Helper: tokenize JS minimally to preserve strings, regex, templates
+  function transform(code, opts){
+    var out = '';
+    var i = 0, n = code.length;
+    function isRegexContext() {
+      // Look back for previous non-whitespace char; regex follows operators, keywords, or starts
+      var k = out.length - 1;
+      while (k >= 0 && /\s/.test(out[k])) k--;
+      if (k < 0) return true;
+      var c = out[k];
+      if (/[a-zA-Z0-9_$\])]/.test(c)) {
+        // Could be division or property; rough heuristic - check if previous is a keyword
+        var word = '';
+        while (k >= 0 && /[a-zA-Z_$]/.test(out[k])) { word = out[k] + word; k--; }
+        return /^(return|typeof|in|of|instanceof|new|delete|void|throw|case|do|else|=|==|===|!=|!==|<|>|<=|>=|\+|-|\*|\/|%|&|\||\^|~|!|\?|:|;|,|\(|\[|\{)$/.test(word);
+      }
+      return true;
+    }
+    while (i < n) {
+      var c = code[i];
+      // Line comment
+      if (c === '/' && code[i+1] === '/') {
+        if (opts.preserveLicense && code[i+2] === '/') {
+          while (i < n && code[i] !== '\n') { out += code[i++]; }
+        } else {
+          while (i < n && code[i] !== '\n') i++;
+        }
+        continue;
+      }
+      // Block comment
+      if (c === '/' && code[i+1] === '*') {
+        var isLicense = code[i+2] === '!' || /@(license|preserve|copyright)/i.test(code.slice(i, i+200));
+        if (opts.preserveLicense && isLicense) {
+          while (i < n && !(code[i] === '*' && code[i+1] === '/')) { out += code[i++]; }
+          if (i < n) { out += code[i++]; out += code[i++]; }
+        } else {
+          while (i < n && !(code[i] === '*' && code[i+1] === '/')) i++;
+          i += 2;
+        }
+        continue;
+      }
+      // String
+      if (c === '"' || c === "'") {
+        var q = c; out += c; i++;
+        while (i < n && code[i] !== q) {
+          if (code[i] === '\\') { out += code[i++]; if (i < n) out += code[i++]; continue; }
+          out += code[i++];
+        }
+        if (i < n) { out += code[i++]; }
+        continue;
+      }
+      // Template literal
+      if (c === '`') {
+        out += c; i++;
+        while (i < n && code[i] !== '`') {
+          if (code[i] === '\\') { out += code[i++]; if (i < n) out += code[i++]; continue; }
+          if (code[i] === '$' && code[i+1] === '{') {
+            out += code[i++]; out += code[i++];
+            var depth = 1;
+            while (i < n && depth > 0) {
+              if (code[i] === '{') depth++;
+              else if (code[i] === '}') depth--;
+              out += code[i++];
+            }
+            continue;
+          }
+          out += code[i++];
+        }
+        if (i < n) { out += code[i++]; }
+        continue;
+      }
+      // Regex (only when context allows)
+      if (c === '/' && isRegexContext()) {
+        out += c; i++;
+        var inClass = false;
+        while (i < n) {
+          if (code[i] === '\\') { out += code[i++]; if (i < n) out += code[i++]; continue; }
+          if (code[i] === '[') inClass = true;
+          else if (code[i] === ']') inClass = false;
+          else if (code[i] === '/' && !inClass) { out += code[i++]; break; }
+          else if (code[i] === '\n') break;
+          out += code[i++];
+        }
+        // regex flags
+        while (i < n && /[gimsuy]/.test(code[i])) out += code[i++];
+        continue;
+      }
+      out += code[i++];
+    }
+    return out;
+  }
+
+  function minify(code){
+    var src = transform(code, { preserveLicense: true });
+    // Now we have code with comments stripped (strings/regex preserved).
+    // Collapse whitespace OUTSIDE strings - we already preserved them in transform.
+    // Walk again to collapse whitespace.
+    var i = 0, n = src.length, out = '';
+    while (i < n) {
+      var c = src[i];
+      if (c === '"' || c === "'" || c === '`') {
+        var q = c; out += c; i++;
+        while (i < n && src[i] !== q) {
+          if (src[i] === '\\') { out += src[i++]; if (i < n) out += src[i++]; continue; }
+          out += src[i++];
+        }
+        if (i < n) out += src[i++];
+        continue;
+      }
+      if (/\s/.test(c)) {
+        // Collapse multiple whitespace
+        var prev = out[out.length - 1] || '';
+        while (i < n && /\s/.test(src[i])) i++;
+        var next = src[i] || '';
+        // Keep a single space if surrounded by identifier/number chars to avoid joining tokens
+        if (/[a-zA-Z0-9_$]/.test(prev) && /[a-zA-Z0-9_$]/.test(next)) out += ' ';
+        // Also keep space around + - to avoid issues like a++ + b
+        else if ((prev === '+' && next === '+') || (prev === '-' && next === '-')) out += ' ';
+        continue;
+      }
+      out += c;
+      i++;
+    }
+    return out.trim();
+  }
+
+  function beautify(code){
+    var src = code;
+    var out = '';
+    var indent = 0;
+    var i = 0, n = src.length;
+    function pad(){ return '\n' + '  '.repeat(Math.max(0, indent)); }
+    while (i < n) {
+      var c = src[i];
+      // Preserve strings/templates/regex unchanged
+      if (c === '"' || c === "'" || c === '`') {
+        var q = c; out += c; i++;
+        while (i < n && src[i] !== q) {
+          if (src[i] === '\\') { out += src[i++]; if (i < n) out += src[i++]; continue; }
+          out += src[i++];
+        }
+        if (i < n) out += src[i++];
+        continue;
+      }
+      if (c === '{') { out += ' {'; indent++; out += pad(); i++; continue; }
+      if (c === '}') { indent--; out = out.replace(/\s+$/, ''); out += pad() + '}'; i++; continue; }
+      if (c === ';') {
+        out += ';';
+        // Don't add newline if inside for(...) - heuristic: count parens
+        var open = (out.match(/\(/g) || []).length, close = (out.match(/\)/g) || []).length;
+        if (open === close) out += pad();
+        else out += ' ';
+        i++;
+        continue;
+      }
+      if (c === ',' && indent > 0) { out += ', '; i++; continue; }
+      out += c;
+      i++;
+    }
+    return out.replace(/\n\s*\n\s*\n/g, '\n\n').replace(/^\s+|\s+$/g, '');
+  }
+
+  function run(){
+    var v = inp.value;
+    if (!v) { out.value=''; stats.textContent=''; return; }
+    try {
+      var result = mode==='minify' ? minify(v) : beautify(v);
+      out.value = result;
+      var inLen=v.length, outLen=result.length;
+      if (mode==='minify') { var saved=inLen-outLen; var pct=inLen?(saved/inLen*100):0; stats.textContent='Input: '+inLen.toLocaleString()+' chars | Output: '+outLen.toLocaleString()+' chars | Saved '+saved.toLocaleString()+' chars ('+pct.toFixed(1)+'%)'; stats.style.color='var(--success)'; }
+      else { stats.textContent='Input: '+inLen.toLocaleString()+' chars | Output: '+outLen.toLocaleString()+' chars'; stats.style.color='var(--text-muted)'; }
+    } catch (e) {
+      out.value = '';
+      stats.textContent = 'Error: ' + e.message;
+      stats.style.color = 'var(--danger)';
+    }
+  }
+  document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('active',x===b);});outLbl.textContent=mode==='minify'?'Minified':'Beautified';run();});});
+  inp.addEventListener('input',run);
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  document.getElementById('dl').addEventListener('click',function(){var b=new Blob([out.value],{type:'application/javascript'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=mode==='minify'?'script.min.js':'script.js';a.click();});
+  inp.value='// Sample JavaScript\nfunction greet(name) {\n  // Build the message\n  var message = "Hello, " + name + "!";\n  console.log(message);\n  return message;\n}\n\nconst users = ["Alice", "Bob", "Charlie"];\nusers.forEach(function(u) {\n  greet(u);\n});';
+  run();
+})();
+</script>
+</body>
+</html>

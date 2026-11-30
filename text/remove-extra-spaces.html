@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remove Extra Spaces - Clean Up Messy Text | CalcHub</title>
+<meta name="description" content="Free tool to remove extra spaces, tabs and blank lines from text. Clean up pasted content, fix double spaces and trim whitespace instantly.">
+<meta name="keywords" content="remove extra spaces, remove double spaces, whitespace remover, trim text, clean up text, remove blank lines">
+<link rel="canonical" href="https://calchub.example.com/text/remove-extra-spaces.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/text/remove-extra-spaces.html">
+<meta property="og:title" content="Remove Extra Spaces - Clean Up Messy Text">
+<meta property="og:description" content="Free tool to remove extra spaces, tabs and blank lines from text. Clean up pasted content, fix double spaces and trim whitespace instantly.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Remove Extra Spaces - Clean Up Messy Text">
+<meta name="twitter:description" content="Free tool to remove extra spaces, tabs and blank lines from text. Clean up pasted content, fix double spaces and trim whitespace instantly.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Remove Extra Spaces",
+  "url": "https://calchub.example.com/text/remove-extra-spaces.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free tool to remove extra spaces, tabs and blank lines from text. Clean up pasted content, fix double spaces and trim whitespace instantly.",
+  "featureList": "Collapse multiple spaces, strip tabs, remove blank lines, trim each line"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://calchub.example.com/#text"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Remove Extra Spaces",
+      "item": "https://calchub.example.com/text/remove-extra-spaces.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Remove Extra Spaces",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your messy text",
+      "text": "Drop in text copied from a PDF, email or web page."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose what to clean",
+      "text": "Select which kinds of whitespace to collapse or remove."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the cleaned text",
+      "text": "The tidied version is ready to copy immediately."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I remove double spaces from text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the text into the tool above and it collapses every run of consecutive spaces into a single space in one pass. This is considerably faster and more reliable than a manual find-and-replace, which has to be run repeatedly to catch triple and quadruple spaces."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does text copied from a PDF look broken?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because PDFs store text positioned on a page rather than as flowing paragraphs. Copying preserves the layout line breaks as real line breaks, so sentences arrive chopped up mid-word. Joining broken lines while preserving genuine paragraph breaks fixes it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use one space or two after a full stop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One. Double spacing came from monospaced typewriters where every character had the same width. Proportional fonts space sentences correctly on their own, and every current style guide specifies a single space. HTML collapses double spaces anyway."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a non-breaking space?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A space character that prevents a line break at that point, written as in HTML. It looks identical to a normal space but is a different character, so text searches and spreadsheet lookups treat the two as non-matching - a very common source of confusion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my spreadsheet lookup fail on identical-looking text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost always a trailing space or a non-breaking space in one of the cells. The values look the same on screen but are different strings. Cleaning whitespace in both columns resolves this more often than any other fix."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does removing trailing whitespace affect Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in one specific way. Two trailing spaces at the end of a Markdown line force a hard line break. Removing them turns that into a normal soft wrap. If you rely on that syntax, use explicit line-break markup instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to clean whitespace in code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not blindly. YAML and Python treat indentation as syntax, so a generic space cleaner will break them. Trailing whitespace removal is generally safe and often desirable in code, but leading indentation must be preserved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Cleaning happens entirely in your browser, so nothing is transmitted or stored. You can safely paste confidential content, and closing the tab discards it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#text">Text</a><span class="sep">/</span>Remove Extra Spaces</nav>
+<header class="calc-header"><h1>Remove Extra Spaces</h1><p>Clean up text by collapsing extra whitespace, removing line breaks, or trimming.</p></header>
+
+<div class="tool-grid">
+<div><label class="form-label">Input</label><textarea id="t" class="tool-textarea" placeholder="Paste messy text here..."></textarea></div>
+<div class="io-block"><label class="form-label">Output</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div>
+</div>
+<div class="tool-actions">
+<button class="tool-action-btn" data-a="extras">Remove extra spaces</button>
+<button class="tool-action-btn" data-a="all">Remove ALL spaces</button>
+<button class="tool-action-btn" data-a="lines">Remove line breaks</button>
+<button class="tool-action-btn" data-a="empty">Remove empty lines</button>
+<button class="tool-action-btn" data-a="trim">Trim lines</button>
+<button class="tool-action-btn" data-a="tabs">Tabs to spaces</button>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Why pasted text is full of stray whitespace</a></li>
+          <li><a href="#operations">What it cleans</a></li>
+          <li><a href="#two-spaces">The one space or two debate</a></li>
+          <li><a href="#invisible">Invisible characters worth knowing about</a></li>
+          <li><a href="#line-breaks">Where line breaks matter</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Why pasted text is full of stray whitespace</h2>
+
+      <p class="lead">Text copied from a PDF, an email client or a web page almost never arrives clean. It carries double spaces, tab characters, line breaks in the middle of sentences, trailing spaces at the end of every line, and invisible characters that survive a visual inspection.</p>
+
+      <p>This tool strips all of it in one pass, leaving text you can paste into a document or a CMS without spending ten minutes tidying by hand.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>PDF copying is the worst offender - it preserves layout line breaks as real ones.</li>
+          <li>Double spaces after full stops are a typewriter convention that modern typography does not need.</li>
+          <li>Trailing whitespace is invisible but breaks diffs, YAML and Markdown.</li>
+          <li>Non-breaking spaces look identical to normal ones but behave differently.</li>
+          <li>Zero-width characters can survive copy-paste and silently break searches.</li>
+        </ul>
+      </div>
+
+      <h2 id="operations">What it cleans</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Operation</th><th>Before</th><th>After</th></tr></thead>
+          <tbody>
+            <tr><td>Collapse multiple spaces</td><td>Hello&nbsp;&nbsp;&nbsp;&nbsp;world</td><td>Hello world</td></tr>
+            <tr><td>Remove tabs</td><td>Name[tab][tab]Value</td><td>Name Value</td></tr>
+            <tr><td>Trim line ends</td><td>"text&nbsp;&nbsp;&nbsp;"</td><td>"text"</td></tr>
+            <tr><td>Remove blank lines</td><td>Line 1, then blank lines, then Line 2</td><td>Line 1 ⏎ Line 2</td></tr>
+            <tr><td>Join broken lines</td><td>a sentence bro[newline]ken up</td><td>a sentence broken up</td></tr>
+            <tr><td>Space before punctuation</td><td>Hello , world !</td><td>Hello, world!</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="two-spaces">The one space or two debate</h2>
+
+      <p>Double spacing after a full stop is a habit inherited from mechanical typewriters, which used monospaced type where every character occupied the same width. The extra space helped mark sentence boundaries visually.</p>
+
+      <p>Proportional fonts - everything you read on a screen or in a printed book - already space sentences correctly. Every current style guide, including Chicago, APA and MLA, specifies a single space. HTML collapses consecutive spaces anyway, so double spaces on the web achieve nothing except inflating your character count.</p>
+
+      <div class="callout"><strong>If you learned to type on a typewriter, this is a genuinely hard habit to break.</strong> Rather than retraining your thumbs, just run the text through this tool before publishing. The result is identical and considerably less irritating.</div>
+
+      <h2 id="invisible">Invisible characters worth knowing about</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Character</th><th>Code</th><th>Why it causes trouble</th></tr></thead>
+          <tbody>
+            <tr><td>Non-breaking space</td><td>U+00A0</td><td>Looks like a space but does not wrap or match a normal space in search</td></tr>
+            <tr><td>Zero-width space</td><td>U+200B</td><td>Completely invisible; breaks string matching</td></tr>
+            <tr><td>Zero-width joiner</td><td>U+200D</td><td>Used in composed emoji; can appear unexpectedly</td></tr>
+            <tr><td>Byte order mark</td><td>U+FEFF</td><td>Often prefixes files exported from Windows tools</td></tr>
+            <tr><td>Line separator</td><td>U+2028</td><td>Breaks JavaScript string literals</td></tr>
+            <tr><td>Ideographic space</td><td>U+3000</td><td>A full-width space common in CJK text</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">These survive copy-paste and are invisible on screen, which makes them a common cause of "but it looks identical" bugs in spreadsheets, config files and search queries.</p>
+
+      <div class="callout warn"><strong>A recurring spreadsheet mystery.</strong> A VLOOKUP fails even though two cells look identical, because one contains a trailing space or a non-breaking space. Running both columns through a whitespace cleaner resolves it more often than any other fix.</div>
+
+      <h2 id="line-breaks">Where line breaks matter</h2>
+
+      <ul>
+        <li><strong>Markdown</strong> treats a single line break as a space within a paragraph, and a blank line as a paragraph break. Two trailing spaces force a hard break - which is why removing trailing whitespace can change Markdown output.</li>
+        <li><strong>YAML</strong> is whitespace-significant and will fail to parse if indentation is altered. Do not run YAML through a generic space cleaner.</li>
+        <li><strong>Python</strong> uses indentation as syntax, so the same warning applies.</li>
+        <li><strong>CSV</strong> fields containing line breaks must stay quoted, or the file structure breaks.</li>
+        <li><strong>Windows and Unix line endings</strong> differ - CRLF versus LF - and mixing them causes spurious changes in version control.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How do I remove double spaces from text?</summary><p>Paste the text into the tool above and it collapses every run of consecutive spaces into a single space in one pass. This is considerably faster and more reliable than a manual find-and-replace, which has to be run repeatedly to catch triple and quadruple spaces.</p></details>
+        <details><summary>Why does text copied from a PDF look broken?</summary><p>Because PDFs store text positioned on a page rather than as flowing paragraphs. Copying preserves the layout line breaks as real line breaks, so sentences arrive chopped up mid-word. Joining broken lines while preserving genuine paragraph breaks fixes it.</p></details>
+        <details><summary>Should I use one space or two after a full stop?</summary><p>One. Double spacing came from monospaced typewriters where every character had the same width. Proportional fonts space sentences correctly on their own, and every current style guide specifies a single space. HTML collapses double spaces anyway.</p></details>
+        <details><summary>What is a non-breaking space?</summary><p>A space character that prevents a line break at that point, written as &nbsp; in HTML. It looks identical to a normal space but is a different character, so text searches and spreadsheet lookups treat the two as non-matching - a very common source of confusion.</p></details>
+        <details><summary>Why does my spreadsheet lookup fail on identical-looking text?</summary><p>Almost always a trailing space or a non-breaking space in one of the cells. The values look the same on screen but are different strings. Cleaning whitespace in both columns resolves this more often than any other fix.</p></details>
+        <details><summary>Does removing trailing whitespace affect Markdown?</summary><p>Yes, in one specific way. Two trailing spaces at the end of a Markdown line force a hard line break. Removing them turns that into a normal soft wrap. If you rely on that syntax, use explicit line-break markup instead.</p></details>
+        <details><summary>Is it safe to clean whitespace in code?</summary><p>Not blindly. YAML and Python treat indentation as syntax, so a generic space cleaner will break them. Trailing whitespace removal is generally safe and often desirable in code, but leading indentation must be preserved.</p></details>
+        <details><summary>Is my text uploaded anywhere?</summary><p>No. Cleaning happens entirely in your browser, so nothing is transmitted or stored. You can safely paste confidential content, and closing the tab discards it.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../text/word-counter.html"><div class="calc-card-icon">🔤</div><div class="calc-card-text"><div class="calc-card-title">Word Counter</div></div></a>
+        <a class="calc-card" href="../text/character-counter.html"><div class="calc-card-icon blue">🔡</div><div class="calc-card-text"><div class="calc-card-title">Character Counter</div></div></a>
+        <a class="calc-card" href="../text/case-converter.html"><div class="calc-card-icon orange">Aa</div><div class="calc-card-text"><div class="calc-card-title">Case Converter</div></div></a>
+        <a class="calc-card" href="../text/html-text.html"><div class="calc-card-icon">⟨⟩</div><div class="calc-card-text"><div class="calc-card-title">HTML to Text</div></div></a>
+        <a class="calc-card" href="../text/markdown-html.html"><div class="calc-card-icon purple">⬇️</div><div class="calc-card-text"><div class="calc-card-title">Markdown to HTML</div></div></a>
+        <a class="calc-card" href="../text/sentence-counter.html"><div class="calc-card-icon purple">📝</div><div class="calc-card-text"><div class="calc-card-title">Sentence Counter</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../text/reverse-text.html"><div class="calc-card-icon purple">🔄</div><div class="calc-card-text"><div class="calc-card-title">Reverse Text</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Text Tools">
+          <h2>More Text Tools</h2>
+          <ul>
+            <li><a href="../text/case-converter.html">Case Converter</a></li>
+            <li><a href="../text/character-counter.html">Character Counter</a></li>
+            <li><a href="../text/extract-emails.html">Email Extractor</a></li>
+            <li><a href="../text/html-text.html">HTML to Text Converter</a></li>
+            <li><a href="../text/lorem-ipsum.html">Lorem Ipsum Generator</a></li>
+            <li><a href="../text/markdown-html.html">Markdown to HTML Converter</a></li>
+            <li><a href="../text/remove-extra-spaces.html" aria-current="page">Remove Extra Spaces</a></li>
+            <li><a href="../text/reverse-text.html">Reverse Text</a></li>
+            <li><a href="../text/sentence-counter.html">Sentence Counter</a></li>
+            <li><a href="../text/slug-generator.html">Slug Generator</a></li>
+            <li><a href="../text/title-case.html">Title Case Converter</a></li>
+            <li><a href="../text/extract-urls.html">URL Extractor</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('t'),out=document.getElementById('out');
+  var actions={
+    extras:function(s){return s.replace(/[^\S\n]+/g,' ').replace(/\n{3,}/g,'\n\n').replace(/^[ \t]+|[ \t]+$/gm,'');},
+    all:function(s){return s.replace(/\s+/g,'');},
+    lines:function(s){return s.replace(/\n+/g,' ').replace(/\s+/g,' ').trim();},
+    empty:function(s){return s.split('\n').filter(function(l){return l.trim();}).join('\n');},
+    trim:function(s){return s.split('\n').map(function(l){return l.trim();}).join('\n');},
+    tabs:function(s){return s.replace(/\t/g,'  ');}
+  };
+  document.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){out.value=actions[b.dataset.a](t.value);});});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+})();
+</script>
+</body>
+</html>

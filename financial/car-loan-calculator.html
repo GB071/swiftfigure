@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Loan EMI Calculator - Monthly Payment | CalcHub</title>
+<meta name="description" content="Free car loan EMI calculator. Find your monthly car payment, total interest and total cost for any loan amount, rate and tenure before you buy.">
+<meta name="keywords" content="car loan calculator, car loan EMI calculator, auto loan calculator, vehicle loan EMI, car finance calculator, monthly car payment">
+<link rel="canonical" href="https://calchub.example.com/financial/car-loan-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/financial/car-loan-calculator.html">
+<meta property="og:title" content="Car Loan EMI Calculator - Monthly Payment &amp; Interest">
+<meta property="og:description" content="Free car loan EMI calculator. Find your monthly car payment, total interest and total cost for any loan amount, rate and tenure before you buy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Car Loan EMI Calculator - Monthly Payment &amp; Interest">
+<meta name="twitter:description" content="Free car loan EMI calculator. Find your monthly car payment, total interest and total cost for any loan amount, rate and tenure before you buy.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Car Loan Calculator",
+  "url": "https://calchub.example.com/financial/car-loan-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free car loan EMI calculator. Find your monthly car payment, total interest and total cost for any loan amount, rate and tenure before you buy.",
+  "featureList": "Car loan EMI, total interest, total cost, tenure comparison, multi-currency"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Financial Calculators",
+      "item": "https://calchub.example.com/#financial"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Car Loan Calculator",
+      "item": "https://calchub.example.com/financial/car-loan-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Car Loan Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter the loan amount",
+      "text": "Type the on-road price minus your down payment and any trade-in value."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enter the interest rate",
+      "text": "Use the annual rate quoted by the bank or the dealership finance desk."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Set the tenure",
+      "text": "Car loans usually run from three to seven years."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Read the monthly payment",
+      "text": "The calculator shows the EMI, the total interest and the total amount you will repay."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is car loan EMI calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Using the standard reducing-balance formula EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the loan amount, r is the monthly interest rate and n is the tenure in months. Total interest is the EMI times the number of months, minus the amount borrowed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much down payment should I make on a car?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lenders usually require at least 10 to 20 percent of the on-road price, but 20 to 30 percent is a better target. A larger down payment lowers the EMI and the total interest, and protects you from owing more than the car is worth while it depreciates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best tenure for a car loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three to five years for most buyers. Seven-year loans look attractive because the EMI is low, but they nearly triple the interest compared with a three-year term and keep you in negative equity for years. A useful rule is to keep the tenure shorter than how long you intend to own the car."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a flat rate and a reducing-balance rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A flat rate charges interest on the original loan amount for the entire tenure, ignoring the fact that your balance is falling. A reducing-balance rate charges interest only on what you still owe. A 6 percent flat rate is roughly equivalent to 11 to 12 percent reducing balance, so always confirm which basis a quote uses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is dealer finance cheaper than a bank loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Dealer finance is convenient and sometimes carries genuine manufacturer subvention, but it can also be priced higher or bundled with add-ons. Always get an independent quote from at least one bank and compare the total interest, not just the monthly payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I prepay or foreclose a car loan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually yes, though many car loans carry a foreclosure charge of a few percent of the outstanding balance, sometimes with a lock-in for the first six to twelve months. Check the penalty before assuming early repayment will save you money."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I buy a new or a used car on finance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Used car loans carry higher rates and shorter tenures, but the car itself has already taken the steepest depreciation. On total cost of ownership a sound used car is usually the cheaper decision, provided you have it independently inspected."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my car is written off while the loan is outstanding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Insurance pays the market value of the vehicle, which on a long-tenure loan with a small down payment can be less than your outstanding balance. You remain liable for the shortfall. Some insurers offer gap or return-to-invoice cover specifically for this situation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much car can I afford?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A common guideline is to keep the car EMI under about 15 percent of net monthly income and all transport costs, including fuel, insurance and servicing, under about 20 percent. Remember that the EMI is only part of what the car will cost you each month."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#financial">Financial</a><span class="sep">/</span>Car Loan Calculator</nav>
+<header class="calc-header"><h1>Car Loan Calculator</h1><p>Calculate your monthly car loan EMI and total cost of borrowing.</p></header>
+<div class="calc-layout">
+<div class="calc-form">
+        <div class="currency-picker-wrap"><span class="currency-label">Currency</span><div data-currency-picker></div></div>
+<div class="form-group"><label class="form-label" for="amount">Loan amount</label><div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="amount" value="800000" min="50000"></div><div class="slider-wrap"><input type="range" class="slider" min="50000" max="10000000" step="10000" value="800000" data-sync="amount"></div><div class="slider-bounds"><span>50K</span><span>1M</span></div></div>
+<div class="form-group"><label class="form-label" for="rate">Interest rate</label><div class="input-wrap"><input type="number" id="rate" value="9.5" min="1" max="20" step="0.05"><span class="suffix">%</span></div><div class="slider-wrap"><input type="range" class="slider" min="1" max="20" step="0.05" value="9.5" data-sync="rate"></div><div class="slider-bounds"><span>1%</span><span>20%</span></div></div>
+<div class="form-group"><label class="form-label" for="tenure">Tenure</label><div class="input-wrap"><input type="number" id="tenure" value="5" min="1" max="8"><span class="suffix">Yr</span></div><div class="slider-wrap"><input type="range" class="slider" min="1" max="8" step="1" value="5" data-sync="tenure"></div><div class="slider-bounds"><span>1 Yr</span><span>8 Yr</span></div></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Monthly EMI</div><div class="value" id="emi"><span data-currency-symbol>$</span>0</div></div>
+<div class="chart-wrap"><canvas id="chart"></canvas></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">Principal</div><div class="value" id="principal"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row interest"><div class="key">Total interest</div><div class="value" id="interest"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row total"><div class="key">Total amount</div><div class="value" id="total"><span data-currency-symbol>$</span>0</div></div>
+</div>
+</aside>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is a car loan EMI calculator?</a></li>
+          <li><a href="#how-to-use">How to use this car loan calculator</a></li>
+          <li><a href="#formula">Car loan EMI formula</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#tenure">How tenure changes the numbers</a></li>
+          <li><a href="#depreciation">Depreciation: the cost nobody quotes you</a></li>
+          <li><a href="#new-used">New car or used car finance?</a></li>
+          <li><a href="#ownership">The full cost of running a car</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is a car loan EMI calculator?</h2>
+
+      <p class="lead">A car loan calculator works out the fixed monthly payment on a vehicle loan, plus the total interest that financing will add to the price of the car. It turns a showroom conversation about "how much per month" into a number you can actually compare across lenders.</p>
+
+      <p>A car loan is secured against the vehicle, so rates sit between a home loan and a personal loan. The important difference is the asset: a car loses value from the moment you drive it away, while the loan balance falls on its own schedule. Finance the wrong way and you can spend years owing more than the car is worth.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Car loan EMI uses the same formula as every other loan.</li>
+          <li>Lenders typically fund 80-90% of the on-road price; the rest is your down payment.</li>
+          <li>Tenures beyond five years lower the EMI but risk negative equity as the car depreciates.</li>
+          <li>The real cost of ownership includes insurance, fuel, servicing and depreciation - often more than the EMI.</li>
+          <li>Dealer finance is convenient but not always the cheapest; always compare a direct bank quote.</li>
+        </ul>
+      </div>
+
+      <h2 id="how-to-use">How to use this car loan calculator</h2>
+
+      <ol class="step-list">
+        <li><strong>Start from the on-road price,</strong> not the ex-showroom price. Registration, insurance and accessories all add to what you actually need to fund.</li>
+        <li><strong>Subtract your down payment</strong> and any trade-in value to get the loan amount.</li>
+        <li><strong>Enter the offered interest rate.</strong> Get quotes from at least one bank as well as the dealership.</li>
+        <li><strong>Set the tenure.</strong> Compare three, five and seven years and look at the total interest, not only the EMI.</li>
+        <li><strong>Add the running costs</strong> separately before deciding what you can afford.</li>
+      </ol>
+
+      <h2 id="formula">Car loan EMI formula</h2>
+
+      <div class="formula-box"><strong>EMI = P × r × (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> - 1)</strong><br><br>
+        EMI = Equated Monthly Instalment<br>
+        P = Principal (the amount borrowed)<br>
+        r = Monthly interest rate = Annual rate ÷ 12 ÷ 100<br>
+        n = Tenure in months = Years × 12
+      </div>
+
+      <p>Total interest is EMI × n - P. Car loans are almost always on a reducing-balance basis, which is what this formula assumes. Be alert to any quote based on a "flat rate" - see the warning below.</p>
+
+      <div class="callout warn"><strong>Flat rate versus reducing balance.</strong> A flat rate charges interest on the full original amount for the whole tenure, even though your balance is falling. A 6% flat rate is roughly equivalent to an 11-12% reducing-balance rate. Always ask which basis a quote uses, and compare only reducing-balance numbers.</div>
+
+      <h2 id="example">Worked example</h2>
+
+      <p>An 8,00,000 car loan at 9.5% over 5 years:</p>
+
+      <ul>
+        <li>Monthly rate ≈ 0.007917, months = 60</li>
+        <li>EMI ≈ <strong>16,801</strong></li>
+        <li>Total payable ≈ <strong>10,08,089</strong></li>
+        <li>Total interest ≈ <strong>2,08,089</strong></li>
+      </ul>
+
+      <p>Financing adds roughly 26% to the cost of the car - before insurance, fuel or servicing.</p>
+
+      <h2 id="tenure">How tenure changes the numbers</h2>
+
+      <p>An 8,00,000 loan at 9.5%:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Tenure</th><th class="num">Monthly EMI</th><th class="num">Total interest</th><th class="num">Total paid</th></tr></thead>
+          <tbody>
+            <tr><td>3 years</td><td class="num">25,626</td><td class="num">1,22,549</td><td class="num">9,22,549</td></tr>
+            <tr><td>5 years</td><td class="num">16,801</td><td class="num">2,08,089</td><td class="num">10,08,089</td></tr>
+            <tr><td>7 years</td><td class="num">13,075</td><td class="num">2,98,316</td><td class="num">10,98,316</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Stretching from three to seven years cuts the EMI by about half but multiplies the interest by roughly two and a half.</p>
+
+      <h2 id="depreciation">Depreciation: the cost nobody quotes you</h2>
+
+      <p>A new car typically loses a large slice of its value in the first year and continues falling steadily afterwards. Meanwhile your loan balance reduces slowly, because early EMIs are mostly interest. On a long tenure with a small down payment, the two curves can cross the wrong way.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>After</th><th>Typical share of value retained</th><th>What it means for a 7-year loan</th></tr></thead>
+          <tbody>
+            <tr><td>1 year</td><td>Roughly 80%</td><td>Balance may already exceed value with a small down payment</td></tr>
+            <tr><td>3 years</td><td>Roughly 55-60%</td><td>Still likely underwater on a long tenure</td></tr>
+            <tr><td>5 years</td><td>Roughly 40-45%</td><td>Balance and value converge around here</td></tr>
+            <tr><td>7 years</td><td>Roughly 30%</td><td>Loan finally clears</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Depreciation rates vary widely by brand, model and market. These are broad illustrative ranges, not a valuation.</p>
+
+      <div class="callout"><strong>Being "underwater" matters in practice.</strong> If the car is written off in an accident, insurance pays its market value - not your outstanding loan. A large down payment and a shorter tenure are the simplest protection against having to repay a loan on a car you no longer own.</div>
+
+      <h2 id="new-used">New car or used car finance?</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>New car loan</th><th>Used car loan</th></tr></thead>
+          <tbody>
+            <tr><td>Interest rate</td><td>Lower</td><td>Typically 2-4 points higher</td></tr>
+            <tr><td>Funding available</td><td>Up to about 90% of on-road price</td><td>Usually a lower percentage of valuation</td></tr>
+            <tr><td>Maximum tenure</td><td>Up to 7 years</td><td>Often capped, and limited by vehicle age</td></tr>
+            <tr><td>Depreciation you absorb</td><td>The steepest first-year drop</td><td>Much less - the first owner took it</td></tr>
+            <tr><td>Total cost of ownership</td><td>Higher</td><td>Usually lower, if the car is sound</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ownership">The full cost of running a car</h2>
+
+      <p>The EMI is only part of what a car costs each month. Before committing, add:</p>
+
+      <ul>
+        <li><strong>Insurance,</strong> which is highest in the early years and mandatory while the vehicle is financed.</li>
+        <li><strong>Fuel or charging,</strong> the largest recurring variable cost for most owners.</li>
+        <li><strong>Servicing and consumables</strong> - tyres, brakes, batteries and scheduled maintenance.</li>
+        <li><strong>Parking, tolls and taxes,</strong> which vary enormously by city.</li>
+        <li><strong>Depreciation,</strong> invisible month to month but the single biggest cost of new-car ownership.</li>
+      </ul>
+
+      <p>A widely used guideline is to keep the car EMI under about 15% of net monthly income, and total transport costs under about 20%.</p>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How is car loan EMI calculated?</summary><p>Using the standard reducing-balance formula EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the loan amount, r is the monthly interest rate and n is the tenure in months. Total interest is the EMI times the number of months, minus the amount borrowed.</p></details>
+        <details><summary>How much down payment should I make on a car?</summary><p>Lenders usually require at least 10 to 20 percent of the on-road price, but 20 to 30 percent is a better target. A larger down payment lowers the EMI and the total interest, and protects you from owing more than the car is worth while it depreciates.</p></details>
+        <details><summary>What is the best tenure for a car loan?</summary><p>Three to five years for most buyers. Seven-year loans look attractive because the EMI is low, but they nearly triple the interest compared with a three-year term and keep you in negative equity for years. A useful rule is to keep the tenure shorter than how long you intend to own the car.</p></details>
+        <details><summary>What is the difference between a flat rate and a reducing-balance rate?</summary><p>A flat rate charges interest on the original loan amount for the entire tenure, ignoring the fact that your balance is falling. A reducing-balance rate charges interest only on what you still owe. A 6 percent flat rate is roughly equivalent to 11 to 12 percent reducing balance, so always confirm which basis a quote uses.</p></details>
+        <details><summary>Is dealer finance cheaper than a bank loan?</summary><p>Not necessarily. Dealer finance is convenient and sometimes carries genuine manufacturer subvention, but it can also be priced higher or bundled with add-ons. Always get an independent quote from at least one bank and compare the total interest, not just the monthly payment.</p></details>
+        <details><summary>Can I prepay or foreclose a car loan?</summary><p>Usually yes, though many car loans carry a foreclosure charge of a few percent of the outstanding balance, sometimes with a lock-in for the first six to twelve months. Check the penalty before assuming early repayment will save you money.</p></details>
+        <details><summary>Should I buy a new or a used car on finance?</summary><p>Used car loans carry higher rates and shorter tenures, but the car itself has already taken the steepest depreciation. On total cost of ownership a sound used car is usually the cheaper decision, provided you have it independently inspected.</p></details>
+        <details><summary>What happens if my car is written off while the loan is outstanding?</summary><p>Insurance pays the market value of the vehicle, which on a long-tenure loan with a small down payment can be less than your outstanding balance. You remain liable for the shortfall. Some insurers offer gap or return-to-invoice cover specifically for this situation.</p></details>
+        <details><summary>How much car can I afford?</summary><p>A common guideline is to keep the car EMI under about 15 percent of net monthly income and all transport costs, including fuel, insurance and servicing, under about 20 percent. Remember that the EMI is only part of what the car will cost you each month.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../financial/emi-calculator.html"><div class="calc-card-icon">🧮</div><div class="calc-card-text"><div class="calc-card-title">EMI</div></div></a>
+        <a class="calc-card" href="../financial/home-loan-calculator.html"><div class="calc-card-icon blue">🏡</div><div class="calc-card-text"><div class="calc-card-title">Home Loan</div></div></a>
+        <a class="calc-card" href="../financial/personal-loan-calculator.html"><div class="calc-card-icon pink">💳</div><div class="calc-card-text"><div class="calc-card-title">Personal Loan</div></div></a>
+        <a class="calc-card" href="../financial/compound-interest-calculator.html"><div class="calc-card-icon purple">🔢</div><div class="calc-card-text"><div class="calc-card-title">Compound Interest</div></div></a>
+        <a class="calc-card" href="../business/salary-calculator.html"><div class="calc-card-icon orange">💼</div><div class="calc-card-text"><div class="calc-card-title">Salary</div></div></a>
+        <a class="calc-card" href="../financial/fd-calculator.html"><div class="calc-card-icon blue">🏦</div><div class="calc-card-text"><div class="calc-card-title">Fixed Deposit</div></div></a>
+        <a class="calc-card" href="../financial/sip-calculator.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">SIP</div></div></a>
+        <a class="calc-card" href="../financial/income-tax-calculator.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Income Tax</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Financial Calculators">
+          <h2>More Financial Calculators</h2>
+          <ul>
+            <li><a href="../financial/car-loan-calculator.html" aria-current="page">Car Loan Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/fd-calculator.html">FD Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/home-loan-calculator.html">Home Loan Calculator</a></li>
+            <li><a href="../financial/hra-calculator.html">HRA Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/mutual-fund-calculator.html">Mutual Fund Calculator</a></li>
+            <li><a href="../financial/nps-calculator.html">NPS Calculator</a></li>
+            <li><a href="../financial/personal-loan-calculator.html">Personal Loan Calculator</a></li>
+            <li><a href="../financial/ppf-calculator.html">PPF Calculator</a></li>
+            <li><a href="../financial/rd-calculator.html">RD Calculator</a></li>
+            <li><a href="../financial/retirement-calculator.html">Retirement Calculator</a></li>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $a=document.getElementById('amount'),$r=document.getElementById('rate'),$t=document.getElementById('tenure');
+  var $emi=document.getElementById('emi'),$p=document.getElementById('principal'),$i=document.getElementById('interest'),$tot=document.getElementById('total'),$c=document.getElementById('chart');
+  function calc(){var P=+$a.value||0,annual=(+$r.value||0)/100,years=+$t.value||0;
+    var r=annual/12,n=years*12;var emi=r===0?(n?P/n:0):P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);if(!isFinite(emi))emi=0;
+    var total=emi*n,interest=total-P;
+    $emi.textContent=fmtMoney(Math.round(emi));$p.textContent=fmtMoney(Math.round(P));$i.textContent=fmtMoney(Math.round(interest));$tot.textContent=fmtMoney(Math.round(total));
+    drawDonut($c,[{value:P,color:'#5367ff'},{value:Math.max(interest,0),color:'#00b386'}]);}
+  [$a,$r,$t].forEach(function(e){e.addEventListener('input',calc);});window.addEventListener('resize',calc);window.addEventListener('currencychange',calc);calc();
+})();
+</script>
+</body>
+</html>

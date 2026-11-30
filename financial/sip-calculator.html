@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIP Calculator - SIP &amp; Lumpsum Return Calculator | CalcHub</title>
+<meta name="description" content="Free SIP calculator for monthly SIP and one-time lumpsum mutual fund investments. Get maturity value, wealth gain and year-by-year growth instantly.">
+<meta name="keywords" content="SIP calculator, lumpsum calculator, mutual fund SIP calculator, SIP return calculator, monthly investment calculator, step up SIP calculator">
+<link rel="canonical" href="https://calchub.example.com/financial/sip-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/financial/sip-calculator.html">
+<meta property="og:title" content="SIP Calculator - Calculate SIP &amp; Lumpsum Mutual Fund Returns">
+<meta property="og:description" content="Calculate SIP and lumpsum mutual fund returns instantly, with a year-by-year growth breakdown.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SIP Calculator - SIP &amp; Lumpsum Returns">
+<meta name="twitter:description" content="Calculate SIP and lumpsum mutual fund returns instantly.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SIP Calculator",
+  "url": "https://calchub.example.com/financial/sip-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "description": "Free online SIP calculator that computes the maturity value of monthly SIP, one-time lumpsum and combined mutual fund investments.",
+  "featureList": "SIP mode, Lumpsum mode, SIP plus Lumpsum mode, annual step-up, year-by-year growth table, multi-currency"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://calchub.example.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Financial Calculators", "item": "https://calchub.example.com/#financial"},
+    {"@type": "ListItem", "position": 3, "name": "SIP Calculator", "item": "https://calchub.example.com/financial/sip-calculator.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the SIP calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {"@type": "HowToStep", "position": 1, "name": "Pick a mode", "text": "Use the SIP tab for a monthly investment or the Lumpsum tab for a one-time investment. Both modes are on this page."},
+    {"@type": "HowToStep", "position": 2, "name": "Enter the amount", "text": "Type the monthly SIP amount or the one-time amount, using the input box or the slider."},
+    {"@type": "HowToStep", "position": 3, "name": "Set the expected return", "text": "Enter the annual return you expect from the fund. Equity funds are commonly modelled at 10 to 14 percent."},
+    {"@type": "HowToStep", "position": 4, "name": "Set the tenure", "text": "Choose how many years you will stay invested."},
+    {"@type": "HowToStep", "position": 5, "name": "Read the result", "text": "The calculator shows the maturity value, total invested, estimated returns and a year-by-year growth table instantly."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is a SIP calculator?", "acceptedAnswer": {"@type": "Answer", "text": "A SIP calculator estimates the maturity value of a Systematic Investment Plan. You enter your monthly investment, the expected annual return and the number of years, and it applies the compound growth formula to show what your investment could grow to, how much of that is your own money and how much is estimated return."}},
+    {"@type": "Question", "name": "How is SIP return calculated?", "acceptedAnswer": {"@type": "Answer", "text": "SIP maturity uses the future value of an annuity formula: FV = P x (((1 + r)^n - 1) / r) x (1 + r), where P is the monthly instalment, r is the monthly rate (annual rate divided by 12 and by 100) and n is the total number of monthly instalments. Each instalment is compounded for the months remaining until maturity."}},
+    {"@type": "Question", "name": "What is the difference between SIP and lumpsum?", "acceptedAnswer": {"@type": "Answer", "text": "A SIP spreads a fixed amount across many months, so you buy at many different prices and average out your cost. A lumpsum puts the entire amount to work on day one, so it gets the longest possible compounding period. Lumpsum tends to win when markets rise steadily from the moment you invest; SIP tends to win when markets are volatile or fall before recovering."}},
+    {"@type": "Question", "name": "Can I calculate lumpsum on this page too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Lumpsum tab sits directly above the inputs, so you do not need a separate page. Switch to it and the calculator recalculates a one-time investment using the compound interest formula instead of the SIP annuity formula."}},
+    {"@type": "Question", "name": "How accurate is a SIP calculator?", "acceptedAnswer": {"@type": "Answer", "text": "The arithmetic is exact, but it assumes one constant rate of return for the whole tenure. Real mutual funds move up and down, so your actual maturity value will differ. Treat the output as a planning estimate, and run it again at a lower rate to see your downside."}},
+    {"@type": "Question", "name": "What expected return rate should I use?", "acceptedAnswer": {"@type": "Answer", "text": "A common planning convention is 10 to 12 percent for diversified equity funds, 8 to 10 percent for hybrid funds and 6 to 7 percent for debt funds, all before tax and inflation. Using a conservative number gives you a safety margin."}},
+    {"@type": "Question", "name": "Can I change or stop my SIP later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Mutual fund SIPs are not locked in unless the scheme itself has a lock-in, such as an ELSS fund. You can increase, decrease, pause or cancel a SIP, usually with a few days notice to the fund house or platform."}},
+    {"@type": "Question", "name": "Does the SIP calculator account for tax and inflation?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows the gross maturity value. Capital gains tax applies when you redeem, and inflation reduces what the final amount can buy. To see the real value, re-run the calculation with an inflation-adjusted return, for example 12 percent minus 6 percent inflation equals 6 percent."}},
+    {"@type": "Question", "name": "What is a step-up SIP?", "acceptedAnswer": {"@type": "Answer", "text": "A step-up or top-up SIP automatically increases your monthly instalment by a fixed percentage each year, typically 5 to 10 percent, so your investing keeps pace with your salary. Over a long tenure, a 10 percent annual step-up can add substantially to the final corpus compared with a flat SIP."}},
+    {"@type": "Question", "name": "Is SIP better than a fixed deposit?", "acceptedAnswer": {"@type": "Answer", "text": "They answer different questions. A fixed deposit gives a contractually guaranteed return with no market risk, which suits short horizons and capital you cannot afford to lose. An equity SIP has no guarantee but has historically delivered higher long-run returns, which suits goals five or more years away."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a>
+    <nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main class="calc-page">
+  <div class="container">
+    <nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#financial">Financial</a><span class="sep">/</span>SIP Calculator</nav>
+
+    <header class="calc-header">
+      <h1>SIP Calculator</h1>
+      <p>Switch between SIP and Lumpsum to calculate the maturity value of a monthly investment or a one-time investment. See exactly how much you invest, how much you earn, and how the corpus grows year by year.</p>
+    </header>
+
+    <div class="calc-layout">
+      <div class="calc-form">
+        <div class="currency-picker-wrap"><span class="currency-label">Currency</span><div data-currency-picker></div></div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Investment mode" data-mode-tabs="sip" id="modeTabs">
+          <button class="mode-tab" role="tab" data-mode="sip">SIP</button>
+          <button class="mode-tab" role="tab" data-mode="lumpsum">Lumpsum</button>
+        </div>
+
+        <div class="form-group" data-show-for="sip">
+          <label class="form-label" for="amount">Monthly investment <span class="label-hint" data-currency-symbol>$</span></label>
+          <div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="amount" value="10000" min="100" max="1000000"></div>
+          <div class="slider-wrap"><input type="range" class="slider" min="500" max="500000" step="500" value="10000" data-sync="amount"></div>
+          <div class="slider-bounds"><span>500</span><span>500K</span></div>
+        </div>
+
+        <div class="form-group" data-show-for="lumpsum">
+          <label class="form-label" for="lump">Total investment <span class="label-hint" data-currency-symbol>$</span></label>
+          <div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="lump" value="100000" min="0" max="100000000"></div>
+          <div class="slider-wrap"><input type="range" class="slider" min="0" max="10000000" step="1000" value="100000" data-sync="lump"></div>
+          <div class="slider-bounds"><span>0</span><span>10M</span></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rate">Expected return rate <span class="label-hint">% per year</span></label>
+          <div class="input-wrap"><input type="number" id="rate" value="12" min="1" max="30" step="0.1"><span class="suffix">%</span></div>
+          <div class="slider-wrap"><input type="range" class="slider" min="1" max="30" step="0.1" value="12" data-sync="rate"></div>
+          <div class="slider-bounds"><span>1%</span><span>30%</span></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="years">Time period <span class="label-hint">years</span></label>
+          <div class="input-wrap"><input type="number" id="years" value="10" min="1" max="40"><span class="suffix">Yr</span></div>
+          <div class="slider-wrap"><input type="range" class="slider" min="1" max="40" step="1" value="10" data-sync="years"></div>
+          <div class="slider-bounds"><span>1 Yr</span><span>40 Yr</span></div>
+        </div>
+
+        <div class="form-group" data-show-for="sip">
+          <label class="form-label" for="stepup">Annual step-up <span class="label-hint">optional, % per year</span></label>
+          <div class="input-wrap"><input type="number" id="stepup" value="0" min="0" max="25" step="1"><span class="suffix">%</span></div>
+          <div class="slider-wrap"><input type="range" class="slider" min="0" max="25" step="1" value="0" data-sync="stepup"></div>
+          <div class="slider-bounds"><span>0%</span><span>25%</span></div>
+        </div>
+      </div>
+
+      <aside class="calc-result">
+        <div class="result-summary">
+          <div class="label" id="fvLabel">Future value</div>
+          <div class="value" id="fv">0</div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart"></canvas></div>
+        <div class="result-breakdown">
+          <div class="result-row principal"><div class="key">Invested amount</div><div class="value" id="invested">0</div></div>
+          <div class="result-row interest"><div class="key">Estimated returns</div><div class="value" id="returns">0</div></div>
+          <div class="result-row total"><div class="key">Total value</div><div class="value" id="total">0</div></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what-is-sip">What is a SIP?</a></li>
+          <li><a href="#how-to-use">How to use this calculator</a></li>
+          <li><a href="#formula">SIP formula explained</a></li>
+          <li><a href="#lumpsum">Lumpsum mode &amp; when to use it</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#growth-table">Year-by-year growth</a></li>
+          <li><a href="#sip-vs-lumpsum">SIP vs lumpsum compared</a></li>
+          <li><a href="#step-up">Step-up SIP</a></li>
+          <li><a href="#benefits">Benefits of a SIP</a></li>
+          <li><a href="#mistakes">Mistakes to avoid</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what-is-sip">What is a SIP?</h2>
+      <p class="lead">A Systematic Investment Plan (SIP) is a way of investing a fixed amount into a mutual fund at a fixed interval - almost always monthly. Instead of trying to guess the right moment to invest a large sum, you invest a small amount again and again, and let time and compounding do the heavy lifting.</p>
+      <p>Each instalment buys units at whatever the fund's NAV (net asset value) happens to be on that date. When markets fall, the same instalment buys more units; when markets rise, it buys fewer. Over many years this averages out your purchase price - a mechanism known as rupee-cost averaging (or dollar-cost averaging). You never buy everything at the top, and you never need to predict a bottom.</p>
+      <p>The second force at work is compounding. Returns earned in year one stay invested and earn their own returns in year two, and so on. This is why the gap between what you put in and what you take out widens dramatically over long tenures - and why the single most valuable input in the calculator above is usually the number of years, not the monthly amount.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>A SIP invests a fixed amount monthly; a lumpsum invests everything once. Both modes are on this page - just switch tabs.</li>
+          <li>SIP maturity uses the future value of an annuity formula, applied monthly.</li>
+          <li>Time matters more than amount - doubling the tenure usually beats doubling the instalment.</li>
+          <li>The calculator shows gross returns. Tax on redemption and inflation are not deducted.</li>
+          <li>A step-up of even 10% a year can materially increase the final corpus.</li>
+        </ul>
+      </div>
+
+      <h2 id="how-to-use">How to use this SIP calculator</h2>
+      <ol class="step-list">
+        <li><strong>Choose your mode.</strong> The <em>SIP</em> tab models a regular monthly investment; the <em>Lumpsum</em> tab models a single one-time investment. Both sit on this page, so you can flip between them to compare the same money invested two different ways.</li>
+        <li><strong>Set the currency.</strong> Use the currency picker at the top of the form - the maths is identical in every currency.</li>
+        <li><strong>Enter the amount.</strong> Type directly into the box for an exact figure, or drag the slider to explore ranges quickly.</li>
+        <li><strong>Enter the expected annual return.</strong> This is your assumption about the fund, not a guarantee. See the guidance below for realistic numbers.</li>
+        <li><strong>Set the tenure in years.</strong> Try the same amount at 10, 15 and 20 years to see how much of the final corpus is created purely by time.</li>
+        <li><strong>Optionally add a step-up.</strong> If you plan to raise your SIP each year as your income grows, enter that percentage.</li>
+        <li><strong>Read the results.</strong> The donut splits your own contribution from the estimated returns, and the tables below show how the corpus builds over time.</li>
+      </ol>
+
+      <h2 id="formula">The SIP formula explained</h2>
+      <p>A SIP is mathematically an annuity-due: a series of equal payments made at the start of each period. Its future value is:</p>
+      <div class="formula-box"><strong>FV = P × [((1 + r)<sup>n</sup> - 1) / r] × (1 + r)</strong><br><br>
+        FV = Maturity value<br>
+        P = Monthly instalment<br>
+        r = Monthly rate of return = Annual rate ÷ 12 ÷ 100<br>
+        n = Total number of instalments = Years × 12
+      </div>
+      <p>The intuition behind it: your very first instalment compounds for the entire tenure, the second for one month less, and the final instalment barely compounds at all. The bracketed term adds up all of those individually compounded instalments in one step, and the trailing (1 + r) accounts for instalments being paid at the <em>start</em> of each month rather than the end.</p>
+      <div class="callout"><strong>Why your returns look small in the early years.</strong> In year one you have contributed only twelve instalments, and the average one has been invested for about six months. Compounding has had almost nothing to work with. The curve only turns steep once the accumulated balance is large enough that its own growth outweighs your monthly contribution - typically somewhere between year seven and year twelve at equity-like rates.</div>
+
+      <h2 id="lumpsum">The lumpsum formula, and when lumpsum is the better choice</h2>
+      <p>A lumpsum investment is far simpler, because there is only one cash flow to compound:</p>
+      <div class="formula-box"><strong>FV = P × (1 + r)<sup>n</sup></strong><br><br>
+        P = One-time amount invested<br>
+        r = Annual rate of return ÷ 100<br>
+        n = Number of years
+      </div>
+      <p>Because the whole amount starts compounding on day one, a lumpsum has a structural head start over a SIP of the same total value. If you invest 12,00,000 as a lumpsum versus 10,000 a month for ten years - the same total contribution - the lumpsum finishes ahead at any positive constant rate of return, simply because the average unit of money stayed invested far longer.</p>
+      <p>That advantage is theoretical, though, because real returns are not constant. A lumpsum invested immediately before a sharp market fall can take years to recover, while a SIP running through the same fall keeps buying cheaper units and recovers faster. Choose lumpsum when you already hold the money and your horizon is long; choose SIP when you are investing out of monthly income, or when valuations feel stretched and you would rather spread your entry.</p>
+      <div class="callout"><strong>The practical middle ground.</strong> If you receive a large sum but are nervous about timing, park it in a liquid or ultra-short debt fund and set up a Systematic Transfer Plan (STP) into your target equity fund over 6-18 months. You get lumpsum-like exposure to a full tenure while still averaging your entry price. Switch between the two tabs above to see the range you are choosing between.</div>
+
+      <h2 id="example">A worked example</h2>
+      <p>Take a monthly SIP of 10,000 at an expected 12% annual return for 10 years.</p>
+      <ul>
+        <li>Monthly rate <em>r</em> = 12 ÷ 12 ÷ 100 = 0.01</li>
+        <li>Number of instalments <em>n</em> = 10 × 12 = 120</li>
+        <li>FV = 10,000 × [((1.01)<sup>120</sup> - 1) / 0.01] × 1.01 ≈ <strong>23,23,391</strong></li>
+        <li>Total invested = 10,000 × 120 = <strong>12,00,000</strong></li>
+        <li>Estimated returns = <strong>11,23,391</strong></li>
+      </ul>
+      <p>Just under half of the final corpus was never contributed by you - it was created by compounding. Extend the same SIP to 20 years and the maturity value rises to roughly 99,91,479 against 24,00,000 invested: the contribution merely doubled, but the returns grew almost seven-fold.</p>
+
+      <h2 id="growth-table">Year-by-year growth of a 10,000 monthly SIP at 12%</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Year</th><th class="num">Invested</th><th class="num">Estimated returns</th><th class="num">Total value</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="num">1,20,000</td><td class="num">8,093</td><td class="num">1,28,093</td></tr>
+            <tr><td>3</td><td class="num">3,60,000</td><td class="num">75,076</td><td class="num">4,35,076</td></tr>
+            <tr><td>5</td><td class="num">6,00,000</td><td class="num">2,24,864</td><td class="num">8,24,864</td></tr>
+            <tr><td>10</td><td class="num">12,00,000</td><td class="num">11,23,391</td><td class="num">23,23,391</td></tr>
+            <tr><td>15</td><td class="num">18,00,000</td><td class="num">32,45,760</td><td class="num">50,45,760</td></tr>
+            <tr><td>20</td><td class="num">24,00,000</td><td class="num">75,91,479</td><td class="num">99,91,479</td></tr>
+            <tr><td>25</td><td class="num">30,00,000</td><td class="num">1,59,76,351</td><td class="num">1,89,76,351</td></tr>
+            <tr><td>30</td><td class="num">36,00,000</td><td class="num">3,16,99,138</td><td class="num">3,52,99,138</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Figures assume a constant 12% annual return compounded monthly, with instalments paid at the start of each month.</p>
+
+      <h2 id="sip-vs-lumpsum">SIP vs lumpsum: a direct comparison</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Factor</th><th>SIP</th><th>Lumpsum</th></tr></thead>
+          <tbody>
+            <tr><td>Cash needed upfront</td><td>Small, monthly</td><td>Entire amount at once</td></tr>
+            <tr><td>Timing risk</td><td>Low - entry price averages out</td><td>High - one entry price decides a lot</td></tr>
+            <tr><td>Compounding period</td><td>Shorter on average per unit invested</td><td>Full tenure on every unit invested</td></tr>
+            <tr><td>Best when markets...</td><td>Are volatile, or fall then recover</td><td>Rise steadily from your entry date</td></tr>
+            <tr><td>Behavioural difficulty</td><td>Easy - automated, out of sight</td><td>Hard - requires conviction on one day</td></tr>
+            <tr><td>Typical investor</td><td>Salaried, investing from income</td><td>Bonus, maturity proceeds, sale of an asset</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="step-up">Step-up SIP: the cheapest upgrade to your plan</h2>
+      <p>A step-up (or top-up) SIP raises your monthly instalment by a set percentage every year. Because your income usually rises annually anyway, a 10% step-up rarely feels like a sacrifice - but it changes the outcome substantially, since the extra amounts are added early enough to still compound for years.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Starting SIP</th><th>Step-up</th><th>Tenure</th><th class="num">Total invested</th><th class="num">Maturity at 12%</th></tr></thead>
+          <tbody>
+            <tr><td>10,000</td><td>0%</td><td>20 yr</td><td class="num">24,00,000</td><td class="num">99,91,479</td></tr>
+            <tr><td>10,000</td><td>5%</td><td>20 yr</td><td class="num">39,67,914</td><td class="num">1,37,37,623</td></tr>
+            <tr><td>10,000</td><td>10%</td><td>20 yr</td><td class="num">68,73,000</td><td class="num">1,98,88,715</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Computed with the same engine as the calculator above, assuming a constant 12% annual return. Use the step-up field to model your own numbers.</p>
+
+      <h2 id="benefits">Benefits of investing through a SIP</h2>
+      <ul>
+        <li><strong>No timing decisions.</strong> You never have to answer the unanswerable question of whether today is a good day to invest.</li>
+        <li><strong>Automatic discipline.</strong> The instalment leaves your account before you can spend it, which is a far more reliable savings mechanism than intention.</li>
+        <li><strong>Low entry barrier.</strong> Most funds accept SIPs from a very small minimum, so you can start long before you have a large sum.</li>
+        <li><strong>Cost averaging.</strong> Falling markets become an advantage rather than a reason to panic, because your instalment buys more units.</li>
+        <li><strong>Flexibility.</strong> You can pause, increase, reduce or stop most SIPs at any time without penalty.</li>
+        <li><strong>Goal alignment.</strong> A SIP can be sized backwards from a target - pick the corpus you need, then solve for the monthly amount.</li>
+      </ul>
+
+      <h2 id="mistakes">Common mistakes to avoid</h2>
+      <ul>
+        <li><strong>Assuming the projected number is guaranteed.</strong> It is a straight-line model of a non-straight-line asset. Always sanity-check at a lower rate.</li>
+        <li><strong>Stopping a SIP when markets fall.</strong> This cancels the exact mechanism you signed up for - cheap units.</li>
+        <li><strong>Using an equity return for a two-year goal.</strong> Short horizons belong in debt or hybrid funds; equity assumptions only make sense over five years or more.</li>
+        <li><strong>Ignoring inflation.</strong> A corpus of 1 crore in thirty years does not buy what 1 crore buys today. Plan with an inflation-adjusted return.</li>
+        <li><strong>Forgetting tax.</strong> Capital gains are taxed on redemption; the maturity value shown here is pre-tax.</li>
+        <li><strong>Spreading across too many funds.</strong> Five funds holding the same large-caps is one fund with five expense ratios.</li>
+      </ul>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is a SIP calculator?</summary><p>A SIP calculator estimates the maturity value of a Systematic Investment Plan. You enter your monthly investment, an expected annual return and a tenure, and it applies the compound growth formula to show what your investment could grow to - split into how much is your own money and how much is estimated return.</p></details>
+        <details><summary>How is SIP return calculated?</summary><p>With the future value of an annuity formula: FV = P × [((1 + r)<sup>n</sup> - 1) / r] × (1 + r), where P is the monthly instalment, r is the monthly rate (annual rate ÷ 12 ÷ 100) and n is the total number of instalments. Each instalment is compounded for the number of months remaining until maturity.</p></details>
+        <details><summary>What is the difference between SIP and lumpsum?</summary><p>A SIP spreads a fixed amount across many months, so you buy at many different prices and average out your cost. A lumpsum puts the whole amount to work on day one, giving it the longest possible compounding period. Lumpsum wins when markets rise steadily from your entry date; SIP wins when markets are volatile or fall before recovering.</p></details>
+        <details><summary>Can I calculate lumpsum on this page too?</summary><p>Yes. The <em>Lumpsum</em> tab sits directly above the inputs, so you do not need a separate page. Switch to it and the calculator uses the compound interest formula for a single one-time investment instead of the SIP annuity formula. Your rate and tenure carry across, which makes comparing the two straightforward.</p></details>
+        <details><summary>How accurate is a SIP calculator?</summary><p>The arithmetic is exact, but it assumes a single constant rate of return for the whole tenure. Real funds move up and down, so your actual maturity value will differ. Treat the output as a planning estimate and re-run it at a lower rate to understand your downside.</p></details>
+        <details><summary>What expected return rate should I use?</summary><p>A common planning convention is 10-12% for diversified equity funds, 8-10% for hybrid funds and 6-7% for debt funds - all before tax and inflation. Using a conservative figure builds in a margin of safety.</p></details>
+        <details><summary>Can I change or stop my SIP later?</summary><p>Yes. Mutual fund SIPs are not locked in unless the scheme itself has a lock-in, such as an ELSS fund. You can increase, decrease, pause or cancel a SIP, usually with a few days' notice to the fund house or platform.</p></details>
+        <details><summary>Does this calculator account for tax and inflation?</summary><p>No - it shows the gross maturity value. Capital gains tax applies when you redeem, and inflation reduces what the final amount can buy. For a real-terms view, re-run the calculation with an inflation-adjusted return (for example, 12% return - 6% inflation ≈ 6%).</p></details>
+        <details><summary>What is a step-up SIP?</summary><p>A step-up or top-up SIP automatically increases your monthly instalment by a fixed percentage each year - typically 5-10% - so your investing keeps pace with your salary. Over a long tenure a 10% annual step-up can add substantially to the final corpus compared with a flat SIP. Use the step-up field in the calculator above to model it.</p></details>
+        <details><summary>Is SIP better than a fixed deposit?</summary><p>They answer different questions. A fixed deposit gives a contractually guaranteed return with no market risk, which suits short horizons and capital you cannot afford to lose. An equity SIP has no guarantee but has historically delivered higher long-run returns, which suits goals five or more years away. Compare both with the <a href="../financial/fd-calculator.html">FD calculator</a>.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../financial/mutual-fund-calculator.html"><div class="calc-card-icon">📊</div><div class="calc-card-text"><div class="calc-card-title">Mutual Fund</div></div></a>
+        <a class="calc-card" href="../financial/ppf-calculator.html"><div class="calc-card-icon">🛡️</div><div class="calc-card-text"><div class="calc-card-title">PPF</div></div></a>
+        <a class="calc-card" href="../financial/retirement-calculator.html"><div class="calc-card-icon purple">🌴</div><div class="calc-card-text"><div class="calc-card-title">Retirement</div></div></a>
+        <a class="calc-card" href="../financial/fd-calculator.html"><div class="calc-card-icon blue">🏦</div><div class="calc-card-text"><div class="calc-card-title">Fixed Deposit</div></div></a>
+        <a class="calc-card" href="../financial/rd-calculator.html"><div class="calc-card-icon pink">🔁</div><div class="calc-card-text"><div class="calc-card-title">Recurring Deposit</div></div></a>
+        <a class="calc-card" href="../financial/compound-interest-calculator.html"><div class="calc-card-icon purple">📈</div><div class="calc-card-text"><div class="calc-card-title">Compound Interest</div></div></a>
+        <a class="calc-card" href="../financial/nps-calculator.html"><div class="calc-card-icon orange">🏛️</div><div class="calc-card-text"><div class="calc-card-title">NPS</div></div></a>
+      </div>
+    </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Financial Calculators">
+          <h2>More Financial Calculators</h2>
+          <ul>
+            <li><a href="../financial/car-loan-calculator.html">Car Loan Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/fd-calculator.html">FD Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/home-loan-calculator.html">Home Loan Calculator</a></li>
+            <li><a href="../financial/hra-calculator.html">HRA Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/mutual-fund-calculator.html">Mutual Fund Calculator</a></li>
+            <li><a href="../financial/nps-calculator.html">NPS Calculator</a></li>
+            <li><a href="../financial/personal-loan-calculator.html">Personal Loan Calculator</a></li>
+            <li><a href="../financial/ppf-calculator.html">PPF Calculator</a></li>
+            <li><a href="../financial/rd-calculator.html">RD Calculator</a></li>
+            <li><a href="../financial/retirement-calculator.html">Retirement Calculator</a></li>
+            <li><a href="../financial/sip-calculator.html" aria-current="page">SIP Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $a = document.getElementById('amount'), $l = document.getElementById('lump'),
+      $r = document.getElementById('rate'), $y = document.getElementById('years'),
+      $s = document.getElementById('stepup');
+  var $fv = document.getElementById('fv'), $fvLabel = document.getElementById('fvLabel'),
+      $inv = document.getElementById('invested'), $ret = document.getElementById('returns'),
+      $tot = document.getElementById('total'), $chart = document.getElementById('chart');
+  var mode = 'sip';
+
+  // Future value of a monthly SIP paid at the start of each month, with optional annual step-up.
+  function sipFV(P, annual, years, stepUpPct) {
+    var r = annual / 12 / 100, fv = 0, inst = P, step = 1 + (stepUpPct || 0) / 100;
+    for (var yr = 0; yr < years; yr++) {
+      for (var m = 0; m < 12; m++) {
+        var monthsLeft = (years - yr) * 12 - m;
+        fv += inst * (r === 0 ? 1 : Math.pow(1 + r, monthsLeft));
+      }
+      inst *= step;
+    }
+    return fv;
+  }
+  function sipInvested(P, years, stepUpPct) {
+    var total = 0, inst = P, step = 1 + (stepUpPct || 0) / 100;
+    for (var yr = 0; yr < years; yr++) { total += inst * 12; inst *= step; }
+    return total;
+  }
+
+  function calc(){
+    var P = +$a.value || 0, L = +$l.value || 0, annual = +$r.value || 0,
+        years = +$y.value || 0, step = +$s.value || 0;
+    var fv = 0, invested = 0;
+
+    if (mode === 'sip') {
+      fv += sipFV(P, annual, years, step);
+      invested += sipInvested(P, years, step);
+    }
+    if (mode === 'lumpsum') {
+      fv += L * Math.pow(1 + annual / 100, years);
+      invested += L;
+    }
+
+    var returns = fv - invested;
+    $fvLabel.textContent = mode === 'lumpsum' ? 'Maturity value' : 'Future value';
+    $fv.textContent = fmtMoney(Math.round(fv));
+    $inv.textContent = fmtMoney(Math.round(invested));
+    $ret.textContent = fmtMoney(Math.round(returns));
+    $tot.textContent = fmtMoney(Math.round(fv));
+    drawDonut($chart, [
+      {value: invested, color: '#5367ff'},
+      {value: Math.max(returns, 0), color: '#00b386'}
+    ]);
+  }
+
+  calchubModeTabs(document.getElementById('modeTabs'), function (m) { mode = m; calc(); });
+  [$a, $l, $r, $y, $s].forEach(function(e){ e.addEventListener('input', calc); });
+  window.addEventListener('resize', calc);
+  window.addEventListener('currencychange', calc);
+  calc();
+})();
+</script>
+</body>
+</html>

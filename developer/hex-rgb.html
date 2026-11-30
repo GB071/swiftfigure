@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEX to RGB Converter - With HSL Output | CalcHub</title>
+<meta name="description" content="Free HEX to RGB converter that works both ways and shows HSL too. Convert colour codes instantly with a live preview swatch.">
+<meta name="keywords" content="hex to rgb, rgb to hex, color converter, hex color code, RGB values, HSL converter, color code converter">
+<link rel="canonical" href="https://calchub.example.com/developer/hex-rgb.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/hex-rgb.html">
+<meta property="og:title" content="HEX to RGB Converter - With HSL">
+<meta property="og:description" content="Free HEX to RGB converter that works both ways and shows HSL too. Convert colour codes instantly with a live preview swatch.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HEX to RGB Converter - With HSL">
+<meta name="twitter:description" content="Free HEX to RGB converter that works both ways and shows HSL too. Convert colour codes instantly with a live preview swatch.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HEX to RGB Converter",
+  "url": "https://calchub.example.com/developer/hex-rgb.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free HEX to RGB converter that works both ways and shows HSL too. Convert colour codes instantly with a live preview swatch.",
+  "featureList": "Two-way HEX and RGB conversion, HSL output, live preview"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "HEX to RGB Converter",
+      "item": "https://calchub.example.com/developer/hex-rgb.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the HEX to RGB Converter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter a colour",
+      "text": "Type a HEX code or RGB values."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Read the conversions",
+      "text": "The other formats update instantly, with a preview swatch."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy what you need",
+      "text": "Each format can be copied directly."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert HEX to RGB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Split the six digits into three pairs and convert each from hexadecimal to decimal. For a pair, multiply the first digit by 16 and add the second, treating A to F as 10 to 15. So FF becomes 255 and 57 becomes 87."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a HEX colour code represent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The red, green and blue channel values written in hexadecimal. #FF5733 means red 255, green 87, blue 51. Two hex digits express the full 0 to 255 range in a fixed width, which is why the format is exactly six characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is three-digit HEX shorthand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A shortened form where each digit is doubled, so #F53 means #FF5533. It can only express 4,096 colours rather than 16.7 million, so it is a convenience for round values like #FFF or #333 rather than a general shortcut."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does an 8-digit HEX code mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first six digits are the RGB colour and the last two are the alpha channel controlling opacity. FF is fully opaque, 80 is about 50 percent, and 00 is fully transparent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is HEX case-sensitive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. #FF5733 and #ff5733 are identical. Uppercase is the more common convention in design tools, lowercase in many codebases. Pick one and be consistent within a project."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are there 16.7 million colours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because each of the three channels has 256 possible values, and 256 cubed is 16,777,216. This is 24-bit true colour, which exceeds what the human eye can distinguish in most viewing conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know if a colour is grey?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All three channels are equal - #808080, #333333, #CCCCCC. In HSL this shows as 0 percent saturation, since there is no colour information at all, only lightness."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between alpha and the CSS opacity property?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An alpha channel affects only the colour it belongs to, so a semi-transparent background can carry fully opaque text. The opacity property applies to the entire element including its contents, fading the text as well."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>HEX to RGB</nav>
+<header class="calc-header"><h1>HEX to RGB Converter</h1><p>Pick a color visually or type any format - HEX, RGB or HSL - and get all formats instantly.</p></header>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+<div>
+<div class="cp">
+  <div class="cp-sv" id="cpSV"><canvas></canvas><div class="cp-sv-marker"></div></div>
+  <div class="cp-hue" id="cpHue"><div class="cp-hue-marker"></div></div>
+  <div class="cp-swatch" id="cpSwatch"></div>
+</div>
+</div>
+<div style="display:grid;gap:14px">
+<div><label class="form-label">HEX</label><div class="input-wrap"><input type="text" id="hex" value="#5367ff" style="font-family:monospace"></div></div>
+<div><label class="form-label">RGB</label><div class="input-wrap"><input type="text" id="rgb" value="rgb(83, 103, 255)" style="font-family:monospace"></div></div>
+<div><label class="form-label">HSL</label><div class="input-wrap"><input type="text" id="hsl" value="hsl(234, 100%, 66%)" style="font-family:monospace"></div></div>
+</div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">How HEX and RGB relate</a></li>
+          <li><a href="#manual">Converting by hand</a></li>
+          <li><a href="#variants">Shorthand and alpha</a></li>
+          <li><a href="#common">Common colour values</a></li>
+          <li><a href="#gamut">Why 16.7 million colours</a></li>
+          <li><a href="#alpha">Alpha and opacity</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">How HEX and RGB relate</h2>
+
+      <p class="lead">A HEX colour code is simply RGB values written in hexadecimal. #FF5733 means red 255, green 87, blue 51 - the same three numbers, in base 16 instead of base 10.</p>
+
+      <div class="formula-box"><strong>#FF5733<br>&nbsp;&nbsp;FF = 255 (red)<br>&nbsp;&nbsp;57 = 87 (green)<br>&nbsp;&nbsp;33 = 51 (blue)<br><br>rgb(255, 87, 51)</strong>
+      </div>
+
+      <p>Hexadecimal is used because two hex digits express exactly the range 0-255 in a fixed width, which makes a colour a tidy six characters rather than a variable-length list of numbers.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Each pair of hex digits is one colour channel, 00 to FF (0 to 255).</li>
+          <li>Three-digit shorthand doubles each digit: #F53 means #FF5533.</li>
+          <li>Eight digits adds an alpha channel: #FF5733CC.</li>
+          <li>Hex is case-insensitive - #ff5733 and #FF5733 are identical.</li>
+          <li>HSL is derived from the same RGB values and is often easier to adjust.</li>
+        </ul>
+      </div>
+
+      <h2 id="manual">Converting by hand</h2>
+
+      <h3>HEX to RGB</h3>
+
+      <ol>
+        <li>Split the six digits into three pairs.</li>
+        <li>Convert each pair from hexadecimal to decimal.</li>
+        <li>For a pair, multiply the first digit by 16 and add the second.</li>
+      </ol>
+
+      <p>For FF: F is 15, so 15 × 16 + 15 = 255. For 57: 5 × 16 + 7 = 87. For 33: 3 × 16 + 3 = 51.</p>
+
+      <h3>RGB to HEX</h3>
+
+      <ol>
+        <li>Divide each value by 16; the quotient is the first digit and the remainder the second.</li>
+        <li>Convert values 10-15 to the letters A-F.</li>
+        <li>Pad single digits with a leading zero.</li>
+      </ol>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Hex digit</th><th class="num">Decimal</th><th>Hex digit</th><th class="num">Decimal</th></tr></thead>
+          <tbody>
+            <tr><td>0-9</td><td class="num">Same</td><td>C</td><td class="num">12</td></tr>
+            <tr><td>A</td><td class="num">10</td><td>D</td><td class="num">13</td></tr>
+            <tr><td>B</td><td class="num">11</td><td>E</td><td class="num">14</td></tr>
+            <tr><td></td><td class="num"></td><td>F</td><td class="num">15</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="variants">Shorthand and alpha</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Form</th><th>Example</th><th>Means</th></tr></thead>
+          <tbody>
+            <tr><td>6 digits</td><td>#FF5733</td><td>Standard RGB</td></tr>
+            <tr><td>3 digits</td><td>#F53</td><td>Shorthand - each digit doubled, so #FF5533</td></tr>
+            <tr><td>8 digits</td><td>#FF5733CC</td><td>RGB plus alpha, CC being 80% opaque</td></tr>
+            <tr><td>4 digits</td><td>#F53C</td><td>Shorthand with alpha</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Three-digit shorthand can only express 4,096 colours rather than 16.7 million, since each channel is limited to 16 values. It is a convenience for round numbers like #FFF or #333, not a general shortcut.</p>
+
+      <h2 id="common">Common colour values</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Colour</th><th>HEX</th><th>RGB</th><th>HSL</th></tr></thead>
+          <tbody>
+            <tr><td>White</td><td>#FFFFFF</td><td>rgb(255, 255, 255)</td><td>hsl(0, 0%, 100%)</td></tr>
+            <tr><td>Black</td><td>#000000</td><td>rgb(0, 0, 0)</td><td>hsl(0, 0%, 0%)</td></tr>
+            <tr><td>Red</td><td>#FF0000</td><td>rgb(255, 0, 0)</td><td>hsl(0, 100%, 50%)</td></tr>
+            <tr><td>Green</td><td>#00FF00</td><td>rgb(0, 255, 0)</td><td>hsl(120, 100%, 50%)</td></tr>
+            <tr><td>Blue</td><td>#0000FF</td><td>rgb(0, 0, 255)</td><td>hsl(240, 100%, 50%)</td></tr>
+            <tr><td>Yellow</td><td>#FFFF00</td><td>rgb(255, 255, 0)</td><td>hsl(60, 100%, 50%)</td></tr>
+            <tr><td>Cyan</td><td>#00FFFF</td><td>rgb(0, 255, 255)</td><td>hsl(180, 100%, 50%)</td></tr>
+            <tr><td>Magenta</td><td>#FF00FF</td><td>rgb(255, 0, 255)</td><td>hsl(300, 100%, 50%)</td></tr>
+            <tr><td>Mid grey</td><td>#808080</td><td>rgb(128, 128, 128)</td><td>hsl(0, 0%, 50%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">A colour is a shade of grey precisely when all three channels are equal, which is why every grey has 0% saturation in HSL.</p>
+
+      <h2 id="gamut">Why 16.7 million colours</h2>
+
+      <p>Each channel has 256 possible values, so the total is 256³ = 16,777,216. This is "24-bit true colour", eight bits per channel, and it comfortably exceeds the number of distinct colours the human eye can discriminate in most viewing conditions.</p>
+
+      <p>Modern displays increasingly support wider gamuts and deeper bit depths - 10 bits per channel gives over a billion values - which is why CSS added colour functions such as <code>color(display-p3 ...)</code> that can address colours outside the traditional sRGB range.</p>
+
+      <h2 id="alpha">Alpha and opacity</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th class="num">Opacity</th><th>Hex alpha</th><th class="num">Decimal</th></tr></thead>
+          <tbody>
+            <tr><td class="num">100%</td><td>FF</td><td class="num">1.0</td></tr>
+            <tr><td class="num">75%</td><td>BF</td><td class="num">0.75</td></tr>
+            <tr><td class="num">50%</td><td>80</td><td class="num">0.5</td></tr>
+            <tr><td class="num">25%</td><td>40</td><td class="num">0.25</td></tr>
+            <tr><td class="num">10%</td><td>1A</td><td class="num">0.1</td></tr>
+            <tr><td class="num">0%</td><td>00</td><td class="num">0.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Alpha is not the same as the opacity property.</strong> An alpha channel on a colour affects only that colour - a semi-transparent background with fully opaque text on top. The CSS <code>opacity</code> property applies to the whole element including its contents, so the text fades too. The distinction matters more often than people expect.</div>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your code and files are processed entirely on your own device - nothing is uploaded, logged or stored.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How do I convert HEX to RGB?</summary><p>Split the six digits into three pairs and convert each from hexadecimal to decimal. For a pair, multiply the first digit by 16 and add the second, treating A to F as 10 to 15. So FF becomes 255 and 57 becomes 87.</p></details>
+        <details><summary>What does a HEX colour code represent?</summary><p>The red, green and blue channel values written in hexadecimal. #FF5733 means red 255, green 87, blue 51. Two hex digits express the full 0 to 255 range in a fixed width, which is why the format is exactly six characters.</p></details>
+        <details><summary>What is three-digit HEX shorthand?</summary><p>A shortened form where each digit is doubled, so #F53 means #FF5533. It can only express 4,096 colours rather than 16.7 million, so it is a convenience for round values like #FFF or #333 rather than a general shortcut.</p></details>
+        <details><summary>What does an 8-digit HEX code mean?</summary><p>The first six digits are the RGB colour and the last two are the alpha channel controlling opacity. FF is fully opaque, 80 is about 50 percent, and 00 is fully transparent.</p></details>
+        <details><summary>Is HEX case-sensitive?</summary><p>No. #FF5733 and #ff5733 are identical. Uppercase is the more common convention in design tools, lowercase in many codebases. Pick one and be consistent within a project.</p></details>
+        <details><summary>Why are there 16.7 million colours?</summary><p>Because each of the three channels has 256 possible values, and 256 cubed is 16,777,216. This is 24-bit true colour, which exceeds what the human eye can distinguish in most viewing conditions.</p></details>
+        <details><summary>How do I know if a colour is grey?</summary><p>All three channels are equal - #808080, #333333, #CCCCCC. In HSL this shows as 0 percent saturation, since there is no colour information at all, only lightness.</p></details>
+        <details><summary>What is the difference between alpha and the CSS opacity property?</summary><p>An alpha channel affects only the colour it belongs to, so a semi-transparent background can carry fully opaque text. The opacity property applies to the entire element including its contents, fading the text as well.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../developer/color-picker.html"><div class="calc-card-icon purple">🎨</div><div class="calc-card-text"><div class="calc-card-title">Color Picker</div></div></a>
+        <a class="calc-card" href="../developer/css-minifier.html"><div class="calc-card-icon blue">💅</div><div class="calc-card-text"><div class="calc-card-title">CSS Minifier</div></div></a>
+        <a class="calc-card" href="../developer/image-base64.html"><div class="calc-card-icon orange">🖼️</div><div class="calc-card-text"><div class="calc-card-title">Image to Base64</div></div></a>
+        <a class="calc-card" href="../developer/meta-tag-generator.html"><div class="calc-card-icon">🏷️</div><div class="calc-card-text"><div class="calc-card-title">Meta Tags</div></div></a>
+        <a class="calc-card" href="../developer/js-minifier.html"><div class="calc-card-icon">📦</div><div class="calc-card-text"><div class="calc-card-title">JS Minifier</div></div></a>
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../developer/regex-tester.html"><div class="calc-card-icon purple">⚡</div><div class="calc-card-text"><div class="calc-card-title">Regex Tester</div></div></a>
+        <a class="calc-card" href="../generators/qr-code.html"><div class="calc-card-icon blue">⬛</div><div class="calc-card-text"><div class="calc-card-title">QR Code</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html" aria-current="page">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var H=234,S=67,V=100;
+
+  var sv=document.getElementById('cpSV'),svCanvas=sv.querySelector('canvas'),svCtx=svCanvas.getContext('2d'),svMarker=sv.querySelector('.cp-sv-marker');
+  var hueEl=document.getElementById('cpHue'),hueMarker=hueEl.querySelector('.cp-hue-marker');
+  var swatch=document.getElementById('cpSwatch');
+
+  function hsvToRgb(h,s,v){h/=360;s/=100;v/=100;var i=Math.floor(h*6),f=h*6-i,p=v*(1-s),q=v*(1-f*s),t=v*(1-(1-f)*s),r,g,b;switch(i%6){case 0:r=v;g=t;b=p;break;case 1:r=q;g=v;b=p;break;case 2:r=p;g=v;b=t;break;case 3:r=p;g=q;b=v;break;case 4:r=t;g=p;b=v;break;case 5:r=v;g=p;b=q;break;}return [Math.round(r*255),Math.round(g*255),Math.round(b*255)];}
+  function rgbToHsv(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,h,s,v=mx;s=mx===0?0:d/mx;if(d===0)h=0;else{switch(mx){case r:h=((g-b)/d+(g<b?6:0));break;case g:h=((b-r)/d+2);break;case b:h=((r-g)/d+4);break;}h*=60;}return [Math.round(h),Math.round(s*100),Math.round(v*100)];}
+  function rgbToHex(r,g,b){return '#'+[r,g,b].map(function(x){return Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0');}).join('');}
+  function hexToRgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c;}).join('');if(!/^[0-9a-f]{6}$/i.test(h))return null;return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+  function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),h,s,l=(mx+mn)/2;if(mx===mn){h=s=0;}else{var d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);switch(mx){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;case b:h=(r-g)/d+4;break;}h/=6;}return [Math.round(h*360),Math.round(s*100),Math.round(l*100)];}
+  function hslToRgb(h,s,l){h/=360;s/=100;l/=100;var r,g,b;if(s===0)r=g=b=l;else{function hue(p,q,t){if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;}var q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q;r=hue(p,q,h+1/3);g=hue(p,q,h);b=hue(p,q,h-1/3);}return [Math.round(r*255),Math.round(g*255),Math.round(b*255)];}
+
+  function drawSV(){var w=svCanvas.width=sv.clientWidth||320,h=svCanvas.height=sv.clientHeight||220;
+    var rgb=hsvToRgb(H,100,100);
+    svCtx.fillStyle='rgb('+rgb[0]+','+rgb[1]+','+rgb[2]+')';svCtx.fillRect(0,0,w,h);
+    var gx=svCtx.createLinearGradient(0,0,w,0);gx.addColorStop(0,'rgba(255,255,255,1)');gx.addColorStop(1,'rgba(255,255,255,0)');svCtx.fillStyle=gx;svCtx.fillRect(0,0,w,h);
+    var gy=svCtx.createLinearGradient(0,0,0,h);gy.addColorStop(0,'rgba(0,0,0,0)');gy.addColorStop(1,'rgba(0,0,0,1)');svCtx.fillStyle=gy;svCtx.fillRect(0,0,w,h);}
+  function positionMarkers(){svMarker.style.left=S+'%';svMarker.style.top=(100-V)+'%';hueMarker.style.left=(H/360*100)+'%';}
+  function syncOutputs(){var rgb=hsvToRgb(H,S,V),hex=rgbToHex(rgb[0],rgb[1],rgb[2]),hsl=rgbToHsl(rgb[0],rgb[1],rgb[2]);
+    document.getElementById('hex').value=hex;document.getElementById('rgb').value='rgb('+rgb[0]+', '+rgb[1]+', '+rgb[2]+')';document.getElementById('hsl').value='hsl('+hsl[0]+', '+hsl[1]+'%, '+hsl[2]+'%)';
+    swatch.style.setProperty('--c',hex);}
+  function update(){drawSV();positionMarkers();syncOutputs();}
+
+  function svFromPoint(ev){var rect=sv.getBoundingClientRect();var cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-rect.left;var cy=(ev.touches?ev.touches[0].clientY:ev.clientY)-rect.top;S=Math.max(0,Math.min(100,cx/rect.width*100));V=Math.max(0,Math.min(100,100-cy/rect.height*100));update();}
+  function startSV(ev){ev.preventDefault();svFromPoint(ev);var m=function(e){svFromPoint(e);};var u=function(){document.removeEventListener('mousemove',m);document.removeEventListener('mouseup',u);document.removeEventListener('touchmove',m);document.removeEventListener('touchend',u);};document.addEventListener('mousemove',m);document.addEventListener('mouseup',u);document.addEventListener('touchmove',m,{passive:false});document.addEventListener('touchend',u);}
+  sv.addEventListener('mousedown',startSV);sv.addEventListener('touchstart',startSV,{passive:false});
+
+  function hueFromPoint(ev){var rect=hueEl.getBoundingClientRect();var cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-rect.left;H=Math.max(0,Math.min(360,cx/rect.width*360));update();}
+  function startHue(ev){ev.preventDefault();hueFromPoint(ev);var m=function(e){hueFromPoint(e);};var u=function(){document.removeEventListener('mousemove',m);document.removeEventListener('mouseup',u);document.removeEventListener('touchmove',m);document.removeEventListener('touchend',u);};document.addEventListener('mousemove',m);document.addEventListener('mouseup',u);document.addEventListener('touchmove',m,{passive:false});document.addEventListener('touchend',u);}
+  hueEl.addEventListener('mousedown',startHue);hueEl.addEventListener('touchstart',startHue,{passive:false});
+
+  document.getElementById('hex').addEventListener('input',function(){var rgb=hexToRgb(this.value);if(rgb){var hsv=rgbToHsv(rgb[0],rgb[1],rgb[2]);H=hsv[0];S=hsv[1];V=hsv[2];update();}});
+  document.getElementById('rgb').addEventListener('input',function(){var m=this.value.match(/(\d+)\D+(\d+)\D+(\d+)/);if(m){var hsv=rgbToHsv(+m[1],+m[2],+m[3]);H=hsv[0];S=hsv[1];V=hsv[2];update();}});
+  document.getElementById('hsl').addEventListener('input',function(){var m=this.value.match(/(\d+)\D+(\d+)\D+(\d+)/);if(m){var rgb=hslToRgb(+m[1],+m[2],+m[3]);var hsv=rgbToHsv(rgb[0],rgb[1],rgb[2]);H=hsv[0];S=hsv[1];V=hsv[2];update();}});
+
+  window.addEventListener('resize',update);
+  update();
+})();
+</script>
+</body>
+</html>

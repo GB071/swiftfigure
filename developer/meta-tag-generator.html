@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Tag Generator - SEO, Open Graph &amp; Twitter | CalcHub</title>
+<meta name="description" content="Free meta tag generator for SEO, Open Graph and Twitter Cards. Fill in your page details and copy complete, correct head markup.">
+<meta name="keywords" content="meta tag generator, open graph tags, twitter card generator, SEO meta tags, og tags, social meta tags">
+<link rel="canonical" href="https://calchub.example.com/developer/meta-tag-generator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/meta-tag-generator.html">
+<meta property="og:title" content="Meta Tag Generator - SEO &amp; Social">
+<meta property="og:description" content="Free meta tag generator for SEO, Open Graph and Twitter Cards. Fill in your page details and copy complete, correct head markup.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meta Tag Generator - SEO &amp; Social">
+<meta name="twitter:description" content="Free meta tag generator for SEO, Open Graph and Twitter Cards. Fill in your page details and copy complete, correct head markup.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Meta Tag Generator",
+  "url": "https://calchub.example.com/developer/meta-tag-generator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free meta tag generator for SEO, Open Graph and Twitter Cards. Fill in your page details and copy complete, correct head markup.",
+  "featureList": "SEO, Open Graph and Twitter Card tags, copy-ready head markup"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Meta Tag Generator",
+      "item": "https://calchub.example.com/developer/meta-tag-generator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Meta Tag Generator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your page details",
+      "text": "Title, description, URL and image."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Review the generated tags",
+      "text": "SEO, Open Graph and Twitter Card markup is produced together."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Paste into your head",
+      "text": "Copy the block into the head section of your page."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What meta tags do I actually need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A unique title, a meta description, a viewport tag, a canonical link, and Open Graph tags for title, description, image, URL and type. Adding twitter:card gives you the large image layout on Twitter. Everything else is situational."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the meta keywords tag still matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Google confirmed years ago that it ignores the tag entirely, and no major search engine uses it for ranking. It is a relic of early search engines and can be safely omitted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do meta descriptions affect rankings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. They influence click-through rate, which matters a great deal in practice. Google often rewrites descriptions to match the query, but a well-written one is used as-is more often, and it is the only sales copy you get on the results page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Open Graph?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A protocol created by Facebook for controlling how a link looks when shared. It has become the de facto standard, used by LinkedIn, WhatsApp, Slack, Discord and most messaging apps, so a single set of og tags covers nearly every platform."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my social preview image not showing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most often because og:image uses a relative path. Crawlers fetch the image independently with no page context, so it must be an absolute URL including scheme and domain. The other common cause is a cached preview from before you added the tag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size should my Open Graph image be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1200 by 630 pixels, a 1.91:1 ratio, which works well across Facebook, LinkedIn and Twitter. Keep any text well inside the centre, because different platforms crop the edges differently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need both Open Graph and Twitter Card tags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not really. Twitter falls back to Open Graph for title, description and image, so the only tag worth adding separately is twitter:card to choose the large image layout. Duplicating the rest achieves nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a canonical tag and when do I need one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It names the preferred URL for a piece of content, which matters whenever the same page is reachable at several addresses - with and without a trailing slash, with tracking parameters, or across http and https. Without it, search engines may split ranking signals across the duplicates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I refresh a cached social preview?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the platform's own debugging tool. Facebook, LinkedIn and Twitter each provide one that shows exactly what they see and lets you force a re-scrape. Simply updating the tags is not enough, because previews are cached aggressively."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>Meta Tag Generator</nav>
+<header class="calc-header"><h1>Meta Tag Generator</h1><p>Build SEO, Open Graph (Facebook/LinkedIn) and Twitter Card meta tags. Copy and paste into your &lt;head&gt;.</p></header>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">
+<div>
+<div class="form-group"><label class="form-label" for="title">Title</label><div class="input-wrap"><input type="text" id="title" value="My Awesome Page" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="desc">Description</label><textarea id="desc" class="tool-textarea" style="min-height:100px">A clear, compelling description of the page in 150-160 characters.</textarea></div>
+<div class="form-group"><label class="form-label" for="url">Canonical URL</label><div class="input-wrap"><input type="text" id="url" value="https://example.com/page" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="img">Social image URL</label><div class="input-wrap"><input type="text" id="img" value="https://example.com/og-image.png" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="site">Site name</label><div class="input-wrap"><input type="text" id="site" value="My Site" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="twitter">Twitter handle</label><div class="input-wrap"><input type="text" id="twitter" value="@mysite" style="text-align:left;padding:14px"></div></div>
+</div>
+<div class="io-block"><label class="form-label">Generated tags</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly style="min-height:500px;font-size:12px"></textarea></div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What meta tags do</a></li>
+          <li><a href="#seo">Essential SEO tags</a></li>
+          <li><a href="#open-graph">Open Graph tags</a></li>
+          <li><a href="#twitter">Twitter Card tags</a></li>
+          <li><a href="#images">Image dimensions for social previews</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What meta tags do</h2>
+
+      <p class="lead">Meta tags sit in the head of an HTML document and describe the page to machines rather than to visitors. Search engines use them to build result snippets; social platforms use them to build link previews; browsers use some of them to control rendering behaviour.</p>
+
+      <p>They do not directly determine your ranking - content and links do that - but they heavily influence whether someone clicks your result once it appears, which is the part you actually control.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Title and description shape the search snippet and drive click-through rate.</li>
+          <li>Open Graph tags control how links look on Facebook, LinkedIn, WhatsApp and Slack.</li>
+          <li>Twitter Card tags fall back to Open Graph if omitted.</li>
+          <li>A canonical URL is essential wherever the same content is reachable at more than one address.</li>
+          <li>The meta keywords tag has been ignored by search engines for many years.</li>
+        </ul>
+      </div>
+
+      <h2 id="seo">Essential SEO tags</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Tag</th><th>Purpose</th><th>Guidance</th></tr></thead>
+          <tbody>
+            <tr><td>title</td><td>The clickable headline in search results</td><td>50-60 characters; unique per page</td></tr>
+            <tr><td>meta description</td><td>The snippet beneath the title</td><td>150-160 characters; write it as ad copy</td></tr>
+            <tr><td>link canonical</td><td>Names the preferred URL for this content</td><td>Essential when duplicates exist</td></tr>
+            <tr><td>meta robots</td><td>Controls indexing and following</td><td>Only needed to deviate from the default</td></tr>
+            <tr><td>meta viewport</td><td>Mobile rendering</td><td>Required on every page</td></tr>
+            <tr><td>html lang</td><td>Declares the language</td><td>Helps search engines and screen readers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The meta keywords tag is obsolete. Google confirmed it ignores the tag entirely, and it has no effect on ranking anywhere that matters.</p>
+
+      <div class="callout"><strong>The description is not a ranking factor, but it is a click factor.</strong> Google frequently rewrites descriptions to match the query, but a well-written one is used as-is more often than a poor one, and it is the only sales copy you get in the results page. Write it for a human deciding whether to click.</div>
+
+      <h2 id="open-graph">Open Graph tags</h2>
+
+      <p>Open Graph was created by Facebook and is now the de facto standard used by LinkedIn, WhatsApp, Slack, Discord, Signal and most messaging apps.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Property</th><th>Required?</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>og:title</td><td>Yes</td><td>Can differ from the SEO title</td></tr>
+            <tr><td>og:description</td><td>Yes</td><td>Two to four lines is usually shown</td></tr>
+            <tr><td>og:image</td><td>Yes</td><td>Absolute URL; 1200×630 is the safe size</td></tr>
+            <tr><td>og:url</td><td>Yes</td><td>The canonical absolute URL</td></tr>
+            <tr><td>og:type</td><td>Yes</td><td>website, article, product and others</td></tr>
+            <tr><td>og:site_name</td><td>Recommended</td><td>Your site or brand name</td></tr>
+            <tr><td>og:locale</td><td>Optional</td><td>For example en_GB</td></tr>
+            <tr><td>article:published_time</td><td>For articles</td><td>ISO 8601 format</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn"><strong>og:image must be an absolute URL.</strong> A relative path such as /images/share.png will simply not work - crawlers fetch the image independently and have no page context to resolve it against. Always include the full scheme and domain. This is the single most common Open Graph mistake.</div>
+
+      <h2 id="twitter">Twitter Card tags</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Tag</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>twitter:card</td><td>summary or summary_large_image</td></tr>
+            <tr><td>twitter:title</td><td>Falls back to og:title if omitted</td></tr>
+            <tr><td>twitter:description</td><td>Falls back to og:description</td></tr>
+            <tr><td>twitter:image</td><td>Falls back to og:image</td></tr>
+            <tr><td>twitter:site</td><td>The publisher account handle</td></tr>
+            <tr><td>twitter:creator</td><td>The author account handle</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Because Twitter falls back to Open Graph for title, description and image, the only tag you genuinely need to add is twitter:card to select the large image layout.</p>
+
+      <h2 id="images">Image dimensions for social previews</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Platform</th><th>Recommended size</th><th>Aspect ratio</th></tr></thead>
+          <tbody>
+            <tr><td>Open Graph (general)</td><td>1200 × 630</td><td>1.91:1</td></tr>
+            <tr><td>Twitter large image</td><td>1200 × 628</td><td>1.91:1</td></tr>
+            <tr><td>Twitter summary</td><td>600 × 600</td><td>1:1</td></tr>
+            <tr><td>LinkedIn</td><td>1200 × 627</td><td>1.91:1</td></tr>
+            <tr><td>WhatsApp</td><td>400 × 400 minimum</td><td>1:1 preferred</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">One 1200×630 image serves every platform adequately. Keep any text well inside the centre, since different platforms crop the edges differently.</p>
+
+      <h2 id="mistakes">Common mistakes</h2>
+
+      <ul>
+        <li><strong>Relative image URLs</strong> in og:image - the most frequent failure by a wide margin.</li>
+        <li><strong>The same title and description on every page,</strong> which wastes the snippet entirely.</li>
+        <li><strong>Descriptions that are truncated</strong> because they run well past 160 characters.</li>
+        <li><strong>Missing canonical tags</strong> on sites where the same content is reachable with and without trailing slashes or query parameters.</li>
+        <li><strong>A stale cached preview.</strong> Platforms cache aggressively; use their debugging tools to force a refresh after changing tags.</li>
+        <li><strong>Leaving a noindex tag in place</strong> after a staging site goes live - an error that can remove an entire site from search.</li>
+      </ul>
+
+      <div class="callout"><strong>Always validate with the platform's own debugger</strong> after changing tags. Facebook, LinkedIn and Twitter all provide tools that show exactly what they see and let you clear their cache. Guessing whether a preview will render correctly is a poor use of time when checking takes thirty seconds.</div>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your code and files are processed entirely on your own device - nothing is uploaded, logged or stored.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What meta tags do I actually need?</summary><p>A unique title, a meta description, a viewport tag, a canonical link, and Open Graph tags for title, description, image, URL and type. Adding twitter:card gives you the large image layout on Twitter. Everything else is situational.</p></details>
+        <details><summary>Does the meta keywords tag still matter?</summary><p>No. Google confirmed years ago that it ignores the tag entirely, and no major search engine uses it for ranking. It is a relic of early search engines and can be safely omitted.</p></details>
+        <details><summary>Do meta descriptions affect rankings?</summary><p>Not directly. They influence click-through rate, which matters a great deal in practice. Google often rewrites descriptions to match the query, but a well-written one is used as-is more often, and it is the only sales copy you get on the results page.</p></details>
+        <details><summary>What is Open Graph?</summary><p>A protocol created by Facebook for controlling how a link looks when shared. It has become the de facto standard, used by LinkedIn, WhatsApp, Slack, Discord and most messaging apps, so a single set of og tags covers nearly every platform.</p></details>
+        <details><summary>Why is my social preview image not showing?</summary><p>Most often because og:image uses a relative path. Crawlers fetch the image independently with no page context, so it must be an absolute URL including scheme and domain. The other common cause is a cached preview from before you added the tag.</p></details>
+        <details><summary>What size should my Open Graph image be?</summary><p>1200 by 630 pixels, a 1.91:1 ratio, which works well across Facebook, LinkedIn and Twitter. Keep any text well inside the centre, because different platforms crop the edges differently.</p></details>
+        <details><summary>Do I need both Open Graph and Twitter Card tags?</summary><p>Not really. Twitter falls back to Open Graph for title, description and image, so the only tag worth adding separately is twitter:card to choose the large image layout. Duplicating the rest achieves nothing.</p></details>
+        <details><summary>What is a canonical tag and when do I need one?</summary><p>It names the preferred URL for a piece of content, which matters whenever the same page is reachable at several addresses - with and without a trailing slash, with tracking parameters, or across http and https. Without it, search engines may split ranking signals across the duplicates.</p></details>
+        <details><summary>How do I refresh a cached social preview?</summary><p>Use the platform's own debugging tool. Facebook, LinkedIn and Twitter each provide one that shows exactly what they see and lets you force a re-scrape. Simply updating the tags is not enough, because previews are cached aggressively.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../seo/meta-title.html"><div class="calc-card-icon purple">📐</div><div class="calc-card-text"><div class="calc-card-title">Meta Title</div></div></a>
+        <a class="calc-card" href="../seo/meta-description.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Meta Description</div></div></a>
+        <a class="calc-card" href="../seo/serp-preview.html"><div class="calc-card-icon blue">🔍</div><div class="calc-card-text"><div class="calc-card-title">SERP Preview</div></div></a>
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../developer/css-minifier.html"><div class="calc-card-icon blue">💅</div><div class="calc-card-text"><div class="calc-card-title">CSS Minifier</div></div></a>
+        <a class="calc-card" href="../developer/color-picker.html"><div class="calc-card-icon purple">🎨</div><div class="calc-card-text"><div class="calc-card-title">Color Picker</div></div></a>
+        <a class="calc-card" href="../developer/image-base64.html"><div class="calc-card-icon orange">🖼️</div><div class="calc-card-text"><div class="calc-card-title">Image to Base64</div></div></a>
+        <a class="calc-card" href="../developer/js-minifier.html"><div class="calc-card-icon">📦</div><div class="calc-card-text"><div class="calc-card-title">JS Minifier</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html" aria-current="page">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function gen(){var t=esc(document.getElementById('title').value),d=esc(document.getElementById('desc').value),u=esc(document.getElementById('url').value),i=esc(document.getElementById('img').value),s=esc(document.getElementById('site').value),tw=esc(document.getElementById('twitter').value);
+    var html='<!-- Primary -->\n<title>'+t+'</title>\n\n<link rel="canonical" href="'+u+'">\n\n';
+    html+='<!-- Open Graph (Facebook, LinkedIn) -->\n\n\n\n\n\n\n\n';
+    html+='<!-- Twitter Card -->\n\n\n\n\n\n';
+    document.getElementById('out').value=html;}
+  ['title','desc','url','img','site','twitter'].forEach(function(id){document.getElementById(id).addEventListener('input',gen);});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(document.getElementById('out').value,this);});
+  gen();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URL Extractor - Pull Links Out of Any Text | CalcHub</title>
+<meta name="description" content="Free URL extractor. Find every link in a block of text or HTML, deduplicate and sort the results, entirely in your browser.">
+<meta name="keywords" content="URL extractor, extract links from text, find URLs, link extractor, get all links, URL parser">
+<link rel="canonical" href="https://calchub.example.com/text/extract-urls.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/text/extract-urls.html">
+<meta property="og:title" content="URL Extractor - Pull Links Out of Any Text">
+<meta property="og:description" content="Free URL extractor. Find every link in a block of text or HTML, deduplicate and sort the results, entirely in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="URL Extractor - Pull Links Out of Any Text">
+<meta name="twitter:description" content="Free URL extractor. Find every link in a block of text or HTML, deduplicate and sort the results, entirely in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "URL Extractor",
+  "url": "https://calchub.example.com/text/extract-urls.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free URL extractor. Find every link in a block of text or HTML, deduplicate and sort the results, entirely in your browser.",
+  "featureList": "Regex-based URL extraction, deduplication, sorting, browser-only processing"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://calchub.example.com/#text"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "URL Extractor",
+      "item": "https://calchub.example.com/text/extract-urls.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the URL Extractor",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your text or HTML",
+      "text": "Drop in any content containing links."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Extract",
+      "text": "Every URL is found and listed."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the results",
+      "text": "Deduplicated and sorted links are ready to copy."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the URL extractor work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It scans your text with a regular expression matching http and https URLs, capturing the scheme, host, path, query string and fragment. Matches are then deduplicated and sorted alphabetically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it extract URLs from HTML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It works on raw HTML source as well as plain text, so pasting a page's source will pull out the URLs from href and src attributes along with any written in the visible text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some extracted URLs have a stray full stop or bracket?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because punctuation immediately after a URL is ambiguous - a pattern cannot always tell whether a trailing dot belongs to the URL or ends the sentence. The same applies to closing brackets. It is worth checking the last character of extracted links."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it find URLs without http or https?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Bare hostnames such as www.example.com are not matched, because requiring a scheme avoids enormous numbers of false positives from ordinary text containing dots. Add the scheme first if you need those included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it check whether the links work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It extracts URLs based on their shape only. A perfectly well-formed URL can point to a page that no longer exists. Use a dedicated link checker to test whether they actually resolve."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I remove tracking parameters from extracted URLs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually yes when storing links for reference - utm_source, fbclid and gclid add nothing to the destination. Be careful with parameters like ?id= or ?page=, which often identify the actual content and cannot be removed without breaking the link."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to open extracted URLs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you trust the source. Check the domain before clicking anything extracted from untrusted text, and be especially wary of shortened links, which reveal nothing about their destination until you follow them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Extraction runs entirely in your browser and nothing is transmitted or stored. Closing the tab discards everything."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#text">Text</a><span class="sep">/</span>Extract URLs</nav>
+<header class="calc-header"><h1>URL Extractor</h1><p>Pull all URLs out of any text. Choose to include or exclude http(s) protocol.</p></header>
+<div class="tool-grid">
+<div><label class="form-label">Input</label><textarea id="t" class="tool-textarea" placeholder="Paste any text containing URLs..."></textarea></div>
+<div class="io-block"><label class="form-label">URLs found <span id="cnt" class="text-muted" style="font-weight:400;font-size:13px"></span></label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div>
+</div>
+<div class="tool-actions">
+<label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="dedupe" checked> Deduplicate</label>
+<label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="sort"> Sort</label>
+<label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="strip"> Strip protocol</label>
+<label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="domains"> Only domains</label>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Getting every link out of a block of text</a></li>
+          <li><a href="#method">What gets matched</a></li>
+          <li><a href="#anatomy">Anatomy of a URL</a></li>
+          <li><a href="#uses">Common uses</a></li>
+          <li><a href="#tracking">Cleaning tracking parameters</a></li>
+          <li><a href="#validation">Extraction is not validation</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Getting every link out of a block of text</h2>
+
+      <p class="lead">This tool scans text or HTML source and pulls out every URL it contains, removing duplicates and sorting the results. It saves a great deal of manual copying when auditing a page, checking a document's references, or cleaning up an export.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Matches http and https URLs, with query strings and fragments preserved.</li>
+          <li>Results are deduplicated and sorted.</li>
+          <li>Trailing punctuation is a common source of malformed matches.</li>
+          <li>Extraction is not validation - a well-formed URL may still be dead.</li>
+          <li>Everything runs locally in your browser.</li>
+        </ul>
+      </div>
+
+      <h2 id="method">What gets matched</h2>
+
+      <p>The pattern looks for a scheme, followed by a host, followed by an optional path, query and fragment:</p>
+
+      <div class="formula-box"><strong>https?:\/\/[^\s"'&lt;&gt;)]+</strong>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Input</th><th>Extracted</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>https://example.com</td><td>https://example.com</td><td>Standard</td></tr>
+            <tr><td>http://a.com/path?q=1#top</td><td>Full URL with query and fragment</td><td>Query strings preserved</td></tr>
+            <tr><td>&lt;a href="https://x.com"&gt;</td><td>https://x.com</td><td>Works on raw HTML</td></tr>
+            <tr><td>See https://example.com.</td><td>https://example.com</td><td>Trailing full stop trimmed</td></tr>
+            <tr><td>www.example.com</td><td>Not matched</td><td>No scheme</td></tr>
+            <tr><td>ftp://files.example.com</td><td>Not matched</td><td>Only http and https</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Trailing punctuation is the classic extraction bug.</strong> In the sentence "Visit https://example.com." the full stop is not part of the URL, but a naive pattern grabs it. Parentheses cause the same problem - a URL inside brackets often ends up with a stray closing bracket attached. Always eyeball the last character of extracted URLs.</div>
+
+      <h2 id="anatomy">Anatomy of a URL</h2>
+
+      <p>Understanding the parts helps when you need to filter or clean the results:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Part</th><th>Example</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td>Scheme</td><td>https</td><td>The protocol used</td></tr>
+            <tr><td>Subdomain</td><td>blog</td><td>An optional prefix on the host</td></tr>
+            <tr><td>Domain</td><td>example</td><td>The registered name</td></tr>
+            <tr><td>TLD</td><td>.com</td><td>The top-level domain</td></tr>
+            <tr><td>Port</td><td>:8080</td><td>Optional; defaults to 80 or 443</td></tr>
+            <tr><td>Path</td><td>/articles/2026/post</td><td>Location of the resource</td></tr>
+            <tr><td>Query string</td><td>?utm_source=news&id=5</td><td>Parameters after the question mark</td></tr>
+            <tr><td>Fragment</td><td>#section-2</td><td>An in-page anchor, never sent to the server</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="uses">Common uses</h2>
+
+      <ul>
+        <li><strong>Auditing outbound links</strong> on a page before publishing.</li>
+        <li><strong>Collecting references</strong> from a research document.</li>
+        <li><strong>Extracting links from an email or chat export</strong> to check them.</li>
+        <li><strong>Building a list of URLs to submit</strong> to a crawler or link checker.</li>
+        <li><strong>Finding tracking parameters</strong> across a set of campaign links.</li>
+        <li><strong>Migration work,</strong> where you need every URL referenced in old content.</li>
+      </ul>
+
+      <h2 id="tracking">Cleaning tracking parameters</h2>
+
+      <p>Extracted URLs frequently carry campaign parameters that are irrelevant to the destination. The common ones are worth recognising:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Parameter</th><th>Added by</th><th>Safe to strip?</th></tr></thead>
+          <tbody>
+            <tr><td>utm_source, utm_medium, utm_campaign</td><td>Google Analytics tagging</td><td>Yes, for reference purposes</td></tr>
+            <tr><td>fbclid</td><td>Facebook click tracking</td><td>Yes</td></tr>
+            <tr><td>gclid</td><td>Google Ads click tracking</td><td>Yes</td></tr>
+            <tr><td>ref, referrer</td><td>Various referral schemes</td><td>Usually</td></tr>
+            <tr><td>?id=, ?page=</td><td>Application parameters</td><td>No - often required</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Strip tracking parameters when storing URLs for reference, but be careful: some applications use query parameters that genuinely identify the page. Removing those breaks the link.</p>
+
+      <p>The <a href="../seo/utm-builder.html">UTM builder</a> is the corresponding tool for constructing tagged links properly in the first place.</p>
+
+      <h2 id="validation">Extraction is not validation</h2>
+
+      <ul>
+        <li><strong>A well-formed URL can be completely dead.</strong> The pattern checks shape, not existence.</li>
+        <li><strong>Links rot steadily.</strong> A meaningful proportion of links in any document more than a few years old will have broken.</li>
+        <li><strong>Redirects hide the real destination.</strong> Shortened links in particular reveal nothing about where they lead.</li>
+        <li><strong>Never open an extracted URL blindly</strong> if the source text was untrusted - check the domain first.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How does the URL extractor work?</summary><p>It scans your text with a regular expression matching http and https URLs, capturing the scheme, host, path, query string and fragment. Matches are then deduplicated and sorted alphabetically.</p></details>
+        <details><summary>Does it extract URLs from HTML?</summary><p>Yes. It works on raw HTML source as well as plain text, so pasting a page's source will pull out the URLs from href and src attributes along with any written in the visible text.</p></details>
+        <details><summary>Why do some extracted URLs have a stray full stop or bracket?</summary><p>Because punctuation immediately after a URL is ambiguous - a pattern cannot always tell whether a trailing dot belongs to the URL or ends the sentence. The same applies to closing brackets. It is worth checking the last character of extracted links.</p></details>
+        <details><summary>Will it find URLs without http or https?</summary><p>No. Bare hostnames such as www.example.com are not matched, because requiring a scheme avoids enormous numbers of false positives from ordinary text containing dots. Add the scheme first if you need those included.</p></details>
+        <details><summary>Does it check whether the links work?</summary><p>No. It extracts URLs based on their shape only. A perfectly well-formed URL can point to a page that no longer exists. Use a dedicated link checker to test whether they actually resolve.</p></details>
+        <details><summary>Should I remove tracking parameters from extracted URLs?</summary><p>Usually yes when storing links for reference - utm_source, fbclid and gclid add nothing to the destination. Be careful with parameters like ?id= or ?page=, which often identify the actual content and cannot be removed without breaking the link.</p></details>
+        <details><summary>Is it safe to open extracted URLs?</summary><p>Only if you trust the source. Check the domain before clicking anything extracted from untrusted text, and be especially wary of shortened links, which reveal nothing about their destination until you follow them.</p></details>
+        <details><summary>Is my text uploaded anywhere?</summary><p>No. Extraction runs entirely in your browser and nothing is transmitted or stored. Closing the tab discards everything.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../text/extract-emails.html"><div class="calc-card-icon pink">📧</div><div class="calc-card-text"><div class="calc-card-title">Extract Emails</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../developer/regex-tester.html"><div class="calc-card-icon purple">⚡</div><div class="calc-card-text"><div class="calc-card-title">Regex Tester</div></div></a>
+        <a class="calc-card" href="../text/word-counter.html"><div class="calc-card-icon">🔤</div><div class="calc-card-text"><div class="calc-card-title">Word Counter</div></div></a>
+        <a class="calc-card" href="../text/character-counter.html"><div class="calc-card-icon blue">🔡</div><div class="calc-card-text"><div class="calc-card-title">Character Counter</div></div></a>
+        <a class="calc-card" href="../text/remove-extra-spaces.html"><div class="calc-card-icon blue">␣</div><div class="calc-card-text"><div class="calc-card-title">Remove Spaces</div></div></a>
+        <a class="calc-card" href="../text/html-text.html"><div class="calc-card-icon">⟨⟩</div><div class="calc-card-text"><div class="calc-card-title">HTML to Text</div></div></a>
+        <a class="calc-card" href="../seo/keyword-density.html"><div class="calc-card-icon orange">🔍</div><div class="calc-card-text"><div class="calc-card-title">Keyword Density</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Text Tools">
+          <h2>More Text Tools</h2>
+          <ul>
+            <li><a href="../text/case-converter.html">Case Converter</a></li>
+            <li><a href="../text/character-counter.html">Character Counter</a></li>
+            <li><a href="../text/extract-emails.html">Email Extractor</a></li>
+            <li><a href="../text/html-text.html">HTML to Text Converter</a></li>
+            <li><a href="../text/lorem-ipsum.html">Lorem Ipsum Generator</a></li>
+            <li><a href="../text/markdown-html.html">Markdown to HTML Converter</a></li>
+            <li><a href="../text/remove-extra-spaces.html">Remove Extra Spaces</a></li>
+            <li><a href="../text/reverse-text.html">Reverse Text</a></li>
+            <li><a href="../text/sentence-counter.html">Sentence Counter</a></li>
+            <li><a href="../text/slug-generator.html">Slug Generator</a></li>
+            <li><a href="../text/title-case.html">Title Case Converter</a></li>
+            <li><a href="../text/extract-urls.html" aria-current="page">URL Extractor</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('t'),out=document.getElementById('out'),cnt=document.getElementById('cnt');
+  function calc(){var v=t.value;var re=/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi;var urls=v.match(re)||[];
+    if(document.getElementById('strip').checked)urls=urls.map(function(u){return u.replace(/^https?:\/\//,'').replace(/^www\./,'');});
+    if(document.getElementById('domains').checked)urls=urls.map(function(u){var m=u.replace(/^https?:\/\//,'').replace(/^www\./,'');return m.split('/')[0];});
+    if(document.getElementById('dedupe').checked)urls=Array.from(new Set(urls));
+    if(document.getElementById('sort').checked)urls.sort();
+    out.value=urls.join('\n');cnt.textContent=urls.length?'('+urls.length+' found)':'';}
+  ['t','dedupe','sort','strip','domains'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);document.getElementById(i).addEventListener('change',calc);});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  t.value='Check out https://calchub.example.com and www.example.org for more.\nAlso: http://docs.example.com/page?q=1';calc();
+})();
+</script>
+</body>
+</html>

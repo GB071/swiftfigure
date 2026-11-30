@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator - Body Mass Index, Metric &amp; Imperial | CalcHub</title>
+<meta name="description" content="Free BMI calculator in metric and imperial units. Find your body mass index, your weight category and the healthy weight range for your height.">
+<meta name="keywords" content="BMI calculator, body mass index calculator, BMI chart, healthy weight calculator, BMI metric imperial, obesity calculator">
+<link rel="canonical" href="https://calchub.example.com/health/bmi-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/health/bmi-calculator.html">
+<meta property="og:title" content="BMI Calculator - Body Mass Index">
+<meta property="og:description" content="Free BMI calculator in metric and imperial units. Find your body mass index, your weight category and the healthy weight range for your height.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMI Calculator - Body Mass Index">
+<meta name="twitter:description" content="Free BMI calculator in metric and imperial units. Find your body mass index, your weight category and the healthy weight range for your height.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BMI Calculator",
+  "url": "https://calchub.example.com/health/bmi-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free BMI calculator in metric and imperial units. Find your body mass index, your weight category and the healthy weight range for your height.",
+  "featureList": "Metric and imperial units, BMI category gauge, healthy weight range for your height"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Health Calculators",
+      "item": "https://calchub.example.com/#health"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "BMI Calculator",
+      "item": "https://calchub.example.com/health/bmi-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the BMI Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Choose your unit system",
+      "text": "Switch between metric centimetres and kilograms or imperial feet, inches and pounds."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enter your height",
+      "text": "Type your height in the selected units."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Enter your weight",
+      "text": "Type your current weight."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Read your BMI",
+      "text": "The gauge shows your body mass index, its category and the healthy weight range for your height."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is BMI calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In metric units, BMI is weight in kilograms divided by height in metres squared. In imperial units it is 703 multiplied by weight in pounds divided by height in inches squared. Both give the same result - someone 175 cm tall weighing 70 kg has a BMI of about 22.9."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a healthy BMI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most adults, 18.5 to 24.9 is considered the healthy range. Below 18.5 is classed as underweight, 25 to 29.9 as overweight and 30 or above as obesity. Several health authorities recommend lower thresholds for people of Asian ancestry, where metabolic risk rises at a lower BMI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is BMI accurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is accurate as a description of weight relative to height, but that is not the same as being an accurate measure of health. It cannot distinguish muscle from fat, ignores where fat is stored, and misclassifies athletes and older adults regularly. Use it as a screening tool, not a diagnosis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do athletes get a high BMI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because muscle is denser than fat. A well-trained rugby player or weightlifter can weigh a great deal for their height while carrying very little body fat, which pushes BMI into the overweight or obese band even though their body composition is excellent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BMI work for children?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not with adult categories. Children and teenagers are assessed on age- and sex-specific percentile charts, because healthy body composition changes substantially through growth. A paediatrician or the relevant national growth chart is the right reference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is BMI different for men and women?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The formula and the standard categories are the same for both. Women typically carry a higher proportion of body fat than men at the same BMI, which is one more reason the number alone does not describe body composition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a better alternative to BMI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Waist-to-height ratio is a simple and often more useful check: divide waist circumference by height in the same units and aim below 0.5. Waist circumference alone, body fat percentage and, in clinical settings, DEXA scanning all give a fuller picture than BMI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can BMI be used during pregnancy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. BMI is not valid in pregnancy because weight gain is expected and healthy. Pre-pregnancy BMI is sometimes used to guide recommended weight gain during pregnancy, but that assessment belongs with your midwife or doctor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if my BMI is outside the healthy range?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look at it alongside your waist measurement and, ideally, blood pressure and blood test results. A single reading outside the range is a prompt to look more closely rather than a cause for alarm. If your BMI is under 18.5 or over 30, or has changed sharply without explanation, speak to a doctor."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#health">Health</a><span class="sep">/</span>BMI Calculator</nav>
+<header class="calc-header"><h1>BMI Calculator</h1><p>Calculate your Body Mass Index (BMI) and find out if your weight is healthy.</p></header>
+<div class="calc-layout">
+<div class="calc-form">
+<div class="form-group"><label class="form-label" for="unit">Unit system</label><select class="form-select" id="unit"><option value="metric" selected>Metric (cm, kg)</option><option value="imperial">Imperial (ft, lb)</option></select></div>
+<div class="form-group" id="hMetric"><label class="form-label" for="cm">Height (cm)</label><div class="input-wrap"><input type="number" id="cm" value="170" min="50" max="250"><span class="suffix">cm</span></div></div>
+<div class="form-group hidden" id="hImperial"><label class="form-label">Height</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="input-wrap"><input type="number" id="ft" value="5" min="1" max="8"><span class="suffix">ft</span></div><div class="input-wrap"><input type="number" id="in" value="7" min="0" max="11"><span class="suffix">in</span></div></div></div>
+<div class="form-group"><label class="form-label" for="weight">Weight</label><div class="input-wrap"><input type="number" id="weight" value="70" min="20" max="300"><span class="suffix" id="wUnit">kg</span></div></div>
+<div class="form-group"><label class="form-label" for="age">Age</label><div class="input-wrap"><input type="number" id="age" value="30" min="2" max="120"><span class="suffix">Yr</span></div></div>
+<div class="form-group"><label class="form-label" for="gender">Gender</label><select class="form-select" id="gender"><option value="male" selected>Male</option><option value="female">Female</option></select></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Your BMI</div><div class="value" id="bmi">0</div><div class="label mt-1" id="cat"></div></div>
+<div class="gauge-wrap"><canvas id="gauge"></canvas></div>
+<div class="result-breakdown">
+<div class="result-row"><div class="key">Underweight</div><div class="value text-muted">&lt; 18.5</div></div>
+<div class="result-row"><div class="key">Normal</div><div class="value text-success">18.5 - 24.9</div></div>
+<div class="result-row"><div class="key">Overweight</div><div class="value text-muted">25.0 - 29.9</div></div>
+<div class="result-row"><div class="key">Obese</div><div class="value text-danger">≥ 30.0</div></div>
+<div class="result-row total"><div class="key">Healthy weight range</div><div class="value" id="range">-</div></div>
+</div>
+</aside>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is BMI?</a></li>
+          <li><a href="#how-to-use">How to use this BMI calculator</a></li>
+          <li><a href="#formula">BMI formula</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#categories">BMI categories for adults</a></li>
+          <li><a href="#ranges">Healthy weight range by height</a></li>
+          <li><a href="#limitations">Where BMI goes wrong</a></li>
+          <li><a href="#next-steps">What to do with the number</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is BMI?</h2>
+
+      <p class="lead">Body Mass Index is a single number that relates your weight to your height. It was designed in the nineteenth century as a way of describing populations, and it survives today because it is cheap, quick and needs nothing but a set of scales and a tape measure.</p>
+
+      <p>BMI does not measure body fat, health or fitness. It measures mass relative to height, and then assumes that people of the same height and weight have broadly similar body composition. For large groups of people that assumption holds well enough to be useful. For any individual person it can be badly wrong - which is why BMI is best treated as a starting point for a conversation, not a verdict.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>BMI = weight (kg) ÷ height (m)², or 703 × weight (lb) ÷ height (in)².</li>
+          <li>The standard healthy range for adults is 18.5 to 24.9.</li>
+          <li>BMI cannot distinguish muscle from fat, so athletes are routinely misclassified.</li>
+          <li>Waist circumference and waist-to-height ratio often say more about health risk.</li>
+          <li>Children and teenagers need age- and sex-specific percentile charts, not adult categories.</li>
+        </ul>
+      </div>
+
+      <h2 id="how-to-use">How to use this BMI calculator</h2>
+
+      <ol class="step-list">
+        <li><strong>Pick your unit system.</strong> Metric uses centimetres and kilograms; imperial uses feet, inches and pounds.</li>
+        <li><strong>Enter your height</strong> as accurately as you can - a two-centimetre error changes BMI noticeably.</li>
+        <li><strong>Enter your weight.</strong> For consistency, weigh yourself at the same time of day, ideally in the morning.</li>
+        <li><strong>Read the gauge and the category,</strong> then look at the healthy weight range shown for your height.</li>
+      </ol>
+
+      <h2 id="formula">BMI formula</h2>
+
+      <h3>Metric</h3>
+
+      <div class="formula-box"><strong>BMI = weight (kg) ÷ [height (m)]<sup>2</sup></strong>
+      </div>
+
+      <h3>Imperial</h3>
+
+      <div class="formula-box"><strong>BMI = 703 × weight (lb) ÷ [height (in)]<sup>2</sup></strong>
+      </div>
+
+      <p>The 703 factor simply converts pounds and inches into the metric result, so both formulas give the same number.</p>
+
+      <h2 id="example">Worked example</h2>
+
+      <ul>
+        <li>Height 175 cm = 1.75 m, weight 70 kg</li>
+        <li>BMI = 70 ÷ (1.75 × 1.75) = 70 ÷ 3.0625</li>
+        <li>BMI ≈ <strong>22.9</strong> - within the healthy range</li>
+      </ul>
+
+      <h2 id="categories">BMI categories for adults</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>BMI range</th><th>Category</th><th>General interpretation</th></tr></thead>
+          <tbody>
+            <tr><td>Below 18.5</td><td>Underweight</td><td>May indicate undernutrition or an underlying condition</td></tr>
+            <tr><td>18.5 - 24.9</td><td>Healthy weight</td><td>Associated with the lowest average health risk</td></tr>
+            <tr><td>25.0 - 29.9</td><td>Overweight</td><td>Raised average risk of metabolic conditions</td></tr>
+            <tr><td>30.0 - 34.9</td><td>Obesity class I</td><td>Substantially raised risk</td></tr>
+            <tr><td>35.0 - 39.9</td><td>Obesity class II</td><td>Severely raised risk</td></tr>
+            <tr><td>40.0 and above</td><td>Obesity class III</td><td>Very severely raised risk</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Some health authorities apply lower thresholds for people of South Asian, Chinese and other Asian ancestry, where metabolic risk rises at a lower BMI - often using about 23 for overweight and 27.5 for obesity.</p>
+
+      <h2 id="ranges">Healthy weight range by height</h2>
+
+      <p>A BMI of 18.5-24.9 corresponds to these weight ranges:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Height</th><th class="num">Healthy weight range</th><th class="num">Overweight above</th><th class="num">Obesity above</th></tr></thead>
+          <tbody>
+            <tr><td>150 cm (4'11")</td><td class="num">41.6 - 56.0 kg</td><td class="num">56.3 kg</td><td class="num">67.5 kg</td></tr>
+            <tr><td>160 cm (5'3")</td><td class="num">47.4 - 63.7 kg</td><td class="num">64.0 kg</td><td class="num">76.8 kg</td></tr>
+            <tr><td>165 cm (5'5")</td><td class="num">50.4 - 67.8 kg</td><td class="num">68.1 kg</td><td class="num">81.7 kg</td></tr>
+            <tr><td>170 cm (5'7")</td><td class="num">53.5 - 72.0 kg</td><td class="num">72.3 kg</td><td class="num">86.7 kg</td></tr>
+            <tr><td>175 cm (5'9")</td><td class="num">56.7 - 76.3 kg</td><td class="num">76.6 kg</td><td class="num">91.9 kg</td></tr>
+            <tr><td>180 cm (5'11")</td><td class="num">59.9 - 80.7 kg</td><td class="num">81.0 kg</td><td class="num">97.2 kg</td></tr>
+            <tr><td>185 cm (6'1")</td><td class="num">63.3 - 85.2 kg</td><td class="num">85.6 kg</td><td class="num">102.7 kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Ranges are rounded to one decimal place. The same BMI band covers a spread of roughly 15-22 kg, which is a reminder of how coarse the measure is.</p>
+
+      <h2 id="limitations">Where BMI goes wrong</h2>
+
+      <ul>
+        <li><strong>It cannot tell muscle from fat.</strong> Muscle is denser than fat, so trained athletes and manual workers routinely score in the "overweight" or even "obese" band while carrying very little fat.</li>
+        <li><strong>It ignores fat distribution.</strong> Fat around the abdomen carries far more metabolic risk than fat on the hips and thighs, and BMI cannot see the difference.</li>
+        <li><strong>It is unreliable for older adults,</strong> who lose muscle mass with age and can have a "healthy" BMI while carrying a high fat percentage.</li>
+        <li><strong>It does not apply to children</strong> without age- and sex-specific percentile charts.</li>
+        <li><strong>It is not valid in pregnancy.</strong></li>
+        <li><strong>Risk thresholds vary by ancestry,</strong> with several health bodies recommending lower cut-offs for people of Asian descent.</li>
+      </ul>
+
+      <div class="callout"><strong>A better quick check: waist-to-height ratio.</strong> Divide your waist circumference by your height, in the same units. A ratio below 0.5 is the usual target. It takes the same thirty seconds as BMI, needs only a tape measure, and captures abdominal fat - the kind that actually predicts metabolic risk.</div>
+
+      <h2 id="next-steps">What to do with the number</h2>
+
+      <ul>
+        <li><strong>Treat it as one input among several,</strong> alongside waist measurement, blood pressure, blood glucose and lipid results.</li>
+        <li><strong>Look at the trend rather than the reading.</strong> A BMI moving steadily in one direction is far more informative than a single measurement.</li>
+        <li><strong>Check body composition</strong> if you train seriously - the <a href="../health/body-fat-calculator.html">body fat calculator</a> gives a more relevant picture.</li>
+        <li><strong>Work out your energy needs</strong> with the <a href="../health/bmr-calculator.html">BMR and TDEE calculator</a> before changing your diet.</li>
+        <li><strong>See a clinician</strong> if your BMI is below 18.5 or above 30, or if it has changed sharply without an obvious reason.</li>
+      </ul>
+
+      <div class="callout"><strong>This is general information, not medical advice.</strong> Every formula here is a population-level estimate built from averages, and no calculator can account for your medical history, medication, body composition or individual circumstances. Talk to a doctor or a registered dietitian before making significant changes to your diet, exercise or weight.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How is BMI calculated?</summary><p>In metric units, BMI is weight in kilograms divided by height in metres squared. In imperial units it is 703 multiplied by weight in pounds divided by height in inches squared. Both give the same result - someone 175 cm tall weighing 70 kg has a BMI of about 22.9.</p></details>
+        <details><summary>What is a healthy BMI?</summary><p>For most adults, 18.5 to 24.9 is considered the healthy range. Below 18.5 is classed as underweight, 25 to 29.9 as overweight and 30 or above as obesity. Several health authorities recommend lower thresholds for people of Asian ancestry, where metabolic risk rises at a lower BMI.</p></details>
+        <details><summary>Is BMI accurate?</summary><p>It is accurate as a description of weight relative to height, but that is not the same as being an accurate measure of health. It cannot distinguish muscle from fat, ignores where fat is stored, and misclassifies athletes and older adults regularly. Use it as a screening tool, not a diagnosis.</p></details>
+        <details><summary>Why do athletes get a high BMI?</summary><p>Because muscle is denser than fat. A well-trained rugby player or weightlifter can weigh a great deal for their height while carrying very little body fat, which pushes BMI into the overweight or obese band even though their body composition is excellent.</p></details>
+        <details><summary>Does BMI work for children?</summary><p>Not with adult categories. Children and teenagers are assessed on age- and sex-specific percentile charts, because healthy body composition changes substantially through growth. A paediatrician or the relevant national growth chart is the right reference.</p></details>
+        <details><summary>Is BMI different for men and women?</summary><p>The formula and the standard categories are the same for both. Women typically carry a higher proportion of body fat than men at the same BMI, which is one more reason the number alone does not describe body composition.</p></details>
+        <details><summary>What is a better alternative to BMI?</summary><p>Waist-to-height ratio is a simple and often more useful check: divide waist circumference by height in the same units and aim below 0.5. Waist circumference alone, body fat percentage and, in clinical settings, DEXA scanning all give a fuller picture than BMI.</p></details>
+        <details><summary>Can BMI be used during pregnancy?</summary><p>No. BMI is not valid in pregnancy because weight gain is expected and healthy. Pre-pregnancy BMI is sometimes used to guide recommended weight gain during pregnancy, but that assessment belongs with your midwife or doctor.</p></details>
+        <details><summary>What should I do if my BMI is outside the healthy range?</summary><p>Look at it alongside your waist measurement and, ideally, blood pressure and blood test results. A single reading outside the range is a prompt to look more closely rather than a cause for alarm. If your BMI is under 18.5 or over 30, or has changed sharply without explanation, speak to a doctor.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../health/bmr-calculator.html"><div class="calc-card-icon orange">🔥</div><div class="calc-card-text"><div class="calc-card-title">BMR & TDEE</div></div></a>
+        <a class="calc-card" href="../health/calorie-calculator.html"><div class="calc-card-icon">🍎</div><div class="calc-card-text"><div class="calc-card-title">Calorie</div></div></a>
+        <a class="calc-card" href="../health/body-fat-calculator.html"><div class="calc-card-icon purple">📏</div><div class="calc-card-text"><div class="calc-card-title">Body Fat</div></div></a>
+        <a class="calc-card" href="../health/ideal-weight-calculator.html"><div class="calc-card-icon pink">🎯</div><div class="calc-card-text"><div class="calc-card-title">Ideal Weight</div></div></a>
+        <a class="calc-card" href="../health/water-intake.html"><div class="calc-card-icon blue">💧</div><div class="calc-card-text"><div class="calc-card-title">Water Intake</div></div></a>
+        <a class="calc-card" href="../math/weight-converter.html"><div class="calc-card-icon orange">🏋️</div><div class="calc-card-text"><div class="calc-card-title">Weight Converter</div></div></a>
+        <a class="calc-card" href="../math/age-calculator.html"><div class="calc-card-icon blue">🎂</div><div class="calc-card-text"><div class="calc-card-title">Age</div></div></a>
+        <a class="calc-card" href="../health/pregnancy-due-date-calculator.html"><div class="calc-card-icon pink">👶</div><div class="calc-card-text"><div class="calc-card-title">Due Date</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Health Calculators">
+          <h2>More Health Calculators</h2>
+          <ul>
+            <li><a href="../health/bmi-calculator.html" aria-current="page">BMI Calculator</a></li>
+            <li><a href="../health/bmr-calculator.html">BMR Calculator</a></li>
+            <li><a href="../health/body-fat-calculator.html">Body Fat Calculator</a></li>
+            <li><a href="../health/calorie-calculator.html">Calorie Calculator</a></li>
+            <li><a href="../health/ideal-weight-calculator.html">Ideal Weight Calculator</a></li>
+            <li><a href="../health/pregnancy-due-date-calculator.html">Pregnancy Due Date Calculator</a></li>
+            <li><a href="../health/water-intake.html">Water Intake Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $u=document.getElementById('unit'),$cm=document.getElementById('cm'),$ft=document.getElementById('ft'),$in=document.getElementById('in'),$w=document.getElementById('weight'),$wu=document.getElementById('wUnit');
+  var $bmi=document.getElementById('bmi'),$cat=document.getElementById('cat'),$rng=document.getElementById('range');
+  var $hm=document.getElementById('hMetric'),$hi=document.getElementById('hImperial');
+  var lastUnit=$u.value;
+
+  function calc(){
+    var unit=$u.value;
+    // Auto-convert when unit changes
+    if(unit!==lastUnit){
+      if(unit==='imperial'){
+        // metric -> imperial
+        var cmVal=+$cm.value||0;
+        var totalIn=cmVal/2.54;
+        $ft.value=Math.floor(totalIn/12);
+        $in.value=Math.round(totalIn%12);
+        var kgVal=+$w.value||0;
+        $w.value=(kgVal/0.453592).toFixed(1);
+      }else{
+        // imperial -> metric
+        var totalIn=(+$ft.value||0)*12+(+$in.value||0);
+        $cm.value=Math.round(totalIn*2.54);
+        var lbVal=+$w.value||0;
+        $w.value=(lbVal*0.453592).toFixed(1);
+      }
+      lastUnit=unit;
+    }
+    if(unit==='metric'){$hm.classList.remove('hidden');$hi.classList.add('hidden');$wu.textContent='kg';}
+    else{$hm.classList.add('hidden');$hi.classList.remove('hidden');$wu.textContent='lb';}
+    var hm=unit==='metric'?(+$cm.value||0)/100:((+$ft.value||0)*0.3048+(+$in.value||0)*0.0254);
+    var kg=unit==='metric'?(+$w.value||0):(+$w.value||0)*0.453592;
+    var bmi=hm>0?kg/(hm*hm):0;
+    $bmi.textContent=bmi.toFixed(1);
+    var cat='';
+    if(bmi<18.5)cat='Underweight';
+    else if(bmi<25)cat='Normal weight';
+    else if(bmi<30)cat='Overweight';
+    else cat='Obese';
+    $cat.textContent=cat;
+    var lo=(18.5*hm*hm),hiK=(24.9*hm*hm);
+    if(unit==='metric')$rng.textContent=lo.toFixed(1)+' - '+hiK.toFixed(1)+' kg';
+    else $rng.textContent=(lo/0.453592).toFixed(1)+' - '+(hiK/0.453592).toFixed(1)+' lb';
+    drawGauge(document.getElementById('gauge'), bmi, [
+      {from:10, to:18.5, label:'Under', color:'#93C5FD'},
+      {from:18.5, to:25, label:'Normal', color:'#10B981'},
+      {from:25, to:30, label:'Over', color:'#F59E0B'},
+      {from:30, to:40, label:'Obese', color:'#EF4444'}
+    ], {valueLabel: bmi.toFixed(1)});
+  }
+  [$u,$cm,$ft,$in,$w].forEach(function(e){if(e){e.addEventListener('input',calc);e.addEventListener('change',calc);}});
+  window.addEventListener('resize',calc);calc();
+})();
+</script>
+</body>
+</html>

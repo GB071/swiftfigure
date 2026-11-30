@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XML Formatter - Pretty Print, Minify &amp; Validate | CalcHub</title>
+<meta name="description" content="Free XML formatter and validator. Pretty-print XML with proper indentation, minify it, or check it for well-formedness in your browser.">
+<meta name="keywords" content="XML formatter, XML beautifier, pretty print XML, XML validator, format XML online, XML minifier">
+<link rel="canonical" href="https://calchub.example.com/developer/xml-formatter.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/xml-formatter.html">
+<meta property="og:title" content="XML Formatter - Pretty Print &amp; Validate">
+<meta property="og:description" content="Free XML formatter and validator. Pretty-print XML with proper indentation, minify it, or check it for well-formedness in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XML Formatter - Pretty Print &amp; Validate">
+<meta name="twitter:description" content="Free XML formatter and validator. Pretty-print XML with proper indentation, minify it, or check it for well-formedness in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "XML Formatter",
+  "url": "https://calchub.example.com/developer/xml-formatter.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free XML formatter and validator. Pretty-print XML with proper indentation, minify it, or check it for well-formedness in your browser.",
+  "featureList": "Indentation, minification, well-formedness checking"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "XML Formatter",
+      "item": "https://calchub.example.com/developer/xml-formatter.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the XML Formatter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your XML",
+      "text": "Drop in the document you want to format."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose format or minify",
+      "text": "Pretty-print for reading, or strip whitespace for transport."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the result",
+      "text": "The formatted output is ready to use."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does formatting XML do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It adds consistent indentation and line breaks so the document structure is readable, without changing any content. Minifying does the reverse, stripping whitespace between elements to reduce size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between well-formed and valid XML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Well-formed means the document follows XML syntax rules - one root element, everything closed and properly nested, attributes quoted. Valid additionally means it conforms to a schema defining which elements may appear where. This tool checks well-formedness."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my XML fail to parse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common cause is an unescaped ampersand, which appears constantly in URLs inside attributes and must be written as &amp;. Other frequent causes are unclosed elements, mismatched case in tag names, and more than one root element."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which characters must be escaped in XML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ampersand and less-than always, greater-than by convention, and quote characters inside attribute values using the matching quote style. There are five predefined entities: &amp;, <, >, &quot; and &apos;."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a CDATA section?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A block that tells the parser to treat its contents as literal text with no markup interpretation, written as an opening CDATA marker and a closing one. It is useful for embedding code or HTML without escaping every character. It cannot contain the closing sequence itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is XML still used?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Extensively. SVG graphics, RSS feeds, Office documents, Android layouts, Maven builds, XML sitemaps and SOAP web services are all XML. JSON displaced it for web APIs, but XML remains dominant for documents and in enterprise systems."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use XML or JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JSON for web APIs, where it maps directly onto programming language data structures and is far less verbose. XML for document-shaped data with mixed text and markup, where you need namespaces, comments or mature schema validation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an XXE vulnerability?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "XML External Entity processing allows a document to instruct the parser to read local files or make network requests. Many parsers historically enabled it by default, and it has been used to read server configuration and reach internal networks. Disable external entities and DTD processing when parsing untrusted XML."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>XML Formatter</nav>
+<header class="calc-header"><h1>XML Formatter</h1><p>Pretty-print XML with proper indentation, validate it, or minify to one line.</p></header>
+<div class="tool-grid">
+<div><label class="form-label">Input</label><textarea id="in" class="tool-textarea" spellcheck="false"></textarea></div>
+<div class="io-block"><label class="form-label">Output</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly spellcheck="false"></textarea></div>
+</div>
+<div class="tool-actions">
+<button class="tool-action-btn" data-a="pretty2">Pretty (2 spaces)</button>
+<button class="tool-action-btn" data-a="pretty4">Pretty (4 spaces)</button>
+<button class="tool-action-btn" data-a="minify">Minify</button>
+</div>
+<div id="status" class="mt-2" style="font-size:14px"></div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Working with XML</a></li>
+          <li><a href="#wellformed-valid">Well-formed versus valid</a></li>
+          <li><a href="#rules">XML syntax rules</a></li>
+          <li><a href="#entities">The five escaped characters</a></li>
+          <li><a href="#vs-json">XML compared with JSON</a></li>
+          <li><a href="#uses">Where you still meet XML</a></li>
+          <li><a href="#security">Security notes</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Working with XML</h2>
+
+      <p class="lead">XML predates JSON as the standard data interchange format and remains deeply embedded in enterprise systems, document formats and configuration. SOAP APIs, RSS feeds, SVG images, Android layouts, Maven builds and Office documents are all XML underneath.</p>
+
+      <p>This tool pretty-prints XML with consistent indentation, minifies it, and reports whether the document is well-formed.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Well-formed means syntactically correct; valid means it also matches a schema.</li>
+          <li>XML is case-sensitive and every element must be closed.</li>
+          <li>Five characters must be escaped: &amp; &lt; &gt; &quot; and &apos;.</li>
+          <li>Attributes cannot repeat within an element and must be quoted.</li>
+          <li>Whitespace between elements may or may not be significant, depending on the schema.</li>
+        </ul>
+      </div>
+
+      <h2 id="wellformed-valid">Well-formed versus valid</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>Well-formed</th><th>Valid</th></tr></thead>
+          <tbody>
+            <tr><td>Checks</td><td>XML syntax rules</td><td>Conformance to a DTD or XSD schema</td></tr>
+            <tr><td>Elements properly nested and closed</td><td>Required</td><td>Required</td></tr>
+            <tr><td>Correct element names in the right order</td><td>Not checked</td><td>Required</td></tr>
+            <tr><td>Correct data types in attributes</td><td>Not checked</td><td>Required</td></tr>
+            <tr><td>Needs a schema</td><td>No</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This tool checks well-formedness. Schema validation requires the corresponding XSD or DTD and is done with a dedicated validator.</p>
+
+      <h2 id="rules">XML syntax rules</h2>
+
+      <ul>
+        <li><strong>Exactly one root element</strong> containing everything else.</li>
+        <li><strong>Every element must be closed</strong> - either <code>&lt;p&gt;...&lt;/p&gt;</code> or the self-closing <code>&lt;br/&gt;</code>.</li>
+        <li><strong>Elements must nest properly.</strong> Overlapping tags are invalid, unlike in forgiving HTML.</li>
+        <li><strong>Names are case-sensitive.</strong> <code>&lt;Name&gt;</code> and <code>&lt;name&gt;</code> are different elements.</li>
+        <li><strong>Attribute values must be quoted,</strong> with single or double quotes.</li>
+        <li><strong>Attribute names cannot repeat</strong> within the same element.</li>
+        <li><strong>Names must start</strong> with a letter or underscore, never a digit, and cannot begin with "xml" in any casing.</li>
+      </ul>
+
+      <h2 id="entities">The five escaped characters</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Character</th><th>Entity</th><th>Must escape?</th></tr></thead>
+          <tbody>
+            <tr><td>&amp;</td><td>&amp;amp;</td><td>Always</td></tr>
+            <tr><td>&lt;</td><td>&amp;lt;</td><td>Always</td></tr>
+            <tr><td>&gt;</td><td>&amp;gt;</td><td>Recommended</td></tr>
+            <tr><td>"</td><td>&amp;quot;</td><td>Inside double-quoted attributes</td></tr>
+            <tr><td>'</td><td>&amp;apos;</td><td>Inside single-quoted attributes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">An unescaped ampersand is the single most common cause of XML parse failures, because ampersands appear constantly in URLs inside attributes.</p>
+
+      <div class="callout"><strong>CDATA sections</strong> let you include a block of text without escaping anything: <code>&lt;![CDATA[ ... ]]&gt;</code>. They are useful for embedding code or markup. The one thing they cannot contain is the sequence <code>]]&gt;</code> itself.</div>
+
+      <h2 id="vs-json">XML compared with JSON</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>XML</th><th>JSON</th></tr></thead>
+          <tbody>
+            <tr><td>Verbosity</td><td>High - closing tags repeat every name</td><td>Low</td></tr>
+            <tr><td>Attributes</td><td>Yes, distinct from child elements</td><td>No - everything is a key</td></tr>
+            <tr><td>Comments</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Namespaces</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Schema validation</td><td>Mature - XSD, DTD, RelaxNG</td><td>JSON Schema, newer</td></tr>
+            <tr><td>Native to browsers</td><td>Requires parsing</td><td>Parses directly to objects</td></tr>
+            <tr><td>Mixed content</td><td>Handles text mixed with markup</td><td>Awkward</td></tr>
+            <tr><td>Typical use today</td><td>Documents, enterprise systems, config</td><td>Web APIs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">XML remains the better choice for document-shaped data with mixed text and markup. JSON won the API space because it maps directly onto programming language data structures.</p>
+
+      <h2 id="uses">Where you still meet XML</h2>
+
+      <ul>
+        <li><strong>SVG</strong> - vector graphics are XML documents you can edit in a text editor.</li>
+        <li><strong>RSS and Atom</strong> feeds.</li>
+        <li><strong>Office documents.</strong> A .docx or .xlsx file is a zip archive full of XML.</li>
+        <li><strong>Android layouts</strong> and manifests.</li>
+        <li><strong>Maven, Ant and many build tools.</strong></li>
+        <li><strong>SOAP web services,</strong> still widespread in banking, insurance and government.</li>
+        <li><strong>XML sitemaps</strong> for search engines.</li>
+      </ul>
+
+      <h2 id="security">Security notes</h2>
+
+      <div class="callout warn"><strong>XML parsers have a dangerous default.</strong> XML External Entity (XXE) processing lets a document instruct the parser to read local files or make network requests, and many parsers historically enabled it by default. It has been used to read server configuration files and to pivot into internal networks. When parsing untrusted XML, disable external entity resolution and DTD processing explicitly.</div>
+
+      <p>A related risk is the "billion laughs" attack, in which nested entity definitions expand exponentially and exhaust memory. Disabling DTD processing addresses both.</p>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your data is processed entirely on your own device - nothing is uploaded, logged or stored. That matters when the payload you are debugging contains customer records, API responses or anything else you should not be pasting into a remote service.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What does formatting XML do?</summary><p>It adds consistent indentation and line breaks so the document structure is readable, without changing any content. Minifying does the reverse, stripping whitespace between elements to reduce size.</p></details>
+        <details><summary>What is the difference between well-formed and valid XML?</summary><p>Well-formed means the document follows XML syntax rules - one root element, everything closed and properly nested, attributes quoted. Valid additionally means it conforms to a schema defining which elements may appear where. This tool checks well-formedness.</p></details>
+        <details><summary>Why does my XML fail to parse?</summary><p>The most common cause is an unescaped ampersand, which appears constantly in URLs inside attributes and must be written as &amp;amp;. Other frequent causes are unclosed elements, mismatched case in tag names, and more than one root element.</p></details>
+        <details><summary>Which characters must be escaped in XML?</summary><p>Ampersand and less-than always, greater-than by convention, and quote characters inside attribute values using the matching quote style. There are five predefined entities: &amp;amp;, &amp;lt;, &amp;gt;, &amp;quot; and &amp;apos;.</p></details>
+        <details><summary>What is a CDATA section?</summary><p>A block that tells the parser to treat its contents as literal text with no markup interpretation, written as an opening CDATA marker and a closing one. It is useful for embedding code or HTML without escaping every character. It cannot contain the closing sequence itself.</p></details>
+        <details><summary>Is XML still used?</summary><p>Extensively. SVG graphics, RSS feeds, Office documents, Android layouts, Maven builds, XML sitemaps and SOAP web services are all XML. JSON displaced it for web APIs, but XML remains dominant for documents and in enterprise systems.</p></details>
+        <details><summary>Should I use XML or JSON?</summary><p>JSON for web APIs, where it maps directly onto programming language data structures and is far less verbose. XML for document-shaped data with mixed text and markup, where you need namespaces, comments or mature schema validation.</p></details>
+        <details><summary>What is an XXE vulnerability?</summary><p>XML External Entity processing allows a document to instruct the parser to read local files or make network requests. Many parsers historically enabled it by default, and it has been used to read server configuration and reach internal networks. Disable external entities and DTD processing when parsing untrusted XML.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../developer/json-validator.html"><div class="calc-card-icon blue">✓</div><div class="calc-card-text"><div class="calc-card-title">JSON Validator</div></div></a>
+        <a class="calc-card" href="../developer/json-to-csv.html"><div class="calc-card-icon purple">📊</div><div class="calc-card-text"><div class="calc-card-title">JSON to CSV</div></div></a>
+        <a class="calc-card" href="../developer/csv-to-json.html"><div class="calc-card-icon orange">📋</div><div class="calc-card-text"><div class="calc-card-title">CSV to JSON</div></div></a>
+        <a class="calc-card" href="../developer/regex-tester.html"><div class="calc-card-icon purple">⚡</div><div class="calc-card-text"><div class="calc-card-title">Regex Tester</div></div></a>
+        <a class="calc-card" href="../developer/url-encode-decode.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">URL Encode</div></div></a>
+        <a class="calc-card" href="../security/base64.html"><div class="calc-card-icon orange">🔤</div><div class="calc-card-text"><div class="calc-card-title">Base64</div></div></a>
+        <a class="calc-card" href="../security/hash-generator.html"><div class="calc-card-icon purple">#️⃣</div><div class="calc-card-text"><div class="calc-card-title">Hash Generator</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html" aria-current="page">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var inp=document.getElementById('in'),out=document.getElementById('out'),st=document.getElementById('status');
+  function pretty(xml,indent){var pad='',out='';var lines=xml.replace(/>\s*</g,'>\n<').split('\n');
+    lines.forEach(function(line){line=line.trim();if(!line)return;
+      if(/^<\/[^>]+>/.test(line))pad=pad.slice(indent.length);
+      out+=pad+line+'\n';
+      if(/^<[^\/][^>]*[^\/]>$/.test(line)&&!/<\/[^>]+>$/.test(line))pad+=indent;});
+    return out.trim();}
+  function minify(xml){return xml.replace(/>\s+</g,'><').replace(/\n+/g,'').trim();}
+  function validate(xml){try{var p=new DOMParser();var d=p.parseFromString(xml,'application/xml');var e=d.querySelector('parsererror');return e?{ok:false,msg:e.textContent.split('\n')[0]}:{ok:true};}catch(e){return {ok:false,msg:e.message};}}
+  function calc(mode){var t=inp.value.trim();if(!t){out.value='';st.textContent='';return;}
+    var v=validate(t);if(!v.ok){st.textContent='✗ '+v.msg;st.style.color='var(--danger)';out.value='';return;}
+    out.value=mode==='minify'?minify(t):pretty(t,mode==='pretty4'?'    ':'  ');
+    st.textContent='✓ Valid XML';st.style.color='var(--success)';}
+  document.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){calc(b.dataset.a);});});
+  inp.addEventListener('input',function(){calc('pretty2');});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  inp.value='<root><user id="1"><name>Alice</name><email>alice@example.com</email></user></root>';calc('pretty2');
+})();
+</script>
+</body>
+</html>

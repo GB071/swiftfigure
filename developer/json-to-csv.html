@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON to CSV Converter - Arrays to Spreadsheets | CalcHub</title>
+<meta name="description" content="Free JSON to CSV converter. Turn a JSON array into spreadsheet-ready CSV with automatic header detection and proper field escaping.">
+<meta name="keywords" content="JSON to CSV, convert JSON to CSV, JSON to spreadsheet, JSON to Excel, JSON array to CSV">
+<link rel="canonical" href="https://calchub.example.com/developer/json-to-csv.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/json-to-csv.html">
+<meta property="og:title" content="JSON to CSV Converter">
+<meta property="og:description" content="Free JSON to CSV converter. Turn a JSON array into spreadsheet-ready CSV with automatic header detection and proper field escaping.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON to CSV Converter">
+<meta name="twitter:description" content="Free JSON to CSV converter. Turn a JSON array into spreadsheet-ready CSV with automatic header detection and proper field escaping.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON to CSV Converter",
+  "url": "https://calchub.example.com/developer/json-to-csv.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free JSON to CSV converter. Turn a JSON array into spreadsheet-ready CSV with automatic header detection and proper field escaping.",
+  "featureList": "Automatic header detection, correct escaping, nested key flattening guidance"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JSON to CSV Converter",
+      "item": "https://calchub.example.com/developer/json-to-csv.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the JSON to CSV Converter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your JSON",
+      "text": "Provide a JSON array of objects."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Convert",
+      "text": "Keys become column headers and each object becomes a row."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy or save",
+      "text": "Paste the CSV straight into a spreadsheet."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert JSON to CSV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste a JSON array of objects into the tool. The object keys become column headers and each object becomes a row, with fields escaped correctly where they contain commas, quotes or line breaks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What JSON structure does it need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An array of objects, such as [{\"a\":1},{\"a\":2}]. A single object or a bare value has no rows to write. If your API wraps the data in an envelope, extract the array first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are nested objects handled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They have to be flattened, because CSV is a flat rectangular format and JSON is a tree. Common approaches are dot-path column names like user.address.city, or JSON-encoding the nested value into a single cell. Every approach loses something."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if objects have different fields?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CSV needs a column for every field that appears anywhere in the array, with empty values where an object lacked it. Taking headers from only the first object silently drops fields that appear later - a bug worth checking for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do accented characters look wrong in Excel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because Excel assumes the system codepage unless the file begins with a UTF-8 byte order mark. Adding a BOM, or using Data then From Text/CSV and selecting UTF-8 explicitly, fixes it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Excel change my numbers and dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Excel aggressively infers types on import. It strips leading zeros, converts long numbers to scientific notation with permanent precision loss, and reformats anything that looks like a date. Use the import wizard and set the affected columns to Text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are null values written?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As empty fields. There is no way to distinguish null from an empty string in CSV, which is one of the format's inherent limitations - the information is simply lost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Conversion happens entirely in your browser and nothing is uploaded or stored, which matters when the JSON contains real API responses or customer data."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>JSON to CSV</nav>
+<header class="calc-header"><h1>JSON to CSV</h1><p>Convert a JSON array of objects to CSV. Keys become column headers.</p></header>
+
+<div class="tool-grid">
+<div><label class="form-label">JSON</label><textarea id="in" class="tool-textarea" spellcheck="false">[{"name":"Alice","age":30,"city":"NYC"},{"name":"Bob","age":25,"city":"LA"}]</textarea></div>
+<div class="io-block"><label class="form-label">CSV</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div>
+</div>
+<div style="display:flex;gap:12px;align-items:end;margin-top:14px;flex-wrap:wrap">
+<div><label class="form-label" for="sep">Delimiter</label><select class="form-select" id="sep"><option value="," selected>Comma (,)</option><option value=";">Semicolon (;)</option><option value="\t">Tab</option><option value="|">Pipe (|)</option></select></div>
+<div><label class="form-label" for="hdr">Include header</label><select class="form-select" id="hdr"><option value="1" selected>Yes</option><option value="0">No</option></select></div>
+<button class="btn btn-primary" id="dl">Download .csv</button>
+</div>
+<div id="status" class="mt-2 text-muted" style="font-size:14px"></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Turning JSON into a spreadsheet</a></li>
+          <li><a href="#example">How the conversion works</a></li>
+          <li><a href="#escaping">Escaping rules applied</a></li>
+          <li><a href="#nesting">The nesting problem</a></li>
+          <li><a href="#excel">Opening the result in Excel</a></li>
+          <li><a href="#alternatives">When CSV is the wrong choice</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Turning JSON into a spreadsheet</h2>
+
+      <p class="lead">APIs return JSON; the people who need the data usually want a spreadsheet. This converter takes a JSON array of objects, uses the keys as column headers, and writes one row per object.</p>
+
+      <p>The conversion is straightforward when the data is flat and rectangular. It gets interesting when the JSON is nested or ragged, which real API responses usually are.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Input must be an array of objects, not a single object or a bare value.</li>
+          <li>Object keys become the column headers.</li>
+          <li>Fields containing commas, quotes or newlines are automatically quoted.</li>
+          <li>Nested objects and arrays have no natural CSV representation and must be flattened.</li>
+          <li>Excel needs a UTF-8 BOM to display accented characters correctly.</li>
+        </ul>
+      </div>
+
+      <h2 id="example">How the conversion works</h2>
+
+      <div class="formula-box"><strong>JSON input:<br>[<br>&nbsp;&nbsp;{"name": "Ada", "age": 36},<br>&nbsp;&nbsp;{"name": "Grace", "age": 45}<br>]<br><br>CSV output:<br>name,age<br>Ada,36<br>Grace,45</strong>
+      </div>
+
+      <h2 id="escaping">Escaping rules applied</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Value</th><th>Written as</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Smith, John</td><td>"Smith, John"</td><td>Contains the delimiter</td></tr>
+            <tr><td>She said "hi"</td><td>"She said ""hi"""</td><td>Quotes doubled and field wrapped</td></tr>
+            <tr><td>line one\nline two</td><td>"line one[newline]line two"</td><td>Contains a line break</td></tr>
+            <tr><td>plain</td><td>plain</td><td>No special characters, no quoting needed</td></tr>
+            <tr><td>null</td><td>(empty)</td><td>Null becomes an empty field</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="nesting">The nesting problem</h2>
+
+      <p>CSV is a flat, rectangular format. JSON is a tree. There is no lossless way to express a tree in a table, so nested data must be flattened - and every flattening strategy loses something.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Strategy</th><th>Example</th><th>Trade-off</th></tr></thead>
+          <tbody>
+            <tr><td>Dot-path columns</td><td>user.address.city</td><td>Clear, but produces very wide files</td></tr>
+            <tr><td>JSON-encode the value</td><td>{"city":"London"}</td><td>Lossless but unreadable in a spreadsheet</td></tr>
+            <tr><td>Take one row per array item</td><td>Repeats parent data on each row</td><td>Denormalises; row counts multiply</td></tr>
+            <tr><td>Drop nested fields</td><td>Ignore them entirely</td><td>Simple, and loses data silently</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Dot-path flattening is usually the most practical for a human-readable export. For machine round-tripping, keep the JSON.</p>
+
+      <div class="callout warn"><strong>Ragged objects need a decision too.</strong> If one object has a field the others lack, the CSV needs that column for every row, with empty values where the field was absent. Taking headers from only the first object silently drops data that appears later in the array - a bug that can go unnoticed for a long time.</div>
+
+      <h2 id="excel">Opening the result in Excel</h2>
+
+      <ul>
+        <li><strong>Accented characters look wrong</strong> unless the file starts with a UTF-8 byte order mark. Excel assumes the system codepage otherwise.</li>
+        <li><strong>Leading zeros disappear</strong> - Excel converts 007 to 7 on import. Import as text, or prefix values with an apostrophe.</li>
+        <li><strong>Long numbers become scientific notation.</strong> A 16-digit ID displays as 1.23457E+15 and, worse, loses precision permanently once saved.</li>
+        <li><strong>Date-like strings get reformatted</strong> according to local settings, so 2026-09-14 may become 14/09/2026 or worse.</li>
+        <li><strong>Use Data to  From Text/CSV</strong> rather than double-clicking the file. The import wizard lets you set column types explicitly.</li>
+      </ul>
+
+      <div class="callout warn"><strong>Excel has silently corrupted real scientific datasets.</strong> Gene names such as SEPT1 and MARCH1 are converted to dates on import, a problem serious enough that researchers eventually renamed the genes. If your identifiers could be mistaken for dates or numbers, always import as text.</div>
+
+      <h2 id="alternatives">When CSV is the wrong choice</h2>
+
+      <ul>
+        <li><strong>Deeply nested data</strong> - keep it as JSON, or use a format that supports structure.</li>
+        <li><strong>Data with mixed types per column</strong> - CSV has no way to express that.</li>
+        <li><strong>Very large datasets</strong> - Parquet or a database is far more efficient.</li>
+        <li><strong>Data that round-trips programmatically</strong> - CSV loses type information every time.</li>
+        <li><strong>Anything with a schema you need to enforce</strong> - CSV has no schema at all.</li>
+      </ul>
+
+      <p>CSV is best understood as an interchange format for humans and spreadsheets, not as a storage format for applications.</p>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your data is processed entirely on your own device - nothing is uploaded, logged or stored. That matters when the payload you are debugging contains customer records, API responses or anything else you should not be pasting into a remote service.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How do I convert JSON to CSV?</summary><p>Paste a JSON array of objects into the tool. The object keys become column headers and each object becomes a row, with fields escaped correctly where they contain commas, quotes or line breaks.</p></details>
+        <details><summary>What JSON structure does it need?</summary><p>An array of objects, such as [{"a":1},{"a":2}]. A single object or a bare value has no rows to write. If your API wraps the data in an envelope, extract the array first.</p></details>
+        <details><summary>How are nested objects handled?</summary><p>They have to be flattened, because CSV is a flat rectangular format and JSON is a tree. Common approaches are dot-path column names like user.address.city, or JSON-encoding the nested value into a single cell. Every approach loses something.</p></details>
+        <details><summary>What happens if objects have different fields?</summary><p>The CSV needs a column for every field that appears anywhere in the array, with empty values where an object lacked it. Taking headers from only the first object silently drops fields that appear later - a bug worth checking for.</p></details>
+        <details><summary>Why do accented characters look wrong in Excel?</summary><p>Because Excel assumes the system codepage unless the file begins with a UTF-8 byte order mark. Adding a BOM, or using Data then From Text/CSV and selecting UTF-8 explicitly, fixes it.</p></details>
+        <details><summary>Why does Excel change my numbers and dates?</summary><p>Excel aggressively infers types on import. It strips leading zeros, converts long numbers to scientific notation with permanent precision loss, and reformats anything that looks like a date. Use the import wizard and set the affected columns to Text.</p></details>
+        <details><summary>How are null values written?</summary><p>As empty fields. There is no way to distinguish null from an empty string in CSV, which is one of the format's inherent limitations - the information is simply lost.</p></details>
+        <details><summary>Is my data sent to a server?</summary><p>No. Conversion happens entirely in your browser and nothing is uploaded or stored, which matters when the JSON contains real API responses or customer data.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../developer/csv-to-json.html"><div class="calc-card-icon orange">📋</div><div class="calc-card-text"><div class="calc-card-title">CSV to JSON</div></div></a>
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../developer/json-validator.html"><div class="calc-card-icon blue">✓</div><div class="calc-card-text"><div class="calc-card-title">JSON Validator</div></div></a>
+        <a class="calc-card" href="../developer/xml-formatter.html"><div class="calc-card-icon pink">📄</div><div class="calc-card-text"><div class="calc-card-title">XML Formatter</div></div></a>
+        <a class="calc-card" href="../developer/regex-tester.html"><div class="calc-card-icon purple">⚡</div><div class="calc-card-text"><div class="calc-card-title">Regex Tester</div></div></a>
+        <a class="calc-card" href="../developer/url-encode-decode.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">URL Encode</div></div></a>
+        <a class="calc-card" href="../security/base64.html"><div class="calc-card-icon orange">🔤</div><div class="calc-card-text"><div class="calc-card-title">Base64</div></div></a>
+        <a class="calc-card" href="../security/hash-generator.html"><div class="calc-card-icon purple">#️⃣</div><div class="calc-card-text"><div class="calc-card-title">Hash Generator</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html" aria-current="page">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var inp=document.getElementById('in'),out=document.getElementById('out'),st=document.getElementById('status');
+  function esc(v,sep){if(v==null)return '';if(typeof v==='object')v=JSON.stringify(v);else v=String(v);if(v.indexOf(sep)>=0||v.indexOf('"')>=0||v.indexOf('\n')>=0)return '"'+v.replace(/"/g,'""')+'"';return v;}
+  function conv(){try{var data=JSON.parse(inp.value);if(!Array.isArray(data))throw new Error('Expected an array of objects');
+    var sep=document.getElementById('sep').value;if(sep==='\\t')sep='\t';
+    var keys=Array.from(new Set(data.flatMap(function(r){return Object.keys(r||{});})));
+    var rows=[];if(document.getElementById('hdr').value==='1')rows.push(keys.map(function(k){return esc(k,sep);}).join(sep));
+    data.forEach(function(r){rows.push(keys.map(function(k){return esc(r&&r[k],sep);}).join(sep));});
+    out.value=rows.join('\n');st.textContent='✓ Converted '+data.length+' rows';st.style.color='var(--success)';
+  }catch(e){out.value='';st.textContent='✗ '+e.message;st.style.color='var(--danger)';}}
+  ['in','sep','hdr'].forEach(function(i){document.getElementById(i).addEventListener('input',conv);document.getElementById(i).addEventListener('change',conv);});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  document.getElementById('dl').addEventListener('click',function(){var b=new Blob([out.value],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data.csv';a.click();});
+  conv();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTM Builder - Campaign Tracking Links for Analytics | CalcHub</title>
+<meta name="description" content="Free UTM link builder for Google Analytics campaign tracking. Build correctly encoded tagged URLs with consistent naming conventions.">
+<meta name="keywords" content="UTM builder, UTM parameters, campaign URL builder, google analytics UTM, utm_source, tracking links">
+<link rel="canonical" href="https://calchub.example.com/seo/utm-builder.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/seo/utm-builder.html">
+<meta property="og:title" content="UTM Builder - Campaign Tracking Links">
+<meta property="og:description" content="Free UTM link builder for Google Analytics campaign tracking. Build correctly encoded tagged URLs with consistent naming conventions.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UTM Builder - Campaign Tracking Links">
+<meta name="twitter:description" content="Free UTM link builder for Google Analytics campaign tracking. Build correctly encoded tagged URLs with consistent naming conventions.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UTM Link Builder",
+  "url": "https://calchub.example.com/seo/utm-builder.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free UTM link builder for Google Analytics campaign tracking. Build correctly encoded tagged URLs with consistent naming conventions.",
+  "featureList": "All five UTM parameters, correct encoding, naming convention guidance"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SEO Tools",
+      "item": "https://calchub.example.com/#seo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "UTM Link Builder",
+      "item": "https://calchub.example.com/seo/utm-builder.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the UTM Link Builder",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your destination URL",
+      "text": "The page you want people to land on."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Fill in the UTM parameters",
+      "text": "Source, medium and campaign are the essential three."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the tagged URL",
+      "text": "Use it in the specific placement you are tracking."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are UTM parameters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tags appended to a URL that tell your analytics platform where a visitor came from. The three essential ones are utm_source, utm_medium and utm_campaign, with utm_content and utm_term available for finer detail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which UTM parameters are required?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Source, medium and campaign in practice. Analytics platforms will record a link with only some of them, but incomplete tagging produces reports that are hard to interpret, so treat all three as mandatory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are UTM parameters case-sensitive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and this causes more problems than anything else. Google Analytics treats Facebook, facebook and FaceBook as three separate sources, splitting one campaign across several report rows. Agree on all-lowercase before anyone builds a link."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use UTM tags on internal links?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, never. The analytics tag treats a new campaign source as a new session, so an internal tagged link starts a fresh session and discards the visitor's original acquisition channel. Use event tracking for internal navigation instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between source and medium?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Source is the specific place the traffic came from - facebook, newsletter, a partner site. Medium is the type of channel - social, email, cpc, referral. Source varies freely; medium should stick to a small fixed vocabulary so channel reporting stays coherent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do UTM parameters affect SEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only indirectly. They create additional URL variants that search engines may see as duplicates, which a canonical tag on your pages resolves. They have no direct ranking effect, and tagged links are normally shared rather than crawled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I shorten a UTM-tagged URL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and it is usually a good idea for social bios, print materials and anywhere the raw URL would look unwieldy. The parameters still work, because the shortener redirects to the full tagged URL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is utm_content for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Distinguishing between multiple links pointing to the same destination from the same campaign. It is particularly useful for A/B testing - tagging a header link and a footer link differently shows which placement actually drove the clicks."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#seo">SEO</a><span class="sep">/</span>UTM Builder</nav>
+<header class="calc-header"><h1>UTM Link Builder</h1><p>Tag URLs with UTM parameters for accurate campaign tracking in Google Analytics.</p></header>
+
+<div style="display:grid;gap:14px;max-width:720px">
+<div class="form-group"><label class="form-label" for="url">Website URL <span class="text-muted" style="font-size:12px">(required)</span></label><div class="input-wrap"><input type="text" id="url" value="https://example.com/landing" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="source">Campaign Source <span class="text-muted" style="font-size:12px">(required, e.g., google, newsletter)</span></label><div class="input-wrap"><input type="text" id="source" value="newsletter" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="medium">Campaign Medium <span class="text-muted" style="font-size:12px">(required, e.g., email, cpc)</span></label><div class="input-wrap"><input type="text" id="medium" value="email" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="campaign">Campaign Name <span class="text-muted" style="font-size:12px">(required, e.g., spring_sale)</span></label><div class="input-wrap"><input type="text" id="campaign" value="spring_sale" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="term">Campaign Term <span class="text-muted" style="font-size:12px">(optional, for paid keywords)</span></label><div class="input-wrap"><input type="text" id="term" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label" for="content">Campaign Content <span class="text-muted" style="font-size:12px">(optional, A/B variation)</span></label><div class="input-wrap"><input type="text" id="content" style="text-align:left;padding:14px"></div></div>
+</div>
+
+<div class="io-block mt-3"><label class="form-label">Generated URL</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly style="min-height:100px;font-size:13px"></textarea></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What UTM parameters do</a></li>
+          <li><a href="#parameters">The five parameters</a></li>
+          <li><a href="#conventions">Naming conventions</a></li>
+          <li><a href="#mediums">Standard medium values</a></li>
+          <li><a href="#internal">Never tag internal links</a></li>
+          <li><a href="#practice">Practical notes</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What UTM parameters do</h2>
+
+      <p class="lead">UTM parameters are tags appended to a URL that tell your analytics platform where a visitor came from. Without them, traffic from an email newsletter, a paid social post and an organic social post can all end up lumped together - or worse, filed as "direct".</p>
+
+      <div class="formula-box"><strong>https://example.com/page<br>&nbsp;&nbsp;?utm_source=newsletter<br>&nbsp;&nbsp;&amp;utm_medium=email<br>&nbsp;&nbsp;&amp;utm_campaign=spring_launch</strong>
+      </div>
+
+      <p>They are read by the analytics tag on your page and used to attribute the session. The tags themselves do nothing to the destination page.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Source, medium and campaign are the three essential parameters.</li>
+          <li>Values are case-sensitive: Facebook and facebook become two separate sources.</li>
+          <li>Use lowercase and underscores consistently, always.</li>
+          <li>Never use UTM tags on internal links - they restart the session and destroy attribution.</li>
+          <li>Document your conventions somewhere the whole team can see them.</li>
+        </ul>
+      </div>
+
+      <h2 id="parameters">The five parameters</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Parameter</th><th>Required?</th><th>Answers</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>utm_source</td><td>Yes</td><td>Which site or platform?</td><td>newsletter, facebook, partner_blog</td></tr>
+            <tr><td>utm_medium</td><td>Yes</td><td>What kind of channel?</td><td>email, cpc, social, referral</td></tr>
+            <tr><td>utm_campaign</td><td>Yes</td><td>Which campaign?</td><td>spring_launch, black_friday_2026</td></tr>
+            <tr><td>utm_content</td><td>Optional</td><td>Which specific creative or link?</td><td>header_cta, blue_button</td></tr>
+            <tr><td>utm_term</td><td>Optional</td><td>Which paid keyword?</td><td>sip_calculator</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">utm_content is particularly useful for A/B testing two links in the same email, since it lets you distinguish which one was clicked.</p>
+
+      <h2 id="conventions">Naming conventions</h2>
+
+      <p>This is where UTM tracking succeeds or fails, and the failure mode is always the same: inconsistency fragments your reports until they are useless.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Rule</th><th>Good</th><th>Bad</th></tr></thead>
+          <tbody>
+            <tr><td>Always lowercase</td><td>facebook</td><td>Facebook, FaceBook</td></tr>
+            <tr><td>Underscores, not spaces</td><td>spring_launch</td><td>spring launch, spring-launch</td></tr>
+            <tr><td>Consistent medium values</td><td>email</td><td>e-mail, Email, newsletter</td></tr>
+            <tr><td>Descriptive campaign names</td><td>q1_2026_webinar</td><td>campaign1, test</td></tr>
+            <tr><td>No personal data</td><td>header_cta</td><td>user_12345</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn"><strong>Case sensitivity is the single biggest UTM problem.</strong> Google Analytics treats "Facebook", "facebook" and "FaceBook" as three entirely separate sources. A campaign tagged inconsistently across a team appears as several unrelated rows in your report, splitting the numbers and quietly understating every one of them. Agree on all-lowercase before anyone builds a link.</div>
+
+      <h2 id="mediums">Standard medium values</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Medium</th><th>Use for</th></tr></thead>
+          <tbody>
+            <tr><td>email</td><td>Newsletters and email campaigns</td></tr>
+            <tr><td>cpc</td><td>Paid search advertising</td></tr>
+            <tr><td>social</td><td>Organic social posts</td></tr>
+            <tr><td>paid_social</td><td>Paid social advertising</td></tr>
+            <tr><td>referral</td><td>Links from partner sites</td></tr>
+            <tr><td>affiliate</td><td>Affiliate programme links</td></tr>
+            <tr><td>display</td><td>Banner and display advertising</td></tr>
+            <tr><td>qr</td><td>QR codes in print or physical placements</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Sticking to a small fixed vocabulary for medium is what keeps channel reporting coherent. Source can vary freely; medium should not.</p>
+
+      <h2 id="internal">Never tag internal links</h2>
+
+      <div class="callout warn"><strong>Putting UTM parameters on links within your own site corrupts your analytics.</strong> The analytics tag treats a new campaign source as the start of a new session, so a visitor clicking an internal tagged link is recorded as a fresh session from that source. Their original acquisition channel is lost, sessions are inflated, and conversions are attributed to an internal link rather than to whatever actually brought them in.</div>
+
+      <p>For tracking internal navigation, use event tracking rather than campaign parameters. UTM tags are strictly for inbound traffic from outside your site.</p>
+
+      <h2 id="practice">Practical notes</h2>
+
+      <ul>
+        <li><strong>Tagged URLs are ugly.</strong> Use a link shortener for social bios and print, where the raw URL would be unwieldy.</li>
+        <li><strong>UTM parameters are visible</strong> to anyone who looks at the address bar, so never put anything sensitive in them.</li>
+        <li><strong>They can create duplicate URLs</strong> for search engines. Canonical tags on your pages handle this.</li>
+        <li><strong>Keep a shared spreadsheet</strong> of every tagged link your team creates.</li>
+        <li><strong>Test before sending.</strong> Click the link yourself and confirm the session appears correctly in real-time reporting.</li>
+        <li><strong>Beware of platform auto-tagging.</strong> Google Ads adds its own gclid parameter; adding UTM tags on top can conflict depending on your settings.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your content is analysed entirely on your own device - nothing is uploaded, logged or stored.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What are UTM parameters?</summary><p>Tags appended to a URL that tell your analytics platform where a visitor came from. The three essential ones are utm_source, utm_medium and utm_campaign, with utm_content and utm_term available for finer detail.</p></details>
+        <details><summary>Which UTM parameters are required?</summary><p>Source, medium and campaign in practice. Analytics platforms will record a link with only some of them, but incomplete tagging produces reports that are hard to interpret, so treat all three as mandatory.</p></details>
+        <details><summary>Are UTM parameters case-sensitive?</summary><p>Yes, and this causes more problems than anything else. Google Analytics treats Facebook, facebook and FaceBook as three separate sources, splitting one campaign across several report rows. Agree on all-lowercase before anyone builds a link.</p></details>
+        <details><summary>Should I use UTM tags on internal links?</summary><p>No, never. The analytics tag treats a new campaign source as a new session, so an internal tagged link starts a fresh session and discards the visitor's original acquisition channel. Use event tracking for internal navigation instead.</p></details>
+        <details><summary>What is the difference between source and medium?</summary><p>Source is the specific place the traffic came from - facebook, newsletter, a partner site. Medium is the type of channel - social, email, cpc, referral. Source varies freely; medium should stick to a small fixed vocabulary so channel reporting stays coherent.</p></details>
+        <details><summary>Do UTM parameters affect SEO?</summary><p>Only indirectly. They create additional URL variants that search engines may see as duplicates, which a canonical tag on your pages resolves. They have no direct ranking effect, and tagged links are normally shared rather than crawled.</p></details>
+        <details><summary>Can I shorten a UTM-tagged URL?</summary><p>Yes, and it is usually a good idea for social bios, print materials and anywhere the raw URL would look unwieldy. The parameters still work, because the shortener redirects to the full tagged URL.</p></details>
+        <details><summary>What is utm_content for?</summary><p>Distinguishing between multiple links pointing to the same destination from the same campaign. It is particularly useful for A/B testing - tagging a header link and a footer link differently shows which placement actually drove the clicks.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../seo/serp-preview.html"><div class="calc-card-icon blue">🔍</div><div class="calc-card-text"><div class="calc-card-title">SERP Preview</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon blue">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../text/extract-urls.html"><div class="calc-card-icon blue">🌐</div><div class="calc-card-text"><div class="calc-card-title">Extract URLs</div></div></a>
+        <a class="calc-card" href="../seo/meta-title.html"><div class="calc-card-icon purple">📐</div><div class="calc-card-text"><div class="calc-card-title">Meta Title</div></div></a>
+        <a class="calc-card" href="../seo/meta-description.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Meta Description</div></div></a>
+        <a class="calc-card" href="../seo/hashtag-generator.html"><div class="calc-card-icon purple">#️⃣</div><div class="calc-card-text"><div class="calc-card-title">Hashtag Generator</div></div></a>
+        <a class="calc-card" href="../developer/meta-tag-generator.html"><div class="calc-card-icon">🏷️</div><div class="calc-card-text"><div class="calc-card-title">Meta Tags</div></div></a>
+        <a class="calc-card" href="../seo/keyword-density.html"><div class="calc-card-icon orange">📊</div><div class="calc-card-text"><div class="calc-card-title">Keyword Density</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More SEO Tools">
+          <h2>More SEO Tools</h2>
+          <ul>
+            <li><a href="../seo/hashtag-generator.html">Hashtag Generator</a></li>
+            <li><a href="../seo/keyword-density.html">Keyword Density Checker</a></li>
+            <li><a href="../seo/meta-description.html">Meta Description Checker</a></li>
+            <li><a href="../seo/meta-title.html">Meta Title Checker</a></li>
+            <li><a href="../seo/serp-preview.html">SERP Preview Tool</a></li>
+            <li><a href="../seo/utm-builder.html" aria-current="page">UTM Link Builder</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  function calc(){var u=document.getElementById('url').value.trim();if(!u){document.getElementById('out').value='';return;}
+    var params=[];['source','medium','campaign','term','content'].forEach(function(k){var v=document.getElementById(k).value.trim();if(v)params.push('utm_'+k+'='+encodeURIComponent(v));});
+    var sep=u.indexOf('?')>=0?'&':'?';document.getElementById('out').value=params.length?u+sep+params.join('&'):u;}
+  ['url','source','medium','campaign','term','content'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(document.getElementById('out').value,this);});
+  calc();
+})();
+</script>
+</body>
+</html>

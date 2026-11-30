@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyword Density Checker - Words, 2-Grams &amp; 3-Grams | CalcHub</title>
+<meta name="description" content="Free keyword density checker. Analyse the most frequent words and phrases in your content, with honest guidance on what density actually means.">
+<meta name="keywords" content="keyword density checker, keyword frequency, content analysis, n-gram analysis, SEO content checker">
+<link rel="canonical" href="https://calchub.example.com/seo/keyword-density.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/seo/keyword-density.html">
+<meta property="og:title" content="Keyword Density Checker">
+<meta property="og:description" content="Free keyword density checker. Analyse the most frequent words and phrases in your content, with honest guidance on what density actually means.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keyword Density Checker">
+<meta name="twitter:description" content="Free keyword density checker. Analyse the most frequent words and phrases in your content, with honest guidance on what density actually means.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Keyword Density Checker",
+  "url": "https://calchub.example.com/seo/keyword-density.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free keyword density checker. Analyse the most frequent words and phrases in your content, with honest guidance on what density actually means.",
+  "featureList": "Single word frequency, two and three word phrases, density percentages"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SEO Tools",
+      "item": "https://calchub.example.com/#seo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Keyword Density Checker",
+      "item": "https://calchub.example.com/seo/keyword-density.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Keyword Density Checker",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your content",
+      "text": "Drop in the article or page copy you want to analyse."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Review the frequencies",
+      "text": "Top words, two-word and three-word phrases are listed with counts and percentages."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Read it as a diagnostic",
+      "text": "Use it to spot repetition and gaps, not to hit a target number."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is keyword density?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The percentage of total words that a given term accounts for. Twelve occurrences in a 1,200 word article is a density of one percent. It is calculated by dividing occurrences by total words and multiplying by 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the ideal keyword density?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no ideal figure, and anyone quoting one - commonly 1 to 3 percent - is repeating advice that stopped being accurate well over a decade ago. Search engines use semantic understanding rather than term counting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does keyword density affect rankings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It has not been a meaningful ranking factor since search engines moved to semantic understanding. A modern engine recognises that \"home loan\" and \"mortgage\" mean the same thing, which makes counting one exact string largely pointless."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "So why use a keyword density tool at all?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As an editorial diagnostic. It reveals unintentional repetition, shows whether an article covers the concepts a reader would expect, and helps audit inherited content for legacy keyword stuffing. Those are useful; hitting a percentage target is not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is keyword stuffing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Repeating terms unnaturally to manipulate rankings - the same phrase in every paragraph, lists of unrelated keywords, or text hidden with CSS. It is an explicit spam policy violation and can result in ranking suppression or manual action."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are n-grams?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sequences of consecutive words. A 1-gram is a single word, a 2-gram a two-word phrase, a 3-gram a three-word phrase. Two and three-word phrases are more informative than single words, because they show how concepts are actually expressed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know if I am over-optimising?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read the content aloud. If the repetition sounds awkward or you find yourself avoiding a natural pronoun in order to repeat a phrase, it is too much. Writing that reads well to a person is the standard worth aiming for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I optimise instead of density?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Topical completeness, search intent match, clear structure with useful headings, and genuine quality that earns links. Covering the questions a reader actually has matters far more than the frequency of any single term."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#seo">SEO</a><span class="sep">/</span>Keyword Density</nav>
+<header class="calc-header"><h1>Keyword Density Checker</h1><p>Find the most-used words and phrases in your content. Aim for 1-2% on primary keyword.</p></header>
+
+<label class="form-label">Paste content</label>
+<textarea id="t" class="tool-textarea" placeholder="Paste blog post, article or page text..."></textarea>
+<label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" id="stopwords" checked> Ignore stop words (the, and, of...)</label>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:24px">
+<div><h3 style="font-size:16px;margin-bottom:8px">Top 1-word</h3><div id="w1" class="data-list"></div></div>
+<div><h3 style="font-size:16px;margin-bottom:8px">Top 2-word</h3><div id="w2" class="data-list"></div></div>
+<div><h3 style="font-size:16px;margin-bottom:8px">Top 3-word</h3><div id="w3" class="data-list"></div></div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What keyword density measures</a></li>
+          <li><a href="#history">Why density stopped mattering</a></li>
+          <li><a href="#uses">What this tool is actually good for</a></li>
+          <li><a href="#ngrams">N-grams: single words versus phrases</a></li>
+          <li><a href="#stuffing">Keyword stuffing and its consequences</a></li>
+          <li><a href="#better">What to optimise instead</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What keyword density measures</h2>
+
+      <p class="lead">Keyword density is the percentage of total words that a given term accounts for. If "SIP calculator" appears 12 times in a 1,200 word article, its density is 1%.</p>
+
+      <div class="formula-box"><strong>Density % = (keyword occurrences ÷ total words) × 100</strong>
+      </div>
+
+      <p>It is worth being direct about this: keyword density is not a ranking factor and has not been a useful optimisation target for well over a decade. Search engines moved to semantic understanding long ago and can recognise that a page about mortgages is about mortgages without counting how many times the word appears.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Keyword density is not a ranking factor and has not been for many years.</li>
+          <li>It remains a useful editorial diagnostic for spotting unintentional repetition.</li>
+          <li>There is no correct percentage - anyone quoting one is repeating obsolete advice.</li>
+          <li>Topical coverage matters far more than the frequency of any single term.</li>
+          <li>Unnaturally high density reads badly and can look like manipulation.</li>
+        </ul>
+      </div>
+
+      <h2 id="history">Why density stopped mattering</h2>
+
+      <p>In the late 1990s search engines really did rank largely on term frequency, and stuffing a page with repetitions worked. Everything since has been engines getting better at ignoring that.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Era</th><th>How relevance was judged</th></tr></thead>
+          <tbody>
+            <tr><td>1995-2000</td><td>Term frequency - density genuinely worked</td></tr>
+            <tr><td>2000-2010</td><td>Links and anchor text dominate; stuffing penalised</td></tr>
+            <tr><td>2011-2013</td><td>Content quality updates target thin, repetitive pages</td></tr>
+            <tr><td>2013-2019</td><td>Semantic search - entities and meaning, not strings</td></tr>
+            <tr><td>2019-present</td><td>Language models understand passages and intent directly</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">A modern search engine understands that "home loan", "mortgage" and "housing finance" refer to the same concept. Counting occurrences of one exact string tells it very little.</p>
+
+      <h2 id="uses">What this tool is actually good for</h2>
+
+      <ul>
+        <li><strong>Spotting unintentional repetition.</strong> Writers repeat crutch words without noticing; seeing them ranked is genuinely useful.</li>
+        <li><strong>Checking topical coverage.</strong> If an article about retirement planning never mentions inflation, the n-gram list makes that gap visible.</li>
+        <li><strong>Auditing inherited content</strong> for legacy keyword stuffing that now looks spammy.</li>
+        <li><strong>Comparing against competitors</strong> to see which concepts they cover that you do not.</li>
+        <li><strong>Finding phrases worth turning into headings,</strong> based on what the content actually emphasises.</li>
+      </ul>
+
+      <div class="callout"><strong>A more useful question than "what is my density?"</strong> is "does this article discuss the things a reader would expect it to?". A page about SIP investing should naturally mention compounding, rupee-cost averaging, expected returns, tenure and risk - not because of keyword targets, but because an article that omits them is incomplete.</div>
+
+      <h2 id="ngrams">N-grams: single words versus phrases</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Type</th><th>Example</th><th>What it reveals</th></tr></thead>
+          <tbody>
+            <tr><td>1-gram</td><td>calculator</td><td>Individual term frequency; often dominated by stop words</td></tr>
+            <tr><td>2-gram</td><td>sip calculator</td><td>Actual phrases people search for</td></tr>
+            <tr><td>3-gram</td><td>monthly sip investment</td><td>Long-tail phrasing and topical specificity</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Two and three-word phrases are far more informative than single words, because they show how concepts are actually expressed rather than which common words appear most.</p>
+
+      <h2 id="stuffing">Keyword stuffing and its consequences</h2>
+
+      <div class="callout warn"><strong>Keyword stuffing is an explicit spam policy violation.</strong> Repeating terms unnaturally, adding blocks of unrelated keywords, or hiding text in the same colour as the background can all result in ranking suppression or manual action. The rule of thumb is simple: if reading it aloud makes you wince, it is too much.</div>
+
+      <ul>
+        <li>Repeating the exact phrase in every paragraph.</li>
+        <li>Lists of city names or variations appended to otherwise normal content.</li>
+        <li>Hidden text using CSS to make it invisible to readers.</li>
+        <li>Stuffing alt attributes with keywords rather than describing the image.</li>
+        <li>Awkward exact-match repetition where a pronoun or synonym would read naturally.</li>
+      </ul>
+
+      <h2 id="better">What to optimise instead</h2>
+
+      <ol>
+        <li><strong>Cover the topic completely.</strong> Answer the obvious follow-up questions a reader will have.</li>
+        <li><strong>Match search intent.</strong> Informational queries want explanation; transactional queries want a tool or a product.</li>
+        <li><strong>Use natural language,</strong> including synonyms and related concepts, because that is how the content is understood.</li>
+        <li><strong>Structure with clear headings</strong> so both readers and engines can find the relevant passage.</li>
+        <li><strong>Earn links</strong> by being genuinely the best answer available.</li>
+        <li><strong>Keep it current.</strong> Updating an existing strong page usually beats publishing a new weak one.</li>
+      </ol>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your content is analysed entirely on your own device - nothing is uploaded, logged or stored.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is keyword density?</summary><p>The percentage of total words that a given term accounts for. Twelve occurrences in a 1,200 word article is a density of one percent. It is calculated by dividing occurrences by total words and multiplying by 100.</p></details>
+        <details><summary>What is the ideal keyword density?</summary><p>There is no ideal figure, and anyone quoting one - commonly 1 to 3 percent - is repeating advice that stopped being accurate well over a decade ago. Search engines use semantic understanding rather than term counting.</p></details>
+        <details><summary>Does keyword density affect rankings?</summary><p>No. It has not been a meaningful ranking factor since search engines moved to semantic understanding. A modern engine recognises that "home loan" and "mortgage" mean the same thing, which makes counting one exact string largely pointless.</p></details>
+        <details><summary>So why use a keyword density tool at all?</summary><p>As an editorial diagnostic. It reveals unintentional repetition, shows whether an article covers the concepts a reader would expect, and helps audit inherited content for legacy keyword stuffing. Those are useful; hitting a percentage target is not.</p></details>
+        <details><summary>What is keyword stuffing?</summary><p>Repeating terms unnaturally to manipulate rankings - the same phrase in every paragraph, lists of unrelated keywords, or text hidden with CSS. It is an explicit spam policy violation and can result in ranking suppression or manual action.</p></details>
+        <details><summary>What are n-grams?</summary><p>Sequences of consecutive words. A 1-gram is a single word, a 2-gram a two-word phrase, a 3-gram a three-word phrase. Two and three-word phrases are more informative than single words, because they show how concepts are actually expressed.</p></details>
+        <details><summary>How do I know if I am over-optimising?</summary><p>Read the content aloud. If the repetition sounds awkward or you find yourself avoiding a natural pronoun in order to repeat a phrase, it is too much. Writing that reads well to a person is the standard worth aiming for.</p></details>
+        <details><summary>What should I optimise instead of density?</summary><p>Topical completeness, search intent match, clear structure with useful headings, and genuine quality that earns links. Covering the questions a reader actually has matters far more than the frequency of any single term.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../seo/meta-description.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Meta Description</div></div></a>
+        <a class="calc-card" href="../seo/meta-title.html"><div class="calc-card-icon purple">📐</div><div class="calc-card-text"><div class="calc-card-title">Meta Title</div></div></a>
+        <a class="calc-card" href="../text/sentence-counter.html"><div class="calc-card-icon purple">📝</div><div class="calc-card-text"><div class="calc-card-title">Sentence Counter</div></div></a>
+        <a class="calc-card" href="../text/word-counter.html"><div class="calc-card-icon">🔤</div><div class="calc-card-text"><div class="calc-card-title">Word Counter</div></div></a>
+        <a class="calc-card" href="../seo/serp-preview.html"><div class="calc-card-icon blue">🔍</div><div class="calc-card-text"><div class="calc-card-title">SERP Preview</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon blue">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../text/character-counter.html"><div class="calc-card-icon blue">🔡</div><div class="calc-card-text"><div class="calc-card-title">Character Counter</div></div></a>
+        <a class="calc-card" href="../seo/hashtag-generator.html"><div class="calc-card-icon purple">#️⃣</div><div class="calc-card-text"><div class="calc-card-title">Hashtag Generator</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More SEO Tools">
+          <h2>More SEO Tools</h2>
+          <ul>
+            <li><a href="../seo/hashtag-generator.html">Hashtag Generator</a></li>
+            <li><a href="../seo/keyword-density.html" aria-current="page">Keyword Density Checker</a></li>
+            <li><a href="../seo/meta-description.html">Meta Description Checker</a></li>
+            <li><a href="../seo/meta-title.html">Meta Title Checker</a></li>
+            <li><a href="../seo/serp-preview.html">SERP Preview Tool</a></li>
+            <li><a href="../seo/utm-builder.html">UTM Link Builder</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var stop={a:1,an:1,the:1,and:1,or:1,of:1,to:1,in:1,on:1,at:1,by:1,for:1,with:1,as:1,is:1,are:1,was:1,were:1,be:1,been:1,being:1,have:1,has:1,had:1,do:1,does:1,did:1,will:1,would:1,can:1,could:1,should:1,may:1,might:1,must:1,it:1,its:1,this:1,that:1,these:1,those:1,i:1,me:1,my:1,we:1,our:1,you:1,your:1,he:1,she:1,they:1,them:1,from:1,but:1,so:1,if:1,not:1,no:1,yes:1,all:1,any:1,some:1,more:1,most:1,less:1,least:1,one:1,two:1};
+  function tokenize(s){return s.toLowerCase().match(/[a-z']+/g)||[];}
+  function ngrams(toks,n){var m={};for(var i=0;i<=toks.length-n;i++){var g=toks.slice(i,i+n).join(' ');m[g]=(m[g]||0)+1;}return m;}
+  function render(id,map,total,filterStop){var entries=Object.entries(map).filter(function(e){if(filterStop&&id==='w1'&&stop[e[0]])return false;return e[1]>=2;}).sort(function(a,b){return b[1]-a[1];}).slice(0,15);
+    var el=document.getElementById(id);if(!entries.length){el.innerHTML='<div class="text-muted" style="font-size:13px">No results yet</div>';return;}
+    el.innerHTML=entries.map(function(e){var pct=(e[1]/total*100).toFixed(2);return '<div style="display:flex;justify-content:space-between;padding:6px 10px;background:var(--bg-soft);border-radius:6px;margin-bottom:4px;font-size:13px"><span style="font-weight:500">'+e[0]+'</span><span class="text-muted">'+e[1]+' | '+pct+'%</span></div>';}).join('');}
+  function calc(){var t=document.getElementById('t').value;var filter=document.getElementById('stopwords').checked;var toks=tokenize(t);
+    if(filter)toks=toks.filter(function(w){return !stop[w];});
+    render('w1',ngrams(toks,1),toks.length,false);render('w2',ngrams(toks,2),toks.length,false);render('w3',ngrams(toks,3),toks.length,false);}
+  ['t','stopwords'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);document.getElementById(i).addEventListener('change',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

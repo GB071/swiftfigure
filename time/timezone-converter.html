@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Zone Converter - Compare Times Across Zones | CalcHub</title>
+<meta name="description" content="Free time zone converter for scheduling across regions. Convert any time between zones with daylight saving handled automatically.">
+<meta name="keywords" content="time zone converter, timezone calculator, convert time zones, meeting planner, UTC converter, world time">
+<link rel="canonical" href="https://calchub.example.com/time/timezone-converter.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/time/timezone-converter.html">
+<meta property="og:title" content="Time Zone Converter">
+<meta property="og:description" content="Free time zone converter for scheduling across regions. Convert any time between zones with daylight saving handled automatically.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Time Zone Converter">
+<meta name="twitter:description" content="Free time zone converter for scheduling across regions. Convert any time between zones with daylight saving handled automatically.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Time Zone Converter",
+  "url": "https://calchub.example.com/time/timezone-converter.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free time zone converter for scheduling across regions. Convert any time between zones with daylight saving handled automatically.",
+  "featureList": "Any-to-any zone conversion, automatic daylight saving handling"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Time Tools",
+      "item": "https://calchub.example.com/#time"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Time Zone Converter",
+      "item": "https://calchub.example.com/time/timezone-converter.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Time Zone Converter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Pick the source zone and time",
+      "text": "Set the time you already know."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Pick the target zone",
+      "text": "Choose where you want to convert it to."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Read the converted time",
+      "text": "Daylight saving is applied automatically for both zones."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between a time zone and an offset?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An offset is a fixed difference from UTC, such as +05:30. A time zone is a region with rules determining which offset applies at any given date - Europe/London is +00:00 in winter and +01:00 in summer. Storing a zone rather than an offset survives daylight saving changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some time zones offset by 30 or 45 minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because zones follow political and geographic boundaries rather than neat hourly divisions. India uses UTC+05:30 as a single zone for the whole country, Nepal uses +05:45, and Newfoundland uses -03:30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the converter handle daylight saving?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It uses the IANA time zone database through your browser, so daylight saving transitions are applied correctly for both the source and target zones based on the actual date, rather than assuming a fixed offset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the difference between London and New York change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the US and EU switch to daylight saving on different dates. The US changes in early March and the EU in late March, so for roughly three weeks each spring the difference is four hours instead of the usual five."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use time zone abbreviations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, they are genuinely ambiguous. CST means US Central Standard, China Standard and Cuba Standard depending on context, and IST means India, Israel or Ireland. Use IANA zone names such as America/Chicago, or an explicit UTC offset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I store times in a database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In UTC, converting to local zones only when displaying to a user. This is the standard practice and avoids almost every time zone bug. Store the user's zone separately if you need to reconstruct their local time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is UTC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Coordinated Universal Time, the reference against which all other zones are defined. It does not observe daylight saving, which is what makes it a stable baseline. It is essentially equivalent to GMT for everyday purposes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I schedule a meeting across many time zones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send a calendar invitation rather than a written time, so each attendee's software converts it automatically. If you must write it, name the zone explicitly and check whether a daylight saving transition falls before the meeting date."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#time">Time</a><span class="sep">/</span>Time Zone Converter</nav>
+<header class="calc-header"><h1>Time Zone Converter</h1><p>Convert any time between time zones. DST is handled automatically.</p></header>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end">
+<div>
+<label class="form-label">From</label>
+<select class="form-select" id="tz1"></select>
+<div class="input-wrap mt-2"><input type="datetime-local" id="dt1" style="text-align:left;padding:14px;font-size:16px"></div>
+</div>
+<div>
+<label class="form-label">To</label>
+<select class="form-select" id="tz2"></select>
+<div class="input-wrap mt-2"><input type="text" id="dt2" readonly style="text-align:left;padding:14px;font-size:16px;font-weight:600"></div>
+</div>
+</div>
+<div style="text-align:center;margin-top:14px"><button class="btn btn-outline" id="swap">⇄ Swap</button> <button class="btn btn-outline" id="now">Use current time</button></div>
+
+<h2 style="margin-top:40px;font-size:18px">World clock (now)</h2>
+<div id="clocks" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px"></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Why time zones are harder than they look</a></li>
+          <li><a href="#offset-zone">Offset versus zone</a></li>
+          <li><a href="#odd-offsets">Offsets that are not whole hours</a></li>
+          <li><a href="#dst">Daylight saving is not universal</a></li>
+          <li><a href="#scheduling">Scheduling across zones</a></li>
+          <li><a href="#abbreviations">Ambiguous abbreviations</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Why time zones are harder than they look</h2>
+
+      <p class="lead">Converting a time between two places sounds like adding or subtracting hours. In practice it involves daylight saving rules that differ by country, offsets that are not whole hours, and political changes that alter the map without much notice.</p>
+
+      <p>This converter uses the IANA time zone database through your browser, which means daylight saving transitions and historical rule changes are handled correctly rather than by naive arithmetic.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>A time zone is a set of rules over time, not a fixed offset.</li>
+          <li>Some offsets are 30 or 45 minutes, not whole hours.</li>
+          <li>Daylight saving dates differ by country and hemisphere.</li>
+          <li>Always name the zone, never just the offset, when scheduling.</li>
+          <li>UTC is the fixed reference that everything else is defined against.</li>
+        </ul>
+      </div>
+
+      <h2 id="offset-zone">Offset versus zone</h2>
+
+      <p>This distinction resolves most time zone confusion.</p>
+
+      <ul>
+        <li><strong>An offset</strong> is a fixed difference from UTC, such as +05:30. It is a number.</li>
+        <li><strong>A time zone</strong> is a geographic region with rules that determine which offset applies at any given moment - such as Europe/London, which is +00:00 in winter and +01:00 in summer.</li>
+      </ul>
+
+      <p>Storing a meeting as "3pm +01:00" breaks the moment daylight saving ends. Storing it as "3pm Europe/London" remains correct, because the rules resolve the offset for that date.</p>
+
+      <div class="callout"><strong>Store times in UTC, display them in local zones.</strong> This is the standard rule in software and it avoids almost every time zone bug. Convert at the boundary where a human sees the value, never in the database.</div>
+
+      <h2 id="odd-offsets">Offsets that are not whole hours</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Offset</th><th>Where</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>UTC+05:30</td><td>India, Sri Lanka</td><td>One zone for the whole of India</td></tr>
+            <tr><td>UTC+05:45</td><td>Nepal</td><td>A 45-minute offset</td></tr>
+            <tr><td>UTC+08:45</td><td>Eucla, Australia</td><td>Unofficial but widely observed</td></tr>
+            <tr><td>UTC+09:30</td><td>Central Australia</td><td>Adelaide and Darwin</td></tr>
+            <tr><td>UTC+12:45</td><td>Chatham Islands</td><td>New Zealand territory</td></tr>
+            <tr><td>UTC-03:30</td><td>Newfoundland</td><td>Canada</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Any code that assumes offsets are whole hours will produce wrong answers for a substantial number of people.</p>
+
+      <h2 id="dst">Daylight saving is not universal</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Region</th><th>Observes DST?</th><th>Typical dates</th></tr></thead>
+          <tbody>
+            <tr><td>European Union</td><td>Yes</td><td>Last Sunday in March to last Sunday in October</td></tr>
+            <tr><td>United States</td><td>Yes, mostly</td><td>Second Sunday in March to first Sunday in November</td></tr>
+            <tr><td>India, China, Japan</td><td>No</td><td>-</td></tr>
+            <tr><td>Most of Africa</td><td>No</td><td>-</td></tr>
+            <tr><td>Australia</td><td>Some states only</td><td>October to April - southern hemisphere</td></tr>
+            <tr><td>Brazil</td><td>Discontinued in 2019</td><td>-</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The EU and US change on different dates, so for a few weeks each spring and autumn the difference between London and New York is four hours rather than the usual five.</p>
+
+      <div class="callout warn"><strong>The three-week window that catches everyone out.</strong> The US moves to daylight saving in early March; the EU in late March. During that gap the London-to-New York difference is four hours instead of five, and recurring calendar invites created before the change land an hour out. Naming the zone rather than the offset is what prevents this.</div>
+
+      <h2 id="scheduling">Scheduling across zones</h2>
+
+      <ol>
+        <li><strong>Always state the zone.</strong> "3pm" is meaningless in an international thread; "3pm GMT" is not.</li>
+        <li><strong>Prefer a zone name over an abbreviation.</strong> CST means Central Standard Time in the US, China Standard Time, and Cuba Standard Time.</li>
+        <li><strong>Use a calendar invitation</strong> rather than a written time, so each attendee's software converts it.</li>
+        <li><strong>Check for daylight saving transitions</strong> between now and the meeting date for recurring events.</li>
+        <li><strong>Watch for date changes.</strong> A Monday afternoon in London can be Tuesday morning in Sydney.</li>
+        <li><strong>Be considerate of the spread.</strong> Between Los Angeles, London and Singapore there is no hour that is convenient for everyone.</li>
+      </ol>
+
+      <h2 id="abbreviations">Ambiguous abbreviations</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Abbreviation</th><th>Could mean</th><th>And also</th></tr></thead>
+          <tbody>
+            <tr><td>CST</td><td>US Central Standard (UTC-6)</td><td>China Standard (UTC+8)</td></tr>
+            <tr><td>IST</td><td>India Standard (UTC+5:30)</td><td>Israel or Irish Standard</td></tr>
+            <tr><td>BST</td><td>British Summer (UTC+1)</td><td>Bangladesh Standard (UTC+6)</td></tr>
+            <tr><td>AMT</td><td>Amazon Time</td><td>Armenia Time</td></tr>
+            <tr><td>ECT</td><td>Ecuador Time</td><td>European Central Time</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Abbreviations are not standardised and are genuinely ambiguous. Use IANA zone names such as America/Chicago, or an explicit UTC offset.</p>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Nothing you enter is uploaded, logged or stored on a server.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is the difference between a time zone and an offset?</summary><p>An offset is a fixed difference from UTC, such as +05:30. A time zone is a region with rules determining which offset applies at any given date - Europe/London is +00:00 in winter and +01:00 in summer. Storing a zone rather than an offset survives daylight saving changes.</p></details>
+        <details><summary>Why are some time zones offset by 30 or 45 minutes?</summary><p>Because zones follow political and geographic boundaries rather than neat hourly divisions. India uses UTC+05:30 as a single zone for the whole country, Nepal uses +05:45, and Newfoundland uses -03:30.</p></details>
+        <details><summary>Does the converter handle daylight saving?</summary><p>Yes. It uses the IANA time zone database through your browser, so daylight saving transitions are applied correctly for both the source and target zones based on the actual date, rather than assuming a fixed offset.</p></details>
+        <details><summary>Why does the difference between London and New York change?</summary><p>Because the US and EU switch to daylight saving on different dates. The US changes in early March and the EU in late March, so for roughly three weeks each spring the difference is four hours instead of the usual five.</p></details>
+        <details><summary>Should I use time zone abbreviations?</summary><p>No, they are genuinely ambiguous. CST means US Central Standard, China Standard and Cuba Standard depending on context, and IST means India, Israel or Ireland. Use IANA zone names such as America/Chicago, or an explicit UTC offset.</p></details>
+        <details><summary>How should I store times in a database?</summary><p>In UTC, converting to local zones only when displaying to a user. This is the standard practice and avoids almost every time zone bug. Store the user's zone separately if you need to reconstruct their local time.</p></details>
+        <details><summary>What is UTC?</summary><p>Coordinated Universal Time, the reference against which all other zones are defined. It does not observe daylight saving, which is what makes it a stable baseline. It is essentially equivalent to GMT for everyday purposes.</p></details>
+        <details><summary>How do I schedule a meeting across many time zones?</summary><p>Send a calendar invitation rather than a written time, so each attendee's software converts it automatically. If you must write it, name the zone explicitly and check whether a daylight saving transition falls before the meeting date.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../time/world-clock.html"><div class="calc-card-icon pink">🕐</div><div class="calc-card-text"><div class="calc-card-title">World Clock</div></div></a>
+        <a class="calc-card" href="../time/unix-timestamp.html"><div class="calc-card-icon purple">⏱️</div><div class="calc-card-text"><div class="calc-card-title">Unix Timestamp</div></div></a>
+        <a class="calc-card" href="../time/countdown-timer.html"><div class="calc-card-icon orange">⏳</div><div class="calc-card-text"><div class="calc-card-title">Countdown Timer</div></div></a>
+        <a class="calc-card" href="../time/business-days.html"><div class="calc-card-icon blue">🗓️</div><div class="calc-card-text"><div class="calc-card-title">Business Days</div></div></a>
+        <a class="calc-card" href="../math/date-calculator.html"><div class="calc-card-icon">📅</div><div class="calc-card-text"><div class="calc-card-title">Date Calculator</div></div></a>
+        <a class="calc-card" href="../math/age-calculator.html"><div class="calc-card-icon blue">🎂</div><div class="calc-card-text"><div class="calc-card-title">Age Calculator</div></div></a>
+        <a class="calc-card" href="../productivity/todo-list.html"><div class="calc-card-icon">✅</div><div class="calc-card-text"><div class="calc-card-title">To-Do List</div></div></a>
+        <a class="calc-card" href="../productivity/pomodoro-timer.html"><div class="calc-card-icon pink">🍅</div><div class="calc-card-text"><div class="calc-card-title">Pomodoro Timer</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Time Tools">
+          <h2>More Time Tools</h2>
+          <ul>
+            <li><a href="../time/business-days.html">Business Days Calculator</a></li>
+            <li><a href="../time/countdown-timer.html">Countdown Timer</a></li>
+            <li><a href="../time/timezone-converter.html" aria-current="page">Time Zone Converter</a></li>
+            <li><a href="../time/unix-timestamp.html">Unix Timestamp Converter</a></li>
+            <li><a href="../time/world-clock.html">World Clock</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var zones=['UTC','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Sao_Paulo','America/Mexico_City','Europe/London','Europe/Paris','Europe/Berlin','Europe/Moscow','Africa/Cairo','Africa/Johannesburg','Asia/Dubai','Asia/Kolkata','Asia/Shanghai','Asia/Tokyo','Asia/Singapore','Asia/Seoul','Australia/Sydney','Pacific/Auckland'];
+  var $tz1=document.getElementById('tz1'),$tz2=document.getElementById('tz2'),$dt1=document.getElementById('dt1'),$dt2=document.getElementById('dt2');
+  zones.forEach(function(z){var o1=document.createElement('option'),o2=o1.cloneNode();o1.value=o2.value=z;o1.textContent=o2.textContent=z;$tz1.appendChild(o1);$tz2.appendChild(o2);});
+  $tz1.value=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+  $tz2.value='Asia/Kolkata';
+  function pad(n){return n<10?'0'+n:n;}
+  function getOffset(date,tz){var d=new Date(date.toLocaleString('en-US',{timeZone:tz}));var u=new Date(date.toLocaleString('en-US',{timeZone:'UTC'}));return (d-u)/60000;}
+  function fmt(d,tz){return d.toLocaleString('en-US',{timeZone:tz,year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',weekday:'short'});}
+  function calc(){var v=$dt1.value;if(!v)return;
+    // Parse the local datetime input as if it's in tz1
+    var parts=v.split(/[-T:]/);var asTz1=new Date(Date.UTC(+parts[0],+parts[1]-1,+parts[2],+parts[3],+parts[4]));
+    // Adjust for tz1 offset
+    var off1=getOffset(asTz1,$tz1.value);var actualUTC=new Date(asTz1.getTime()-off1*60000);
+    $dt2.value=fmt(actualUTC,$tz2.value);}
+  function setNow(){var now=new Date();var tz1=$tz1.value;var s=now.toLocaleString('sv',{timeZone:tz1,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(' ','T').slice(0,16);$dt1.value=s;calc();}
+  $tz1.addEventListener('change',calc);$tz2.addEventListener('change',calc);$dt1.addEventListener('input',calc);
+  document.getElementById('swap').addEventListener('click',function(){var t=$tz1.value;$tz1.value=$tz2.value;$tz2.value=t;calc();});
+  document.getElementById('now').addEventListener('click',setNow);
+  function clocks(){var html='';var now=new Date();zones.forEach(function(z){html+='<div class="tool-stat"><div style="font-size:13px;color:var(--text-muted);text-align:left">'+z.split('/').pop().replace('_',' ')+'</div><div class="num" style="font-size:18px;text-align:left">'+now.toLocaleTimeString('en-US',{timeZone:z,hour:'2-digit',minute:'2-digit',hour12:false})+'</div></div>';});document.getElementById('clocks').innerHTML=html;}
+  setNow();clocks();setInterval(clocks,1000);
+})();
+</script>
+</body>
+</html>

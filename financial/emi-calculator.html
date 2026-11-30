@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMI Calculator - Loan EMI, Interest &amp; Schedule | CalcHub</title>
+<meta name="description" content="Free EMI calculator for home, car and personal loans. Find your monthly EMI, total interest payable and the full amortisation breakdown instantly.">
+<meta name="keywords" content="EMI calculator, loan EMI calculator, home loan EMI, car loan EMI, personal loan EMI, monthly instalment calculator, amortisation">
+<link rel="canonical" href="https://calchub.example.com/financial/emi-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/financial/emi-calculator.html">
+<meta property="og:title" content="EMI Calculator - Loan EMI, Interest &amp; Schedule">
+<meta property="og:description" content="Free EMI calculator for home, car and personal loans. Find your monthly EMI, total interest payable and the full amortisation breakdown instantly.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EMI Calculator - Loan EMI, Interest &amp; Schedule">
+<meta name="twitter:description" content="Free EMI calculator for home, car and personal loans. Find your monthly EMI, total interest payable and the full amortisation breakdown instantly.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "EMI Calculator",
+  "url": "https://calchub.example.com/financial/emi-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free EMI calculator for home, car and personal loans. Find your monthly EMI, total interest payable and the full amortisation breakdown instantly.",
+  "featureList": "EMI, total interest and total payable, amortisation breakdown, multi-currency"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Financial Calculators",
+      "item": "https://calchub.example.com/#financial"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EMI Calculator",
+      "item": "https://calchub.example.com/financial/emi-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the EMI Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter the loan amount",
+      "text": "Type the principal you want to borrow, or drag the slider."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enter the interest rate",
+      "text": "Use the annual rate the lender has quoted you."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Set the tenure",
+      "text": "Choose the repayment period in years."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Read the EMI",
+      "text": "The calculator shows your monthly instalment, the total interest and the total amount payable."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is EMI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EMI stands for Equated Monthly Instalment - the fixed amount paid to a lender each month until a loan is repaid. Each instalment covers interest on the outstanding balance plus a portion of the principal. The amount stays constant, but the split between interest and principal shifts towards principal over time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is EMI calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With the formula EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the loan amount, r is the monthly interest rate (annual rate divided by 12 and by 100) and n is the tenure in months. Total interest is the EMI multiplied by n, minus the principal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does EMI change over the loan tenure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a fixed-rate loan the EMI stays the same throughout. For a floating-rate loan it can change whenever the lender revises rates, although many lenders keep the EMI constant and adjust the tenure instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I choose a longer or shorter tenure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A longer tenure gives a smaller, more affordable EMI but a much larger total interest bill. On a 50 lakh loan at 8.5 percent, extending from 20 to 30 years saves about 4,945 a month but costs an extra 34 lakh in interest. Pick the shortest tenure whose EMI you can comfortably sustain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I prepay my loan to reduce EMI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Prepayment reduces the outstanding principal, and lenders normally let you choose between a lower EMI over the same tenure or the same EMI over a shorter tenure. Shortening the tenure saves considerably more interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is amortisation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amortisation is the schedule showing how each EMI is divided between interest and principal over the life of the loan. Early instalments are mostly interest because the outstanding balance is large; later ones are mostly principal. This front-loading is why early prepayments are so effective."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much EMI can I afford?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A common guideline is that all your EMIs together should stay under 40 to 50 percent of net monthly income, and a home loan EMI alone under about 30 to 40 percent. Lenders apply their own version of this test when assessing eligibility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I miss an EMI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You will be charged a late payment penalty and the missed payment is reported to credit bureaus, which lowers your credit score and makes future borrowing more expensive. Repeated defaults can lead to the loan being classified as non-performing and, on a secured loan, to recovery action against the asset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include processing fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It computes the pure EMI from the loan amount, rate and tenure. Processing fees, insurance premiums, documentation charges and any prepayment penalties are separate and vary by lender, so add them yourself when comparing offers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a fixed or floating interest rate better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fixed rates give certainty and usually start higher; floating rates start lower but move with the market. Floating generally suits borrowers who expect rates to fall or who plan to prepay, since floating-rate loans for personal use typically carry no prepayment penalty."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a>
+    <nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main class="calc-page">
+  <div class="container">
+    <nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#financial">Financial</a><span class="sep">/</span>EMI Calculator</nav>
+
+    <header class="calc-header">
+      <h1>EMI Calculator</h1>
+      <p>Calculate your monthly loan installment for home loans, car loans and personal loans. See the total interest you'll pay and a full amortization schedule.</p>
+    </header>
+
+    <div class="calc-layout">
+      <!-- INPUT FORM -->
+      <div class="calc-form">
+        <div class="currency-picker-wrap"><span class="currency-label">Currency</span><div data-currency-picker></div></div>
+        <div class="form-group">
+          <label class="form-label" for="amount">Loan amount <span class="label-hint" data-currency-symbol>$</span></label>
+          <div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="amount" value="2500000" min="10000" max="100000000"></div>
+          <div class="slider-wrap"><input type="range" class="slider" min="10000" max="50000000" step="10000" value="2500000" data-sync="amount"></div>
+          <div class="slider-bounds"><span>10K</span><span>5M</span></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="rate">Interest rate <span class="label-hint">% per year</span></label>
+          <div class="input-wrap"><input type="number" id="rate" value="9" min="1" max="30" step="0.1"><span class="suffix">%</span></div>
+          <div class="slider-wrap"><input type="range" class="slider" min="1" max="20" step="0.1" value="9" data-sync="rate"></div>
+          <div class="slider-bounds"><span>1%</span><span>20%</span></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tenure">Loan tenure <span class="label-hint">years</span></label>
+          <div class="input-wrap"><input type="number" id="tenure" value="20" min="1" max="40"><span class="suffix">Yr</span></div>
+          <div class="slider-wrap"><input type="range" class="slider" min="1" max="30" step="1" value="20" data-sync="tenure"></div>
+          <div class="slider-bounds"><span>1 Yr</span><span>30 Yr</span></div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <aside class="calc-result">
+        <div class="result-summary">
+          <div class="label">Monthly EMI</div>
+          <div class="value" id="emi-value"><span data-currency-symbol>$</span>0</div>
+        </div>
+        <div class="chart-wrap"><canvas id="chart"></canvas></div>
+        <div class="result-breakdown">
+          <div class="result-row principal"><div class="key">Principal amount</div><div class="value" id="principal-value"><span data-currency-symbol>$</span>0</div></div>
+          <div class="result-row interest"><div class="key">Total interest</div><div class="value" id="interest-value"><span data-currency-symbol>$</span>0</div></div>
+          <div class="result-row total"><div class="key">Total amount</div><div class="value" id="total-value"><span data-currency-symbol>$</span>0</div></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is EMI?</a></li>
+          <li><a href="#how-to-use">How to use this EMI calculator</a></li>
+          <li><a href="#formula">EMI formula</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#tenure">How tenure changes your EMI and total interest</a></li>
+          <li><a href="#rate">How the interest rate changes your EMI</a></li>
+          <li><a href="#amortisation">What is amortisation?</a></li>
+          <li><a href="#reduce">How to reduce your EMI or your total interest</a></li>
+          <li><a href="#fixed-floating">Fixed vs floating rate</a></li>
+          <li><a href="#excluded">What the EMI figure does not include</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is EMI?</h2>
+
+      <p class="lead">EMI stands for Equated Monthly Instalment - the fixed amount you pay your lender every month until a loan is fully repaid. Every EMI contains two parts: interest on the balance you still owe, and a repayment of some of the principal itself.</p>
+
+      <p>The instalment stays the same each month, but its composition changes constantly. In the first year most of what you pay is interest, because the outstanding balance is at its largest. By the final year the balance is small, so almost the entire payment goes to clearing principal. This is why paying a loan off early saves so much: you are removing the expensive, interest-heavy years from the schedule.</p>
+
+      <p>This calculator applies the standard EMI formula used by every bank, so the figure it produces should match a lender's quote to within rounding.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>EMI is fixed; the split between interest and principal inside it is not.</li>
+          <li>A longer tenure lowers the EMI but raises total interest, often dramatically.</li>
+          <li>Even a 0.5 percentage point difference in rate is worth lakhs over a long loan.</li>
+          <li>Prepaying early saves far more than prepaying late.</li>
+          <li>The EMI shown here excludes processing fees, insurance and other charges.</li>
+        </ul>
+      </div>
+
+      <h2 id="how-to-use">How to use this EMI calculator</h2>
+
+      <ol class="step-list">
+        <li><strong>Enter the loan amount.</strong> Use the amount you actually need to borrow, after your down payment.</li>
+        <li><strong>Enter the annual interest rate</strong> quoted by the lender. If you have been given a range, use the higher end to be safe.</li>
+        <li><strong>Set the tenure in years.</strong> Try several - the difference between 20 and 25 years is much larger than it looks.</li>
+        <li><strong>Read the three numbers:</strong> the monthly EMI, the total interest you will pay, and the total amount repaid over the loan.</li>
+        <li><strong>Sanity-check affordability.</strong> Lenders generally want all your EMIs together to stay under about 40-50% of net monthly income.</li>
+      </ol>
+
+      <h2 id="formula">EMI formula</h2>
+
+      <div class="formula-box"><strong>EMI = P × r × (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> - 1)</strong><br><br>
+        EMI = Equated Monthly Instalment<br>
+        P = Principal (the amount borrowed)<br>
+        r = Monthly interest rate = Annual rate ÷ 12 ÷ 100<br>
+        n = Tenure in months = Years × 12
+      </div>
+
+      <p>Total amount payable is EMI × n, and total interest is that figure minus the principal. The formula is derived from the present value of an annuity - it finds the single fixed payment that exactly clears the loan, with interest, over n months.</p>
+
+      <div class="callout"><strong>Why the exponent matters.</strong> Because (1 + r)<sup>n</sup> appears in both the numerator and the denominator, EMI does not fall in a straight line as you extend the tenure. Going from 10 to 20 years cuts the EMI by about 30%, but going from 20 to 30 years only cuts it by another 11% - while adding enormously to total interest.</div>
+
+      <h2 id="example">Worked example</h2>
+
+      <p>A loan of 25,00,000 at 9% annual interest over 20 years:</p>
+
+      <ul>
+        <li>Monthly rate <em>r</em> = 9 ÷ 12 ÷ 100 = 0.0075</li>
+        <li>Months <em>n</em> = 20 × 12 = 240</li>
+        <li>EMI ≈ <strong>22,493</strong></li>
+        <li>Total payable = 22,493 × 240 ≈ <strong>53,98,356</strong></li>
+        <li>Total interest ≈ <strong>28,98,356</strong> - more than the original loan</li>
+      </ul>
+
+      <p>That last line is the point most borrowers miss. Over a long tenure at a normal rate, the interest can easily exceed the amount you borrowed.</p>
+
+      <h2 id="tenure">How tenure changes your EMI and total interest</h2>
+
+      <p>For a 50,00,000 loan at 8.5%:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Tenure</th><th class="num">Monthly EMI</th><th class="num">Total interest</th><th class="num">Total payable</th></tr></thead>
+          <tbody>
+            <tr><td>10 years</td><td class="num">61,993</td><td class="num">24,39,141</td><td class="num">74,39,141</td></tr>
+            <tr><td>15 years</td><td class="num">49,237</td><td class="num">38,62,656</td><td class="num">88,62,656</td></tr>
+            <tr><td>20 years</td><td class="num">43,391</td><td class="num">54,13,879</td><td class="num">1,04,13,879</td></tr>
+            <tr><td>25 years</td><td class="num">40,261</td><td class="num">70,78,406</td><td class="num">1,20,78,406</td></tr>
+            <tr><td>30 years</td><td class="num">38,446</td><td class="num">88,40,443</td><td class="num">1,38,40,443</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Stretching from 20 to 30 years saves about 4,945 a month but costs an extra 34,26,564 in interest.</p>
+
+      <h2 id="rate">How the interest rate changes your EMI</h2>
+
+      <p>For a 50,00,000 loan over 20 years:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Interest rate</th><th class="num">Monthly EMI</th><th class="num">Total interest</th></tr></thead>
+          <tbody>
+            <tr><td>7.5%</td><td class="num">40,280</td><td class="num">46,67,118</td></tr>
+            <tr><td>8.0%</td><td class="num">41,822</td><td class="num">50,37,281</td></tr>
+            <tr><td>8.5%</td><td class="num">43,391</td><td class="num">54,13,879</td></tr>
+            <tr><td>9.0%</td><td class="num">44,986</td><td class="num">57,96,711</td></tr>
+            <tr><td>9.5%</td><td class="num">46,607</td><td class="num">61,85,574</td></tr>
+            <tr><td>10.0%</td><td class="num">48,251</td><td class="num">65,80,260</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Half a percentage point on this loan is worth roughly 3.7 lakh. Negotiating the rate is usually the highest-value hour you will spend on a loan.</p>
+
+      <h2 id="amortisation">What is amortisation?</h2>
+
+      <p>Amortisation is the schedule showing how each EMI is divided between interest and principal across the life of the loan. On the 25,00,000 / 9% / 20-year loan above:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Period</th><th>Roughly how much of each EMI is interest</th><th>What that means</th></tr></thead>
+          <tbody>
+            <tr><td>Month 1</td><td>About 18,750 of the 22,493</td><td>Only around 3,743 reduces your debt</td></tr>
+            <tr><td>Year 5</td><td>About three-quarters</td><td>The balance has barely moved</td></tr>
+            <tr><td>Year 12</td><td>About half</td><td>Principal repayment overtakes interest just after month 149</td></tr>
+            <tr><td>Final year</td><td>Almost nothing</td><td>Nearly the whole EMI clears principal</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This front-loading is why prepayments made in the first third of a loan are worth several times the same amount paid near the end.</p>
+
+      <h2 id="reduce">How to reduce your EMI or your total interest</h2>
+
+      <ul>
+        <li><strong>Make a bigger down payment.</strong> Less principal means both a lower EMI and less interest, with no downside.</li>
+        <li><strong>Negotiate the rate.</strong> A strong credit score, an existing relationship with the bank, or a competing written offer are all real leverage.</li>
+        <li><strong>Prepay early and often.</strong> Floating-rate home loans usually allow part-prepayment without penalty. Choose to shorten the tenure rather than reduce the EMI - it saves far more.</li>
+        <li><strong>Pay one extra EMI a year.</strong> Thirteen payments a year instead of twelve can cut several years off a long loan.</li>
+        <li><strong>Refinance if rates fall.</strong> A balance transfer to a cheaper lender can be worth it if the remaining tenure is long and the transfer costs are modest.</li>
+        <li><strong>Shorten the tenure when your income rises.</strong> Keeping the EMI at the same share of a growing salary quietly clears the loan years earlier.</li>
+      </ul>
+
+      <div class="callout"><strong>Prepay to shorten, not to shrink.</strong> When you prepay, lenders normally offer a choice: keep the tenure and reduce the EMI, or keep the EMI and shorten the tenure. The second saves substantially more interest, because you are cutting off the tail of the loan entirely.</div>
+
+      <h2 id="fixed-floating">Fixed vs floating rate</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>Fixed rate</th><th>Floating rate</th></tr></thead>
+          <tbody>
+            <tr><td>EMI over time</td><td>Unchanged for the fixed period</td><td>Changes when benchmark rates move</td></tr>
+            <tr><td>Starting rate</td><td>Usually higher</td><td>Usually lower</td></tr>
+            <tr><td>Prepayment penalty</td><td>Often charged</td><td>Usually none on personal-use loans</td></tr>
+            <tr><td>Best when</td><td>You value certainty, or rates look set to rise</td><td>Rates look set to fall, or you plan to prepay</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Note that when a floating rate rises, many lenders keep the EMI unchanged and quietly extend the tenure instead. It is worth checking which lever your lender pulls.</p>
+
+      <h2 id="excluded">What the EMI figure does not include</h2>
+
+      <ul>
+        <li><strong>Processing fee</strong> - typically a percentage of the loan, charged upfront.</li>
+        <li><strong>Loan insurance</strong> premiums, which some lenders bundle into the disbursed amount.</li>
+        <li><strong>Documentation, legal and valuation charges</strong> on secured loans.</li>
+        <li><strong>Prepayment or foreclosure charges,</strong> where they apply.</li>
+        <li><strong>Late payment penalties</strong> and the credit-score damage a missed EMI causes.</li>
+      </ul>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is EMI?</summary><p>EMI stands for Equated Monthly Instalment - the fixed amount paid to a lender each month until a loan is repaid. Each instalment covers interest on the outstanding balance plus a portion of the principal. The amount stays constant, but the split between interest and principal shifts towards principal over time.</p></details>
+        <details><summary>How is EMI calculated?</summary><p>With the formula EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the loan amount, r is the monthly interest rate (annual rate divided by 12 and by 100) and n is the tenure in months. Total interest is the EMI multiplied by n, minus the principal.</p></details>
+        <details><summary>Does EMI change over the loan tenure?</summary><p>For a fixed-rate loan the EMI stays the same throughout. For a floating-rate loan it can change whenever the lender revises rates, although many lenders keep the EMI constant and adjust the tenure instead.</p></details>
+        <details><summary>Should I choose a longer or shorter tenure?</summary><p>A longer tenure gives a smaller, more affordable EMI but a much larger total interest bill. On a 50 lakh loan at 8.5 percent, extending from 20 to 30 years saves about 4,945 a month but costs an extra 34 lakh in interest. Pick the shortest tenure whose EMI you can comfortably sustain.</p></details>
+        <details><summary>Can I prepay my loan to reduce EMI?</summary><p>Yes. Prepayment reduces the outstanding principal, and lenders normally let you choose between a lower EMI over the same tenure or the same EMI over a shorter tenure. Shortening the tenure saves considerably more interest.</p></details>
+        <details><summary>What is amortisation?</summary><p>Amortisation is the schedule showing how each EMI is divided between interest and principal over the life of the loan. Early instalments are mostly interest because the outstanding balance is large; later ones are mostly principal. This front-loading is why early prepayments are so effective.</p></details>
+        <details><summary>How much EMI can I afford?</summary><p>A common guideline is that all your EMIs together should stay under 40 to 50 percent of net monthly income, and a home loan EMI alone under about 30 to 40 percent. Lenders apply their own version of this test when assessing eligibility.</p></details>
+        <details><summary>What happens if I miss an EMI?</summary><p>You will be charged a late payment penalty and the missed payment is reported to credit bureaus, which lowers your credit score and makes future borrowing more expensive. Repeated defaults can lead to the loan being classified as non-performing and, on a secured loan, to recovery action against the asset.</p></details>
+        <details><summary>Does this calculator include processing fees?</summary><p>No. It computes the pure EMI from the loan amount, rate and tenure. Processing fees, insurance premiums, documentation charges and any prepayment penalties are separate and vary by lender, so add them yourself when comparing offers.</p></details>
+        <details><summary>Is a fixed or floating interest rate better?</summary><p>Fixed rates give certainty and usually start higher; floating rates start lower but move with the market. Floating generally suits borrowers who expect rates to fall or who plan to prepay, since floating-rate loans for personal use typically carry no prepayment penalty.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../financial/home-loan-calculator.html"><div class="calc-card-icon blue">🏡</div><div class="calc-card-text"><div class="calc-card-title">Home Loan</div></div></a>
+        <a class="calc-card" href="../financial/car-loan-calculator.html"><div class="calc-card-icon orange">🚗</div><div class="calc-card-text"><div class="calc-card-title">Car Loan</div></div></a>
+        <a class="calc-card" href="../financial/personal-loan-calculator.html"><div class="calc-card-icon pink">💳</div><div class="calc-card-text"><div class="calc-card-title">Personal Loan</div></div></a>
+        <a class="calc-card" href="../financial/compound-interest-calculator.html"><div class="calc-card-icon purple">🔢</div><div class="calc-card-text"><div class="calc-card-title">Compound Interest</div></div></a>
+        <a class="calc-card" href="../financial/fd-calculator.html"><div class="calc-card-icon blue">🏦</div><div class="calc-card-text"><div class="calc-card-title">Fixed Deposit</div></div></a>
+        <a class="calc-card" href="../financial/sip-calculator.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">SIP</div></div></a>
+        <a class="calc-card" href="../financial/income-tax-calculator.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Income Tax</div></div></a>
+        <a class="calc-card" href="../business/salary-calculator.html"><div class="calc-card-icon orange">💼</div><div class="calc-card-text"><div class="calc-card-title">Salary</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Financial Calculators">
+          <h2>More Financial Calculators</h2>
+          <ul>
+            <li><a href="../financial/car-loan-calculator.html">Car Loan Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html" aria-current="page">EMI Calculator</a></li>
+            <li><a href="../financial/fd-calculator.html">FD Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/home-loan-calculator.html">Home Loan Calculator</a></li>
+            <li><a href="../financial/hra-calculator.html">HRA Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/mutual-fund-calculator.html">Mutual Fund Calculator</a></li>
+            <li><a href="../financial/nps-calculator.html">NPS Calculator</a></li>
+            <li><a href="../financial/personal-loan-calculator.html">Personal Loan Calculator</a></li>
+            <li><a href="../financial/ppf-calculator.html">PPF Calculator</a></li>
+            <li><a href="../financial/rd-calculator.html">RD Calculator</a></li>
+            <li><a href="../financial/retirement-calculator.html">Retirement Calculator</a></li>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $amount = document.getElementById('amount');
+  var $rate = document.getElementById('rate');
+  var $tenure = document.getElementById('tenure');
+  var $emi = document.getElementById('emi-value');
+  var $principal = document.getElementById('principal-value');
+  var $interest = document.getElementById('interest-value');
+  var $total = document.getElementById('total-value');
+  var $chart = document.getElementById('chart');
+
+  function calc(){
+    var P = parseFloat($amount.value) || 0;
+    var annual = parseFloat($rate.value) || 0;
+    var years = parseFloat($tenure.value) || 0;
+    var r = annual / 12 / 100;
+    var n = years * 12;
+    var emi = 0;
+    if (r === 0) emi = n ? P / n : 0;
+    else emi = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    if (!isFinite(emi)) emi = 0;
+    var total = emi * n;
+    var interest = total - P;
+    $emi.textContent = fmtMoney(Math.round(emi));
+    $principal.textContent = fmtMoney(Math.round(P));
+    $interest.textContent = fmtMoney(Math.round(interest));
+    $total.textContent = fmtMoney(Math.round(total));
+    drawDonut($chart, [
+      { value: P, color: '#5367ff' },
+      { value: Math.max(interest, 0), color: '#00b386' }
+    ]);
+  }
+
+  [$amount, $rate, $tenure].forEach(function(el){ el.addEventListener('input', calc); });
+  window.addEventListener('resize',calc);window.addEventListener('currencychange',calc);
+  calc();
+})();
+</script>
+</body>
+</html>

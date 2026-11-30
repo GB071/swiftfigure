@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROI Calculator - Return on Investment &amp; CAGR | CalcHub</title>
+<meta name="description" content="Free ROI calculator. Work out total return on investment, net gain, the multiplier and the annualised CAGR for any holding period.">
+<meta name="keywords" content="ROI calculator, return on investment, CAGR calculator, annualised return, investment return calculator, profit percentage">
+<link rel="canonical" href="https://calchub.example.com/business/roi-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/business/roi-calculator.html">
+<meta property="og:title" content="ROI Calculator - Return on Investment &amp; CAGR">
+<meta property="og:description" content="Free ROI calculator. Work out total return on investment, net gain, the multiplier and the annualised CAGR for any holding period.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ROI Calculator - Return on Investment &amp; CAGR">
+<meta name="twitter:description" content="Free ROI calculator. Work out total return on investment, net gain, the multiplier and the annualised CAGR for any holding period.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ROI Calculator",
+  "url": "https://calchub.example.com/business/roi-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free ROI calculator. Work out total return on investment, net gain, the multiplier and the annualised CAGR for any holding period.",
+  "featureList": "Total ROI, net gain, multiplier and annualised CAGR"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Business Calculators",
+      "item": "https://calchub.example.com/#business"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ROI Calculator",
+      "item": "https://calchub.example.com/business/roi-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the ROI Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter the initial investment",
+      "text": "Type the total amount you put in."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enter the final value",
+      "text": "Type what the investment is now worth, or what you sold it for."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Enter the holding period",
+      "text": "Give the number of years, which enables the annualised figure."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Read the results",
+      "text": "The calculator shows total ROI, net gain, the multiplier and the annualised CAGR."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is ROI calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the initial investment from the final value, divide by the initial investment, then multiply by 100. Turning 1,00,000 into 1,80,000 is a net gain of 80,000, which is an 80 percent ROI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is CAGR and why does it matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CAGR is the Compound Annual Growth Rate - the constant yearly rate that would take you from your starting value to your ending value. It matters because plain ROI ignores time, so a 100 percent return over one year and over twenty look identical until you annualise them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good ROI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends entirely on the timeframe and the risk taken. As a rough benchmark, long-run equity market returns have averaged around 10 to 12 percent a year, so a CAGR meaningfully above that involved either significant risk or considerable luck. Always compare annualised figures, not total returns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can ROI be negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If the final value is less than the initial investment, ROI is negative and represents a loss. An investment of 100,000 now worth 70,000 has an ROI of -30 percent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate ROI when I added money over time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple ROI does not handle this correctly and will overstate your performance. Use XIRR instead, which accounts for the amount and timing of each cash flow. Most spreadsheet software has an XIRR function built in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ROI account for inflation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, it gives the nominal return. To find the real return, divide one plus the nominal rate by one plus the inflation rate and subtract one. A 12 percent return with 6 percent inflation is a real return of about 5.66 percent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use ROI or CAGR to compare investments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CAGR, almost always. It puts investments of different durations on the same footing. Total ROI is only meaningful when comparing two investments held for exactly the same period."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ROI include fees and taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not unless you build them in. Brokerage, management fees and transaction costs should be deducted from the final value or added to the initial investment, and capital gains tax applies when you sell. Gross ROI can look considerably better than what you actually keep."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#finance">Finance</a><span class="sep">/</span>ROI Calculator</nav>
+<header class="calc-header"><h1>ROI Calculator</h1><p>Calculate Return on Investment (ROI) and annualized return (CAGR).</p></header>
+
+<div class="calc-layout">
+<div class="calc-form">
+<div class="currency-picker-wrap"><span class="currency-label">Currency</span><div data-currency-picker></div></div>
+<div class="form-group"><label class="form-label" for="cost">Initial investment</label><div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="cost" value="10000" min="0"></div></div>
+<div class="form-group"><label class="form-label" for="final">Final value</label><div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="final" value="15000" min="0"></div></div>
+<div class="form-group"><label class="form-label" for="years">Holding period (years)</label><div class="input-wrap"><input type="number" id="years" value="3" min="0.1" step="0.1"><span class="suffix">Yr</span></div></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">ROI</div><div class="value" id="roi">0%</div></div>
+<div class="chart-wrap"><canvas id="chart"></canvas></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">Net gain</div><div class="value" id="gain"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row interest"><div class="key">Annualized (CAGR)</div><div class="value" id="cagr">0%</div></div>
+<div class="result-row total"><div class="key">Multiplier</div><div class="value" id="mult">1×</div></div>
+</div>
+</aside>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is ROI?</a></li>
+          <li><a href="#formulas">The formulas</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#time">Why time changes everything</a></li>
+          <li><a href="#limitations">What ROI leaves out</a></li>
+          <li><a href="#real">Nominal versus real return</a></li>
+          <li><a href="#business">How ROI is used in business</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is ROI?</h2>
+
+      <p class="lead">Return on Investment measures how much you gained relative to what you put in, expressed as a percentage. It is the most widely used measure of investment performance precisely because it is simple: one number, comparable across very different things.</p>
+
+      <p>Its simplicity is also its weakness. Plain ROI ignores time entirely, which means a 100% return earned over one year and a 100% return earned over twenty look identical. That is why this calculator also gives you CAGR - the annualised rate - which is the number you should actually use when comparing investments.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>ROI = (Final value - Initial investment) ÷ Initial investment × 100.</li>
+          <li>Plain ROI ignores how long the money was invested.</li>
+          <li>CAGR annualises the return and is the fair basis for comparison.</li>
+          <li>A 100% ROI over 10 years is only 7.2% a year.</li>
+          <li>ROI ignores risk, and higher returns almost always mean higher risk.</li>
+        </ul>
+      </div>
+
+      <h2 id="formulas">The formulas</h2>
+
+      <h3>Total ROI</h3>
+
+      <div class="formula-box"><strong>ROI % = ((Final value - Initial investment) ÷ Initial investment) × 100</strong>
+      </div>
+
+      <h3>Annualised return (CAGR)</h3>
+
+      <div class="formula-box"><strong>CAGR % = [(Final value ÷ Initial investment)<sup>1/n</sup> - 1] × 100</strong><br><br>
+        n = number of years held
+      </div>
+
+      <p>CAGR describes the constant annual rate that would take you from the starting value to the ending value over that period. Real returns never arrive that smoothly, but CAGR is the right basis for comparing investments of different durations.</p>
+
+      <h2 id="example">Worked example</h2>
+
+      <p>You invest 1,00,000 and it grows to 1,80,000 over 5 years:</p>
+
+      <ul>
+        <li>Net gain = 1,80,000 - 1,00,000 = <strong>80,000</strong></li>
+        <li>ROI = (80,000 ÷ 1,00,000) × 100 = <strong>80%</strong></li>
+        <li>Multiplier = 1.8×</li>
+        <li>CAGR = [(1.8)<sup>1/5</sup> - 1] × 100 ≈ <strong>12.47% a year</strong></li>
+      </ul>
+
+      <p>The 80% figure sounds far more impressive than 12.47%, but the second number is the honest one for comparison - and it is the one you would compare against a fixed deposit or an index fund.</p>
+
+      <h2 id="time">Why time changes everything</h2>
+
+      <p>The same 100% total return, over different holding periods:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Holding period</th><th class="num">Total ROI</th><th class="num">Annualised CAGR</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr><td>1 year</td><td class="num">100%</td><td class="num">100.00%</td><td>Exceptional</td></tr>
+            <tr><td>3 years</td><td class="num">100%</td><td class="num">25.99%</td><td>Excellent</td></tr>
+            <tr><td>5 years</td><td class="num">100%</td><td class="num">14.87%</td><td>Very good</td></tr>
+            <tr><td>10 years</td><td class="num">100%</td><td class="num">7.18%</td><td>Modest</td></tr>
+            <tr><td>20 years</td><td class="num">100%</td><td class="num">3.53%</td><td>Poor - likely below inflation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Any advertised return quoted without a time period should be treated with suspicion. It is the single easiest way to make an ordinary result look remarkable.</p>
+
+      <div class="callout"><strong>Always ask "over what period?"</strong> A brochure claiming "our clients have seen 150% returns" is meaningless without a timeframe. Over three years that is outstanding; over twenty-five it is worse than a savings account.</div>
+
+      <h2 id="limitations">What ROI leaves out</h2>
+
+      <ul>
+        <li><strong>Risk.</strong> A 20% return from government bonds and a 20% return from a speculative startup are not comparable achievements.</li>
+        <li><strong>Time,</strong> unless you use CAGR.</li>
+        <li><strong>Additional contributions.</strong> If you added money along the way, simple ROI overstates performance. XIRR is the correct measure for irregular cash flows.</li>
+        <li><strong>Costs.</strong> Brokerage, management fees, stamp duty and transaction charges all reduce real returns.</li>
+        <li><strong>Tax.</strong> Capital gains tax applies on realisation and can substantially reduce net return.</li>
+        <li><strong>Inflation.</strong> A 6% nominal return with 6% inflation is a zero real return.</li>
+        <li><strong>Opportunity cost.</strong> Beating zero is not the benchmark; beating the alternative you passed up is.</li>
+      </ul>
+
+      <h2 id="real">Nominal versus real return</h2>
+
+      <p>Inflation quietly erodes returns, and the effect over long periods is large.</p>
+
+      <div class="formula-box"><strong>Real return ≈ [(1 + nominal) ÷ (1 + inflation)] - 1</strong>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Nominal CAGR</th><th>Inflation</th><th>Real return</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td>12%</td><td>6%</td><td>5.66%</td><td>Genuine wealth creation</td></tr>
+            <tr><td>8%</td><td>6%</td><td>1.89%</td><td>Barely ahead</td></tr>
+            <tr><td>6%</td><td>6%</td><td>0.00%</td><td>Standing still</td></tr>
+            <tr><td>4%</td><td>6%</td><td>-1.89%</td><td>Losing purchasing power</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The common shortcut of simply subtracting inflation from the nominal rate is close enough at low rates but drifts as rates rise.</p>
+
+      <h2 id="business">How ROI is used in business</h2>
+
+      <ul>
+        <li><strong>Marketing ROI</strong> - revenue generated by a campaign relative to its cost.</li>
+        <li><strong>Capital expenditure</strong> - whether new equipment pays for itself, and how quickly.</li>
+        <li><strong>Training and hiring</strong> - harder to quantify but frequently modelled the same way.</li>
+        <li><strong>Property investment,</strong> where rental yield and capital appreciation combine.</li>
+        <li><strong>Project selection,</strong> ranking competing uses of a limited budget.</li>
+      </ul>
+
+      <div class="callout"><strong>For business projects, ROI is a starting point rather than a decision rule.</strong> Net present value and internal rate of return handle the timing of cash flows properly, which matters a great deal when money goes out over several years before any comes back.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How is ROI calculated?</summary><p>Subtract the initial investment from the final value, divide by the initial investment, then multiply by 100. Turning 1,00,000 into 1,80,000 is a net gain of 80,000, which is an 80 percent ROI.</p></details>
+        <details><summary>What is CAGR and why does it matter?</summary><p>CAGR is the Compound Annual Growth Rate - the constant yearly rate that would take you from your starting value to your ending value. It matters because plain ROI ignores time, so a 100 percent return over one year and over twenty look identical until you annualise them.</p></details>
+        <details><summary>What is a good ROI?</summary><p>It depends entirely on the timeframe and the risk taken. As a rough benchmark, long-run equity market returns have averaged around 10 to 12 percent a year, so a CAGR meaningfully above that involved either significant risk or considerable luck. Always compare annualised figures, not total returns.</p></details>
+        <details><summary>Can ROI be negative?</summary><p>Yes. If the final value is less than the initial investment, ROI is negative and represents a loss. An investment of 100,000 now worth 70,000 has an ROI of -30 percent.</p></details>
+        <details><summary>How do I calculate ROI when I added money over time?</summary><p>Simple ROI does not handle this correctly and will overstate your performance. Use XIRR instead, which accounts for the amount and timing of each cash flow. Most spreadsheet software has an XIRR function built in.</p></details>
+        <details><summary>Does ROI account for inflation?</summary><p>No, it gives the nominal return. To find the real return, divide one plus the nominal rate by one plus the inflation rate and subtract one. A 12 percent return with 6 percent inflation is a real return of about 5.66 percent.</p></details>
+        <details><summary>Should I use ROI or CAGR to compare investments?</summary><p>CAGR, almost always. It puts investments of different durations on the same footing. Total ROI is only meaningful when comparing two investments held for exactly the same period.</p></details>
+        <details><summary>Does ROI include fees and taxes?</summary><p>Not unless you build them in. Brokerage, management fees and transaction costs should be deducted from the final value or added to the initial investment, and capital gains tax applies when you sell. Gross ROI can look considerably better than what you actually keep.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../business/profit-margin.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">Profit Margin</div></div></a>
+        <a class="calc-card" href="../financial/compound-interest-calculator.html"><div class="calc-card-icon purple">🔢</div><div class="calc-card-text"><div class="calc-card-title">Compound Interest</div></div></a>
+        <a class="calc-card" href="../financial/sip-calculator.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">SIP</div></div></a>
+        <a class="calc-card" href="../math/percentage-calculator.html"><div class="calc-card-icon pink">％</div><div class="calc-card-text"><div class="calc-card-title">Percentage</div></div></a>
+        <a class="calc-card" href="../business/salary-calculator.html"><div class="calc-card-icon orange">💼</div><div class="calc-card-text"><div class="calc-card-title">Salary</div></div></a>
+        <a class="calc-card" href="../business/freelance-rate.html"><div class="calc-card-icon blue">🧑‍💻</div><div class="calc-card-text"><div class="calc-card-title">Freelance Rate</div></div></a>
+        <a class="calc-card" href="../financial/income-tax-calculator.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Income Tax</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Business Calculators">
+          <h2>More Business Calculators</h2>
+          <ul>
+            <li><a href="../business/freelance-rate.html">Freelance Rate Calculator</a></li>
+            <li><a href="../business/profit-margin.html">Profit Margin Calculator</a></li>
+            <li><a href="../business/roi-calculator.html" aria-current="page">ROI Calculator</a></li>
+            <li><a href="../business/salary-calculator.html">Salary Calculator</a></li>
+            <li><a href="../business/tip-calculator.html">Tip Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $c=document.getElementById('cost'),$f=document.getElementById('final'),$y=document.getElementById('years');
+  function calc(){var c=+$c.value||0,f=+$f.value||0,y=+$y.value||1;var gain=f-c;var roi=c?gain/c*100:0;var cagr=c>0&&f>0?(Math.pow(f/c,1/y)-1)*100:0;
+    document.getElementById('roi').textContent=roi.toFixed(2)+'%';
+    document.getElementById('gain').textContent=fmtMoney(gain,2);
+    document.getElementById('cagr').textContent=cagr.toFixed(2)+'%';
+    document.getElementById('mult').textContent=(c?f/c:0).toFixed(2)+'×';
+    drawDonut(document.getElementById('chart'),[{value:c,color:'#6366F1'},{value:Math.max(gain,0),color:'#10B981'}]);
+  }
+  [$c,$f,$y].forEach(function(e){e.addEventListener('input',calc);});window.addEventListener('currencychange',calc);window.addEventListener('resize',calc);calc();
+})();
+</script>
+</body>
+</html>

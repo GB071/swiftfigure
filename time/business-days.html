@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Days Calculator - Working Days Between Dates | CalcHub</title>
+<meta name="description" content="Free business days calculator. Count working days between two dates or add working days to a date, skipping weekends and holidays.">
+<meta name="keywords" content="business days calculator, working days between dates, add business days, weekday calculator, net working days">
+<link rel="canonical" href="https://calchub.example.com/time/business-days.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/time/business-days.html">
+<meta property="og:title" content="Business Days Calculator - Working Days">
+<meta property="og:description" content="Free business days calculator. Count working days between two dates or add working days to a date, skipping weekends and holidays.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Business Days Calculator - Working Days">
+<meta name="twitter:description" content="Free business days calculator. Count working days between two dates or add working days to a date, skipping weekends and holidays.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Business Days Calculator",
+  "url": "https://calchub.example.com/time/business-days.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free business days calculator. Count working days between two dates or add working days to a date, skipping weekends and holidays.",
+  "featureList": "Count working days, add or subtract business days, weekend exclusion"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Time Tools",
+      "item": "https://calchub.example.com/#time"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Business Days Calculator",
+      "item": "https://calchub.example.com/time/business-days.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Business Days Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Choose what to calculate",
+      "text": "Count the working days between two dates, or add working days to one date."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enter the dates",
+      "text": "Pick the start date and either an end date or a number of days."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Read the result",
+      "text": "Weekends are excluded from the count automatically."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a business day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A day when normal commercial operations take place - conventionally Monday to Friday, excluding weekends and public holidays. It is also called a working day, and it is the basis for most commercial deadlines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many business days are in a week?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five, under the standard Monday to Friday convention. That means five business days always span exactly one calendar week, regardless of which weekday you start from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does adding three business days give different results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because it depends where the weekend falls. Three business days from a Monday is Thursday, three calendar days later. Three business days from a Wednesday is the following Monday, five calendar days later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator exclude public holidays?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It excludes weekends only. Public holidays vary so much by country, region and industry that no default set would be correct for most users. Subtract any applicable holidays from the result yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does \"net 30\" mean 30 business days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually calendar days, but it is genuinely ambiguous and worth confirming. The difference is substantial - 30 business days is about six weeks, while 30 calendar days is just over four."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I count business days across countries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Weekends are straightforward, but holiday calendars differ entirely and some countries do not observe a Saturday-Sunday weekend at all. For cross-border deadlines, agree explicitly which calendar governs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the start date included in the count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Conventionally no - counting starts from the next business day. If your contract says \"within 5 business days of receipt\", day one is normally the first working day after receipt, but the wording should be checked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about countries with different weekends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Several Middle Eastern countries observe Friday-Saturday weekends rather than Saturday-Sunday. This calculator uses the Monday to Friday convention, which is standard in most international commercial contexts."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#time">Time</a><span class="sep">/</span>Business Days</nav>
+<header class="calc-header"><h1>Business Days Calculator</h1><p>Count business days between two dates, or add/subtract business days. Weekends are skipped.</p></header>
+
+<div class="tool-actions"><button class="tool-action-btn active" data-m="count">Count between dates</button><button class="tool-action-btn" data-m="add">Add business days</button></div>
+
+<div id="m-count" class="mt-3">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="form-group"><label class="form-label">From</label><div class="input-wrap"><input type="date" id="d1" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label">To</label><div class="input-wrap"><input type="date" id="d2" style="text-align:left;padding:14px"></div></div>
+</div>
+<aside class="calc-result"><div class="result-summary"><div class="label">Business days</div><div class="value" id="bd">0</div></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">Total days</div><div class="value" id="td">0</div></div>
+<div class="result-row interest"><div class="key">Weekends</div><div class="value" id="wd">0</div></div>
+<div class="result-row total"><div class="key">In weeks</div><div class="value" id="ww">0</div></div>
+</div>
+</aside>
+</div>
+
+<div id="m-add" class="mt-3 hidden">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="form-group"><label class="form-label">Start date</label><div class="input-wrap"><input type="date" id="d3" style="text-align:left;padding:14px"></div></div>
+<div class="form-group"><label class="form-label">Business days to add</label><div class="input-wrap"><input type="number" id="addN" value="10"></div></div>
+</div>
+<aside class="calc-result"><div class="result-summary"><div class="label">Resulting date</div><div class="value" id="rDate">-</div></div></aside>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Why business days differ from calendar days</a></li>
+          <li><a href="#method">How the count works</a></li>
+          <li><a href="#holidays">Public holidays</a></li>
+          <li><a href="#uses">Where business day counting matters</a></li>
+          <li><a href="#variations">Working weeks that are not Monday to Friday</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Why business days differ from calendar days</h2>
+
+      <p class="lead">A great many real-world deadlines are expressed in working days rather than calendar days - payment terms, notice periods, delivery estimates, statutory response times. Counting them by hand is error-prone, because the answer depends on which day of the week you start.</p>
+
+      <p>Ten business days from a Monday is a fortnight later. Ten business days from a Friday is sixteen calendar days later. Neither is obvious without counting.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Business days exclude Saturdays and Sundays.</li>
+          <li>Five business days is one calendar week; ten is two.</li>
+          <li>The calendar span depends on which weekday you start from.</li>
+          <li>Public holidays vary by country and region and must be handled separately.</li>
+          <li>Contracts should always state whether days are business or calendar days.</li>
+        </ul>
+      </div>
+
+      <h2 id="method">How the count works</h2>
+
+      <p>Counting between two dates:</p>
+
+      <ol>
+        <li>Take the total number of calendar days.</li>
+        <li>Count the complete weeks and multiply by five.</li>
+        <li>Add the remaining weekdays, skipping any Saturday or Sunday.</li>
+      </ol>
+
+      <p>Adding business days works the other way: step forward one day at a time, counting only weekdays, until the required number is reached.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Start day</th><th>Add 5 business days</th><th class="num">Calendar days elapsed</th></tr></thead>
+          <tbody>
+            <tr><td>Monday</td><td>Following Monday</td><td class="num">7</td></tr>
+            <tr><td>Tuesday</td><td>Following Tuesday</td><td class="num">7</td></tr>
+            <tr><td>Wednesday</td><td>Following Wednesday</td><td class="num">7</td></tr>
+            <tr><td>Thursday</td><td>Following Thursday</td><td class="num">7</td></tr>
+            <tr><td>Friday</td><td>Following Friday</td><td class="num">7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Five business days is always exactly one calendar week. The picture changes once the count is not a multiple of five.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Start day</th><th>Add 3 business days</th><th class="num">Calendar days elapsed</th></tr></thead>
+          <tbody>
+            <tr><td>Monday</td><td>Thursday</td><td class="num">3</td></tr>
+            <tr><td>Wednesday</td><td>Monday</td><td class="num">5</td></tr>
+            <tr><td>Thursday</td><td>Tuesday</td><td class="num">5</td></tr>
+            <tr><td>Friday</td><td>Wednesday</td><td class="num">5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The same three business days span either three or five calendar days depending on where the weekend falls.</p>
+
+      <h2 id="holidays">Public holidays</h2>
+
+      <p>This calculator excludes weekends. Public holidays vary so much by country, region and even by industry that no default set would be correct for most users.</p>
+
+      <ul>
+        <li><strong>Holidays differ by country</strong> and often by state or province within one.</li>
+        <li><strong>Some move each year.</strong> Easter is the obvious case, and many countries observe holidays on the following Monday when they fall at a weekend.</li>
+        <li><strong>Religious holidays follow different calendars,</strong> so their Gregorian dates shift annually.</li>
+        <li><strong>Industries differ.</strong> Banking holidays are not the same as retail closures, and international shipping observes yet another set.</li>
+      </ul>
+
+      <div class="callout"><strong>For contractual deadlines, always check the specific holiday calendar that applies.</strong> A payment due in "10 business days" from a UK bank means something different around Christmas than it does in June, and something different again if the counterparty is in a country with a separate holiday schedule.</div>
+
+      <h2 id="uses">Where business day counting matters</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Context</th><th>Typical term</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Invoice payment terms</td><td>Net 30 - usually calendar days</td><td>Check which is meant; it is often ambiguous</td></tr>
+            <tr><td>Bank transfers</td><td>1-3 business days</td><td>Weekends genuinely halt processing</td></tr>
+            <tr><td>Notice periods</td><td>Often calendar days</td><td>Employment contracts vary</td></tr>
+            <tr><td>Delivery estimates</td><td>Business days</td><td>Couriers rarely deliver at weekends</td></tr>
+            <tr><td>Statutory response times</td><td>Usually business days</td><td>Defined in the relevant legislation</td></tr>
+            <tr><td>Cooling-off periods</td><td>Usually calendar days</td><td>Consumer protection rules commonly use calendar days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The single most useful habit is to ask which definition applies rather than assuming. The difference on a 30-day term is roughly two weeks.</p>
+
+      <h2 id="variations">Working weeks that are not Monday to Friday</h2>
+
+      <ul>
+        <li><strong>Some Middle Eastern countries</strong> observe Friday-Saturday or Friday-only weekends.</li>
+        <li><strong>Retail and hospitality</strong> operate seven days, with rest days rotating.</li>
+        <li><strong>Some organisations use a four-day week,</strong> compressing hours into fewer days.</li>
+        <li><strong>Shift patterns</strong> in manufacturing and healthcare may run continuously.</li>
+      </ul>
+
+      <p>This calculator uses the Monday-to-Friday convention, which is the standard assumption in most commercial contexts internationally.</p>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Nothing you enter is uploaded, logged or stored on a server.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is a business day?</summary><p>A day when normal commercial operations take place - conventionally Monday to Friday, excluding weekends and public holidays. It is also called a working day, and it is the basis for most commercial deadlines.</p></details>
+        <details><summary>How many business days are in a week?</summary><p>Five, under the standard Monday to Friday convention. That means five business days always span exactly one calendar week, regardless of which weekday you start from.</p></details>
+        <details><summary>Why does adding three business days give different results?</summary><p>Because it depends where the weekend falls. Three business days from a Monday is Thursday, three calendar days later. Three business days from a Wednesday is the following Monday, five calendar days later.</p></details>
+        <details><summary>Does this calculator exclude public holidays?</summary><p>It excludes weekends only. Public holidays vary so much by country, region and industry that no default set would be correct for most users. Subtract any applicable holidays from the result yourself.</p></details>
+        <details><summary>Does "net 30" mean 30 business days?</summary><p>Usually calendar days, but it is genuinely ambiguous and worth confirming. The difference is substantial - 30 business days is about six weeks, while 30 calendar days is just over four.</p></details>
+        <details><summary>How do I count business days across countries?</summary><p>Weekends are straightforward, but holiday calendars differ entirely and some countries do not observe a Saturday-Sunday weekend at all. For cross-border deadlines, agree explicitly which calendar governs.</p></details>
+        <details><summary>Is the start date included in the count?</summary><p>Conventionally no - counting starts from the next business day. If your contract says "within 5 business days of receipt", day one is normally the first working day after receipt, but the wording should be checked.</p></details>
+        <details><summary>What about countries with different weekends?</summary><p>Several Middle Eastern countries observe Friday-Saturday weekends rather than Saturday-Sunday. This calculator uses the Monday to Friday convention, which is standard in most international commercial contexts.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../math/date-calculator.html"><div class="calc-card-icon">📅</div><div class="calc-card-text"><div class="calc-card-title">Date Calculator</div></div></a>
+        <a class="calc-card" href="../math/age-calculator.html"><div class="calc-card-icon blue">🎂</div><div class="calc-card-text"><div class="calc-card-title">Age Calculator</div></div></a>
+        <a class="calc-card" href="../time/countdown-timer.html"><div class="calc-card-icon orange">⏳</div><div class="calc-card-text"><div class="calc-card-title">Countdown Timer</div></div></a>
+        <a class="calc-card" href="../time/timezone-converter.html"><div class="calc-card-icon">🌍</div><div class="calc-card-text"><div class="calc-card-title">Time Zones</div></div></a>
+        <a class="calc-card" href="../time/unix-timestamp.html"><div class="calc-card-icon purple">⏱️</div><div class="calc-card-text"><div class="calc-card-title">Unix Timestamp</div></div></a>
+        <a class="calc-card" href="../time/world-clock.html"><div class="calc-card-icon pink">🕐</div><div class="calc-card-text"><div class="calc-card-title">World Clock</div></div></a>
+        <a class="calc-card" href="../productivity/todo-list.html"><div class="calc-card-icon">✅</div><div class="calc-card-text"><div class="calc-card-title">To-Do List</div></div></a>
+        <a class="calc-card" href="../productivity/pomodoro-timer.html"><div class="calc-card-icon pink">🍅</div><div class="calc-card-text"><div class="calc-card-title">Pomodoro Timer</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Time Tools">
+          <h2>More Time Tools</h2>
+          <ul>
+            <li><a href="../time/business-days.html" aria-current="page">Business Days Calculator</a></li>
+            <li><a href="../time/countdown-timer.html">Countdown Timer</a></li>
+            <li><a href="../time/timezone-converter.html">Time Zone Converter</a></li>
+            <li><a href="../time/unix-timestamp.html">Unix Timestamp Converter</a></li>
+            <li><a href="../time/world-clock.html">World Clock</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var t=new Date();function iso(d){return d.toISOString().slice(0,10);}
+  document.getElementById('d1').value=iso(t);
+  var f=new Date(t.getTime()+30*86400000);document.getElementById('d2').value=iso(f);
+  document.getElementById('d3').value=iso(t);
+  function bizCount(a,b){if(a>b){var t=a;a=b;b=t;}var bd=0,total=0,d=new Date(a);while(d<=b){var w=d.getDay();if(w>=1&&w<=5)bd++;total++;d.setDate(d.getDate()+1);}return {bd:bd,total:total,weekend:total-bd};}
+  function bizAdd(start,n){var d=new Date(start);var dir=n>=0?1:-1;n=Math.abs(n);while(n>0){d.setDate(d.getDate()+dir);var w=d.getDay();if(w>=1&&w<=5)n--;}return d;}
+  function calcCount(){var a=new Date(document.getElementById('d1').value),b=new Date(document.getElementById('d2').value);if(isNaN(a)||isNaN(b))return;var r=bizCount(a,b);
+    document.getElementById('bd').textContent=r.bd;document.getElementById('td').textContent=r.total;document.getElementById('wd').textContent=r.weekend;document.getElementById('ww').textContent=(r.bd/5).toFixed(1)+' work weeks';}
+  function calcAdd(){var s=new Date(document.getElementById('d3').value);if(isNaN(s))return;var n=+document.getElementById('addN').value||0;var r=bizAdd(s,n);document.getElementById('rDate').textContent=r.toLocaleDateString('en-US',{weekday:'short',year:'numeric',month:'short',day:'numeric'});}
+  document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('active',x===b);});if(b.dataset.m==='count'){document.getElementById('m-count').classList.remove('hidden');document.getElementById('m-add').classList.add('hidden');calcCount();}else{document.getElementById('m-count').classList.add('hidden');document.getElementById('m-add').classList.remove('hidden');calcAdd();}});});
+  ['d1','d2'].forEach(function(i){document.getElementById(i).addEventListener('input',calcCount);});
+  ['d3','addN'].forEach(function(i){document.getElementById(i).addEventListener('input',calcAdd);});
+  calcCount();
+})();
+</script>
+</body>
+</html>

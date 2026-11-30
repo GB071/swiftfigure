@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Margin Calculator - Margin vs Markup | CalcHub</title>
+<meta name="description" content="Free profit margin calculator. Enter cost and selling price to get gross profit, margin percentage and markup, with the difference clearly explained.">
+<meta name="keywords" content="profit margin calculator, margin vs markup, gross margin calculator, markup calculator, selling price calculator, profit percentage">
+<link rel="canonical" href="https://calchub.example.com/business/profit-margin.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/business/profit-margin.html">
+<meta property="og:title" content="Profit Margin Calculator - Margin vs Markup">
+<meta property="og:description" content="Free profit margin calculator. Enter cost and selling price to get gross profit, margin percentage and markup, with the difference clearly explained.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profit Margin Calculator - Margin vs Markup">
+<meta name="twitter:description" content="Free profit margin calculator. Enter cost and selling price to get gross profit, margin percentage and markup, with the difference clearly explained.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Profit Margin Calculator",
+  "url": "https://calchub.example.com/business/profit-margin.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free profit margin calculator. Enter cost and selling price to get gross profit, margin percentage and markup, with the difference clearly explained.",
+  "featureList": "Gross profit, margin percentage, markup percentage, cost breakdown"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Business Calculators",
+      "item": "https://calchub.example.com/#business"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Profit Margin Calculator",
+      "item": "https://calchub.example.com/business/profit-margin.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Profit Margin Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your cost",
+      "text": "Type what the item costs you to buy or produce."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enter the selling price",
+      "text": "Type the price you charge the customer."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Read margin and markup",
+      "text": "The calculator shows gross profit, margin percentage and markup percentage side by side."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between margin and markup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Margin is profit as a percentage of the selling price; markup is profit as a percentage of the cost. Buying at 100 and selling at 150 is a 50 percent markup but a 33.3 percent margin. Markup is always the larger figure for the same transaction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate profit margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the cost from the selling price to get gross profit, divide that by the selling price, then multiply by 100. A 50 profit on a 150 sale is a 33.3 percent margin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I price for a specific margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the cost by one minus the margin as a decimal. For a 40 percent margin on a cost of 100, divide by 0.60 to get 166.67. Adding 40 percent to the cost gives 140, which is only a 28.6 percent margin - a very common and costly mistake."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert markup to margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the markup by one plus the markup. A 50 percent markup becomes 0.5 ÷ 1.5 = 33.3 percent margin. To go the other way, divide the margin by one minus the margin: a 40 percent margin needs a 66.7 percent markup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good profit margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It varies enormously by sector. Grocery retail runs 20 to 30 percent gross margin, general retail 35 to 50 percent, professional services 50 to 70 percent and software often above 75 percent. Compare against your own industry rather than against a universal figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between gross, operating and net margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gross margin subtracts only the direct cost of goods. Operating margin also subtracts running costs such as rent and salaries. Net margin subtracts everything, including interest and tax. Each one is lower than the last, and net margin is what actually reaches the owner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a small discount hurt profit so much?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the discount comes entirely out of profit rather than out of cost. On a 33.3 percent margin, a 10 percent discount removes 30 percent of your profit, and a 33.3 percent discount removes all of it. You would need roughly 43 percent more sales to break even on a 10 percent discount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can margin be more than 100 percent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Margin is profit divided by selling price, and profit can never exceed the selling price, so margin approaches but never reaches 100 percent. Markup, however, has no upper limit - an item costing 10 and selling for 100 has a 900 percent markup."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#finance">Finance</a><span class="sep">/</span>Profit Margin</nav>
+<header class="calc-header"><h1>Profit Margin Calculator</h1><p>Calculate profit margin and markup from cost and selling price.</p></header>
+
+<div class="calc-layout">
+<div class="calc-form">
+<div class="currency-picker-wrap"><span class="currency-label">Currency</span><div data-currency-picker></div></div>
+<div class="form-group"><label class="form-label" for="cost">Cost</label><div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="cost" value="100" min="0" step="0.01"></div></div>
+<div class="form-group"><label class="form-label" for="price">Selling price</label><div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="price" value="150" min="0" step="0.01"></div></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Profit margin</div><div class="value" id="marginV">0%</div></div>
+<div class="chart-wrap"><canvas id="chart"></canvas></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">Gross profit</div><div class="value" id="profit"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row interest"><div class="key">Markup</div><div class="value" id="markup">0%</div></div>
+<div class="result-row total"><div class="key">Cost</div><div class="value" id="costR"><span data-currency-symbol>$</span>0</div></div>
+</div>
+</aside>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Margin and markup are not the same thing</a></li>
+          <li><a href="#formulas">The formulas</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#conversion">Margin and markup conversion table</a></li>
+          <li><a href="#types">The three margins in a set of accounts</a></li>
+          <li><a href="#benchmarks">What counts as a good margin?</a></li>
+          <li><a href="#discounting">Why discounting is more dangerous than it looks</a></li>
+          <li><a href="#improving">Ways to improve margin</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Margin and markup are not the same thing</h2>
+
+      <p class="lead">Both describe the gap between what something costs you and what you sell it for, but they divide that gap by different numbers. Margin is profit as a share of the <em>selling price</em>. Markup is profit as a share of the <em>cost</em>. Confusing the two is one of the most expensive mistakes in small business pricing.</p>
+
+      <p>Buy at 100 and sell at 150 and you have made 50. That is a 50% markup - because 50 is half of the cost. It is also a 33.3% margin - because 50 is a third of the selling price. Same transaction, same profit, two very different-looking percentages.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Margin = profit ÷ selling price. Markup = profit ÷ cost.</li>
+          <li>Markup is always the larger number for the same transaction.</li>
+          <li>A 50% markup is a 33.3% margin; a 50% margin needs a 100% markup.</li>
+          <li>Accountants and investors talk in margin; suppliers and buyers often talk in markup.</li>
+          <li>Discounting eats margin far faster than most people expect.</li>
+        </ul>
+      </div>
+
+      <h2 id="formulas">The formulas</h2>
+
+      <div class="formula-box"><strong>Gross profit = Selling price - Cost<br><br>Margin % = (Gross profit ÷ Selling price) × 100<br><br>Markup % = (Gross profit ÷ Cost) × 100</strong>
+      </div>
+
+      <h3>Working backwards to a price</h3>
+
+      <div class="formula-box"><strong>Price from margin: Price = Cost ÷ (1 - Margin%/100)<br><br>Price from markup: Price = Cost × (1 + Markup%/100)</strong>
+      </div>
+
+      <div class="callout warn"><strong>The classic pricing error.</strong> Wanting a 40% margin and adding 40% to cost gives you a 28.6% margin, not 40%. To get a 40% margin on a cost of 100 you must divide by 0.60, giving a price of 166.67 - not multiply by 1.40 to get 140.</div>
+
+      <h2 id="example">Worked example</h2>
+
+      <p>Cost 100, selling price 150:</p>
+
+      <ul>
+        <li>Gross profit = 150 - 100 = <strong>50</strong></li>
+        <li>Margin = (50 ÷ 150) × 100 = <strong>33.33%</strong></li>
+        <li>Markup = (50 ÷ 100) × 100 = <strong>50%</strong></li>
+      </ul>
+
+      <h2 id="conversion">Margin and markup conversion table</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Markup</th><th>Equivalent margin</th><th class="num">Price if cost is 100</th></tr></thead>
+          <tbody>
+            <tr><td>10%</td><td>9.1%</td><td class="num">110.00</td></tr>
+            <tr><td>20%</td><td>16.7%</td><td class="num">120.00</td></tr>
+            <tr><td>25%</td><td>20.0%</td><td class="num">125.00</td></tr>
+            <tr><td>33.3%</td><td>25.0%</td><td class="num">133.33</td></tr>
+            <tr><td>50%</td><td>33.3%</td><td class="num">150.00</td></tr>
+            <tr><td>66.7%</td><td>40.0%</td><td class="num">166.67</td></tr>
+            <tr><td>100%</td><td>50.0%</td><td class="num">200.00</td></tr>
+            <tr><td>150%</td><td>60.0%</td><td class="num">250.00</td></tr>
+            <tr><td>300%</td><td>75.0%</td><td class="num">400.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">To convert markup to margin: margin = markup ÷ (1 + markup). To go the other way: markup = margin ÷ (1 - margin).</p>
+
+      <h2 id="types">The three margins in a set of accounts</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Margin</th><th>Formula</th><th>What it tells you</th></tr></thead>
+          <tbody>
+            <tr><td>Gross margin</td><td>(Revenue - COGS) ÷ Revenue</td><td>Whether the product itself is profitable</td></tr>
+            <tr><td>Operating margin</td><td>Operating profit ÷ Revenue</td><td>Whether the business is profitable after running costs</td></tr>
+            <tr><td>Net margin</td><td>Net profit ÷ Revenue</td><td>What is left after everything, including tax and interest</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This calculator computes gross margin. Operating and net margins subtract progressively more cost from the same revenue figure, so they are always lower.</p>
+
+      <h2 id="benchmarks">What counts as a good margin?</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Sector</th><th>Typical gross margin</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Grocery retail</td><td>20-30%</td><td>High volume, low margin, thin net profit</td></tr>
+            <tr><td>General retail</td><td>35-50%</td><td>Must cover rent, staff and shrinkage</td></tr>
+            <tr><td>Restaurants (food)</td><td>60-70%</td><td>But labour and rent consume most of it</td></tr>
+            <tr><td>Manufacturing</td><td>25-40%</td><td>Depends heavily on scale and automation</td></tr>
+            <tr><td>Professional services</td><td>50-70%</td><td>Cost is mostly people</td></tr>
+            <tr><td>Software (SaaS)</td><td>75-90%</td><td>Marginal cost of another customer is near zero</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Broad industry ranges for orientation only. Gross margin says nothing about whether a business is profitable overall - a 70% gross margin can still lose money.</p>
+
+      <h2 id="discounting">Why discounting is more dangerous than it looks</h2>
+
+      <p>A discount comes entirely out of profit, so its effect on margin is disproportionate. On an item costing 100 and selling at 150 - a 33.3% margin:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Discount</th><th class="num">New price</th><th class="num">Gross profit</th><th class="num">New margin</th><th class="num">Profit lost</th></tr></thead>
+          <tbody>
+            <tr><td>0%</td><td class="num">150.00</td><td class="num">50.00</td><td class="num">33.3%</td><td class="num">-</td></tr>
+            <tr><td>5%</td><td class="num">142.50</td><td class="num">42.50</td><td class="num">29.8%</td><td class="num">15%</td></tr>
+            <tr><td>10%</td><td class="num">135.00</td><td class="num">35.00</td><td class="num">25.9%</td><td class="num">30%</td></tr>
+            <tr><td>20%</td><td class="num">120.00</td><td class="num">20.00</td><td class="num">16.7%</td><td class="num">60%</td></tr>
+            <tr><td>30%</td><td class="num">105.00</td><td class="num">5.00</td><td class="num">4.8%</td><td class="num">90%</td></tr>
+            <tr><td>33.3%</td><td class="num">100.00</td><td class="num">0.00</td><td class="num">0.0%</td><td class="num">100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">A 10% discount does not cost you 10% - it costs 30% of your profit. At a 33.3% margin, a one-third discount wipes out profit entirely.</p>
+
+      <div class="callout"><strong>How much extra volume does a discount need?</strong> To keep the same total profit after a 10% discount on a 33.3% margin, you need to sell about 43% more units. Discounts are usually a worse deal than they appear at the point of decision.</div>
+
+      <h2 id="improving">Ways to improve margin</h2>
+
+      <ul>
+        <li><strong>Raise prices.</strong> The most direct lever and usually the most under-used. A 5% price rise on a 33% margin lifts profit by 15%.</li>
+        <li><strong>Reduce cost of goods.</strong> Negotiate with suppliers, buy in larger quantities, or reduce waste.</li>
+        <li><strong>Change the mix.</strong> Sell more of what carries a high margin and less of what does not.</li>
+        <li><strong>Bundle rather than discount.</strong> Adding value protects the headline price in a way that cutting it does not.</li>
+        <li><strong>Cut discounting discipline problems.</strong> Unofficial discounts given by sales staff are a common silent drain.</li>
+        <li><strong>Review pricing regularly.</strong> Costs drift upward continuously; prices usually do not unless someone acts.</li>
+      </ul>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is the difference between margin and markup?</summary><p>Margin is profit as a percentage of the selling price; markup is profit as a percentage of the cost. Buying at 100 and selling at 150 is a 50 percent markup but a 33.3 percent margin. Markup is always the larger figure for the same transaction.</p></details>
+        <details><summary>How do I calculate profit margin?</summary><p>Subtract the cost from the selling price to get gross profit, divide that by the selling price, then multiply by 100. A 50 profit on a 150 sale is a 33.3 percent margin.</p></details>
+        <details><summary>How do I price for a specific margin?</summary><p>Divide the cost by one minus the margin as a decimal. For a 40 percent margin on a cost of 100, divide by 0.60 to get 166.67. Adding 40 percent to the cost gives 140, which is only a 28.6 percent margin - a very common and costly mistake.</p></details>
+        <details><summary>How do I convert markup to margin?</summary><p>Divide the markup by one plus the markup. A 50 percent markup becomes 0.5 ÷ 1.5 = 33.3 percent margin. To go the other way, divide the margin by one minus the margin: a 40 percent margin needs a 66.7 percent markup.</p></details>
+        <details><summary>What is a good profit margin?</summary><p>It varies enormously by sector. Grocery retail runs 20 to 30 percent gross margin, general retail 35 to 50 percent, professional services 50 to 70 percent and software often above 75 percent. Compare against your own industry rather than against a universal figure.</p></details>
+        <details><summary>What is the difference between gross, operating and net margin?</summary><p>Gross margin subtracts only the direct cost of goods. Operating margin also subtracts running costs such as rent and salaries. Net margin subtracts everything, including interest and tax. Each one is lower than the last, and net margin is what actually reaches the owner.</p></details>
+        <details><summary>Why does a small discount hurt profit so much?</summary><p>Because the discount comes entirely out of profit rather than out of cost. On a 33.3 percent margin, a 10 percent discount removes 30 percent of your profit, and a 33.3 percent discount removes all of it. You would need roughly 43 percent more sales to break even on a 10 percent discount.</p></details>
+        <details><summary>Can margin be more than 100 percent?</summary><p>No. Margin is profit divided by selling price, and profit can never exceed the selling price, so margin approaches but never reaches 100 percent. Markup, however, has no upper limit - an item costing 10 and selling for 100 has a 900 percent markup.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../business/roi-calculator.html"><div class="calc-card-icon purple">💹</div><div class="calc-card-text"><div class="calc-card-title">ROI</div></div></a>
+        <a class="calc-card" href="../financial/gst-calculator.html"><div class="calc-card-icon orange">🧾</div><div class="calc-card-text"><div class="calc-card-title">GST</div></div></a>
+        <a class="calc-card" href="../math/percentage-calculator.html"><div class="calc-card-icon pink">％</div><div class="calc-card-text"><div class="calc-card-title">Percentage</div></div></a>
+        <a class="calc-card" href="../business/freelance-rate.html"><div class="calc-card-icon blue">🧑‍💻</div><div class="calc-card-text"><div class="calc-card-title">Freelance Rate</div></div></a>
+        <a class="calc-card" href="../business/salary-calculator.html"><div class="calc-card-icon orange">💼</div><div class="calc-card-text"><div class="calc-card-title">Salary</div></div></a>
+        <a class="calc-card" href="../financial/income-tax-calculator.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Income Tax</div></div></a>
+        <a class="calc-card" href="../financial/compound-interest-calculator.html"><div class="calc-card-icon purple">🔢</div><div class="calc-card-text"><div class="calc-card-title">Compound Interest</div></div></a>
+        <a class="calc-card" href="../business/tip-calculator.html"><div class="calc-card-icon pink">🍽️</div><div class="calc-card-text"><div class="calc-card-title">Tip</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Business Calculators">
+          <h2>More Business Calculators</h2>
+          <ul>
+            <li><a href="../business/freelance-rate.html">Freelance Rate Calculator</a></li>
+            <li><a href="../business/profit-margin.html" aria-current="page">Profit Margin Calculator</a></li>
+            <li><a href="../business/roi-calculator.html">ROI Calculator</a></li>
+            <li><a href="../business/salary-calculator.html">Salary Calculator</a></li>
+            <li><a href="../business/tip-calculator.html">Tip Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $c=document.getElementById('cost'),$p=document.getElementById('price');
+  var $m=document.getElementById('marginV'),$pr=document.getElementById('profit'),$mk=document.getElementById('markup'),$cR=document.getElementById('costR');
+  function calc(){var c=+$c.value||0,p=+$p.value||0,profit=p-c;var margin=p?profit/p*100:0,mk=c?profit/c*100:0;
+    $m.textContent=margin.toFixed(2)+'%';$pr.textContent=fmtMoney(profit,2);$mk.textContent=mk.toFixed(2)+'%';$cR.textContent=fmtMoney(c,2);
+    drawDonut(document.getElementById('chart'),[{value:c,color:'#6366F1'},{value:Math.max(profit,0),color:'#10B981'}]);}
+  [$c,$p].forEach(function(e){e.addEventListener('input',calc);});window.addEventListener('currencychange',calc);window.addEventListener('resize',calc);calc();
+})();
+</script>
+</body>
+</html>

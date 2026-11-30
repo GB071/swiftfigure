@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base64 Encoder &amp; Decoder - UTF-8 Safe | CalcHub</title>
+<meta name="description" content="Free Base64 encoder and decoder with full UTF-8 support. Convert text to Base64 and back instantly, entirely in your browser.">
+<meta name="keywords" content="base64 encoder, base64 decoder, base64 converter, encode base64, decode base64, base64 to text">
+<link rel="canonical" href="https://calchub.example.com/security/base64.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/security/base64.html">
+<meta property="og:title" content="Base64 Encoder &amp; Decoder - UTF-8 Safe">
+<meta property="og:description" content="Free Base64 encoder and decoder with full UTF-8 support. Convert text to Base64 and back instantly, entirely in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base64 Encoder &amp; Decoder - UTF-8 Safe">
+<meta name="twitter:description" content="Free Base64 encoder and decoder with full UTF-8 support. Convert text to Base64 and back instantly, entirely in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Base64 Encoder and Decoder",
+  "url": "https://calchub.example.com/security/base64.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free Base64 encoder and decoder with full UTF-8 support. Convert text to Base64 and back instantly, entirely in your browser.",
+  "featureList": "Encode and decode, full UTF-8 support, browser-only processing"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Security Tools",
+      "item": "https://calchub.example.com/#security"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Base64 Encoder and Decoder",
+      "item": "https://calchub.example.com/security/base64.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Base64 Encoder and Decoder",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your content",
+      "text": "Enter text to encode, or Base64 to decode."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose a direction",
+      "text": "Encode or decode."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the result",
+      "text": "The converted output appears immediately."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Base64 encoding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A method of representing binary data using 64 printable ASCII characters - A to Z, a to z, 0 to 9, plus and slash. It exists so binary data can pass safely through systems designed to carry text, such as email, JSON and URLs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Base64 encryption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, absolutely not. It has no key and no secret, and decoding it takes a single function call available in every language and every browser console. It provides no confidentiality at all - it is a transport format, not a security measure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Base64 output larger than the input?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because three bytes of input become four output characters, making the result about 33 percent larger. That expansion is the unavoidable cost of representing arbitrary bytes using only a restricted set of text-safe characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the equals signs at the end mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are padding. Base64 works in groups of three input bytes, so when the input length is not a multiple of three, one or two equals signs are added to tell the decoder how many bytes in the final group were real data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is URL-safe Base64?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A variant that replaces the plus with a hyphen and the slash with an underscore, because both original characters have special meaning in URLs. Padding is often omitted too. JSON Web Tokens use this variant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Base64 handle emoji and non-English text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, provided the text is converted to UTF-8 bytes before encoding. This is the most common source of Base64 bugs - JavaScript's built-in btoa function fails on characters above U+00FF unless you encode to UTF-8 first. This tool handles it correctly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I embed images as Base64 data URIs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only small ones. Embedding removes an HTTP request, which helps for tiny icons. For larger images it hurts: the file grows 33 percent, it cannot be cached independently, and it blocks rendering of the document containing it. A few kilobytes is a reasonable limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is HTTP Basic authentication considered insecure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because it merely Base64-encodes the username and password, which anyone intercepting the request can decode instantly. It is only acceptable over HTTPS, where the transport layer provides the actual protection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Encoding and decoding happen entirely in your browser. Nothing is transmitted, logged or stored."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#security">Security</a><span class="sep">/</span>Base64</nav>
+<header class="calc-header"><h1>Base64 Encoder & Decoder</h1><p>Encode text/files to Base64 or decode back. Works with UTF-8 characters.</p></header>
+
+<div class="tool-actions"><button class="tool-action-btn active" data-m="enc">Encode</button><button class="tool-action-btn" data-m="dec">Decode</button></div>
+<div class="tool-grid mt-3">
+<div><label class="form-label" id="inLbl">Plain text</label><textarea id="in" class="tool-textarea" placeholder="Type text to encode..."></textarea></div>
+<div class="io-block"><label class="form-label" id="outLbl">Base64</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is Base64?</a></li>
+          <li><a href="#how">How the encoding works</a></li>
+          <li><a href="#not-encryption">Base64 is not encryption</a></li>
+          <li><a href="#uses">Where Base64 is genuinely used</a></li>
+          <li><a href="#variants">Standard versus URL-safe Base64</a></li>
+          <li><a href="#utf8">UTF-8 and non-English text</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is Base64?</h2>
+
+      <p class="lead">Base64 is a way of representing binary data using only 64 printable ASCII characters. It exists because many systems - email, URLs, JSON, XML - were designed to carry text and mishandle arbitrary binary data.</p>
+
+      <p>It is an <em>encoding</em>, not encryption. Anyone can decode Base64 instantly, and it provides no confidentiality whatsoever. Its purpose is safe transport, not secrecy.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Base64 uses A-Z, a-z, 0-9, + and /, with = as padding.</li>
+          <li>Encoded output is about 33% larger than the input.</li>
+          <li>It is not encryption - decoding requires no key and takes milliseconds.</li>
+          <li>URL-safe Base64 replaces + and / with - and _.</li>
+          <li>Common uses: email attachments, data URIs, JWTs, and binary data in JSON.</li>
+        </ul>
+      </div>
+
+      <h2 id="how">How the encoding works</h2>
+
+      <p>Base64 takes three bytes of input - 24 bits - and splits them into four groups of six bits. Each six-bit group indexes into a 64-character alphabet, producing four output characters.</p>
+
+      <ol>
+        <li>Take 3 input bytes: 24 bits total.</li>
+        <li>Split into 4 groups of 6 bits.</li>
+        <li>Map each 6-bit value (0-63) to a character in the Base64 alphabet.</li>
+        <li>If the input is not a multiple of 3 bytes, pad the output with = signs.</li>
+      </ol>
+
+      <p>Because 3 bytes become 4 characters, the output is always 4/3 the size of the input - roughly a 33% increase. This is the unavoidable cost of representing binary data in a text-safe form.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Input</th><th>Length</th><th>Base64 output</th><th>Padding</th></tr></thead>
+          <tbody>
+            <tr><td>Man</td><td>3 bytes</td><td>TWFu</td><td>None</td></tr>
+            <tr><td>Ma</td><td>2 bytes</td><td>TWE=</td><td>One =</td></tr>
+            <tr><td>M</td><td>1 byte</td><td>TQ==</td><td>Two ==</td></tr>
+            <tr><td>Hello</td><td>5 bytes</td><td>SGVsbG8=</td><td>One =</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The = padding tells the decoder how many bytes of the final group were real data rather than zero-fill.</p>
+
+      <h2 id="not-encryption">Base64 is not encryption</h2>
+
+      <div class="callout warn"><strong>Never use Base64 to protect anything.</strong> It has no key, no secret and no security property. Decoding it is a single function call available in every programming language and in every browser's developer console. Storing a password, API key or personal data "encoded in Base64" gives exactly the same protection as storing it in plain text, with the added risk that it looks protected to a casual observer.</div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>Encoding (Base64)</th><th>Encryption (AES)</th><th>Hashing (SHA-256)</th></tr></thead>
+          <tbody>
+            <tr><td>Purpose</td><td>Safe transport</td><td>Confidentiality</td><td>Integrity / fingerprinting</td></tr>
+            <tr><td>Requires a key?</td><td>No</td><td>Yes</td><td>No</td></tr>
+            <tr><td>Reversible?</td><td>Yes, by anyone</td><td>Yes, with the key</td><td>No</td></tr>
+            <tr><td>Provides secrecy?</td><td>None at all</td><td>Yes</td><td>Not applicable</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="uses">Where Base64 is genuinely used</h2>
+
+      <ul>
+        <li><strong>Email attachments.</strong> MIME encodes binary attachments as Base64 because SMTP was designed for 7-bit text.</li>
+        <li><strong>Data URIs.</strong> Embedding a small image directly in CSS or HTML as <code>data:image/png;base64,...</code> saves an HTTP request.</li>
+        <li><strong>JSON Web Tokens.</strong> Each of the three JWT segments is URL-safe Base64.</li>
+        <li><strong>HTTP Basic authentication,</strong> which Base64-encodes the username and password - which is precisely why it must only be used over HTTPS.</li>
+        <li><strong>Binary data in JSON or XML,</strong> neither of which can carry raw bytes.</li>
+        <li><strong>Certificates and keys</strong> in PEM format, which wrap Base64 in header and footer lines.</li>
+      </ul>
+
+      <div class="callout"><strong>Data URIs have a size limit worth respecting.</strong> Embedding an image as Base64 removes an HTTP request, which helps for tiny icons. For anything larger it hurts: the file grows 33%, it cannot be cached separately, and it blocks rendering of the stylesheet or document containing it. A few kilobytes is a sensible ceiling.</div>
+
+      <h2 id="variants">Standard versus URL-safe Base64</h2>
+
+      <p>Standard Base64 uses + and /, both of which have special meaning in URLs and would need percent-encoding. URL-safe Base64 substitutes them.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Character</th><th>Standard</th><th>URL-safe</th></tr></thead>
+          <tbody>
+            <tr><td>Index 62</td><td>+</td><td>-</td></tr>
+            <tr><td>Index 63</td><td>/</td><td>_</td></tr>
+            <tr><td>Padding</td><td>=</td><td>Often omitted entirely</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">JWTs use URL-safe Base64 without padding, which is why a JWT segment can be decoded by standard tools only after converting the characters back.</p>
+
+      <h2 id="utf8">UTF-8 and non-English text</h2>
+
+      <p>Base64 operates on bytes, not characters, so text must be converted to bytes first. For anything beyond basic ASCII, that conversion must be UTF-8 - and getting it wrong is the most common Base64 bug.</p>
+
+      <ul>
+        <li>A naive JavaScript <code>btoa()</code> call throws an error on any character above U+00FF.</li>
+        <li>The correct approach encodes to UTF-8 bytes first, then Base64-encodes those bytes.</li>
+        <li>This tool handles UTF-8 correctly, so emoji, accents and CJK text all round-trip cleanly.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> This tool is implemented entirely in client-side JavaScript. Nothing you enter is transmitted to a server, logged or stored, which matters a great deal for anything security-related. You can verify this yourself by opening your browser's network tab and watching it stay empty while you work.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is Base64 encoding?</summary><p>A method of representing binary data using 64 printable ASCII characters - A to Z, a to z, 0 to 9, plus and slash. It exists so binary data can pass safely through systems designed to carry text, such as email, JSON and URLs.</p></details>
+        <details><summary>Is Base64 encryption?</summary><p>No, absolutely not. It has no key and no secret, and decoding it takes a single function call available in every language and every browser console. It provides no confidentiality at all - it is a transport format, not a security measure.</p></details>
+        <details><summary>Why is Base64 output larger than the input?</summary><p>Because three bytes of input become four output characters, making the result about 33 percent larger. That expansion is the unavoidable cost of representing arbitrary bytes using only a restricted set of text-safe characters.</p></details>
+        <details><summary>What do the equals signs at the end mean?</summary><p>They are padding. Base64 works in groups of three input bytes, so when the input length is not a multiple of three, one or two equals signs are added to tell the decoder how many bytes in the final group were real data.</p></details>
+        <details><summary>What is URL-safe Base64?</summary><p>A variant that replaces the plus with a hyphen and the slash with an underscore, because both original characters have special meaning in URLs. Padding is often omitted too. JSON Web Tokens use this variant.</p></details>
+        <details><summary>Can Base64 handle emoji and non-English text?</summary><p>Yes, provided the text is converted to UTF-8 bytes before encoding. This is the most common source of Base64 bugs - JavaScript's built-in btoa function fails on characters above U+00FF unless you encode to UTF-8 first. This tool handles it correctly.</p></details>
+        <details><summary>Should I embed images as Base64 data URIs?</summary><p>Only small ones. Embedding removes an HTTP request, which helps for tiny icons. For larger images it hurts: the file grows 33 percent, it cannot be cached independently, and it blocks rendering of the document containing it. A few kilobytes is a reasonable limit.</p></details>
+        <details><summary>Why is HTTP Basic authentication considered insecure?</summary><p>Because it merely Base64-encodes the username and password, which anyone intercepting the request can decode instantly. It is only acceptable over HTTPS, where the transport layer provides the actual protection.</p></details>
+        <details><summary>Is my data sent to a server?</summary><p>No. Encoding and decoding happen entirely in your browser. Nothing is transmitted, logged or stored.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../security/hash-generator.html"><div class="calc-card-icon purple">#️⃣</div><div class="calc-card-text"><div class="calc-card-title">Hash Generator</div></div></a>
+        <a class="calc-card" href="../security/jwt-decoder.html"><div class="calc-card-icon pink">🎫</div><div class="calc-card-text"><div class="calc-card-title">JWT Decoder</div></div></a>
+        <a class="calc-card" href="../developer/url-encode-decode.html"><div class="calc-card-icon orange">🔗</div><div class="calc-card-text"><div class="calc-card-title">URL Encode</div></div></a>
+        <a class="calc-card" href="../developer/image-base64.html"><div class="calc-card-icon pink">🖼️</div><div class="calc-card-text"><div class="calc-card-title">Image to Base64</div></div></a>
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../security/password-generator.html"><div class="calc-card-icon">🔑</div><div class="calc-card-text"><div class="calc-card-title">Password Generator</div></div></a>
+        <a class="calc-card" href="../security/uuid-generator.html"><div class="calc-card-icon">🆔</div><div class="calc-card-text"><div class="calc-card-title">UUID</div></div></a>
+        <a class="calc-card" href="../security/random-string.html"><div class="calc-card-icon purple">🎰</div><div class="calc-card-text"><div class="calc-card-title">Random String</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Security Tools">
+          <h2>More Security Tools</h2>
+          <ul>
+            <li><a href="../security/base64.html" aria-current="page">Base64 Encoder and Decoder</a></li>
+            <li><a href="../security/hash-generator.html">Hash Generator</a></li>
+            <li><a href="../security/jwt-decoder.html">JWT Decoder</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../security/password-strength.html">Password Strength Checker</a></li>
+            <li><a href="../security/pin-generator.html">PIN Generator</a></li>
+            <li><a href="../security/random-string.html">Random String Generator</a></li>
+            <li><a href="../security/uuid-generator.html">UUID Generator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var mode='enc',inp=document.getElementById('in'),out=document.getElementById('out'),inLbl=document.getElementById('inLbl'),outLbl=document.getElementById('outLbl');
+  function calc(){var v=inp.value;try{if(mode==='enc'){out.value=btoa(unescape(encodeURIComponent(v)));}else{out.value=decodeURIComponent(escape(atob(v)));}}catch(e){out.value='Error: '+e.message;}}
+  document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('active',x===b);});inLbl.textContent=mode==='enc'?'Plain text':'Base64';outLbl.textContent=mode==='enc'?'Base64':'Plain text';inp.placeholder=mode==='enc'?'Type text to encode...':'Paste Base64 to decode...';calc();});});
+  inp.addEventListener('input',calc);
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+})();
+</script>
+</body>
+</html>

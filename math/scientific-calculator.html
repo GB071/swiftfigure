@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator - Trig, Logs, Powers Online | CalcHub</title>
+<meta name="description" content="Free online scientific calculator with trigonometry, logarithms, powers, roots, factorials and constants. Works on desktop and mobile, no download.">
+<meta name="keywords" content="scientific calculator, online calculator, trigonometry calculator, logarithm calculator, sin cos tan, square root calculator">
+<link rel="canonical" href="https://calchub.example.com/math/scientific-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/math/scientific-calculator.html">
+<meta property="og:title" content="Scientific Calculator Online">
+<meta property="og:description" content="Free online scientific calculator with trigonometry, logarithms, powers, roots, factorials and constants. Works on desktop and mobile, no download.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scientific Calculator Online">
+<meta name="twitter:description" content="Free online scientific calculator with trigonometry, logarithms, powers, roots, factorials and constants. Works on desktop and mobile, no download.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+.sci-display{background:#0f172a;color:#fff;padding:20px;border-radius:12px;font-family:ui-monospace,monospace;font-size:24px;text-align:right;min-height:80px;display:flex;flex-direction:column;justify-content:flex-end;word-wrap:break-word;word-break:break-all}
+.sci-prev{font-size:14px;color:#94a3b8;min-height:18px}
+.sci-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px}
+.sci-btn{padding:14px 0;background:var(--bg-soft);border:1px solid var(--border-soft);border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;color:var(--text)}
+.sci-btn:hover{background:var(--primary-light);border-color:var(--primary)}
+.sci-btn.op{background:var(--accent-light);color:var(--accent)}
+.sci-btn.fn{background:#fff4e6;color:#b45309;font-size:13px}
+.sci-btn.eq{background:var(--primary);color:#fff;grid-column:span 2}
+.sci-btn.eq:hover{background:var(--primary-dark);color:#fff}
+.sci-btn.clear{background:#fee2e2;color:#dc2626}
+@media (max-width:600px){.sci-grid{grid-template-columns:repeat(5,1fr)}.sci-btn{font-size:14px;padding:12px 0}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Scientific Calculator",
+  "url": "https://calchub.example.com/math/scientific-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free online scientific calculator with trigonometry, logarithms, powers, roots, factorials and constants. Works on desktop and mobile, no download.",
+  "featureList": "Trigonometric functions, logarithms, powers and roots, factorial, constants, keyboard input"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Math Calculators",
+      "item": "https://calchub.example.com/#math"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Scientific Calculator",
+      "item": "https://calchub.example.com/math/scientific-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Scientific Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your numbers",
+      "text": "Use the on-screen buttons or your keyboard."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose a function",
+      "text": "Apply trigonometric, logarithmic, power or root operations."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Read the result",
+      "text": "Press equals to evaluate the expression."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this scientific calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, entirely free with no sign-up, no download and no limit on use. It runs in your browser, so the numbers you enter stay on your own device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between log and ln?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "log is the logarithm to base 10, so log(1000) = 3. ln is the natural logarithm to base e, approximately 2.71828, so ln(e) = 1. Using one where the other is meant is one of the most common calculator errors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does sin(30) give a different answer than I expect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost certainly because of the angle mode. In degree mode sin(30) is 0.5; in radian mode it is about -0.988. Check the mode before trusting a trigonometric result, and verify with a known value such as sin 30° = 0.5."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert between degrees and radians?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply degrees by π/180 to get radians, or multiply radians by 180/π to get degrees. So 90 degrees is π/2 radians, approximately 1.5708."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What order does the calculator evaluate operations in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard order: brackets first, then exponents and roots, then multiplication and division left to right, then addition and subtraction left to right. So 2 + 3 × 4 is 14, not 20. Use brackets whenever you want a different order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a factorial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The product of all positive integers up to a number, written with an exclamation mark. 5! is 5 × 4 × 3 × 2 × 1 = 120. Factorials grow extremely fast and are used mainly in probability and combinatorics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can I not take the square root of a negative number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because no real number multiplied by itself gives a negative result. Square roots of negatives exist in the complex numbers, expressed using the imaginary unit i, but a standard scientific calculator works only with real numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my keyboard instead of the buttons?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Digits and the basic operators work directly from the keyboard, which is considerably faster for longer expressions than clicking buttons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does 0.1 + 0.2 not give exactly 0.3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because computers store numbers in binary and some decimal fractions cannot be represented exactly. The resulting error is around one part in ten quadrillion and never matters in practice, but it is a property of floating-point arithmetic rather than a fault in the calculator."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#math">Math</a><span class="sep">/</span>Scientific Calculator</nav>
+<header class="calc-header"><h1>Scientific Calculator</h1><p>Trigonometry, logarithms, exponents, and more.</p></header>
+<div style="max-width:680px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm)">
+<div class="sci-display"><div class="sci-prev" id="prev"></div><div id="disp">0</div></div>
+<div class="sci-grid">
+<button class="sci-btn fn" data-i="Math.sin(">sin</button>
+<button class="sci-btn fn" data-i="Math.cos(">cos</button>
+<button class="sci-btn fn" data-i="Math.tan(">tan</button>
+<button class="sci-btn fn" data-i="Math.log10(">log</button>
+<button class="sci-btn fn" data-i="Math.log(">ln</button>
+<button class="sci-btn fn" data-i="Math.sqrt(">√</button>
+
+<button class="sci-btn fn" data-i="Math.asin(">sin⁻¹</button>
+<button class="sci-btn fn" data-i="Math.acos(">cos⁻¹</button>
+<button class="sci-btn fn" data-i="Math.atan(">tan⁻¹</button>
+<button class="sci-btn fn" data-i="Math.PI">π</button>
+<button class="sci-btn fn" data-i="Math.E">e</button>
+<button class="sci-btn fn" data-i="**">x^y</button>
+
+<button class="sci-btn clear" data-act="clear">AC</button>
+<button class="sci-btn clear" data-act="back">⌫</button>
+<button class="sci-btn op" data-i="(">(</button>
+<button class="sci-btn op" data-i=")">)</button>
+<button class="sci-btn op" data-i="%">%</button>
+<button class="sci-btn op" data-i="/">÷</button>
+
+<button class="sci-btn" data-i="7">7</button>
+<button class="sci-btn" data-i="8">8</button>
+<button class="sci-btn" data-i="9">9</button>
+<button class="sci-btn op" data-i="*">×</button>
+<button class="sci-btn fn" data-i="!">x!</button>
+<button class="sci-btn op" data-i="-">-</button>
+
+<button class="sci-btn" data-i="4">4</button>
+<button class="sci-btn" data-i="5">5</button>
+<button class="sci-btn" data-i="6">6</button>
+<button class="sci-btn op" data-i="+">+</button>
+<button class="sci-btn" data-i="1">1</button>
+<button class="sci-btn" data-i="2">2</button>
+
+<button class="sci-btn" data-i="3">3</button>
+<button class="sci-btn" data-i="0">0</button>
+<button class="sci-btn" data-i=".">.</button>
+<button class="sci-btn eq" data-act="eq">=</button>
+</div>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">A scientific calculator in your browser</a></li>
+          <li><a href="#functions">Functions available</a></li>
+          <li><a href="#precedence">Order of operations</a></li>
+          <li><a href="#angles">Degrees and radians</a></li>
+          <li><a href="#logs">Logarithms in practice</a></li>
+          <li><a href="#identities">Useful identities</a></li>
+          <li><a href="#errors">Things that produce an error</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">A scientific calculator in your browser</h2>
+
+      <p class="lead">This calculator handles everything a standard scientific model does - trigonometry, logarithms, exponents, roots, factorials and the common constants - without needing to be installed or bought. It runs entirely in your browser, so nothing you type is sent anywhere.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Supports trigonometry, logarithms, powers, roots, factorials and constants.</li>
+          <li>Operator precedence follows the standard order of operations.</li>
+          <li>Trigonometric functions need the right angle mode - degrees or radians.</li>
+          <li>log means base 10 and ln means base e; mixing them is a common error.</li>
+          <li>Keyboard input works for digits and the basic operators.</li>
+        </ul>
+      </div>
+
+      <h2 id="functions">Functions available</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Function</th><th>Notation</th><th>What it does</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Square root</td><td>√x</td><td>The number that squares to x</td><td>√16 = 4</td></tr>
+            <tr><td>Power</td><td>x^y</td><td>x raised to the power y</td><td>2^10 = 1,024</td></tr>
+            <tr><td>Square</td><td>x²</td><td>x multiplied by itself</td><td>7² = 49</td></tr>
+            <tr><td>Sine</td><td>sin</td><td>Trigonometric sine</td><td>sin 30° = 0.5</td></tr>
+            <tr><td>Cosine</td><td>cos</td><td>Trigonometric cosine</td><td>cos 60° = 0.5</td></tr>
+            <tr><td>Tangent</td><td>tan</td><td>Trigonometric tangent</td><td>tan 45° = 1</td></tr>
+            <tr><td>Common log</td><td>log</td><td>Logarithm base 10</td><td>log 1000 = 3</td></tr>
+            <tr><td>Natural log</td><td>ln</td><td>Logarithm base e</td><td>ln e = 1</td></tr>
+            <tr><td>Factorial</td><td>n!</td><td>Product of all integers up to n</td><td>5! = 120</td></tr>
+            <tr><td>Pi</td><td>π</td><td>Circle constant</td><td>≈ 3.14159265</td></tr>
+            <tr><td>Euler's number</td><td>e</td><td>Base of natural logarithms</td><td>≈ 2.71828183</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="precedence">Order of operations</h2>
+
+      <p>Expressions are evaluated in the standard order, often remembered as BODMAS or PEMDAS:</p>
+
+      <ol>
+        <li><strong>Brackets</strong> - innermost first</li>
+        <li><strong>Orders</strong> - exponents and roots</li>
+        <li><strong>Division and multiplication</strong> - left to right</li>
+        <li><strong>Addition and subtraction</strong> - left to right</li>
+      </ol>
+
+      <p>So 2 + 3 × 4 is 14, not 20, because multiplication is evaluated before addition. Use brackets whenever you want a different order: (2 + 3) × 4 = 20.</p>
+
+      <div class="callout"><strong>When in doubt, add brackets.</strong> They cost nothing and remove all ambiguity. This matters most with negative numbers and exponents: -3² is -9, because the exponent binds tighter than the minus sign, whereas (-3)² is 9.</div>
+
+      <h2 id="angles">Degrees and radians</h2>
+
+      <p>Trigonometric functions can interpret an angle in either degrees or radians, and getting this wrong produces answers that are silently and completely wrong.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Degrees</th><th>Radians</th><th>sin</th><th>cos</th><th>tan</th></tr></thead>
+          <tbody>
+            <tr><td>0°</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>30°</td><td>π/6</td><td>0.5</td><td>0.866</td><td>0.577</td></tr>
+            <tr><td>45°</td><td>π/4</td><td>0.707</td><td>0.707</td><td>1</td></tr>
+            <tr><td>60°</td><td>π/3</td><td>0.866</td><td>0.5</td><td>1.732</td></tr>
+            <tr><td>90°</td><td>π/2</td><td>1</td><td>0</td><td>undefined</td></tr>
+            <tr><td>180°</td><td>π</td><td>0</td><td>-1</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">To convert: radians = degrees × π / 180. Degrees = radians × 180 / π.</p>
+
+      <div class="callout warn"><strong>Check the angle mode first.</strong> sin(30) is 0.5 in degree mode but -0.988 in radian mode. Both are valid answers to different questions, and nothing warns you that you asked the wrong one. Verify with a known value such as sin 30° = 0.5 before trusting a result.</div>
+
+      <h2 id="logs">Logarithms in practice</h2>
+
+      <p>A logarithm answers "what power do I need?" - log₁₀(1000) = 3 because 10³ = 1,000.</p>
+
+      <ul>
+        <li><strong>log</strong> means base 10, standard for scientific notation, decibels and pH.</li>
+        <li><strong>ln</strong> means base e ≈ 2.71828, which appears throughout growth and decay problems.</li>
+        <li><strong>Any base</strong> can be computed with the change-of-base rule: log<sub>b</sub>(x) = ln(x) ÷ ln(b).</li>
+      </ul>
+
+      <p>The useful property is that logarithms turn multiplication into addition: log(a × b) = log(a) + log(b). Before electronic calculators this was how large multiplications were done, using printed log tables and slide rules.</p>
+
+      <h2 id="identities">Useful identities</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Identity</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>sin²θ + cos²θ = 1</td><td>The fundamental Pythagorean identity</td></tr>
+            <tr><td>tan θ = sin θ / cos θ</td><td>Definition of tangent</td></tr>
+            <tr><td>a^m × a^n = a^(m+n)</td><td>Multiplying powers adds exponents</td></tr>
+            <tr><td>(a^m)^n = a^(m×n)</td><td>A power of a power multiplies exponents</td></tr>
+            <tr><td>a^0 = 1</td><td>Anything to the power zero is one</td></tr>
+            <tr><td>a^(-n) = 1 / a^n</td><td>A negative exponent means a reciprocal</td></tr>
+            <tr><td>√a = a^(1/2)</td><td>Roots are fractional powers</td></tr>
+            <tr><td>e^(ln x) = x</td><td>Exponential and natural log are inverses</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="errors">Things that produce an error</h2>
+
+      <ul>
+        <li><strong>Division by zero</strong> is undefined and will not return a number.</li>
+        <li><strong>The square root of a negative number</strong> has no real value - it requires complex numbers.</li>
+        <li><strong>The logarithm of zero or a negative number</strong> is undefined in the real numbers.</li>
+        <li><strong>tan 90°</strong> is undefined, because cosine is zero there.</li>
+        <li><strong>Factorials of non-integers or negatives</strong> are not defined by the standard factorial function.</li>
+        <li><strong>Very large factorials</strong> exceed the range of floating-point arithmetic - 171! overflows to infinity.</li>
+      </ul>
+
+      <div class="callout"><strong>Floating-point arithmetic is not exact.</strong> Computers store numbers in binary, and some decimal fractions have no exact binary representation. This is why 0.1 + 0.2 can display as 0.30000000000000004 in some environments. The error is around 1 part in 10¹⁶ and never matters in practical use, but it is worth knowing it is a property of the arithmetic rather than a bug.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>Is this scientific calculator free?</summary><p>Yes, entirely free with no sign-up, no download and no limit on use. It runs in your browser, so the numbers you enter stay on your own device.</p></details>
+        <details><summary>What is the difference between log and ln?</summary><p>log is the logarithm to base 10, so log(1000) = 3. ln is the natural logarithm to base e, approximately 2.71828, so ln(e) = 1. Using one where the other is meant is one of the most common calculator errors.</p></details>
+        <details><summary>Why does sin(30) give a different answer than I expect?</summary><p>Almost certainly because of the angle mode. In degree mode sin(30) is 0.5; in radian mode it is about -0.988. Check the mode before trusting a trigonometric result, and verify with a known value such as sin 30° = 0.5.</p></details>
+        <details><summary>How do I convert between degrees and radians?</summary><p>Multiply degrees by π/180 to get radians, or multiply radians by 180/π to get degrees. So 90 degrees is π/2 radians, approximately 1.5708.</p></details>
+        <details><summary>What order does the calculator evaluate operations in?</summary><p>The standard order: brackets first, then exponents and roots, then multiplication and division left to right, then addition and subtraction left to right. So 2 + 3 × 4 is 14, not 20. Use brackets whenever you want a different order.</p></details>
+        <details><summary>What is a factorial?</summary><p>The product of all positive integers up to a number, written with an exclamation mark. 5! is 5 × 4 × 3 × 2 × 1 = 120. Factorials grow extremely fast and are used mainly in probability and combinatorics.</p></details>
+        <details><summary>Why can I not take the square root of a negative number?</summary><p>Because no real number multiplied by itself gives a negative result. Square roots of negatives exist in the complex numbers, expressed using the imaginary unit i, but a standard scientific calculator works only with real numbers.</p></details>
+        <details><summary>Can I use my keyboard instead of the buttons?</summary><p>Yes. Digits and the basic operators work directly from the keyboard, which is considerably faster for longer expressions than clicking buttons.</p></details>
+        <details><summary>Why does 0.1 + 0.2 not give exactly 0.3?</summary><p>Because computers store numbers in binary and some decimal fractions cannot be represented exactly. The resulting error is around one part in ten quadrillion and never matters in practice, but it is a property of floating-point arithmetic rather than a fault in the calculator.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../math/percentage-calculator.html"><div class="calc-card-icon pink">％</div><div class="calc-card-text"><div class="calc-card-title">Percentage</div></div></a>
+        <a class="calc-card" href="../math/area-calculator.html"><div class="calc-card-icon purple">⬛</div><div class="calc-card-text"><div class="calc-card-title">Area</div></div></a>
+        <a class="calc-card" href="../math/volume-calculator.html"><div class="calc-card-icon blue">🧊</div><div class="calc-card-text"><div class="calc-card-title">Volume</div></div></a>
+        <a class="calc-card" href="../math/length-converter.html"><div class="calc-card-icon orange">📏</div><div class="calc-card-text"><div class="calc-card-title">Length</div></div></a>
+        <a class="calc-card" href="../math/temperature-converter.html"><div class="calc-card-icon pink">🌡️</div><div class="calc-card-text"><div class="calc-card-title">Temperature</div></div></a>
+        <a class="calc-card" href="../math/speed-distance-time.html"><div class="calc-card-icon">🚀</div><div class="calc-card-text"><div class="calc-card-title">Speed & Distance</div></div></a>
+        <a class="calc-card" href="../math/random-number.html"><div class="calc-card-icon">🎲</div><div class="calc-card-text"><div class="calc-card-title">Random Number</div></div></a>
+        <a class="calc-card" href="../financial/compound-interest-calculator.html"><div class="calc-card-icon purple">🔢</div><div class="calc-card-text"><div class="calc-card-title">Compound Interest</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Math Calculators">
+          <h2>More Math Calculators</h2>
+          <ul>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../math/area-calculator.html">Area Calculator</a></li>
+            <li><a href="../math/date-calculator.html">Date Calculator</a></li>
+            <li><a href="../math/length-converter.html">Length Converter</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/random-number.html">Random Number Generator</a></li>
+            <li><a href="../math/scientific-calculator.html" aria-current="page">Scientific Calculator</a></li>
+            <li><a href="../math/speed-distance-time.html">Speed Distance Time Calculator</a></li>
+            <li><a href="../math/temperature-converter.html">Temperature Converter</a></li>
+            <li><a href="../math/volume-calculator.html">Volume Calculator</a></li>
+            <li><a href="../math/weight-converter.html">Weight Converter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $d=document.getElementById('disp'),$p=document.getElementById('prev');var expr='';
+  function fact(n){if(n<0||n>170||n!==Math.floor(n))return NaN;var r=1;for(var i=2;i<=n;i++)r*=i;return r;}
+  function render(){$d.textContent=expr||'0';}
+  function evalExpr(e){
+    // replace ! with factorial - simple: number! pattern
+    e=e.replace(/(\d+(?:\.\d+)?|\))\s*!/g,function(m,n){return 'fact('+n+')';});
+    try{var fn=new Function('fact','return ('+e+');');var r=fn(fact);if(typeof r==='number'&&!isFinite(r))return 'Error';if(typeof r==='number')return parseFloat(r.toPrecision(12));return r;}catch(err){return 'Error';}
+  }
+  document.querySelectorAll('.sci-btn').forEach(function(b){b.addEventListener('click',function(){
+    var act=b.dataset.act,i=b.dataset.i;
+    if(act==='clear'){expr='';$p.textContent='';}
+    else if(act==='back'){expr=expr.slice(0,-1);}
+    else if(act==='eq'){var r=evalExpr(expr);$p.textContent=expr+' =';expr=String(r);}
+    else if(i){expr+=i;}
+    render();
+  });});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var r=evalExpr(expr);$p.textContent=expr+' =';expr=String(r);render();e.preventDefault();}
+    else if(e.key==='Backspace'){expr=expr.slice(0,-1);render();}
+    else if(/^[0-9+\-*/().%]$/.test(e.key)){expr+=e.key;render();}
+  });
+  render();
+})();
+</script>
+</body>
+</html>

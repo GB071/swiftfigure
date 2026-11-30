@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retirement Calculator - Corpus &amp; Monthly SIP Needed | CalcHub</title>
+<meta name="description" content="Free retirement calculator. Find the corpus you need, adjusted for inflation, and the monthly SIP required to reach it from your current savings.">
+<meta name="keywords" content="retirement calculator, retirement corpus calculator, retirement planning calculator, how much to retire, retirement SIP calculator, inflation adjusted retirement">
+<link rel="canonical" href="https://calchub.example.com/financial/retirement-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/financial/retirement-calculator.html">
+<meta property="og:title" content="Retirement Calculator - Corpus &amp; Monthly SIP Needed">
+<meta property="og:description" content="Free retirement calculator. Find the corpus you need, adjusted for inflation, and the monthly SIP required to reach it from your current savings.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Retirement Calculator - Corpus &amp; Monthly SIP Needed">
+<meta name="twitter:description" content="Free retirement calculator. Find the corpus you need, adjusted for inflation, and the monthly SIP required to reach it from your current savings.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Retirement Calculator",
+  "url": "https://calchub.example.com/financial/retirement-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free retirement calculator. Find the corpus you need, adjusted for inflation, and the monthly SIP required to reach it from your current savings.",
+  "featureList": "Inflation-adjusted corpus, existing savings lumpsum, required monthly SIP, separate pre and post retirement returns"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Financial Calculators",
+      "item": "https://calchub.example.com/#financial"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Retirement Calculator",
+      "item": "https://calchub.example.com/financial/retirement-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Retirement Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your current and retirement age",
+      "text": "These set how many years you have left to invest."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Enter your life expectancy",
+      "text": "This determines how many years the corpus has to last."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Enter your current monthly expense",
+      "text": "Use what you spend today; the calculator inflates it to your retirement date."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Add your existing savings",
+      "text": "Enter any retirement savings you already hold as a lumpsum, so only the shortfall has to come from new investing."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Set inflation and return assumptions",
+      "text": "Enter expected inflation, your pre-retirement return and the lower return you expect after retiring."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "name": "Read the required SIP",
+      "text": "The panel shows the corpus you need and the monthly investment required to build it."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much money do I need to retire?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enough to fund your inflation-adjusted expenses for the whole of retirement. For someone aged 30 spending 50,000 a month today, retiring at 60 with 6 percent inflation and a 7 percent post-retirement return, the corpus works out to roughly 7.64 crore - because that 50,000 becomes about 2,87,175 a month by the time they retire."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this retirement calculator work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It inflates your current monthly expense to your retirement date, values the stream of inflation-adjusted withdrawals over your retirement years using the real rate of return, then works backwards to the monthly SIP needed to reach that corpus - after first growing any savings you already have."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I include my existing savings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter them in the retirement savings field. The calculator compounds that lumpsum at your pre-retirement return and subtracts it from the corpus needed, so only the shortfall has to come from new monthly investing. In the worked example, 10 lakh of existing savings cuts the required SIP from about 21,651 to about 13,164."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What inflation rate should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a long-run average rather than the current headline figure - commonly 5 to 7 percent in India. Bear in mind that personal inflation, particularly for healthcare and education, often runs above the published index, so erring slightly high is the safer error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are the pre and post retirement return rates different?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Before retiring you have decades to ride out volatility, so a mostly-equity portfolio and a higher assumed return are reasonable. After retiring you are drawing money out and cannot afford a deep drawdown, so the portfolio shifts towards debt and the expected return falls accordingly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 4 percent rule and does it apply here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 4 percent rule is an American guideline suggesting you can withdraw 4 percent of your corpus in the first year and adjust for inflation thereafter. It assumes historical US returns and a 30-year retirement. This calculator does something more direct and more transportable: it values your actual expenses at your actual assumptions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I start planning late?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The required monthly investment rises steeply, roughly doubling with every five years of delay. Reaching the same corpus costs about 11,767 a month if you start at 25, but about 1,51,469 a month if you start at 45. If you are starting late, the realistic levers are working longer, saving far more aggressively, or planning for lower expenses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I include my pension or provident fund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any guaranteed pension income reduces the corpus you need, so subtract it from your monthly expense figure before entering it. Provident fund balances and existing NPS holdings are better entered in the retirement savings field, where they are compounded to your retirement date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should I assume I will live?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plan to at least 85, and to 90 if there is longevity in your family. Under-planning is far more costly than over-planning: a surplus becomes an inheritance, while a shortfall means running out of money at an age when returning to work is not an option."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator account for tax on withdrawals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It projects the gross corpus and gross withdrawals. Depending on where the money sits, withdrawals may attract capital gains tax or be taxed as income, which reduces what you can actually spend. Building in a margin above the calculated corpus is prudent."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#financial">Financial</a><span class="sep">/</span>Retirement Calculator</nav>
+<header class="calc-header"><h1>Retirement Calculator</h1><p>Estimate the retirement corpus you need and the monthly investment required to reach it.</p></header>
+<div class="calc-layout">
+<div class="calc-form">
+        <div class="currency-picker-wrap"><span class="currency-label">Currency</span><div data-currency-picker></div></div>
+<div class="form-group"><label class="form-label" for="age">Current age</label><div class="input-wrap"><input type="number" id="age" value="30" min="18" max="60"><span class="suffix">Yr</span></div><div class="slider-wrap"><input type="range" class="slider" min="18" max="60" step="1" value="30" data-sync="age"></div></div>
+<div class="form-group"><label class="form-label" for="rage">Retirement age</label><div class="input-wrap"><input type="number" id="rage" value="60" min="40" max="75"><span class="suffix">Yr</span></div><div class="slider-wrap"><input type="range" class="slider" min="40" max="75" step="1" value="60" data-sync="rage"></div></div>
+<div class="form-group"><label class="form-label" for="life">Life expectancy</label><div class="input-wrap"><input type="number" id="life" value="85" min="60" max="100"><span class="suffix">Yr</span></div><div class="slider-wrap"><input type="range" class="slider" min="60" max="100" step="1" value="85" data-sync="life"></div></div>
+<div class="form-group"><label class="form-label" for="expense">Current monthly expense</label><div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="expense" value="50000" min="1000"></div><div class="slider-wrap"><input type="range" class="slider" min="1000" max="500000" step="1000" value="50000" data-sync="expense"></div></div>
+<div class="form-group"><label class="form-label" for="savings">Retirement savings so far <span class="label-hint">optional lumpsum</span></label><div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="savings" value="0" min="0"></div><div class="slider-wrap"><input type="range" class="slider" min="0" max="50000000" step="50000" value="0" data-sync="savings"></div></div>
+<div class="form-group"><label class="form-label" for="infl">Inflation rate</label><div class="input-wrap"><input type="number" id="infl" value="6" min="0" max="15" step="0.1"><span class="suffix">%</span></div></div>
+<div class="form-group"><label class="form-label" for="prerate">Pre-retirement return</label><div class="input-wrap"><input type="number" id="prerate" value="12" min="1" max="20" step="0.1"><span class="suffix">%</span></div></div>
+<div class="form-group"><label class="form-label" for="postrate">Post-retirement return</label><div class="input-wrap"><input type="number" id="postrate" value="7" min="1" max="15" step="0.1"><span class="suffix">%</span></div></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Corpus needed at retirement</div><div class="value" id="corpus"><span data-currency-symbol>$</span>0</div></div>
+<div class="chart-wrap"><canvas id="chart"></canvas></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">Monthly expense at retirement</div><div class="value" id="futureExp"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row interest"><div class="key">Years in retirement</div><div class="value" id="retYears">0</div></div>
+<div class="result-row tax"><div class="key">Years to retire</div><div class="value" id="toRet">0</div></div>
+<div class="result-row total"><div class="key">Monthly SIP required</div><div class="value" id="sip"><span data-currency-symbol>$</span>0</div></div>
+</div>
+</aside>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">How much do you actually need to retire?</a></li>
+          <li><a href="#how-to-use">How to use this retirement calculator</a></li>
+          <li><a href="#formula">How the calculation works</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#delay">The cost of starting late</a></li>
+          <li><a href="#assumptions">Choosing sensible assumptions</a></li>
+          <li><a href="#limits">What the calculator does not model</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">How much do you actually need to retire?</h2>
+
+      <p class="lead">Retirement planning comes down to one question: how large a pot of money do you need on your last working day so that it can pay your bills, rising with inflation, for the rest of your life? This calculator answers that, then works backwards to the monthly investment required to build it.</p>
+
+      <p>Two forces make the answer larger than most people expect. The first is inflation before retirement, which raises the cost of the lifestyle you are planning for. The second is inflation <em>during</em> retirement, which keeps raising it for another twenty or thirty years while you are no longer earning. A corpus that looks generous in today's money can be uncomfortably small by the time you actually need it.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Your expenses at retirement will be far higher than today's in nominal terms - inflation compounds for decades.</li>
+          <li>The corpus must survive inflation throughout retirement, not just up to it.</li>
+          <li>Returns should be assumed lower after retiring, because the portfolio shifts towards safety.</li>
+          <li>Existing savings reduce the required SIP substantially - enter them as a lumpsum.</li>
+          <li>Every year you delay starting raises the required monthly investment sharply.</li>
+        </ul>
+      </div>
+
+      <h2 id="how-to-use">How to use this retirement calculator</h2>
+
+      <ol class="step-list">
+        <li><strong>Enter your current age and intended retirement age.</strong> The gap is your remaining accumulation period.</li>
+        <li><strong>Enter a life expectancy.</strong> Plan long rather than short - running out of money at 88 is a far worse error than leaving a surplus.</li>
+        <li><strong>Enter your current monthly expense</strong> in today's money. Exclude costs that will stop, such as a home loan EMI that will have ended, and include ones that will rise, such as healthcare.</li>
+        <li><strong>Enter your existing retirement savings</strong> as a lumpsum. This is compounded at your pre-retirement return, and only the shortfall has to be funded by new monthly investing.</li>
+        <li><strong>Set inflation</strong> to a realistic long-run figure for your country.</li>
+        <li><strong>Set two different return rates</strong> - a higher one while working and a lower one after retiring, when the portfolio becomes more conservative.</li>
+      </ol>
+
+      <h2 id="formula">How the calculation works</h2>
+
+      <h3>Step 1 - your expense at retirement</h3>
+
+      <div class="formula-box"><strong>Future expense = Current expense × (1 + inflation)<sup>years to retirement</sup></strong>
+      </div>
+
+      <h3>Step 2 - the corpus that funds it</h3>
+
+      <p>The corpus must pay an inflating income for the whole of retirement, so it is valued using the <em>real</em> rate of return - the amount by which your post-retirement return exceeds inflation:</p>
+
+      <div class="formula-box"><strong>Real rate = (1 + post-retirement return) / (1 + inflation) - 1<br><br>Corpus = Annual expense at retirement × [1 - (1 + real rate)<sup>-retirement years</sup>] / real rate</strong>
+      </div>
+
+      <h3>Step 3 - the monthly SIP required</h3>
+
+      <p>Any lumpsum you already hold is grown to retirement first, and only the shortfall needs new investment:</p>
+
+      <div class="formula-box"><strong>Shortfall = Corpus - Existing savings × (1 + pre-retirement return)<sup>years</sup><br><br>SIP = Shortfall × r / [((1 + r)<sup>n</sup> - 1) × (1 + r)]</strong>
+      </div>
+
+      <div class="callout"><strong>Why the real rate matters so much.</strong> If your portfolio earns 7% after retiring while inflation runs at 6%, your real return is only about 0.94% - almost nothing. The corpus has to be large enough to fund the withdrawals almost entirely from capital. Small changes to either assumption move the required corpus dramatically, which is why it is worth running several scenarios.</div>
+
+      <h2 id="example">Worked example</h2>
+
+      <p>Age 30, retiring at 60, life expectancy 85, current monthly expense 50,000, inflation 6%, 12% return while working and 7% after:</p>
+
+      <ul>
+        <li>Monthly expense at 60 = 50,000 × (1.06)<sup>30</sup> ≈ <strong>2,87,175</strong></li>
+        <li>Real post-retirement rate ≈ 0.94%</li>
+        <li>Corpus needed at 60 ≈ <strong>7,64,27,465</strong></li>
+        <li>Required monthly SIP from zero ≈ <strong>21,651</strong></li>
+      </ul>
+
+      <p>Now suppose you already have 10,00,000 saved. That lumpsum compounds to about 2,99,59,922 by 60 on its own, leaving a much smaller shortfall - and the required SIP falls to roughly <strong>13,164</strong> a month. Existing savings do a great deal of the work, which is exactly why the field is there.</p>
+
+      <h2 id="delay">The cost of starting late</h2>
+
+      <p>For the same target corpus at 60, with no existing savings and a 12% return:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Start age</th><th class="num">Years to invest</th><th class="num">Required monthly SIP</th></tr></thead>
+          <tbody>
+            <tr><td>25</td><td class="num">35</td><td class="num">11,767</td></tr>
+            <tr><td>30</td><td class="num">30</td><td class="num">21,651</td></tr>
+            <tr><td>35</td><td class="num">25</td><td class="num">40,275</td></tr>
+            <tr><td>40</td><td class="num">20</td><td class="num">76,493</td></tr>
+            <tr><td>45</td><td class="num">15</td><td class="num">1,51,469</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Every five years of delay roughly doubles the monthly amount required. Starting at 45 costs nearly thirteen times as much per month as starting at 25.</p>
+
+      <h2 id="assumptions">Choosing sensible assumptions</h2>
+
+      <ul>
+        <li><strong>Inflation.</strong> Use a long-run figure rather than the current headline rate. Personal inflation - especially healthcare and education - often runs above the published index.</li>
+        <li><strong>Pre-retirement return.</strong> With a long horizon and a mostly-equity portfolio, 10-12% is a conventional assumption.</li>
+        <li><strong>Post-retirement return.</strong> Assume less, typically 6-8%, because the portfolio shifts towards debt to protect against sequence-of-returns risk.</li>
+        <li><strong>Life expectancy.</strong> Plan to at least 85, and to 90 if there is longevity in your family. The cost of over-planning is a surplus; the cost of under-planning is destitution at 87.</li>
+        <li><strong>Expenses.</strong> Some fall in retirement (commuting, the mortgage, supporting children) while others rise sharply (healthcare, insurance premiums, help around the house).</li>
+      </ul>
+
+      <div class="callout"><strong>Sequence-of-returns risk.</strong> A bad market in the first few years of retirement is far more damaging than the same fall later, because you are selling assets to live on while prices are low. This is why most plans move towards a more conservative mix as retirement approaches, and why keeping two to three years of expenses in cash or short-term debt at retirement is a common precaution.</div>
+
+      <h2 id="limits">What the calculator does not model</h2>
+
+      <ul>
+        <li><strong>Pension or social security income,</strong> which would reduce the corpus you need. Subtract any guaranteed income from your expense figure before entering it.</li>
+        <li><strong>Tax on withdrawals,</strong> which reduces the spendable value of the corpus.</li>
+        <li><strong>Lump-sum future expenses</strong> such as a child's wedding or a house purchase.</li>
+        <li><strong>Market volatility.</strong> Real returns arrive unevenly; a constant-rate model always looks smoother than reality.</li>
+        <li><strong>Any inheritance you intend to leave,</strong> which requires the corpus to outlive you rather than run to zero.</li>
+      </ul>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How much money do I need to retire?</summary><p>Enough to fund your inflation-adjusted expenses for the whole of retirement. For someone aged 30 spending 50,000 a month today, retiring at 60 with 6 percent inflation and a 7 percent post-retirement return, the corpus works out to roughly 7.64 crore - because that 50,000 becomes about 2,87,175 a month by the time they retire.</p></details>
+        <details><summary>How does this retirement calculator work?</summary><p>It inflates your current monthly expense to your retirement date, values the stream of inflation-adjusted withdrawals over your retirement years using the real rate of return, then works backwards to the monthly SIP needed to reach that corpus - after first growing any savings you already have.</p></details>
+        <details><summary>Can I include my existing savings?</summary><p>Yes. Enter them in the retirement savings field. The calculator compounds that lumpsum at your pre-retirement return and subtracts it from the corpus needed, so only the shortfall has to come from new monthly investing. In the worked example, 10 lakh of existing savings cuts the required SIP from about 21,651 to about 13,164.</p></details>
+        <details><summary>What inflation rate should I use?</summary><p>Use a long-run average rather than the current headline figure - commonly 5 to 7 percent in India. Bear in mind that personal inflation, particularly for healthcare and education, often runs above the published index, so erring slightly high is the safer error.</p></details>
+        <details><summary>Why are the pre and post retirement return rates different?</summary><p>Before retiring you have decades to ride out volatility, so a mostly-equity portfolio and a higher assumed return are reasonable. After retiring you are drawing money out and cannot afford a deep drawdown, so the portfolio shifts towards debt and the expected return falls accordingly.</p></details>
+        <details><summary>What is the 4 percent rule and does it apply here?</summary><p>The 4 percent rule is an American guideline suggesting you can withdraw 4 percent of your corpus in the first year and adjust for inflation thereafter. It assumes historical US returns and a 30-year retirement. This calculator does something more direct and more transportable: it values your actual expenses at your actual assumptions.</p></details>
+        <details><summary>What happens if I start planning late?</summary><p>The required monthly investment rises steeply, roughly doubling with every five years of delay. Reaching the same corpus costs about 11,767 a month if you start at 25, but about 1,51,469 a month if you start at 45. If you are starting late, the realistic levers are working longer, saving far more aggressively, or planning for lower expenses.</p></details>
+        <details><summary>Should I include my pension or provident fund?</summary><p>Any guaranteed pension income reduces the corpus you need, so subtract it from your monthly expense figure before entering it. Provident fund balances and existing NPS holdings are better entered in the retirement savings field, where they are compounded to your retirement date.</p></details>
+        <details><summary>How long should I assume I will live?</summary><p>Plan to at least 85, and to 90 if there is longevity in your family. Under-planning is far more costly than over-planning: a surplus becomes an inheritance, while a shortfall means running out of money at an age when returning to work is not an option.</p></details>
+        <details><summary>Does the calculator account for tax on withdrawals?</summary><p>No. It projects the gross corpus and gross withdrawals. Depending on where the money sits, withdrawals may attract capital gains tax or be taxed as income, which reduces what you can actually spend. Building in a margin above the calculated corpus is prudent.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../financial/nps-calculator.html"><div class="calc-card-icon orange">🏛️</div><div class="calc-card-text"><div class="calc-card-title">NPS</div></div></a>
+        <a class="calc-card" href="../financial/sip-calculator.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">SIP</div></div></a>
+        <a class="calc-card" href="../financial/ppf-calculator.html"><div class="calc-card-icon">🛡️</div><div class="calc-card-text"><div class="calc-card-title">PPF</div></div></a>
+        <a class="calc-card" href="../financial/fd-calculator.html"><div class="calc-card-icon blue">🏦</div><div class="calc-card-text"><div class="calc-card-title">Fixed Deposit</div></div></a>
+        <a class="calc-card" href="../financial/income-tax-calculator.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Income Tax</div></div></a>
+        <a class="calc-card" href="../business/salary-calculator.html"><div class="calc-card-icon orange">💼</div><div class="calc-card-text"><div class="calc-card-title">Salary</div></div></a>
+        <a class="calc-card" href="../financial/emi-calculator.html"><div class="calc-card-icon blue">🧮</div><div class="calc-card-text"><div class="calc-card-title">EMI</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Financial Calculators">
+          <h2>More Financial Calculators</h2>
+          <ul>
+            <li><a href="../financial/car-loan-calculator.html">Car Loan Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/fd-calculator.html">FD Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/home-loan-calculator.html">Home Loan Calculator</a></li>
+            <li><a href="../financial/hra-calculator.html">HRA Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/mutual-fund-calculator.html">Mutual Fund Calculator</a></li>
+            <li><a href="../financial/nps-calculator.html">NPS Calculator</a></li>
+            <li><a href="../financial/personal-loan-calculator.html">Personal Loan Calculator</a></li>
+            <li><a href="../financial/ppf-calculator.html">PPF Calculator</a></li>
+            <li><a href="../financial/rd-calculator.html">RD Calculator</a></li>
+            <li><a href="../financial/retirement-calculator.html" aria-current="page">Retirement Calculator</a></li>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var ids=['age','rage','life','expense','savings','infl','prerate','postrate'];
+  var el={};ids.forEach(function(i){el[i]=document.getElementById(i);});
+  var $corp=document.getElementById('corpus'),$fe=document.getElementById('futureExp'),$ry=document.getElementById('retYears'),$tr=document.getElementById('toRet'),$sip=document.getElementById('sip'),$c=document.getElementById('chart');
+  function calc(){
+    var age=+el.age.value,rage=+el.rage.value,life=+el.life.value,exp=+el.expense.value;
+    var infl=(+el.infl.value||0)/100, pre=(+el.prerate.value||0)/100, post=(+el.postrate.value||0)/100;
+    var yrsToRet=Math.max(0,rage-age),retYrs=Math.max(0,life-rage);
+    var futureExp=exp*Math.pow(1+infl,yrsToRet);
+    // corpus needed: present value of inflation-adjusted annuity post retirement
+    // real rate post retirement
+    var realRate=(1+post)/(1+infl)-1;
+    var corpus;
+    if(realRate===0){corpus=futureExp*12*retYrs;}
+    else{corpus=futureExp*12*(1-Math.pow(1+realRate,-retYrs))/realRate;}
+    // Any lumpsum already saved grows on its own, so only the shortfall has to
+    // come from new monthly investing.
+    var saved=(+el.savings.value||0)*Math.pow(1+pre,yrsToRet);
+    var shortfall=Math.max(0,corpus-saved);
+    // monthly SIP needed at pre-retirement return
+    var r=pre/12,n=yrsToRet*12;
+    var sip=r===0?(n?shortfall/n:0):shortfall*r/((Math.pow(1+r,n)-1)*(1+r));
+    if(!isFinite(sip))sip=0;
+    $corp.textContent=fmtMoney(Math.round(corpus));$fe.textContent=fmtMoney(Math.round(futureExp));$ry.textContent=retYrs;$tr.textContent=yrsToRet;$sip.textContent=fmtMoney(Math.round(sip));
+    var ownMoney=sip*n+(+el.savings.value||0);
+    drawDonut($c,[{value:ownMoney,color:'#5367ff'},{value:Math.max(corpus-ownMoney,0),color:'#00b386'}]);
+  }
+  ids.forEach(function(i){el[i].addEventListener('input',calc);});window.addEventListener('resize',calc);window.addEventListener('currencychange',calc);calc();
+})();
+</script>
+</body>
+</html>

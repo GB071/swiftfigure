@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image to Base64 Converter - Data URLs | CalcHub</title>
+<meta name="description" content="Free image to Base64 converter. Drop an image to get a data URL for CSS or HTML, or decode a data URL back to an image, in your browser.">
+<meta name="keywords" content="image to base64, base64 image, data URL generator, base64 to image, embed image CSS, data URI">
+<link rel="canonical" href="https://calchub.example.com/developer/image-base64.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/image-base64.html">
+<meta property="og:title" content="Image to Base64 Converter - Data URLs">
+<meta property="og:description" content="Free image to Base64 converter. Drop an image to get a data URL for CSS or HTML, or decode a data URL back to an image, in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image to Base64 Converter - Data URLs">
+<meta name="twitter:description" content="Free image to Base64 converter. Drop an image to get a data URL for CSS or HTML, or decode a data URL back to an image, in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image to Base64 Converter",
+  "url": "https://calchub.example.com/developer/image-base64.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free image to Base64 converter. Drop an image to get a data URL for CSS or HTML, or decode a data URL back to an image, in your browser.",
+  "featureList": "Drag-and-drop encoding, data URL output, decoding back to an image"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Image to Base64 Converter",
+      "item": "https://calchub.example.com/developer/image-base64.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Image to Base64 Converter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Drop or select an image",
+      "text": "Any common image format works."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Copy the data URL",
+      "text": "The Base64 data URL is generated immediately."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Paste it into your code",
+      "text": "Use it as a CSS background or an img src."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a Base64 data URL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A way of embedding a file directly in a document rather than linking to it. The image is encoded as Base64 text and included inline, so the browser does not need a separate request to fetch it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much larger does Base64 make an image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 33 percent, because three bytes of binary data become four text characters. A 30 KB image becomes roughly 40 KB of Base64 text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I use a data URL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only for very small images - typically under a few kilobytes - where the overhead of a separate request outweighs the size penalty. For anything larger, a referenced file that can be cached independently is better."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I Base64-encode SVG files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. SVG is already text, so Base64 makes it 33 percent larger for no benefit. Inline the SVG markup directly instead - it is smaller and can be styled and animated with CSS, which a data URL prevents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is caching a problem with data URLs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because an inlined image has no separate cache entry. It is part of the stylesheet or HTML, so it is re-downloaded whenever that file changes, cannot be served independently from a CDN, and changing one image invalidates the cache for the whole document."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did HTTP/2 change the case for inlining?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, substantially. The original argument rested on request overhead, which was significant when browsers limited connections per host. HTTP/2 multiplexes many requests over one connection, making an extra request much cheaper, while the caching penalty of inlining is unchanged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do data URLs work in every browser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in both CSS backgrounds and img elements. One thing to watch is Content Security Policy - a strict img-src directive may need data: added explicitly for inline images to load."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my images uploaded when I convert them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Encoding happens entirely in your browser using the FileReader API. The image never leaves your device."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>Image to Base64</nav>
+<header class="calc-header"><h1>Image to Base64 Converter</h1><p>Convert images to Base64 data URLs (for embedding in HTML/CSS), or decode a data URL to preview the image.</p></header>
+
+<div class="tool-actions"><button class="tool-action-btn active" data-m="enc">Image to Base64</button><button class="tool-action-btn" data-m="dec">Base64 to Image</button></div>
+
+<div id="enc" class="mt-3">
+<label class="form-label" for="file">Drop or pick an image</label>
+<input type="file" id="file" accept="image/*" style="padding:24px;width:100%;border:2px dashed var(--border);border-radius:10px;background:var(--bg-soft);cursor:pointer">
+<div class="io-block mt-3"><label class="form-label">Data URL</label><button class="copy-btn" id="copy">Copy</button><textarea id="out" class="tool-output" readonly style="min-height:200px;font-size:11px"></textarea></div>
+<div id="info" class="text-muted mt-2" style="font-size:13px"></div>
+</div>
+
+<div id="dec" class="mt-3 hidden">
+<label class="form-label" for="dataIn">Paste data URL or Base64</label>
+<textarea id="dataIn" class="tool-textarea" style="min-height:120px;font-size:12px" placeholder="data:image/png;base64,..."></textarea>
+<div class="mt-3" style="text-align:center;padding:24px;background:var(--bg-soft);border-radius:10px"><img id="preview" style="max-width:100%;max-height:400px;border-radius:8px;display:none"></div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is a data URL?</a></li>
+          <li><a href="#when">When to inline and when not to</a></li>
+          <li><a href="#caching">The caching problem</a></li>
+          <li><a href="#usage">Using data URLs in code</a></li>
+          <li><a href="#formats">Image format selection</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is a data URL?</h2>
+
+      <p class="lead">A data URL embeds a file directly inside a document rather than referencing it by address. Instead of pointing at <code>logo.png</code>, you include the image itself as Base64 text within the HTML or CSS.</p>
+
+      <div class="formula-box"><strong>data:[&lt;mediatype&gt;][;base64],&lt;data&gt;<br><br>data:image/png;base64,iVBORw0KGgoAAAANSUhEUg...</strong>
+      </div>
+
+      <p>The benefit is one fewer HTTP request. The cost is a 33% size increase, no independent caching, and a larger render-blocking document. Whether that trade is worth it depends almost entirely on the size of the image.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Base64 encoding makes a file about 33% larger.</li>
+          <li>Data URLs save an HTTP request but cannot be cached separately.</li>
+          <li>Only worth it for very small images - a few kilobytes at most.</li>
+          <li>Inline SVG is almost always better than a Base64-encoded SVG.</li>
+          <li>Never inline large images; it delays rendering of the whole document.</li>
+        </ul>
+      </div>
+
+      <h2 id="when">When to inline and when not to</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Image</th><th>Typical size</th><th>Inline?</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Tiny icon</td><td>Under 1 KB</td><td>Yes</td><td>Request overhead exceeds the file</td></tr>
+            <tr><td>Small logo</td><td>1-5 KB</td><td>Maybe</td><td>Depends how often it changes</td></tr>
+            <tr><td>UI sprite</td><td>5-20 KB</td><td>Rarely</td><td>Better cached separately</td></tr>
+            <tr><td>Photograph</td><td>50 KB+</td><td>No</td><td>Blocks rendering, cannot be cached</td></tr>
+            <tr><td>Hero image</td><td>200 KB+</td><td>Never</td><td>Seriously damages performance</td></tr>
+            <tr><td>SVG icon</td><td>Any</td><td>Inline as SVG</td><td>Smaller than Base64 and styleable with CSS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>For SVG, skip Base64 entirely.</strong> An SVG is already text, so Base64-encoding it makes it 33% larger for no benefit. Inline the SVG markup directly instead - it is smaller, and you can then style it with CSS and animate it, which a Base64 data URL makes impossible.</div>
+
+      <h2 id="caching">The caching problem</h2>
+
+      <p>This is the argument that settles most cases. A referenced image is a separate resource with its own cache entry: downloaded once, reused across every page for as long as the cache header allows.</p>
+
+      <p>An inlined image has no separate identity. It is part of the stylesheet or the HTML document, so:</p>
+
+      <ul>
+        <li>It is re-downloaded whenever that document changes, even though the image did not.</li>
+        <li>It cannot be served from a CDN edge independently.</li>
+        <li>It inflates every HTML response if inlined in markup rather than CSS.</li>
+        <li>Changing one inlined image invalidates the cache for the whole stylesheet.</li>
+      </ul>
+
+      <div class="callout"><strong>HTTP/2 weakened the main argument for inlining.</strong> The original case rested on request overhead, which was significant when browsers opened a limited number of connections per host. HTTP/2 multiplexes many requests over one connection, making an extra request far cheaper - while the caching penalty of inlining remains exactly the same.</div>
+
+      <h2 id="usage">Using data URLs in code</h2>
+
+      <h3>In CSS</h3>
+
+      <div class="formula-box"><strong>.icon {<br>&nbsp;&nbsp;background-image: url("data:image/png;base64,iVBOR...");<br>}</strong>
+      </div>
+
+      <h3>In HTML</h3>
+
+      <div class="formula-box"><strong>&lt;img src="data:image/png;base64,iVBOR..." alt="Description"&gt;</strong>
+      </div>
+
+      <p>Both work in every browser. Note that data URLs in CSS are affected by Content Security Policy - a strict <code>img-src</code> directive may need <code>data:</code> added explicitly.</p>
+
+      <h2 id="formats">Image format selection</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Format</th><th>Best for</th><th>Transparency</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>SVG</td><td>Icons, logos, line art</td><td>Yes</td><td>Scales infinitely; inline it directly</td></tr>
+            <tr><td>PNG</td><td>Screenshots, sharp edges, transparency</td><td>Yes</td><td>Lossless and often large</td></tr>
+            <tr><td>JPEG</td><td>Photographs</td><td>No</td><td>Lossy; adjust quality to taste</td></tr>
+            <tr><td>WebP</td><td>Almost everything</td><td>Yes</td><td>Roughly 25-35% smaller than JPEG</td></tr>
+            <tr><td>AVIF</td><td>Photographs</td><td>Yes</td><td>Smaller still; slower to encode</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Optimise the image before encoding. Base64 preserves whatever you give it, so encoding an unoptimised 500 KB PNG produces 665 KB of text.</p>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your code and files are processed entirely on your own device - nothing is uploaded, logged or stored.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is a Base64 data URL?</summary><p>A way of embedding a file directly in a document rather than linking to it. The image is encoded as Base64 text and included inline, so the browser does not need a separate request to fetch it.</p></details>
+        <details><summary>How much larger does Base64 make an image?</summary><p>About 33 percent, because three bytes of binary data become four text characters. A 30 KB image becomes roughly 40 KB of Base64 text.</p></details>
+        <details><summary>When should I use a data URL?</summary><p>Only for very small images - typically under a few kilobytes - where the overhead of a separate request outweighs the size penalty. For anything larger, a referenced file that can be cached independently is better.</p></details>
+        <details><summary>Should I Base64-encode SVG files?</summary><p>No. SVG is already text, so Base64 makes it 33 percent larger for no benefit. Inline the SVG markup directly instead - it is smaller and can be styled and animated with CSS, which a data URL prevents.</p></details>
+        <details><summary>Why is caching a problem with data URLs?</summary><p>Because an inlined image has no separate cache entry. It is part of the stylesheet or HTML, so it is re-downloaded whenever that file changes, cannot be served independently from a CDN, and changing one image invalidates the cache for the whole document.</p></details>
+        <details><summary>Did HTTP/2 change the case for inlining?</summary><p>Yes, substantially. The original argument rested on request overhead, which was significant when browsers limited connections per host. HTTP/2 multiplexes many requests over one connection, making an extra request much cheaper, while the caching penalty of inlining is unchanged.</p></details>
+        <details><summary>Do data URLs work in every browser?</summary><p>Yes, in both CSS backgrounds and img elements. One thing to watch is Content Security Policy - a strict img-src directive may need data: added explicitly for inline images to load.</p></details>
+        <details><summary>Are my images uploaded when I convert them?</summary><p>No. Encoding happens entirely in your browser using the FileReader API. The image never leaves your device.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../security/base64.html"><div class="calc-card-icon orange">🔤</div><div class="calc-card-text"><div class="calc-card-title">Base64</div></div></a>
+        <a class="calc-card" href="../developer/css-minifier.html"><div class="calc-card-icon blue">💅</div><div class="calc-card-text"><div class="calc-card-title">CSS Minifier</div></div></a>
+        <a class="calc-card" href="../developer/color-picker.html"><div class="calc-card-icon purple">🎨</div><div class="calc-card-text"><div class="calc-card-title">Color Picker</div></div></a>
+        <a class="calc-card" href="../developer/hex-rgb.html"><div class="calc-card-icon pink">🔴</div><div class="calc-card-text"><div class="calc-card-title">HEX to RGB</div></div></a>
+        <a class="calc-card" href="../developer/js-minifier.html"><div class="calc-card-icon">📦</div><div class="calc-card-text"><div class="calc-card-title">JS Minifier</div></div></a>
+        <a class="calc-card" href="../developer/meta-tag-generator.html"><div class="calc-card-icon">🏷️</div><div class="calc-card-text"><div class="calc-card-title">Meta Tags</div></div></a>
+        <a class="calc-card" href="../generators/qr-code.html"><div class="calc-card-icon blue">⬛</div><div class="calc-card-text"><div class="calc-card-title">QR Code</div></div></a>
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html" aria-current="page">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $enc=document.getElementById('enc'),$dec=document.getElementById('dec'),$file=document.getElementById('file'),$out=document.getElementById('out'),$info=document.getElementById('info'),$di=document.getElementById('dataIn'),$pv=document.getElementById('preview');
+  document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('active',x===b);});if(b.dataset.m==='enc'){$enc.classList.remove('hidden');$dec.classList.add('hidden');}else{$enc.classList.add('hidden');$dec.classList.remove('hidden');}});});
+  $file.addEventListener('change',function(){var f=$file.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$out.value=r.result;$info.textContent=f.name+' | '+(f.size/1024).toFixed(1)+' KB | Base64 size: '+(r.result.length/1024).toFixed(1)+' KB';};r.readAsDataURL(f);});
+  $di.addEventListener('input',function(){var v=$di.value.trim();if(!v){$pv.style.display='none';return;}if(!v.startsWith('data:'))v='data:image/png;base64,'+v;$pv.src=v;$pv.style.display='block';});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy($out.value,this);});
+})();
+</script>
+</body>
+</html>

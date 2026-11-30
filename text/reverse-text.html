@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reverse Text - Flip Characters, Words or Lines | CalcHub</title>
+<meta name="description" content="Free text reverser. Flip text backwards by character, reverse word order, or reverse line order, instantly and entirely in your browser.">
+<meta name="keywords" content="reverse text, backwards text generator, flip text, reverse words, reverse string, mirror text">
+<link rel="canonical" href="https://calchub.example.com/text/reverse-text.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/text/reverse-text.html">
+<meta property="og:title" content="Reverse Text - Flip Characters, Words or Lines">
+<meta property="og:description" content="Free text reverser. Flip text backwards by character, reverse word order, or reverse line order, instantly and entirely in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reverse Text - Flip Characters, Words or Lines">
+<meta name="twitter:description" content="Free text reverser. Flip text backwards by character, reverse word order, or reverse line order, instantly and entirely in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Reverse Text",
+  "url": "https://calchub.example.com/text/reverse-text.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free text reverser. Flip text backwards by character, reverse word order, or reverse line order, instantly and entirely in your browser.",
+  "featureList": "Reverse by character, by word or by line"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://calchub.example.com/#text"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Reverse Text",
+      "item": "https://calchub.example.com/text/reverse-text.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Reverse Text",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your text",
+      "text": "Paste or type the text you want reversed."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose a mode",
+      "text": "Reverse characters, word order or line order."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the result",
+      "text": "The reversed text appears immediately."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I reverse text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your text into the box above and choose a mode. Character mode flips the whole string so \"Hello\" becomes \"olleH\". Word mode reverses the order of words while keeping each word readable. Line mode flips the order of lines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between reversing characters and words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Character reversal flips every letter, making the text unreadable - \"Hello World\" becomes \"dlroW olleH\". Word reversal keeps each word intact and only changes their order - \"Hello World Again\" becomes \"Again World Hello\"."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reverse the reversed text back?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Reversal is its own inverse, so applying the same mode twice returns the original text exactly. The one exception is naive character reversal of text containing emoji or combining accents, which can be corrupted by the first pass."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do emojis break when text is reversed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a single visible emoji is often several underlying code units, and composed emojis such as family groupings use many. Reversing them individually splits the sequence apart. Correct reversal has to work on graphemes - what users perceive as one character - rather than code units."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check if something is a palindrome?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strip out punctuation, spaces and capitalisation, then compare the cleaned text with its reversal. \"A man, a plan, a canal: Panama\" becomes \"amanaplanacanalpanama\", which reads identically in both directions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is reversed text a form of encryption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, not remotely. It takes one function call to undo and is instantly recognisable. It provides no security at all. For encoding use Base64, and for anything requiring actual confidentiality use proper cryptography."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work with non-English text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes for most scripts. Text with combining accent marks or complex emoji needs grapheme-aware handling to reverse correctly, which is exactly the case where naive implementations produce corrupted output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs in your browser and nothing is uploaded or stored. Closing the tab discards it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#text">Text</a><span class="sep">/</span>Reverse Text</nav>
+<header class="calc-header"><h1>Reverse Text</h1><p>Flip text backwards, reverse word order or line order.</p></header>
+
+<div class="tool-grid">
+<div><label class="form-label">Input</label><textarea id="t" class="tool-textarea">Hello World</textarea></div>
+<div class="io-block"><label class="form-label">Output</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div>
+</div>
+<div class="tool-actions">
+<button class="tool-action-btn" data-a="char">Reverse characters</button>
+<button class="tool-action-btn" data-a="word">Reverse word order</button>
+<button class="tool-action-btn" data-a="line">Reverse line order</button>
+<button class="tool-action-btn" data-a="flip">Flip upside down</button>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Three ways to reverse text</a></li>
+          <li><a href="#uses">What people use it for</a></li>
+          <li><a href="#unicode">The Unicode problem</a></li>
+          <li><a href="#palindromes">Palindromes</a></li>
+          <li><a href="#security">Reversal is not obfuscation</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Three ways to reverse text</h2>
+
+      <p class="lead">Reversing text can mean three quite different things, and this tool does all of them. Which you want depends entirely on what you are trying to achieve.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Mode</th><th>Input</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>By character</td><td>Hello World</td><td>dlroW olleH</td></tr>
+            <tr><td>By word</td><td>Hello World Again</td><td>Again World Hello</td></tr>
+            <tr><td>By line</td><td>Line 1, Line 2, Line 3</td><td>Line 3 ⏎ Line 2 ⏎ Line 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Character reversal flips the whole string; word reversal keeps words intact.</li>
+          <li>Line reversal is useful for flipping a chronological log or list.</li>
+          <li>Reversal is its own inverse - apply it twice and you get the original back.</li>
+          <li>Emojis and accented characters can break if reversed naively by code unit.</li>
+          <li>Reversed text is not encryption and offers no security whatsoever.</li>
+        </ul>
+      </div>
+
+      <h2 id="uses">What people use it for</h2>
+
+      <ul>
+        <li><strong>Puzzles and games</strong> - word games, escape rooms, treasure hunts.</li>
+        <li><strong>Testing text handling</strong> in software, particularly right-to-left rendering.</li>
+        <li><strong>Novelty social media posts,</strong> where reversed text catches the eye in a feed.</li>
+        <li><strong>Flipping a chronological list</strong> so the newest entry appears first.</li>
+        <li><strong>Checking palindromes</strong> - a word reads the same reversed if it is one.</li>
+        <li><strong>Teaching string manipulation,</strong> since reversal is the classic first exercise.</li>
+      </ul>
+
+      <h2 id="unicode">The Unicode problem</h2>
+
+      <p>Reversing a string is the textbook example of a programming task that is simple in theory and full of traps in practice. Naively reversing by code unit corrupts anything outside the basic Latin range.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Text</th><th>Naive reversal</th><th>Correct reversal</th></tr></thead>
+          <tbody>
+            <tr><td>abc</td><td>cba</td><td>cba</td></tr>
+            <tr><td>café</td><td>éfac</td><td>éfac (if precomposed)</td></tr>
+            <tr><td>café (combining accent)</td><td>́efac - accent detaches</td><td>éfac</td></tr>
+            <tr><td>😀🎉</td><td>Corrupted characters</td><td>🎉😀</td></tr>
+            <tr><td>👨‍👩‍👧</td><td>Family emoji falls apart</td><td>👨‍👩‍👧</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The problem is that one visible character can be several code units. Reversing them individually splits emoji sequences and detaches combining accent marks from their base letters.</p>
+
+      <div class="callout"><strong>Why this matters beyond curiosity.</strong> "Reverse a string" is one of the most common programming interview questions, and the naive one-line answer is wrong for any text containing emoji or combining marks. Grapheme-aware reversal - splitting by what users perceive as characters - is the correct approach.</div>
+
+      <h2 id="palindromes">Palindromes</h2>
+
+      <p>A palindrome reads the same forwards and backwards. To test one properly, strip punctuation, spaces and capitalisation first, then compare against the reversal.</p>
+
+      <ul>
+        <li><strong>Words:</strong> level, radar, civic, rotator, racecar</li>
+        <li><strong>Phrases:</strong> "A man, a plan, a canal: Panama"</li>
+        <li><strong>Numbers:</strong> 12321, 45654</li>
+        <li><strong>Dates:</strong> 22/02/2022 reads the same either way</li>
+      </ul>
+
+      <h2 id="security">Reversal is not obfuscation</h2>
+
+      <div class="callout warn"><strong>Do not use reversed text to hide anything.</strong> It takes one function call to undo, offers zero protection, and is trivially recognisable. It is not encryption, not encoding and not obfuscation - it is a party trick. For genuine encoding use <a href="../security/base64.html">Base64</a>, and for actual security use proper cryptography.</div>
+
+      <div class="callout"><strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How do I reverse text?</summary><p>Paste your text into the box above and choose a mode. Character mode flips the whole string so "Hello" becomes "olleH". Word mode reverses the order of words while keeping each word readable. Line mode flips the order of lines.</p></details>
+        <details><summary>What is the difference between reversing characters and words?</summary><p>Character reversal flips every letter, making the text unreadable - "Hello World" becomes "dlroW olleH". Word reversal keeps each word intact and only changes their order - "Hello World Again" becomes "Again World Hello".</p></details>
+        <details><summary>Can I reverse the reversed text back?</summary><p>Yes. Reversal is its own inverse, so applying the same mode twice returns the original text exactly. The one exception is naive character reversal of text containing emoji or combining accents, which can be corrupted by the first pass.</p></details>
+        <details><summary>Why do emojis break when text is reversed?</summary><p>Because a single visible emoji is often several underlying code units, and composed emojis such as family groupings use many. Reversing them individually splits the sequence apart. Correct reversal has to work on graphemes - what users perceive as one character - rather than code units.</p></details>
+        <details><summary>How do I check if something is a palindrome?</summary><p>Strip out punctuation, spaces and capitalisation, then compare the cleaned text with its reversal. "A man, a plan, a canal: Panama" becomes "amanaplanacanalpanama", which reads identically in both directions.</p></details>
+        <details><summary>Is reversed text a form of encryption?</summary><p>No, not remotely. It takes one function call to undo and is instantly recognisable. It provides no security at all. For encoding use Base64, and for anything requiring actual confidentiality use proper cryptography.</p></details>
+        <details><summary>Does this work with non-English text?</summary><p>Yes for most scripts. Text with combining accent marks or complex emoji needs grapheme-aware handling to reverse correctly, which is exactly the case where naive implementations produce corrupted output.</p></details>
+        <details><summary>Is my text sent to a server?</summary><p>No. Everything runs in your browser and nothing is uploaded or stored. Closing the tab discards it.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../text/case-converter.html"><div class="calc-card-icon orange">Aa</div><div class="calc-card-text"><div class="calc-card-title">Case Converter</div></div></a>
+        <a class="calc-card" href="../text/remove-extra-spaces.html"><div class="calc-card-icon blue">␣</div><div class="calc-card-text"><div class="calc-card-title">Remove Spaces</div></div></a>
+        <a class="calc-card" href="../text/word-counter.html"><div class="calc-card-icon">🔤</div><div class="calc-card-text"><div class="calc-card-title">Word Counter</div></div></a>
+        <a class="calc-card" href="../text/character-counter.html"><div class="calc-card-icon blue">🔡</div><div class="calc-card-text"><div class="calc-card-title">Character Counter</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../text/title-case.html"><div class="calc-card-icon pink">Tt</div><div class="calc-card-text"><div class="calc-card-title">Title Case</div></div></a>
+        <a class="calc-card" href="../text/html-text.html"><div class="calc-card-icon">⟨⟩</div><div class="calc-card-text"><div class="calc-card-title">HTML to Text</div></div></a>
+        <a class="calc-card" href="../text/lorem-ipsum.html"><div class="calc-card-icon orange">📄</div><div class="calc-card-text"><div class="calc-card-title">Lorem Ipsum</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Text Tools">
+          <h2>More Text Tools</h2>
+          <ul>
+            <li><a href="../text/case-converter.html">Case Converter</a></li>
+            <li><a href="../text/character-counter.html">Character Counter</a></li>
+            <li><a href="../text/extract-emails.html">Email Extractor</a></li>
+            <li><a href="../text/html-text.html">HTML to Text Converter</a></li>
+            <li><a href="../text/lorem-ipsum.html">Lorem Ipsum Generator</a></li>
+            <li><a href="../text/markdown-html.html">Markdown to HTML Converter</a></li>
+            <li><a href="../text/remove-extra-spaces.html">Remove Extra Spaces</a></li>
+            <li><a href="../text/reverse-text.html" aria-current="page">Reverse Text</a></li>
+            <li><a href="../text/sentence-counter.html">Sentence Counter</a></li>
+            <li><a href="../text/slug-generator.html">Slug Generator</a></li>
+            <li><a href="../text/title-case.html">Title Case Converter</a></li>
+            <li><a href="../text/extract-urls.html">URL Extractor</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('t'),out=document.getElementById('out');
+  var flipMap={a:'ɐ',b:'q',c:'ɔ',d:'p',e:'ǝ',f:'ɟ',g:'ƃ',h:'ɥ',i:'ı',j:'ɾ',k:'ʞ',l:'l',m:'ɯ',n:'u',o:'o',p:'d',q:'b',r:'ɹ',s:'s',t:'ʇ',u:'n',v:'ʌ',w:'ʍ',x:'x',y:'ʎ',z:'z','.':'˙',',':"'",'?':'¿','!':'¡','"':',',"'":',','(':')',')':'(','[':']',']':'[','{':'}','}':'{','<':'>','>':'<','&':'⅋','_':'‾'};
+  var actions={
+    char:function(s){return s.split('').reverse().join('');},
+    word:function(s){return s.split(/(\s+)/).reverse().join('');},
+    line:function(s){return s.split('\n').reverse().join('\n');},
+    flip:function(s){return s.toLowerCase().split('').map(function(c){return flipMap[c]||c;}).reverse().join('');}
+  };
+  document.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){out.value=actions[b.dataset.a](t.value);});});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  out.value=actions.char(t.value);
+})();
+</script>
+</body>
+</html>

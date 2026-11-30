@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markdown to HTML Converter - Both Directions | CalcHub</title>
+<meta name="description" content="Free Markdown to HTML converter with live preview. Convert Markdown to clean HTML or turn HTML back into Markdown, in your browser.">
+<meta name="keywords" content="markdown to html, html to markdown, markdown converter, md to html, markdown preview, markdown editor">
+<link rel="canonical" href="https://calchub.example.com/text/markdown-html.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/text/markdown-html.html">
+<meta property="og:title" content="Markdown to HTML Converter - Both Directions">
+<meta property="og:description" content="Free Markdown to HTML converter with live preview. Convert Markdown to clean HTML or turn HTML back into Markdown, in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markdown to HTML Converter - Both Directions">
+<meta name="twitter:description" content="Free Markdown to HTML converter with live preview. Convert Markdown to clean HTML or turn HTML back into Markdown, in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>.md-preview{padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--bg);min-height:280px;overflow:auto}.md-preview h1,.md-preview h2,.md-preview h3{margin-top:12px}.md-preview p{margin:8px 0}.md-preview pre{background:var(--bg-soft);padding:10px;border-radius:6px;font-family:monospace;font-size:13px;overflow-x:auto}.md-preview code{background:var(--bg-soft);padding:2px 5px;border-radius:4px;font-size:90%}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Markdown to HTML Converter",
+  "url": "https://calchub.example.com/text/markdown-html.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free Markdown to HTML converter with live preview. Convert Markdown to clean HTML or turn HTML back into Markdown, in your browser.",
+  "featureList": "Two-way conversion with live preview, common Markdown syntax support"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://calchub.example.com/#text"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Markdown to HTML Converter",
+      "item": "https://calchub.example.com/text/markdown-html.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Markdown to HTML Converter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your content",
+      "text": "Enter Markdown to convert, or HTML to convert back."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose a direction",
+      "text": "Markdown to HTML, or HTML to Markdown."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy or preview",
+      "text": "The converted output and a live preview appear immediately."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A lightweight markup language created by John Gruber in 2004, designed so the source reads naturally as plain text. It converts to HTML and has become the standard for README files, documentation, static blogs and most note-taking applications."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert Markdown to HTML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your Markdown into the tool and choose the Markdown to HTML direction. The converted markup appears immediately alongside a live preview showing how it will render."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert HTML back to Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, though the conversion is imperfect by nature. HTML can express things Markdown cannot - arbitrary attributes, nested inline styles, custom elements - so complex markup either becomes raw HTML inside the Markdown or loses detail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is CommonMark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A rigorous specification of Markdown created because Gruber's original description left many cases undefined, causing different renderers to produce different output from identical source. CommonMark defines precise rules and ships a comprehensive test suite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is GitHub Flavored Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitHub's extension of CommonMark, adding tables, task lists, strikethrough, automatic linking of bare URLs and fenced code blocks with language tags. These are extensions, so support varies outside GitHub."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I create a table in Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use pipes to separate columns and a row of dashes to separate the header from the body. Tables are a GitHub Flavored Markdown extension rather than part of the original syntax, so they will not render in every Markdown processor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use HTML inside Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Raw HTML is valid inside Markdown and is the usual escape hatch for anything the syntax cannot express. Be aware that some renderers strip HTML for security reasons, particularly when processing untrusted user content."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I force a line break in Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "End the line with two spaces, or use a backslash at the end of the line in CommonMark. A single newline without either is treated as a soft wrap and joins the lines into one paragraph, which surprises people regularly."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#text">Text</a><span class="sep">/</span>Markdown to HTML</nav>
+<header class="calc-header"><h1>Markdown to HTML Converter</h1><p>Convert Markdown to HTML with live preview, or strip HTML back to Markdown.</p></header>
+<div class="tool-actions"><button class="tool-action-btn active" data-m="m2h">Markdown to HTML</button><button class="tool-action-btn" data-m="preview">Live preview</button></div>
+<div class="tool-grid mt-3">
+<div><label class="form-label">Markdown</label><textarea id="in" class="tool-textarea" spellcheck="false"></textarea></div>
+<div><label class="form-label" id="outL">HTML</label><div class="io-block"><button class="copy-btn" id="copy">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div><div id="preview" class="md-preview hidden" style="margin-top:8px"></div></div>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is Markdown?</a></li>
+          <li><a href="#syntax">Markdown syntax reference</a></li>
+          <li><a href="#gfm">GitHub Flavored Markdown extras</a></li>
+          <li><a href="#flavours">Why renderers disagree</a></li>
+          <li><a href="#tips">Practical tips</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is Markdown?</h2>
+
+      <p class="lead">Markdown is a lightweight markup language created by John Gruber in 2004. Its guiding principle is that the source should be readable as plain text - you can understand a Markdown document without rendering it, which is not true of HTML.</p>
+
+      <p>It has become the default format for technical writing: README files, documentation sites, static blogs, GitHub issues, Discord and Slack messages, and most note-taking applications all use some form of it.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Markdown converts to HTML; it is a shorthand, not a replacement.</li>
+          <li>The original spec was loose, so CommonMark was created to standardise it.</li>
+          <li>GitHub Flavored Markdown adds tables, strikethrough and task lists.</li>
+          <li>Raw HTML is valid inside Markdown for anything the syntax cannot express.</li>
+          <li>Different renderers produce different output for the same ambiguous source.</li>
+        </ul>
+      </div>
+
+      <h2 id="syntax">Markdown syntax reference</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Element</th><th>Markdown</th><th>HTML output</th></tr></thead>
+          <tbody>
+            <tr><td>Heading 1</td><td># Title</td><td>&lt;h1&gt;Title&lt;/h1&gt;</td></tr>
+            <tr><td>Heading 2</td><td>## Subtitle</td><td>&lt;h2&gt;Subtitle&lt;/h2&gt;</td></tr>
+            <tr><td>Bold</td><td>**text**</td><td>&lt;strong&gt;text&lt;/strong&gt;</td></tr>
+            <tr><td>Italic</td><td>*text*</td><td>&lt;em&gt;text&lt;/em&gt;</td></tr>
+            <tr><td>Bold italic</td><td>***text***</td><td>&lt;strong&gt;&lt;em&gt;text&lt;/em&gt;&lt;/strong&gt;</td></tr>
+            <tr><td>Link</td><td>[text](url)</td><td>&lt;a href="url"&gt;text&lt;/a&gt;</td></tr>
+            <tr><td>Image</td><td>![alt](src)</td><td>&lt;img src="src" alt="alt"&gt;</td></tr>
+            <tr><td>Inline code</td><td>`code`</td><td>&lt;code&gt;code&lt;/code&gt;</td></tr>
+            <tr><td>Code block</td><td>```lang ... ```</td><td>&lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;</td></tr>
+            <tr><td>Blockquote</td><td>&gt; quoted</td><td>&lt;blockquote&gt;quoted&lt;/blockquote&gt;</td></tr>
+            <tr><td>Bullet list</td><td>- item</td><td>&lt;ul&gt;&lt;li&gt;item&lt;/li&gt;&lt;/ul&gt;</td></tr>
+            <tr><td>Numbered list</td><td>1. item</td><td>&lt;ol&gt;&lt;li&gt;item&lt;/li&gt;&lt;/ol&gt;</td></tr>
+            <tr><td>Horizontal rule</td><td>---</td><td>&lt;hr&gt;</td></tr>
+            <tr><td>Line break</td><td>Two trailing spaces</td><td>&lt;br&gt;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="gfm">GitHub Flavored Markdown extras</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Element</th><th>Syntax</th></tr></thead>
+          <tbody>
+            <tr><td>Table</td><td>| A | B |<br>| --- | --- |<br>| 1 | 2 |</td></tr>
+            <tr><td>Strikethrough</td><td>~~deleted~~</td></tr>
+            <tr><td>Task list</td><td>- [x] done<br>- [ ] to do</td></tr>
+            <tr><td>Autolink</td><td>https://example.com becomes clickable</td></tr>
+            <tr><td>Fenced code with language</td><td>```js for syntax highlighting</td></tr>
+            <tr><td>Footnote</td><td>Text[^1] with [^1]: the note below</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">These are extensions, not part of the original Markdown or of CommonMark. Support varies by renderer, so check before relying on them outside GitHub.</p>
+
+      <h2 id="flavours">Why renderers disagree</h2>
+
+      <p>Gruber's original specification was written informally and left many cases undefined, which meant different implementations produced different HTML from the same source. CommonMark was created specifically to fix this with a rigorous specification and a comprehensive test suite.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Flavour</th><th>Basis</th><th>Notable additions</th></tr></thead>
+          <tbody>
+            <tr><td>Original Markdown</td><td>Gruber, 2004</td><td>The base syntax; ambiguous in places</td></tr>
+            <tr><td>CommonMark</td><td>Standardised spec</td><td>Precise rules, no new syntax</td></tr>
+            <tr><td>GitHub Flavored</td><td>CommonMark</td><td>Tables, task lists, strikethrough, autolinks</td></tr>
+            <tr><td>MultiMarkdown</td><td>Original</td><td>Footnotes, citations, metadata</td></tr>
+            <tr><td>Markdown Extra</td><td>Original</td><td>Tables, definition lists, attributes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>The classic ambiguity.</strong> Does `*a*b*` produce emphasised "a" followed by "b*", or something else? The original spec did not say, and implementations differed. CommonMark defines an answer for every such case, which is why it is the sensible base for any new tool.</div>
+
+      <h2 id="tips">Practical tips</h2>
+
+      <ul>
+        <li><strong>Leave a blank line between blocks.</strong> Most Markdown confusion comes from missing blank lines around lists, headings and code fences.</li>
+        <li><strong>Use `-` consistently for bullets.</strong> Mixing `-`, `*` and `+` can create separate lists unintentionally.</li>
+        <li><strong>Indent nested lists by two or four spaces</strong> and stay consistent - inconsistent indentation is the most common list bug.</li>
+        <li><strong>Use fenced code blocks with a language tag</strong> rather than four-space indentation; they are clearer and enable highlighting.</li>
+        <li><strong>Escape literal asterisks and underscores</strong> with a backslash when you mean the character rather than emphasis.</li>
+        <li><strong>Raw HTML is allowed</strong> for anything Markdown cannot express, though some renderers strip it for security.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is Markdown?</summary><p>A lightweight markup language created by John Gruber in 2004, designed so the source reads naturally as plain text. It converts to HTML and has become the standard for README files, documentation, static blogs and most note-taking applications.</p></details>
+        <details><summary>How do I convert Markdown to HTML?</summary><p>Paste your Markdown into the tool and choose the Markdown to HTML direction. The converted markup appears immediately alongside a live preview showing how it will render.</p></details>
+        <details><summary>Can I convert HTML back to Markdown?</summary><p>Yes, though the conversion is imperfect by nature. HTML can express things Markdown cannot - arbitrary attributes, nested inline styles, custom elements - so complex markup either becomes raw HTML inside the Markdown or loses detail.</p></details>
+        <details><summary>What is CommonMark?</summary><p>A rigorous specification of Markdown created because Gruber's original description left many cases undefined, causing different renderers to produce different output from identical source. CommonMark defines precise rules and ships a comprehensive test suite.</p></details>
+        <details><summary>What is GitHub Flavored Markdown?</summary><p>GitHub's extension of CommonMark, adding tables, task lists, strikethrough, automatic linking of bare URLs and fenced code blocks with language tags. These are extensions, so support varies outside GitHub.</p></details>
+        <details><summary>How do I create a table in Markdown?</summary><p>Use pipes to separate columns and a row of dashes to separate the header from the body. Tables are a GitHub Flavored Markdown extension rather than part of the original syntax, so they will not render in every Markdown processor.</p></details>
+        <details><summary>Can I use HTML inside Markdown?</summary><p>Yes. Raw HTML is valid inside Markdown and is the usual escape hatch for anything the syntax cannot express. Be aware that some renderers strip HTML for security reasons, particularly when processing untrusted user content.</p></details>
+        <details><summary>How do I force a line break in Markdown?</summary><p>End the line with two spaces, or use a backslash at the end of the line in CommonMark. A single newline without either is treated as a soft wrap and joins the lines into one paragraph, which surprises people regularly.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../text/html-text.html"><div class="calc-card-icon">⟨⟩</div><div class="calc-card-text"><div class="calc-card-title">HTML to Text</div></div></a>
+        <a class="calc-card" href="../text/case-converter.html"><div class="calc-card-icon orange">Aa</div><div class="calc-card-text"><div class="calc-card-title">Case Converter</div></div></a>
+        <a class="calc-card" href="../text/remove-extra-spaces.html"><div class="calc-card-icon blue">␣</div><div class="calc-card-text"><div class="calc-card-title">Remove Spaces</div></div></a>
+        <a class="calc-card" href="../text/word-counter.html"><div class="calc-card-icon">🔤</div><div class="calc-card-text"><div class="calc-card-title">Word Counter</div></div></a>
+        <a class="calc-card" href="../text/character-counter.html"><div class="calc-card-icon blue">🔡</div><div class="calc-card-text"><div class="calc-card-title">Character Counter</div></div></a>
+        <a class="calc-card" href="../text/lorem-ipsum.html"><div class="calc-card-icon orange">📄</div><div class="calc-card-text"><div class="calc-card-title">Lorem Ipsum</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../text/title-case.html"><div class="calc-card-icon pink">Tt</div><div class="calc-card-text"><div class="calc-card-title">Title Case</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Text Tools">
+          <h2>More Text Tools</h2>
+          <ul>
+            <li><a href="../text/case-converter.html">Case Converter</a></li>
+            <li><a href="../text/character-counter.html">Character Counter</a></li>
+            <li><a href="../text/extract-emails.html">Email Extractor</a></li>
+            <li><a href="../text/html-text.html">HTML to Text Converter</a></li>
+            <li><a href="../text/lorem-ipsum.html">Lorem Ipsum Generator</a></li>
+            <li><a href="../text/markdown-html.html" aria-current="page">Markdown to HTML Converter</a></li>
+            <li><a href="../text/remove-extra-spaces.html">Remove Extra Spaces</a></li>
+            <li><a href="../text/reverse-text.html">Reverse Text</a></li>
+            <li><a href="../text/sentence-counter.html">Sentence Counter</a></li>
+            <li><a href="../text/slug-generator.html">Slug Generator</a></li>
+            <li><a href="../text/title-case.html">Title Case Converter</a></li>
+            <li><a href="../text/extract-urls.html">URL Extractor</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function md2html(md){
+    var html=md;
+    // code blocks ```...```
+    html=html.replace(/```(\w*)\n([\s\S]*?)```/g,function(_,lang,code){return '<pre><code>'+esc(code).replace(/\n$/,'')+'</code></pre>';});
+    // inline code
+    html=html.replace(/`([^`\n]+)`/g,function(_,c){return '<code>'+esc(c)+'</code>';});
+    // headings
+    html=html.replace(/^(#{1,6})\s+(.+)$/gm,function(_,h,t){return '<h'+h.length+'>'+t+'</h'+h.length+'>';});
+    // bold/italic
+    html=html.replace(/\*\*([^\*]+)\*\*/g,'<strong>$1</strong>').replace(/__([^_]+)__/g,'<strong>$1</strong>');
+    html=html.replace(/\*([^\*\n]+)\*/g,'<em>$1</em>').replace(/_([^_\n]+)_/g,'<em>$1</em>');
+    // links & images
+    html=html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,'<img alt="$1" src="$2">');
+    html=html.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+    // blockquote
+    html=html.replace(/^&gt;\s?(.+)$/gm,'<blockquote>$1</blockquote>');
+    html=html.replace(/^>\s?(.+)$/gm,'<blockquote>$1</blockquote>');
+    // lists
+    html=html.replace(/(?:^[-*]\s.+\n?)+/gm,function(block){var items=block.trim().split('\n').map(function(l){return '<li>'+l.replace(/^[-*]\s/,'')+'</li>';}).join('');return '<ul>'+items+'</ul>';});
+    html=html.replace(/(?:^\d+\.\s.+\n?)+/gm,function(block){var items=block.trim().split('\n').map(function(l){return '<li>'+l.replace(/^\d+\.\s/,'')+'</li>';}).join('');return '<ol>'+items+'</ol>';});
+    // hr
+    html=html.replace(/^-{3,}$/gm,'<hr>');
+    // paragraphs
+    html=html.split(/\n\s*\n/).map(function(p){if(p.match(/^<(h\d|ul|ol|pre|blockquote|hr|p|table)/))return p;return p.trim()?'<p>'+p.trim().replace(/\n/g,'<br>')+'</p>':'';}).join('\n');
+    return html;
+  }
+  var mode='m2h',inp=document.getElementById('in'),out=document.getElementById('out'),outL=document.getElementById('outL'),pv=document.getElementById('preview');
+  function calc(){var html=md2html(inp.value);if(mode==='preview'){pv.classList.remove('hidden');out.classList.add('hidden');pv.innerHTML=html;}else{pv.classList.add('hidden');out.classList.remove('hidden');out.value=html;}}
+  document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('active',x===b);});outL.textContent=mode==='preview'?'Preview':'HTML';calc();});});
+  inp.addEventListener('input',calc);
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  inp.value='# Hello\n\nThis is **bold** and *italic*.\n\n- Item 1\n- Item 2\n\n[Link](https://example.com)\n\n```js\nconsole.log("code");\n```';calc();
+})();
+</script>
+</body>
+</html>

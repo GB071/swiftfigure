@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Name Generator - Test Data &amp; Characters | CalcHub</title>
+<meta name="description" content="Free random name generator for test data, characters and placeholder content. Generate first and last names in bulk, filtered by gender.">
+<meta name="keywords" content="random name generator, fake name generator, test data names, character name generator, placeholder names">
+<link rel="canonical" href="https://calchub.example.com/generators/random-name.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/generators/random-name.html">
+<meta property="og:title" content="Random Name Generator - Test Data &amp; Characters">
+<meta property="og:description" content="Free random name generator for test data, characters and placeholder content. Generate first and last names in bulk, filtered by gender.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Random Name Generator - Test Data &amp; Characters">
+<meta name="twitter:description" content="Free random name generator for test data, characters and placeholder content. Generate first and last names in bulk, filtered by gender.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Random Name Generator",
+  "url": "https://calchub.example.com/generators/random-name.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free random name generator for test data, characters and placeholder content. Generate first and last names in bulk, filtered by gender.",
+  "featureList": "First and last names, gender filtering, bulk generation"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Time Tools",
+      "item": "https://calchub.example.com/#time"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Random Name Generator",
+      "item": "https://calchub.example.com/generators/random-name.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Random Name Generator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Choose a filter",
+      "text": "Select gender if you need one."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Set how many",
+      "text": "Generate one name or a batch."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the results",
+      "text": "Use them as test data or character names."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are random names useful for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Populating test databases, filling UI mockups, building demo environments, naming fictional characters and anonymising datasets. Realistic names reveal layout and encoding bugs that placeholder strings like \"Test User 1\" hide entirely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these real people?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The names are assembled from common first and last name lists, so a generated combination may coincidentally match a real person. Treat them as placeholder data rather than as guaranteed-fictional identities, and avoid using them in a context that could imply something about a real individual."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use these for test data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and you should. Using generated names rather than real customer data in test and staging environments avoids a data protection breach, and realistic-looking names catch bugs that sequential placeholders do not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should I not use real customer data in testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because it is a data protection breach in most jurisdictions regardless of intent. Staging systems are typically less well secured than production, and copied data spreads into developer laptops, screenshots and logs where it should never be."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What name test cases should I include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A very long name, a single-word name, one with an apostrophe, one with a hyphen, one with accented characters, one in a non-Latin script, and one with a lowercase particle such as \"van der\". Each catches a distinct class of bug."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I validate names in a form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As little as possible. Do not require both given and family names, do not restrict to letters, allow at least 100 characters, accept Unicode, and never auto-capitalise. Almost every restrictive name validation rule excludes somebody legitimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use separate first and last name fields?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you genuinely need them apart, for example to address someone by given name. A single full-name field accommodates the enormous variety of naming conventions worldwide far better, and asking for a preferred display name separately handles most remaining cases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the generated names stored anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Generation happens entirely in your browser and nothing is recorded. Refreshing the page discards everything."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#generators">Generators</a><span class="sep">/</span>Random Name</nav>
+<header class="calc-header"><h1>Random Name Generator</h1><p>Generate random first + last name pairs. Useful for placeholder data, characters, or anonymous handles.</p></header>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:600px">
+<div><label class="form-label" for="gender">Gender</label><select class="form-select" id="gender"><option value="any" selected>Any</option><option value="m">Male</option><option value="f">Female</option></select></div>
+<div><label class="form-label" for="count">How many</label><div class="input-wrap"><input type="number" id="count" value="10" min="1" max="100"></div></div>
+<div><label class="form-label" for="format">Format</label><select class="form-select" id="format"><option value="full" selected>First Last</option><option value="lf">Last, First</option><option value="initial">F. Last</option></select></div>
+</div>
+<div style="margin-top:14px;text-align:center"><button class="btn btn-primary" id="gen">↻ Generate</button></div>
+<div class="io-block mt-3"><button class="copy-btn" id="copy">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What random names are for</a></li>
+          <li><a href="#uses">Where they are useful</a></li>
+          <li><a href="#falsehoods">Things programmers believe about names that are wrong</a></li>
+          <li><a href="#testing">Test cases worth including</a></li>
+          <li><a href="#validation">Validating names in software</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What random names are for</h2>
+
+      <p class="lead">Realistic placeholder names are surprisingly useful. Testing with "Test User 1" through "Test User 50" hides problems that only appear with real-looking data - names that are too long for a column, names with apostrophes that break a query, names that sort unexpectedly.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Realistic test data reveals layout and encoding bugs that placeholder strings hide.</li>
+          <li>Never use real customer names in test or demo environments.</li>
+          <li>Deliberately test awkward names - long, hyphenated, single-word, non-Latin.</li>
+          <li>Most assumptions programmers make about names are wrong.</li>
+          <li>Generated names may coincidentally match real people, so use them carefully.</li>
+        </ul>
+      </div>
+
+      <h2 id="uses">Where they are useful</h2>
+
+      <ul>
+        <li><strong>Populating a test database</strong> with something that looks like production.</li>
+        <li><strong>UI mockups and design reviews,</strong> where "Lorem Ipsum" in a name field looks obviously fake.</li>
+        <li><strong>Demo environments</strong> shown to prospective customers.</li>
+        <li><strong>Character names</strong> for fiction, games and tabletop campaigns.</li>
+        <li><strong>Anonymising a dataset</strong> by replacing real names consistently.</li>
+        <li><strong>QA test cases</strong> for validation, sorting and display.</li>
+      </ul>
+
+      <div class="callout warn"><strong>Never populate a staging environment with real customer data.</strong> It is a data protection breach in most jurisdictions regardless of intent, staging systems are almost always less well secured than production, and the data tends to end up in developer laptops, screenshots and logs. Generated names cost nothing and remove the entire problem.</div>
+
+      <h2 id="falsehoods">Things programmers believe about names that are wrong</h2>
+
+      <p>This is a well-known list in software engineering, and almost every entry has caused a real production bug somewhere.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Assumption</th><th>Reality</th></tr></thead>
+          <tbody>
+            <tr><td>People have a first and last name</td><td>Many cultures use one name, or three, or more</td></tr>
+            <tr><td>Names use Latin characters</td><td>Most of the world does not</td></tr>
+            <tr><td>Names have no punctuation</td><td>O'Brien, Jean-Luc, D'Angelo</td></tr>
+            <tr><td>Names fit in 50 characters</td><td>Some are considerably longer</td></tr>
+            <tr><td>Names do not change</td><td>Marriage, transition, legal change</td></tr>
+            <tr><td>Given name comes first</td><td>In much of East Asia the family name does</td></tr>
+            <tr><td>Names have consistent capitalisation</td><td>van der Berg, de la Cruz, McDonald</td></tr>
+            <tr><td>Two people cannot share a name</td><td>Extremely common</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The practical conclusion: store a single flexible name field where you can, allow generous length, accept Unicode, and never validate names against a restrictive pattern.</p>
+
+      <h2 id="testing">Test cases worth including</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Test case</th><th>Example</th><th>What it checks</th></tr></thead>
+          <tbody>
+            <tr><td>Very long name</td><td>A 60-character full name</td><td>Column widths and truncation</td></tr>
+            <tr><td>Single name</td><td>Prince</td><td>Required-field assumptions</td></tr>
+            <tr><td>Apostrophe</td><td>O'Brien</td><td>SQL escaping and encoding</td></tr>
+            <tr><td>Hyphen</td><td>Jean-Luc Picard</td><td>Word splitting logic</td></tr>
+            <tr><td>Accented characters</td><td>Zoë Müller</td><td>UTF-8 handling</td></tr>
+            <tr><td>Non-Latin script</td><td>李伟, محمد</td><td>Encoding, fonts and text direction</td></tr>
+            <tr><td>Lowercase particle</td><td>Ludwig van Beethoven</td><td>Capitalisation and sorting</td></tr>
+            <tr><td>Very short name</td><td>Li</td><td>Minimum length validation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">A test suite containing only ASCII names of ordinary length gives false confidence. These cases catch real bugs.</p>
+
+      <h2 id="validation">Validating names in software</h2>
+
+      <ul>
+        <li><strong>Do not require both a first and last name.</strong> Plenty of people have one.</li>
+        <li><strong>Do not restrict to letters only.</strong> Apostrophes, hyphens and spaces are all legitimate.</li>
+        <li><strong>Allow generous length</strong> - 100 characters or more per field.</li>
+        <li><strong>Accept Unicode</strong> and store as UTF-8 throughout.</li>
+        <li><strong>Do not auto-capitalise.</strong> It mangles van der Berg and McDonald.</li>
+        <li><strong>Consider one field</strong> rather than separate given and family fields, unless you genuinely need them apart.</li>
+        <li><strong>Ask for a preferred display name</strong> separately from a legal name where the distinction matters.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Nothing you enter is uploaded, logged or stored on a server.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What are random names useful for?</summary><p>Populating test databases, filling UI mockups, building demo environments, naming fictional characters and anonymising datasets. Realistic names reveal layout and encoding bugs that placeholder strings like "Test User 1" hide entirely.</p></details>
+        <details><summary>Are these real people?</summary><p>The names are assembled from common first and last name lists, so a generated combination may coincidentally match a real person. Treat them as placeholder data rather than as guaranteed-fictional identities, and avoid using them in a context that could imply something about a real individual.</p></details>
+        <details><summary>Can I use these for test data?</summary><p>Yes, and you should. Using generated names rather than real customer data in test and staging environments avoids a data protection breach, and realistic-looking names catch bugs that sequential placeholders do not.</p></details>
+        <details><summary>Why should I not use real customer data in testing?</summary><p>Because it is a data protection breach in most jurisdictions regardless of intent. Staging systems are typically less well secured than production, and copied data spreads into developer laptops, screenshots and logs where it should never be.</p></details>
+        <details><summary>What name test cases should I include?</summary><p>A very long name, a single-word name, one with an apostrophe, one with a hyphen, one with accented characters, one in a non-Latin script, and one with a lowercase particle such as "van der". Each catches a distinct class of bug.</p></details>
+        <details><summary>How should I validate names in a form?</summary><p>As little as possible. Do not require both given and family names, do not restrict to letters, allow at least 100 characters, accept Unicode, and never auto-capitalise. Almost every restrictive name validation rule excludes somebody legitimate.</p></details>
+        <details><summary>Should I use separate first and last name fields?</summary><p>Only if you genuinely need them apart, for example to address someone by given name. A single full-name field accommodates the enormous variety of naming conventions worldwide far better, and asking for a preferred display name separately handles most remaining cases.</p></details>
+        <details><summary>Are the generated names stored anywhere?</summary><p>No. Generation happens entirely in your browser and nothing is recorded. Refreshing the page discards everything.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../generators/business-name.html"><div class="calc-card-icon orange">💡</div><div class="calc-card-text"><div class="calc-card-title">Business Name</div></div></a>
+        <a class="calc-card" href="../math/random-number.html"><div class="calc-card-icon">🎲</div><div class="calc-card-text"><div class="calc-card-title">Random Number</div></div></a>
+        <a class="calc-card" href="../text/lorem-ipsum.html"><div class="calc-card-icon orange">📄</div><div class="calc-card-text"><div class="calc-card-title">Lorem Ipsum</div></div></a>
+        <a class="calc-card" href="../generators/qr-code.html"><div class="calc-card-icon blue">⬛</div><div class="calc-card-text"><div class="calc-card-title">QR Code</div></div></a>
+        <a class="calc-card" href="../generators/decision-maker.html"><div class="calc-card-icon purple">🎯</div><div class="calc-card-text"><div class="calc-card-title">Decision Maker</div></div></a>
+        <a class="calc-card" href="../generators/quote-generator.html"><div class="calc-card-icon">💬</div><div class="calc-card-text"><div class="calc-card-title">Quote Generator</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon blue">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../productivity/todo-list.html"><div class="calc-card-icon">✅</div><div class="calc-card-text"><div class="calc-card-title">To-Do List</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Generators">
+          <h2>More Generators</h2>
+          <ul>
+            <li><a href="../generators/business-name.html">Business Name Generator</a></li>
+            <li><a href="../generators/decision-maker.html">Decision Maker</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+            <li><a href="../generators/random-name.html" aria-current="page">Random Name Generator</a></li>
+            <li><a href="../generators/quote-generator.html">Random Quote Generator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var male=['James','John','Robert','Michael','William','David','Richard','Joseph','Thomas','Charles','Christopher','Daniel','Matthew','Anthony','Donald','Mark','Paul','Steven','Andrew','Kenneth','George','Joshua','Kevin','Brian','Edward','Ronald','Timothy','Jason','Jeffrey','Ryan','Jacob','Gary','Nicholas','Eric','Stephen','Jonathan','Larry','Justin','Scott','Frank','Brandon','Raymond','Gregory','Samuel','Patrick','Alexander','Jack','Dennis','Jerry','Tyler'];
+  var female=['Mary','Patricia','Jennifer','Linda','Elizabeth','Barbara','Susan','Jessica','Sarah','Karen','Lisa','Nancy','Betty','Margaret','Sandra','Ashley','Kimberly','Emily','Donna','Michelle','Carol','Amanda','Dorothy','Melissa','Deborah','Stephanie','Rebecca','Sharon','Laura','Cynthia','Amy','Kathleen','Angela','Shirley','Brenda','Emma','Anna','Pamela','Nicole','Samantha','Katherine','Christine','Helen','Debra','Rachel','Carolyn','Janet','Maria','Catherine','Olivia'];
+  var last=['Smith','Johnson','Williams','Brown','Jones','Garcia','Miller','Davis','Rodriguez','Martinez','Hernandez','Lopez','Gonzalez','Wilson','Anderson','Thomas','Taylor','Moore','Jackson','Martin','Lee','Perez','Thompson','White','Harris','Sanchez','Clark','Ramirez','Lewis','Robinson','Walker','Young','Allen','King','Wright','Scott','Torres','Nguyen','Hill','Flores','Green','Adams','Nelson','Baker','Hall','Rivera','Campbell','Mitchell','Carter','Roberts','Patel','Khan','Singh','Kim','Chen','Park'];
+  function pick(arr){var b=new Uint32Array(1);crypto.getRandomValues(b);return arr[b[0]%arr.length];}
+  function fmt(f,l,style){if(style==='lf')return l+', '+f;if(style==='initial')return f[0]+'. '+l;return f+' '+l;}
+  function gen(){var g=document.getElementById('gender').value,n=+document.getElementById('count').value,style=document.getElementById('format').value;
+    var out=[];for(var i=0;i<n;i++){var pool=g==='m'?male:g==='f'?female:(Math.random()<0.5?male:female);out.push(fmt(pick(pool),pick(last),style));}
+    document.getElementById('out').value=out.join('\n');}
+  document.getElementById('gen').addEventListener('click',gen);
+  ['gender','count','format'].forEach(function(i){document.getElementById(i).addEventListener('input',gen);document.getElementById(i).addEventListener('change',gen);});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(document.getElementById('out').value,this);});
+  gen();
+})();
+</script>
+</body>
+</html>

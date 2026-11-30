@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weight Converter - kg, lb, g, oz, stone, ton | CalcHub</title>
+<meta name="description" content="Free weight and mass converter between kilograms, pounds, grams, ounces, stones and tonnes, with exact factors and a quick reference chart.">
+<meta name="keywords" content="weight converter, kg to lbs, pounds to kg, grams to ounces, stone to kg, mass converter, metric imperial weight">
+<link rel="canonical" href="https://calchub.example.com/math/weight-converter.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/math/weight-converter.html">
+<meta property="og:title" content="Weight Converter - Metric &amp; Imperial">
+<meta property="og:description" content="Free weight and mass converter between kilograms, pounds, grams, ounces, stones and tonnes, with exact factors and a quick reference chart.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Weight Converter - Metric &amp; Imperial">
+<meta name="twitter:description" content="Free weight and mass converter between kilograms, pounds, grams, ounces, stones and tonnes, with exact factors and a quick reference chart.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Weight Converter",
+  "url": "https://calchub.example.com/math/weight-converter.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free weight and mass converter between kilograms, pounds, grams, ounces, stones and tonnes, with exact factors and a quick reference chart.",
+  "featureList": "Metric and imperial mass units, exact conversion factors, instant results"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Math Calculators",
+      "item": "https://calchub.example.com/#math"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Weight Converter",
+      "item": "https://calchub.example.com/math/weight-converter.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Weight Converter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter a value",
+      "text": "Type the weight you want to convert."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose the source unit",
+      "text": "Select the unit your value is currently in."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Read the conversions",
+      "text": "Equivalents in the other units appear immediately."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many pounds are in a kilogram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 2.20462 pounds. The exact relationship is defined the other way round: one pound is exactly 0.45359237 kilograms, set by the 1959 international yard and pound agreement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert kilograms to pounds in my head?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Double the kilograms and add 10 percent. For 70 kg, double is 140 and 10 percent of that is 14, giving 154 pounds against a true 154.3. The approximation works because 2.2 is very close to the true factor of 2.20462."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many kilograms are in a stone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One stone is 14 pounds, which is about 6.35 kilograms. Stones remain in common use for body weight in the UK and Ireland but are rarely used elsewhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between an ounce and a fluid ounce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An ounce measures weight and equals about 28.35 grams. A fluid ounce measures volume and equals about 29.57 millilitres in the US system. They are entirely different quantities that unfortunately share a name."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a troy ounce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A unit used for precious metals, equal to about 31.10 grams - roughly 10 percent heavier than an ordinary avoirdupois ounce. Gold and silver prices are always quoted per troy ounce, so mixing the two produces a significant error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a ton the same as a tonne?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A metric tonne is 1,000 kg. A US short ton is 2,000 pounds, about 907 kg. A UK long ton is 2,240 pounds, about 1,016 kg. All three are called \"ton\" in speech, so context matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between mass and weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mass is the amount of matter in an object and never changes. Weight is the gravitational force on that mass, so it varies with location. A 70 kg person has the same mass on the Moon but weighs about a sixth as much. In everyday use the terms are treated as interchangeable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do cup measurements differ by ingredient?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a cup measures volume, not mass, and ingredients have different densities. A cup of flour is about 120 g while a cup of sugar is about 200 g. This is exactly why baking by weight gives far more consistent results than baking by cups."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#math">Math</a><span class="sep">/</span>Weight Converter</nav>
+<header class="calc-header"><h1>Weight Converter</h1><p>Convert between metric and imperial weight units.</p></header>
+<div style="max-width:680px;margin:0 auto">
+<div class="calc-form">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+<div class="form-group" style="margin:0"><label class="form-label">From</label><div class="input-wrap"><input type="number" id="v1" value="1" step="any"></div><select class="form-select mt-2" id="u1"></select></div>
+<div class="form-group" style="margin:0"><label class="form-label">To</label><div class="input-wrap"><input type="number" id="v2" value="0" step="any"></div><select class="form-select mt-2" id="u2"></select></div>
+</div>
+<button class="btn btn-outline mt-2" id="swap" type="button">⇄ Swap</button>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Converting weight and mass</a></li>
+          <li><a href="#metric">Metric units</a></li>
+          <li><a href="#imperial">Imperial and US customary units</a></li>
+          <li><a href="#common">Common conversions</a></li>
+          <li><a href="#body-weight">Body weight reference chart</a></li>
+          <li><a href="#cooking">Cooking conversions</a></li>
+          <li><a href="#mass-weight">Mass versus weight</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Converting weight and mass</h2>
+
+      <p class="lead">As with length, weight conversion bridges a metric system scaled by powers of ten and an imperial system built on historical factors. The exact bridge here is <strong>1 pound = 0.45359237 kilograms</strong>, fixed by international agreement in 1959.</p>
+
+      <p>Strictly speaking these units measure <em>mass</em>, not weight - weight is a force and depends on gravity. In everyday use the two are treated as interchangeable, and since we all live under roughly the same gravity, the distinction rarely matters outside physics.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>1 lb = 0.45359237 kg exactly; 1 kg ≈ 2.20462 lb.</li>
+          <li>A stone is 14 pounds, still commonly used for body weight in the UK and Ireland.</li>
+          <li>A metric tonne is 1,000 kg; a US short ton is 2,000 lb; a UK long ton is 2,240 lb.</li>
+          <li>Ounces for weight (28.35 g) are not the same as fluid ounces, which measure volume.</li>
+          <li>Troy ounces, used for precious metals, are heavier than ordinary ounces.</li>
+        </ul>
+      </div>
+
+      <h2 id="metric">Metric units</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Unit</th><th>Symbol</th><th class="num">In grams</th><th>Typical use</th></tr></thead>
+          <tbody>
+            <tr><td>Milligram</td><td>mg</td><td class="num">0.001</td><td>Medication doses</td></tr>
+            <tr><td>Gram</td><td>g</td><td class="num">1</td><td>Cooking, small items</td></tr>
+            <tr><td>Kilogram</td><td>kg</td><td class="num">1,000</td><td>Body weight, groceries - the SI base unit</td></tr>
+            <tr><td>Tonne</td><td>t</td><td class="num">1,000,000</td><td>Vehicles, freight, bulk goods</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="imperial">Imperial and US customary units</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Unit</th><th>Symbol</th><th class="num">In pounds</th><th class="num">In kilograms</th><th>Typical use</th></tr></thead>
+          <tbody>
+            <tr><td>Ounce</td><td>oz</td><td class="num">0.0625</td><td class="num">0.02834952</td><td>Cooking, postage</td></tr>
+            <tr><td>Pound</td><td>lb</td><td class="num">1</td><td class="num">0.45359237</td><td>Body weight, groceries</td></tr>
+            <tr><td>Stone</td><td>st</td><td class="num">14</td><td class="num">6.35029318</td><td>Body weight in the UK and Ireland</td></tr>
+            <tr><td>Short ton (US)</td><td>ton</td><td class="num">2,000</td><td class="num">907.18474</td><td>US freight</td></tr>
+            <tr><td>Long ton (UK)</td><td>ton</td><td class="num">2,240</td><td class="num">1,016.0469</td><td>Historic UK shipping</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="common">Common conversions</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>From</th><th>To</th><th>Multiply by</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Kilograms</td><td>Pounds</td><td>2.20462</td><td>70 kg = 154.3 lb</td></tr>
+            <tr><td>Pounds</td><td>Kilograms</td><td>0.453592</td><td>150 lb = 68.0 kg</td></tr>
+            <tr><td>Grams</td><td>Ounces</td><td>0.035274</td><td>500 g = 17.64 oz</td></tr>
+            <tr><td>Ounces</td><td>Grams</td><td>28.3495</td><td>8 oz = 226.8 g</td></tr>
+            <tr><td>Stones</td><td>Kilograms</td><td>6.35029</td><td>11 st = 69.9 kg</td></tr>
+            <tr><td>Kilograms</td><td>Stones</td><td>0.157473</td><td>70 kg = 11.02 st</td></tr>
+            <tr><td>Tonnes</td><td>Pounds</td><td>2,204.62</td><td>2 t = 4,409.2 lb</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>A shortcut for kg to pounds.</strong> Double the kilograms and add 10%. For 70 kg: double is 140, plus 14 gives 154 - against a true 154.3. It works because the true factor, 2.20462, is very close to 2.2.</div>
+
+      <h2 id="body-weight">Body weight reference chart</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th class="num">Kilograms</th><th class="num">Pounds</th><th>Stone and pounds</th></tr></thead>
+          <tbody>
+            <tr><td class="num">50</td><td class="num">110.2</td><td>7 st 12 lb</td></tr>
+            <tr><td class="num">60</td><td class="num">132.3</td><td>9 st 6 lb</td></tr>
+            <tr><td class="num">70</td><td class="num">154.3</td><td>11 st 0 lb</td></tr>
+            <tr><td class="num">80</td><td class="num">176.4</td><td>12 st 8 lb</td></tr>
+            <tr><td class="num">90</td><td class="num">198.4</td><td>14 st 2 lb</td></tr>
+            <tr><td class="num">100</td><td class="num">220.5</td><td>15 st 10 lb</td></tr>
+            <tr><td class="num">110</td><td class="num">242.5</td><td>17 st 5 lb</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Stone-and-pound values are rounded to the nearest pound. To convert kg to stone yourself, divide by 6.35029.</p>
+
+      <h2 id="cooking">Cooking conversions</h2>
+
+      <p>Recipe conversion causes more confusion than any other everyday weight problem, because American recipes measure by volume while most of the world measures by mass.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Ingredient</th><th class="num">1 US cup weighs</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Water</td><td class="num">236 g</td><td>The reference case - 1 ml ≈ 1 g</td></tr>
+            <tr><td>Plain flour</td><td class="num">120-125 g</td><td>Varies a lot with how it is scooped</td></tr>
+            <tr><td>Granulated sugar</td><td class="num">200 g</td><td>Fairly consistent</td></tr>
+            <tr><td>Brown sugar, packed</td><td class="num">220 g</td><td>Depends on packing</td></tr>
+            <tr><td>Butter</td><td class="num">227 g</td><td>Two US sticks</td></tr>
+            <tr><td>Rolled oats</td><td class="num">90 g</td><td>Very light for its volume</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Cup weights differ by ingredient because they measure volume, not mass. This is why baking by weight is far more reliable than baking by cups.</p>
+
+      <div class="callout warn"><strong>Ounces are not always ounces.</strong> An ounce of weight is 28.35 g. A US fluid ounce is a measure of volume, about 29.57 ml. A troy ounce, used for gold and silver, is 31.10 g - about 10% heavier than an ordinary ounce. Confusing them is a classic and occasionally expensive error.</div>
+
+      <h2 id="mass-weight">Mass versus weight</h2>
+
+      <p>Mass is the amount of matter in an object and does not change with location. Weight is the force gravity exerts on that mass, so it does.</p>
+
+      <ul>
+        <li>A 70 kg person has a mass of 70 kg everywhere in the universe.</li>
+        <li>On Earth they weigh about 686 newtons.</li>
+        <li>On the Moon, at roughly one sixth of Earth's gravity, they would weigh about 114 newtons - but still have a mass of 70 kg.</li>
+      </ul>
+
+      <p>In everyday language "weight" is used for mass, and bathroom scales are calibrated for Earth gravity, so the distinction only surfaces in physics problems and space travel.</p>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How many pounds are in a kilogram?</summary><p>About 2.20462 pounds. The exact relationship is defined the other way round: one pound is exactly 0.45359237 kilograms, set by the 1959 international yard and pound agreement.</p></details>
+        <details><summary>How do I convert kilograms to pounds in my head?</summary><p>Double the kilograms and add 10 percent. For 70 kg, double is 140 and 10 percent of that is 14, giving 154 pounds against a true 154.3. The approximation works because 2.2 is very close to the true factor of 2.20462.</p></details>
+        <details><summary>How many kilograms are in a stone?</summary><p>One stone is 14 pounds, which is about 6.35 kilograms. Stones remain in common use for body weight in the UK and Ireland but are rarely used elsewhere.</p></details>
+        <details><summary>What is the difference between an ounce and a fluid ounce?</summary><p>An ounce measures weight and equals about 28.35 grams. A fluid ounce measures volume and equals about 29.57 millilitres in the US system. They are entirely different quantities that unfortunately share a name.</p></details>
+        <details><summary>What is a troy ounce?</summary><p>A unit used for precious metals, equal to about 31.10 grams - roughly 10 percent heavier than an ordinary avoirdupois ounce. Gold and silver prices are always quoted per troy ounce, so mixing the two produces a significant error.</p></details>
+        <details><summary>Is a ton the same as a tonne?</summary><p>No. A metric tonne is 1,000 kg. A US short ton is 2,000 pounds, about 907 kg. A UK long ton is 2,240 pounds, about 1,016 kg. All three are called "ton" in speech, so context matters.</p></details>
+        <details><summary>What is the difference between mass and weight?</summary><p>Mass is the amount of matter in an object and never changes. Weight is the gravitational force on that mass, so it varies with location. A 70 kg person has the same mass on the Moon but weighs about a sixth as much. In everyday use the terms are treated as interchangeable.</p></details>
+        <details><summary>Why do cup measurements differ by ingredient?</summary><p>Because a cup measures volume, not mass, and ingredients have different densities. A cup of flour is about 120 g while a cup of sugar is about 200 g. This is exactly why baking by weight gives far more consistent results than baking by cups.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../math/length-converter.html"><div class="calc-card-icon orange">📏</div><div class="calc-card-text"><div class="calc-card-title">Length</div></div></a>
+        <a class="calc-card" href="../math/temperature-converter.html"><div class="calc-card-icon pink">🌡️</div><div class="calc-card-text"><div class="calc-card-title">Temperature</div></div></a>
+        <a class="calc-card" href="../health/bmi-calculator.html"><div class="calc-card-icon blue">⚖️</div><div class="calc-card-text"><div class="calc-card-title">BMI</div></div></a>
+        <a class="calc-card" href="../math/volume-calculator.html"><div class="calc-card-icon blue">🧊</div><div class="calc-card-text"><div class="calc-card-title">Volume</div></div></a>
+        <a class="calc-card" href="../math/area-calculator.html"><div class="calc-card-icon purple">⬛</div><div class="calc-card-text"><div class="calc-card-title">Area</div></div></a>
+        <a class="calc-card" href="../math/scientific-calculator.html"><div class="calc-card-icon purple">🧪</div><div class="calc-card-text"><div class="calc-card-title">Scientific</div></div></a>
+        <a class="calc-card" href="../math/percentage-calculator.html"><div class="calc-card-icon pink">％</div><div class="calc-card-text"><div class="calc-card-title">Percentage</div></div></a>
+        <a class="calc-card" href="../math/random-number.html"><div class="calc-card-icon">🎲</div><div class="calc-card-text"><div class="calc-card-title">Random Number</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Math Calculators">
+          <h2>More Math Calculators</h2>
+          <ul>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../math/area-calculator.html">Area Calculator</a></li>
+            <li><a href="../math/date-calculator.html">Date Calculator</a></li>
+            <li><a href="../math/length-converter.html">Length Converter</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/random-number.html">Random Number Generator</a></li>
+            <li><a href="../math/scientific-calculator.html">Scientific Calculator</a></li>
+            <li><a href="../math/speed-distance-time.html">Speed Distance Time Calculator</a></li>
+            <li><a href="../math/temperature-converter.html">Temperature Converter</a></li>
+            <li><a href="../math/volume-calculator.html">Volume Calculator</a></li>
+            <li><a href="../math/weight-converter.html" aria-current="page">Weight Converter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var units={'Milligram (mg)':0.000001,'Gram (g)':0.001,'Kilogram (kg)':1,'Metric ton':1000,'Ounce (oz)':0.0283495,'Pound (lb)':0.453592,'Stone (st)':6.35029,'Short ton (US)':907.185,'Long ton (UK)':1016.05};
+  var $v1=document.getElementById('v1'),$v2=document.getElementById('v2'),$u1=document.getElementById('u1'),$u2=document.getElementById('u2'),$sw=document.getElementById('swap');
+  Object.keys(units).forEach(function(k){var o1=document.createElement('option'),o2=o1.cloneNode();o1.value=o2.value=k;o1.textContent=o2.textContent=k;$u1.appendChild(o1);$u2.appendChild(o2);});
+  $u1.value='Kilogram (kg)';$u2.value='Pound (lb)';
+  function c1(){var v=+$v1.value||0;$v2.value=parseFloat((v*units[$u1.value]/units[$u2.value]).toPrecision(8));}
+  function c2(){var v=+$v2.value||0;$v1.value=parseFloat((v*units[$u2.value]/units[$u1.value]).toPrecision(8));}
+  $v1.addEventListener('input',c1);$u1.addEventListener('change',c1);$u2.addEventListener('change',c1);$v2.addEventListener('input',c2);
+  $sw.addEventListener('click',function(){var t=$u1.value;$u1.value=$u2.value;$u2.value=t;c1();});
+  c1();
+})();
+</script>
+</body>
+</html>

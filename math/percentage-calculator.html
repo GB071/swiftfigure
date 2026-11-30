@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator - 5 Calculations in One | CalcHub</title>
+<meta name="description" content="Free percentage calculator for all five common cases: X% of Y, what percent, percentage change, increase and decrease - all on one page.">
+<meta name="keywords" content="percentage calculator, percent of a number, percentage change calculator, percentage increase, percentage decrease, discount calculator">
+<link rel="canonical" href="https://calchub.example.com/math/percentage-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/math/percentage-calculator.html">
+<meta property="og:title" content="Percentage Calculator - 5 Calculations in One">
+<meta property="og:description" content="Free percentage calculator for all five common cases: X% of Y, what percent, percentage change, increase and decrease - all on one page.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Percentage Calculator - 5 Calculations in One">
+<meta name="twitter:description" content="Free percentage calculator for all five common cases: X% of Y, what percent, percentage change, increase and decrease - all on one page.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Percentage Calculator",
+  "url": "https://calchub.example.com/math/percentage-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free percentage calculator for all five common cases: X% of Y, what percent, percentage change, increase and decrease - all on one page.",
+  "featureList": "Five percentage calculations on one page, instant results, no reload"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Math Calculators",
+      "item": "https://calchub.example.com/#math"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Percentage Calculator",
+      "item": "https://calchub.example.com/math/percentage-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Percentage Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Find the right section",
+      "text": "Each of the five common percentage questions has its own row on the page."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Type your numbers",
+      "text": "Enter the two values for that calculation."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Read the answer",
+      "text": "The result updates instantly as you type, with no button to press."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate a percentage of a number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the percentage by 100 and multiply by the number. To find 15 percent of 200: 15 divided by 100 is 0.15, and 0.15 times 200 is 30. The first section of the calculator above does this for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate percentage change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the original value from the new value, divide by the original value, then multiply by 100. Going from 100 to 150 is ((150 - 100) ÷ 100) × 100 = +50 percent. Always divide by the starting value, not the ending one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate a discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the price by one minus the discount as a decimal. A 30 percent discount on 2,000 is 2,000 × 0.70 = 1,400. The \"decrease X by Y%\" section of the calculator does this directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between percentage and percentage points?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If a rate moves from 4 percent to 6 percent, that is a rise of 2 percentage points but a rise of 50 percent. Percentage points measure the arithmetic gap between two percentages; percentages measure the relative change. News reports frequently mix them up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a 50 percent loss not cancelled by a 50 percent gain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because each percentage applies to a different base. A 50 percent loss on 100 leaves 50, and a 50 percent gain on 50 only brings you back to 75. To recover from a 50 percent loss you need a 100 percent gain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are two 10 percent discounts the same as 20 percent off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Applied to 1,000, two successive 10 percent discounts give 810, whereas a single 20 percent discount gives 800. The second discount applies to the already-reduced price, so stacked percentages must be multiplied rather than added."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove a percentage from a total?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide rather than subtract. To remove 18 percent tax from a 1,180 total, divide by 1.18 to get 1,000. Subtracting 18 percent of 1,180 gives the wrong answer, because the tax was calculated on the smaller pre-tax figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert a percentage to a fraction or decimal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a decimal, divide by 100 - so 25 percent becomes 0.25. For a fraction, put the percentage over 100 and simplify - 25/100 reduces to 1/4. The conversion table above lists the most common ones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is X percent of Y the same as Y percent of X?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, always, because both equal X times Y divided by 100. This makes awkward sums easy: 4 percent of 75 is hard to see, but 75 percent of 4 is obviously 3."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#math">Math</a><span class="sep">/</span>Percentage Calculator</nav>
+<header class="calc-header"><h1>Percentage Calculator</h1><p>Five common percentage calculations in one place.</p></header>
+
+<div class="calc-form" style="max-width:720px;margin:0 auto">
+<h2 style="font-size:18px;font-weight:700;margin-bottom:16px">What is X% of Y?</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:24px">
+<div class="form-group" style="margin:0"><label class="form-label">Percentage</label><div class="input-wrap"><input type="number" id="p1a" value="15"><span class="suffix">%</span></div></div>
+<div class="form-group" style="margin:0"><label class="form-label">Of</label><div class="input-wrap"><input type="number" id="p1b" value="200"></div></div>
+<div style="font-weight:700;font-size:18px;padding-bottom:14px">= <span id="p1r" style="color:var(--primary)">0</span></div>
+</div>
+
+<h2 style="font-size:18px;font-weight:700;margin-bottom:16px;padding-top:24px;border-top:1px solid var(--border-soft)">X is what % of Y?</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:24px">
+<div class="form-group" style="margin:0"><label class="form-label">Number</label><div class="input-wrap"><input type="number" id="p2a" value="50"></div></div>
+<div class="form-group" style="margin:0"><label class="form-label">Of total</label><div class="input-wrap"><input type="number" id="p2b" value="200"></div></div>
+<div style="font-weight:700;font-size:18px;padding-bottom:14px">= <span id="p2r" style="color:var(--primary)">0</span>%</div>
+</div>
+
+<h2 style="font-size:18px;font-weight:700;margin-bottom:16px;padding-top:24px;border-top:1px solid var(--border-soft)">Percentage change (X to Y)</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:24px">
+<div class="form-group" style="margin:0"><label class="form-label">From</label><div class="input-wrap"><input type="number" id="p3a" value="100"></div></div>
+<div class="form-group" style="margin:0"><label class="form-label">To</label><div class="input-wrap"><input type="number" id="p3b" value="150"></div></div>
+<div style="font-weight:700;font-size:18px;padding-bottom:14px">= <span id="p3r" style="color:var(--primary)">0</span>%</div>
+</div>
+
+<h2 style="font-size:18px;font-weight:700;margin-bottom:16px;padding-top:24px;border-top:1px solid var(--border-soft)">Increase X by Y%</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:24px">
+<div class="form-group" style="margin:0"><label class="form-label">Value</label><div class="input-wrap"><input type="number" id="p4a" value="500"></div></div>
+<div class="form-group" style="margin:0"><label class="form-label">Increase by</label><div class="input-wrap"><input type="number" id="p4b" value="20"><span class="suffix">%</span></div></div>
+<div style="font-weight:700;font-size:18px;padding-bottom:14px">= <span id="p4r" style="color:var(--primary)">0</span></div>
+</div>
+
+<h2 style="font-size:18px;font-weight:700;margin-bottom:16px;padding-top:24px;border-top:1px solid var(--border-soft)">Decrease X by Y%</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-bottom:24px">
+<div class="form-group" style="margin:0"><label class="form-label">Value</label><div class="input-wrap"><input type="number" id="p5a" value="500"></div></div>
+<div class="form-group" style="margin:0"><label class="form-label">Decrease by</label><div class="input-wrap"><input type="number" id="p5b" value="20"><span class="suffix">%</span></div></div>
+<div style="font-weight:700;font-size:18px;padding-bottom:14px">= <span id="p5r" style="color:var(--primary)">0</span></div>
+</div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Five percentage questions, one page</a></li>
+          <li><a href="#formulas">The five formulas</a></li>
+          <li><a href="#conversions">Everyday percentage conversions</a></li>
+          <li><a href="#change">Percentage change: the direction matters</a></li>
+          <li><a href="#points">Percentage points vs percentages</a></li>
+          <li><a href="#uses">Common real-world uses</a></li>
+          <li><a href="#stacking">Stacked percentages do not add up</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Five percentage questions, one page</h2>
+
+      <p class="lead">Almost every percentage problem in daily life is one of five questions. Rather than making you work out which formula applies, this page puts all five side by side so you can go straight to the one you need.</p>
+
+      <ul>
+        <li><strong>What is X% of Y?</strong> - discounts, tips, tax, commission</li>
+        <li><strong>X is what percent of Y?</strong> - scores, shares, completion rates</li>
+        <li><strong>Percentage change from X to Y</strong> - growth, inflation, price moves</li>
+        <li><strong>Increase X by Y%</strong> - adding tax or a markup</li>
+        <li><strong>Decrease X by Y%</strong> - applying a discount or a cut</li>
+      </ul>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Per cent literally means "per hundred", so 25% is just the fraction 25/100.</li>
+          <li>To find a percentage of a number, multiply by the percentage and divide by 100.</li>
+          <li>Percentage change always uses the ORIGINAL value as the denominator.</li>
+          <li>A 50% rise followed by a 50% fall does not return you to where you started.</li>
+          <li>Percentage points and percentages are different things and are widely confused.</li>
+        </ul>
+      </div>
+
+      <h2 id="formulas">The five formulas</h2>
+
+      <h3>1. What is X% of Y?</h3>
+
+      <div class="formula-box"><strong>Result = (X ÷ 100) × Y</strong><br><br>
+        15% of 200 = 0.15 × 200 = 30
+      </div>
+
+      <h3>2. X is what percent of Y?</h3>
+
+      <div class="formula-box"><strong>Percentage = (X ÷ Y) × 100</strong><br><br>
+        50 out of 200 = (50 ÷ 200) × 100 = 25%
+      </div>
+
+      <h3>3. Percentage change from X to Y</h3>
+
+      <div class="formula-box"><strong>Change = ((Y - X) ÷ X) × 100</strong><br><br>
+        100 to 150 = ((150 - 100) ÷ 100) × 100 = +50%
+      </div>
+
+      <h3>4. Increase X by Y%</h3>
+
+      <div class="formula-box"><strong>Result = X × (1 + Y ÷ 100)</strong><br><br>
+        500 increased by 20% = 500 × 1.20 = 600
+      </div>
+
+      <h3>5. Decrease X by Y%</h3>
+
+      <div class="formula-box"><strong>Result = X × (1 - Y ÷ 100)</strong><br><br>
+        500 decreased by 20% = 500 × 0.80 = 400
+      </div>
+
+      <h2 id="conversions">Everyday percentage conversions</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Percentage</th><th>Fraction</th><th>Decimal</th><th>Quick mental method</th></tr></thead>
+          <tbody>
+            <tr><td>1%</td><td>1/100</td><td>0.01</td><td>Move the decimal point two places left</td></tr>
+            <tr><td>5%</td><td>1/20</td><td>0.05</td><td>Take 10% and halve it</td></tr>
+            <tr><td>10%</td><td>1/10</td><td>0.10</td><td>Move the decimal point one place left</td></tr>
+            <tr><td>12.5%</td><td>1/8</td><td>0.125</td><td>Halve, halve, halve</td></tr>
+            <tr><td>20%</td><td>1/5</td><td>0.20</td><td>Take 10% and double it</td></tr>
+            <tr><td>25%</td><td>1/4</td><td>0.25</td><td>Divide by 4</td></tr>
+            <tr><td>33.3%</td><td>1/3</td><td>0.333</td><td>Divide by 3</td></tr>
+            <tr><td>50%</td><td>1/2</td><td>0.50</td><td>Halve it</td></tr>
+            <tr><td>75%</td><td>3/4</td><td>0.75</td><td>Halve, then add half of that</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>A trick worth knowing: X% of Y equals Y% of X.</strong> That makes some awkward sums trivial. 4% of 75 looks fiddly, but 75% of 4 is obviously 3. Likewise 18% of 50 is the same as 50% of 18, which is 9.</div>
+
+      <h2 id="change">Percentage change: the direction matters</h2>
+
+      <p>The most common percentage error is dividing by the wrong number. Percentage change is always measured against the <em>starting</em> value.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th class="num">From</th><th class="num">To</th><th class="num">Change</th><th class="num">Percentage change</th></tr></thead>
+          <tbody>
+            <tr><td class="num">100</td><td class="num">150</td><td class="num">+50</td><td class="num">+50%</td></tr>
+            <tr><td class="num">150</td><td class="num">100</td><td class="num">-50</td><td class="num">-33.3%</td></tr>
+            <tr><td class="num">80</td><td class="num">100</td><td class="num">+20</td><td class="num">+25%</td></tr>
+            <tr><td class="num">100</td><td class="num">80</td><td class="num">-20</td><td class="num">-20%</td></tr>
+            <tr><td class="num">200</td><td class="num">50</td><td class="num">-150</td><td class="num">-75%</td></tr>
+            <tr><td class="num">50</td><td class="num">200</td><td class="num">+150</td><td class="num">+300%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Notice that the same absolute move gives a different percentage depending on which direction you travel - because the denominator changes.</p>
+
+      <div class="callout"><strong>Why a 50% loss needs a 100% gain to recover.</strong> If 100 falls by 50% you have 50. To get back to 100, that 50 must double - a 100% gain. This asymmetry is why large investment losses are so damaging: a 75% fall needs a 300% gain just to break even.</div>
+
+      <h2 id="points">Percentage points vs percentages</h2>
+
+      <p>These are routinely confused in news reporting, and the difference is large.</p>
+
+      <p>If an interest rate rises from 4% to 6%, that is:</p>
+
+      <ul>
+        <li>An increase of <strong>2 percentage points</strong> (6 - 4)</li>
+        <li>An increase of <strong>50 per cent</strong> ((6 - 4) ÷ 4 × 100)</li>
+      </ul>
+
+      <p>Both statements are correct and they describe the same event. When someone says "rates went up 50%", check which they mean - the difference matters enormously for a mortgage.</p>
+
+      <h2 id="uses">Common real-world uses</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Situation</th><th>Which calculation</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>A 30% off sale</td><td>Decrease X by Y%</td><td>2,000 - 30% = 1,400</td></tr>
+            <tr><td>Adding 18% tax</td><td>Increase X by Y%</td><td>1,000 + 18% = 1,180</td></tr>
+            <tr><td>Removing tax from a total</td><td>Divide, do not subtract</td><td>1,180 ÷ 1.18 = 1,000</td></tr>
+            <tr><td>A test score</td><td>X is what % of Y</td><td>38 out of 50 = 76%</td></tr>
+            <tr><td>Year-on-year growth</td><td>Percentage change</td><td>4.2 L to 5.1 L = +21.4%</td></tr>
+            <tr><td>A 15% tip</td><td>What is X% of Y</td><td>15% of 1,240 = 186</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Removing a percentage is not the same as subtracting it.</strong> To take 18% tax out of a 1,180 total, divide by 1.18 to get 1,000. Subtracting 18% from 1,180 gives 967.60, which is wrong - because the 18% was calculated on the smaller base, not the larger total. The <a href="../financial/gst-calculator.html">GST calculator</a> handles this automatically.</div>
+
+      <h2 id="stacking">Stacked percentages do not add up</h2>
+
+      <p>Two successive 10% discounts are not a 20% discount. Applying them to 1,000:</p>
+
+      <ul>
+        <li>First discount: 1,000 × 0.90 = 900</li>
+        <li>Second discount: 900 × 0.90 = <strong>810</strong></li>
+        <li>A single 20% discount would give 800 - so the stacked version is 10 more expensive.</li>
+      </ul>
+
+      <p>The same applies to growth. Two consecutive 10% rises produce 21%, not 20%, because the second rise applies to an already-increased base. This is compounding, and it is the reason percentage effects over multiple periods have to be multiplied rather than added.</p>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How do I calculate a percentage of a number?</summary><p>Divide the percentage by 100 and multiply by the number. To find 15 percent of 200: 15 divided by 100 is 0.15, and 0.15 times 200 is 30. The first section of the calculator above does this for you.</p></details>
+        <details><summary>How do I calculate percentage change?</summary><p>Subtract the original value from the new value, divide by the original value, then multiply by 100. Going from 100 to 150 is ((150 - 100) ÷ 100) × 100 = +50 percent. Always divide by the starting value, not the ending one.</p></details>
+        <details><summary>How do I calculate a discount?</summary><p>Multiply the price by one minus the discount as a decimal. A 30 percent discount on 2,000 is 2,000 × 0.70 = 1,400. The "decrease X by Y%" section of the calculator does this directly.</p></details>
+        <details><summary>What is the difference between percentage and percentage points?</summary><p>If a rate moves from 4 percent to 6 percent, that is a rise of 2 percentage points but a rise of 50 percent. Percentage points measure the arithmetic gap between two percentages; percentages measure the relative change. News reports frequently mix them up.</p></details>
+        <details><summary>Why is a 50 percent loss not cancelled by a 50 percent gain?</summary><p>Because each percentage applies to a different base. A 50 percent loss on 100 leaves 50, and a 50 percent gain on 50 only brings you back to 75. To recover from a 50 percent loss you need a 100 percent gain.</p></details>
+        <details><summary>Are two 10 percent discounts the same as 20 percent off?</summary><p>No. Applied to 1,000, two successive 10 percent discounts give 810, whereas a single 20 percent discount gives 800. The second discount applies to the already-reduced price, so stacked percentages must be multiplied rather than added.</p></details>
+        <details><summary>How do I remove a percentage from a total?</summary><p>Divide rather than subtract. To remove 18 percent tax from a 1,180 total, divide by 1.18 to get 1,000. Subtracting 18 percent of 1,180 gives the wrong answer, because the tax was calculated on the smaller pre-tax figure.</p></details>
+        <details><summary>How do I convert a percentage to a fraction or decimal?</summary><p>For a decimal, divide by 100 - so 25 percent becomes 0.25. For a fraction, put the percentage over 100 and simplify - 25/100 reduces to 1/4. The conversion table above lists the most common ones.</p></details>
+        <details><summary>Is X percent of Y the same as Y percent of X?</summary><p>Yes, always, because both equal X times Y divided by 100. This makes awkward sums easy: 4 percent of 75 is hard to see, but 75 percent of 4 is obviously 3.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../financial/gst-calculator.html"><div class="calc-card-icon orange">🧾</div><div class="calc-card-text"><div class="calc-card-title">GST</div></div></a>
+        <a class="calc-card" href="../financial/compound-interest-calculator.html"><div class="calc-card-icon purple">🔢</div><div class="calc-card-text"><div class="calc-card-title">Compound Interest</div></div></a>
+        <a class="calc-card" href="../business/profit-margin.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">Profit Margin</div></div></a>
+        <a class="calc-card" href="../business/tip-calculator.html"><div class="calc-card-icon pink">🍽️</div><div class="calc-card-text"><div class="calc-card-title">Tip</div></div></a>
+        <a class="calc-card" href="../math/scientific-calculator.html"><div class="calc-card-icon purple">🧪</div><div class="calc-card-text"><div class="calc-card-title">Scientific</div></div></a>
+        <a class="calc-card" href="../math/age-calculator.html"><div class="calc-card-icon blue">🎂</div><div class="calc-card-text"><div class="calc-card-title">Age</div></div></a>
+        <a class="calc-card" href="../math/date-calculator.html"><div class="calc-card-icon">📅</div><div class="calc-card-text"><div class="calc-card-title">Date</div></div></a>
+        <a class="calc-card" href="../health/bmi-calculator.html"><div class="calc-card-icon blue">⚖️</div><div class="calc-card-text"><div class="calc-card-title">BMI</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Math Calculators">
+          <h2>More Math Calculators</h2>
+          <ul>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../math/area-calculator.html">Area Calculator</a></li>
+            <li><a href="../math/date-calculator.html">Date Calculator</a></li>
+            <li><a href="../math/length-converter.html">Length Converter</a></li>
+            <li><a href="../math/percentage-calculator.html" aria-current="page">Percentage Calculator</a></li>
+            <li><a href="../math/random-number.html">Random Number Generator</a></li>
+            <li><a href="../math/scientific-calculator.html">Scientific Calculator</a></li>
+            <li><a href="../math/speed-distance-time.html">Speed Distance Time Calculator</a></li>
+            <li><a href="../math/temperature-converter.html">Temperature Converter</a></li>
+            <li><a href="../math/volume-calculator.html">Volume Calculator</a></li>
+            <li><a href="../math/weight-converter.html">Weight Converter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  function bind(a,b,r,fn){var $a=document.getElementById(a),$b=document.getElementById(b),$r=document.getElementById(r);function calc(){var x=+$a.value||0,y=+$b.value||0;$r.textContent=fn(x,y);}$a.addEventListener('input',calc);$b.addEventListener('input',calc);calc();}
+  function fmt(n){return (Math.round(n*1000)/1000).toString();}
+  bind('p1a','p1b','p1r',function(x,y){return fmt(x/100*y);});
+  bind('p2a','p2b','p2r',function(x,y){return fmt(y===0?0:(x/y)*100);});
+  bind('p3a','p3b','p3r',function(x,y){return fmt(x===0?0:((y-x)/x)*100);});
+  bind('p4a','p4b','p4r',function(x,y){return fmt(x*(1+y/100));});
+  bind('p5a','p5b','p5r',function(x,y){return fmt(x*(1-y/100));});
+})();
+</script>
+</body>
+</html>

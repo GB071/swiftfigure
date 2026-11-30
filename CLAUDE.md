@@ -1,0 +1,153 @@
+# SwiftFigure
+
+Free online calculators and tools site (91 tools), aimed at **US, UK and
+European** search traffic and funded by **display ads** (AdSense first).
+Formerly the working name "CalcHub"; that name is still in the code until the
+rebrand.
+
+Full documentation is in [`docs/`](docs/README.md). Read the project docs
+first - they hold decisions the code does not show:
+
+| Doc | Covers |
+| --- | --- |
+| [`docs/project/overview.md`](docs/project/overview.md) | Goals, market, revenue model, current state |
+| [`docs/project/domain.md`](docs/project/domain.md) | Domain status, purchase plan, email |
+| [`docs/project/tech-stack.md`](docs/project/tech-stack.md) | Next.js static export on Cloudflare Pages; constraints and migration plan |
+| [`docs/project/roadmap.md`](docs/project/roadmap.md) | Phased task list - tick items off as they are done |
+| [`docs/project/decisions.md`](docs/project/decisions.md) | Decision log and open questions |
+
+Before structural changes to the static site read
+[`docs/architecture.md`](docs/architecture.md); before touching article content
+read [`docs/content-system.md`](docs/content-system.md).
+
+## Hard stops
+
+- **The domain is locked.** `swiftfigure.com` is chosen but **not purchased**.
+  Do not run `tools/set-domain.js`, put the domain in canonical URLs, or set up
+  DNS/hosting for it until the owner confirms the purchase. The placeholder
+  `https://calchub.example.com` stays until then.
+- **Do not commit or push without being asked.** Remote is
+  `https://github.com/GB071/swiftfigure.git`, branch `main`. Commits use the
+  owner's git identity (Ghanshyam Bhingradiya).
+- **No AI references in commit messages or PR descriptions.** No
+  `Co-Authored-By` AI lines, no "generated with" footers, no mention of AI.
+  Plain messages describing the change.
+- **Do not publish an unverified number** (see the critical rule below).
+
+## Project facts
+
+| | |
+| --- | --- |
+| Domain | `swiftfigure.com` - locked, not purchased (backup: `handyfigure.com`) |
+| Planned stack | Next.js (TypeScript, App Router, `output: 'export'`) on **Cloudflare Pages** (free); Supabase or D1 only if a feature needs a database |
+| URLs | Clean, no `.html`, category-first, no trailing slash: `/financial/mortgage-calculator` |
+| Current stack | Plain static HTML, one CSS file, one JS file, Node build scripts in `tools/` |
+| Budget | Rs 0-5,000 total; the domain should be the only recurring cost |
+| Revenue target | Rs 2-3 lakh/month from ads |
+| Local folder | `D:\xampp\htdocs\swiftfigure`, served at `http://localhost/swiftfigure/` |
+| Backup | `D:\xampp\htdocs\calculators` is the pre-git copy. Do not edit it |
+
+Static export means no server features: no server actions, request-time
+route handlers, middleware, ISR, `cookies()`/`headers()`, or default
+`next/image` optimisation. Supabase free projects pause after about a week of
+inactivity, so no page may depend on a database. Vercel was rejected because
+its free Hobby plan is non-commercial. Details in `tech-stack.md`.
+
+Open decisions (in `decisions.md`): what to do with the India-only pages, US
+vs British spelling, repo visibility. Ask rather than assume.
+
+## The critical rule
+
+**Every number published in an article must match what that page's calculator
+computes.** Generate table and worked-example figures with a Node script using
+the same formula the page uses, then paste the output. Never type a
+plausible-looking number. This caught four separate classes of error during the
+initial build, all of which had been written as confident statements. In the
+Next.js version, keep each formula in one shared function used by both the
+component and the figure-generating script.
+
+If a figure cannot be verified, do not publish it.
+
+## Commands (current static site)
+
+```bash
+node tools/build-content.js [pack]   # regenerate article + SEO markup
+node tools/build-sitemap.js          # rebuild sitemap.xml from disk
+node tools/sync-sidebar.js           # refresh sidebars outside content packs
+node tools/validate-pages.js [dir]   # structural + SEO checks, exit 1 on fail
+node tools/validate-tabs.js [dir]    # mode-tab wiring checks
+node tools/clean-chars.js [--check] .# normalise typography to ASCII
+node tools/set-domain.js https://... # domain swap - LOCKED until purchase
+```
+
+No `package.json`, no dependencies; the scripts use only the Node standard
+library. That will change with the Next.js migration.
+
+## What is generated vs hand-written (static site)
+
+`tools/build-content.js` rewrites, in every page listed in a content pack:
+
+- `<title>`, meta description/keywords/robots, canonical, `og:*`, `twitter:*`
+- all four `application/ld+json` blocks
+- the whole `<div class="page-body">` block: article, FAQ, related grid, sidebar
+
+It **never touches** the calculator markup in `.calc-layout` or the inline
+`<script>` at the bottom of the page. Edit calculator behaviour in the HTML;
+edit prose in the pack (`tools/content/*.js`). Editing generated regions
+directly is wasted work: the next build overwrites it.
+
+Exception: `financial/sip-calculator.html` predates the content system and is
+not in any pack. Its article is edited directly in the HTML.
+
+## Conventions
+
+- Tool pages live exactly one directory deep. The builder and sidebar rely on
+  `../` to reach the root; a deeper page breaks every relative link.
+- Numeric table columns need `class="num"` on **both** `th` and `td`.
+- Plain ASCII punctuation. No em dashes, en dashes, Unicode minus, curly quotes
+  or prose arrows; run `clean-chars.js` after content changes. Genuine maths
+  notation and functional UI icons stay.
+- British spelling (analyse, optimise, colour, behaviour) - **under review**:
+  US spelling may be adopted for the US market. Do not convert until decided.
+- Titles max 65 characters, meta descriptions 110-165. The validator enforces
+  both.
+- Escape `<` and `>` in prose or they parse as markup.
+- New content targets US/UK/EU readers: dollar/pound/euro examples, no lakh or
+  crore, no India-specific schemes unless the page is explicitly about one.
+
+## Gotchas that have already bitten
+
+- **`clean-chars.js` must not run over `tools/*.js`.** Those files contain
+  replacement tables and regex character classes made of the characters being
+  replaced; sweeping them once silently changed behaviour. The script skips
+  them now, and `build-content.js` writes those classes as `\u` escapes. Clean
+  build-script comments by hand.
+- **Blanket character replacement hits code as well as prose.** It once turned
+  a search-result arrow icon into the word "to" and mangled a CSS
+  `@keyframes to {` block. Check CSS and JS parse after any sweep.
+- **The validator must ignore `<script>` bodies.** Sample markup inside a JS
+  string produced false "multiple `<h1>`" and unbalanced-tag failures.
+- **Deleting a page means more than deleting the file:** remove it from the
+  content pack, every `related` map, any sidebar override, the homepage grid,
+  and regenerate the sitemap. Then run the link check.
+
+## Current state (2026-11-30)
+
+- 91 tool pages + 5 info pages; all validate clean, all 3,961 internal links
+  resolve. Pages run 1,000-2,390 words with 8-10 FAQs and four schema types.
+- SIP, Mutual Fund and Compound Interest have mode tabs.
+- Written India-first; retargeting to US/UK/EU is pending (roadmap Phase 2).
+- Not yet launched: no domain, no ads, no analytics, no 404 page, placeholder
+  `example.com` emails on contact and privacy pages.
+- Static site and project docs committed to `main`; Next.js migration not
+  started.
+
+## Working style
+
+- Verify claims against the code or a computation rather than asserting them.
+- Prefer fixing the generator over fixing 91 pages.
+- Run the validators after changes; each one caught a real bug.
+- Update `docs/project/roadmap.md` and `decisions.md` when something is done or
+  decided, with the date.
+- Say plainly when something could not be verified. Visual rendering has been
+  checked structurally rather than by eye.

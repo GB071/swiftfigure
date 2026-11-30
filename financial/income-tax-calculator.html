@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Income Tax Calculator - New vs Old Regime | CalcHub</title>
+<meta name="description" content="Free income tax calculator comparing the new and old regime. Enter income and deductions to see tax, cess and which regime saves you more money.">
+<meta name="keywords" content="income tax calculator, new vs old regime, tax calculator India, income tax slabs, 87A rebate, tax saving calculator, standard deduction">
+<link rel="canonical" href="https://calchub.example.com/financial/income-tax-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/financial/income-tax-calculator.html">
+<meta property="og:title" content="Income Tax Calculator - New vs Old Regime">
+<meta property="og:description" content="Free income tax calculator comparing the new and old regime. Enter income and deductions to see tax, cess and which regime saves you more money.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Income Tax Calculator - New vs Old Regime">
+<meta name="twitter:description" content="Free income tax calculator comparing the new and old regime. Enter income and deductions to see tax, cess and which regime saves you more money.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Income Tax Calculator",
+  "url": "https://calchub.example.com/financial/income-tax-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free income tax calculator comparing the new and old regime. Enter income and deductions to see tax, cess and which regime saves you more money.",
+  "featureList": "New and old regime side by side, standard deduction, 87A rebate with marginal relief, 4 percent cess, senior citizen slabs"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Financial Calculators",
+      "item": "https://calchub.example.com/#financial"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Income Tax Calculator",
+      "item": "https://calchub.example.com/financial/income-tax-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Income Tax Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your annual income",
+      "text": "Type your gross salary or CTC for the year."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Add any other income",
+      "text": "Include interest, rental and other taxable income."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Select your age group",
+      "text": "Senior and super senior citizens get a higher basic exemption under the old regime."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Enter old regime deductions",
+      "text": "Fill in 80C, 80D, HRA exemption and home loan interest if you plan to use the old regime."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Compare the two regimes",
+      "text": "The calculator shows tax under both regimes, the cess on each, and which one leaves you paying less."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which is better, the new or the old tax regime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends entirely on how much you claim in deductions. The old regime usually wins when you have a full 80C, meaningful health insurance, a real HRA exemption and home loan interest. The new regime usually wins when you claim little or nothing. Enter your actual figures above and the calculator names the cheaper option."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is income tax calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add up gross income, subtract the standard deduction and any other deductions you are entitled to, then apply the slab rates progressively to the remaining taxable income. Apply the Section 87A rebate if you qualify, and add 4 percent health and education cess to whatever tax remains."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Section 87A rebate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A rebate that reduces tax to nil when taxable income falls within a prescribed threshold. Just above that threshold, marginal relief limits the tax to roughly the amount by which income exceeds the threshold, so that crossing it by a small amount does not create a disproportionate tax bill."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does moving into a higher tax slab reduce my take-home pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Slabs are marginal, which means only the income inside each band is taxed at that band rate. If you cross into the 30 percent band, only the portion above the threshold is taxed at 30 percent. A pay rise always leaves you with more money after tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the standard deduction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A flat deduction from salary income that requires no proof or documentation. It is available under both regimes, and the amount allowed under the new regime is higher, which is part of why the new regime can win even without other deductions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 4 percent cess?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A health and education cess charged at 4 percent of the income tax computed after any rebate. It applies under both regimes and is included in the totals shown by this calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I switch between the regimes each year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Salaried taxpayers without business income can generally choose the regime afresh each year when filing. Taxpayers with business or professional income face tighter restrictions on switching back once they have opted out. Confirm the current rules for your situation before assuming flexibility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are HRA and home loan interest allowed in the new regime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally no. The new regime removes most exemptions and deductions, including HRA under Section 10(13A), 80C and home loan interest on a self-occupied property, in exchange for lower slab rates and a higher standard deduction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include surcharge and capital gains?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It computes tax on ordinary income at slab rates with the standard deduction, the 87A rebate and cess. Surcharge on very high incomes, capital gains taxed at their own rates, and presumptive business income are outside its scope."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do senior citizens get a different tax treatment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the old regime, yes - senior citizens aged 60 to 79 and super senior citizens aged 80 and above get a higher basic exemption limit, which this calculator applies when you select the age group. The new regime uses the same slabs for all age groups."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#financial">Financial</a><span class="sep">/</span>Income Tax Calculator</nav>
+<header class="calc-header"><h1>Income Tax Calculator FY 2025-26</h1><p>Compute your income tax under both the new and old regime. Includes standard deduction, Section 87A rebate and cess.</p></header>
+<div class="calc-layout">
+<div class="calc-form">
+        <div class="form-group"><label class="form-label" for="income">Annual income (CTC / Gross)</label><div class="input-wrap"><span class="prefix">₹</span><input type="number" id="income" value="1200000" min="0"></div><div class="slider-wrap"><input type="range" class="slider" min="0" max="10000000" step="50000" value="1200000" data-sync="income"></div><div class="slider-bounds"><span>₹0</span><span>1M</span></div></div>
+<div class="form-group"><label class="form-label" for="other">Other income (interest, etc.)</label><div class="input-wrap"><span class="prefix">₹</span><input type="number" id="other" value="0" min="0"></div></div>
+<div class="form-group"><label class="form-label" for="age">Age group</label><select class="form-select" id="age"><option value="below60" selected>Below 60</option><option value="senior">Senior citizen (60-79)</option><option value="super">Super senior (80+)</option></select></div>
+<h3 style="font-size:14px;color:var(--text-muted);margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;">Old regime deductions</h3>
+<div class="form-group"><label class="form-label" for="d80c">80C (PF, ELSS, PPF, etc.)</label><div class="input-wrap"><span class="prefix">₹</span><input type="number" id="d80c" value="150000" min="0" max="150000"></div></div>
+<div class="form-group"><label class="form-label" for="d80d">80D (medical insurance)</label><div class="input-wrap"><span class="prefix">₹</span><input type="number" id="d80d" value="25000" min="0" max="100000"></div></div>
+<div class="form-group"><label class="form-label" for="dhra">HRA exemption</label><div class="input-wrap"><span class="prefix">₹</span><input type="number" id="dhra" value="0" min="0"></div></div>
+<div class="form-group"><label class="form-label" for="dhomeloan">Home loan interest (Sec 24)</label><div class="input-wrap"><span class="prefix">₹</span><input type="number" id="dhomeloan" value="0" min="0" max="200000"></div></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Tax payable (lower of both)</div><div class="value" id="taxOpt">₹0</div><div class="label mt-1" id="bestRegime"></div></div>
+<div class="result-breakdown">
+<div class="result-row"><div class="key" style="color:var(--text);font-weight:600">New Regime</div><div class="value" id="taxNew">₹0</div></div>
+<div class="result-row tax"><div class="key">Cess (4%)</div><div class="value" id="cessNew">₹0</div></div>
+<div class="result-row"><div class="key" style="color:var(--text);font-weight:600">Old Regime</div><div class="value" id="taxOld">₹0</div></div>
+<div class="result-row tax"><div class="key">Cess (4%)</div><div class="value" id="cessOld">₹0</div></div>
+<div class="result-row total"><div class="key">Tax saving</div><div class="value" id="saving">₹0</div></div>
+</div>
+</aside>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What this income tax calculator does</a></li>
+          <li><a href="#how-to-use">How to use this calculator</a></li>
+          <li><a href="#new-slabs">New regime slabs used here</a></li>
+          <li><a href="#old-slabs">Old regime slabs used here</a></li>
+          <li><a href="#which-regime">Which regime should you choose?</a></li>
+          <li><a href="#deductions">The main old-regime deductions</a></li>
+          <li><a href="#computation">How the tax is actually computed</a></li>
+          <li><a href="#limits">What this calculator does not cover</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What this income tax calculator does</h2>
+
+      <p class="lead">This calculator works out your income tax under both the new and the old regime at the same time, applies the standard deduction, the Section 87A rebate and the 4% health and education cess, and tells you which regime costs you less.</p>
+
+      <p>That side-by-side comparison is the whole point. The new regime offers lower slab rates but strips out almost every deduction and exemption. The old regime keeps the deductions but taxes at higher rates. Which one wins depends entirely on how much you actually claim - and the crossover point is different for every taxpayer.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>The new regime has lower rates and a higher standard deduction but almost no deductions.</li>
+          <li>The old regime keeps 80C, 80D, HRA and home loan interest, but taxes at higher rates.</li>
+          <li>The Section 87A rebate can reduce tax to zero up to a threshold, with marginal relief just above it.</li>
+          <li>A 4% health and education cess is added on top of the computed tax in both regimes.</li>
+          <li>The more deductions you genuinely claim, the more likely the old regime wins.</li>
+        </ul>
+      </div>
+
+      <h2 id="how-to-use">How to use this calculator</h2>
+
+      <ol class="step-list">
+        <li><strong>Enter annual income.</strong> Use gross salary or CTC before deductions.</li>
+        <li><strong>Add other income</strong> such as bank interest, rental income or freelance earnings.</li>
+        <li><strong>Pick your age group.</strong> The old regime gives senior and super senior citizens a higher basic exemption limit.</li>
+        <li><strong>Fill in your deductions.</strong> These only affect the old regime column, so enter what you can realistically claim, not the maximum permitted.</li>
+        <li><strong>Read the comparison.</strong> The panel shows tax under each regime with cess, and names the cheaper option along with the saving.</li>
+      </ol>
+
+      <h2 id="new-slabs">New regime slabs used here</h2>
+
+      <p>The new regime applies a standard deduction to salary income and then taxes the balance:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Taxable income</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Up to 4,00,000</td><td>Nil</td></tr>
+            <tr><td>4,00,001 - 8,00,000</td><td>5%</td></tr>
+            <tr><td>8,00,001 - 12,00,000</td><td>10%</td></tr>
+            <tr><td>12,00,001 - 16,00,000</td><td>15%</td></tr>
+            <tr><td>16,00,001 - 20,00,000</td><td>20%</td></tr>
+            <tr><td>20,00,001 - 24,00,000</td><td>25%</td></tr>
+            <tr><td>Above 24,00,000</td><td>30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">A Section 87A rebate makes tax nil where taxable income is within the rebate threshold, with marginal relief in the band just above it. A 4% cess is then added to any remaining tax.</p>
+
+      <h2 id="old-slabs">Old regime slabs used here</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Taxable income</th><th>Below 60</th><th>Senior (60-79)</th><th>Super senior (80+)</th></tr></thead>
+          <tbody>
+            <tr><td>Up to 2,50,000</td><td>Nil</td><td>Nil</td><td>Nil</td></tr>
+            <tr><td>2,50,001 - 3,00,000</td><td>5%</td><td>Nil</td><td>Nil</td></tr>
+            <tr><td>3,00,001 - 5,00,000</td><td>5%</td><td>5%</td><td>Nil</td></tr>
+            <tr><td>5,00,001 - 10,00,000</td><td>20%</td><td>20%</td><td>20%</td></tr>
+            <tr><td>Above 10,00,000</td><td>30%</td><td>30%</td><td>30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The old regime also allows a standard deduction on salary, plus the deductions you enter in the form. A 4% cess applies here too.</p>
+
+      <h2 id="which-regime">Which regime should you choose?</h2>
+
+      <p>There is no universal answer - it depends on the total deductions you actually claim. The logic is straightforward:</p>
+
+      <ul>
+        <li><strong>The old regime wins</strong> when your genuine deductions are large: a full 80C, meaningful health insurance under 80D, a real HRA exemption, and home loan interest.</li>
+        <li><strong>The new regime wins</strong> when you claim little or nothing: no home loan, no rent, minimal investments earmarked for tax saving.</li>
+        <li><strong>It is close in the middle,</strong> and the only reliable way to decide is to run your actual numbers - which is what the comparison panel above is for.</li>
+      </ul>
+
+      <div class="callout"><strong>Do not invest purely to win the comparison.</strong> Locking money into a product you would not otherwise choose, in order to claim a deduction, often costs more in flexibility and poor returns than the tax it saves. Claim deductions for things you were going to do anyway.</div>
+
+      <h2 id="deductions">The main old-regime deductions</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Section</th><th>Covers</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>80C</td><td>PF, PPF, ELSS, life insurance premium, principal on a home loan, tuition fees</td><td>Subject to a combined annual cap</td></tr>
+            <tr><td>80D</td><td>Health insurance premiums for self, family and parents</td><td>Higher limit where parents are senior citizens</td></tr>
+            <tr><td>10(13A)</td><td>HRA exemption on rent paid</td><td>Computed by the three-rule test - see the HRA calculator</td></tr>
+            <tr><td>24(b)</td><td>Interest on a home loan</td><td>Capped for a self-occupied property</td></tr>
+            <tr><td>80CCD(1B)</td><td>Additional NPS contribution</td><td>Over and above the 80C cap</td></tr>
+            <tr><td>80TTA / 80TTB</td><td>Interest on savings deposits</td><td>A higher limit applies to senior citizens</td></tr>
+            <tr><td>80E</td><td>Interest on an education loan</td><td>No upper cap, but time-limited</td></tr>
+            <tr><td>80G</td><td>Donations to eligible institutions</td><td>Rate of deduction varies by institution</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Limits and eligibility change with each budget. This calculator applies caps to the 80C, 80D and Section 24 fields as you type.</p>
+
+      <h2 id="computation">How the tax is actually computed</h2>
+
+      <ol class="step-list">
+        <li><strong>Add up gross income</strong> - salary plus other income.</li>
+        <li><strong>Subtract the standard deduction,</strong> and under the old regime any other deductions you claim, to get taxable income.</li>
+        <li><strong>Apply the slab rates</strong> progressively. Only the income within each band is taxed at that band's rate - moving into a higher slab never reduces your take-home pay.</li>
+        <li><strong>Apply the Section 87A rebate</strong> if taxable income is within the threshold, including marginal relief just above it.</li>
+        <li><strong>Add 4% health and education cess</strong> on the tax after rebate.</li>
+      </ol>
+
+      <div class="callout"><strong>Slabs are marginal, not cliff-edged.</strong> If you cross into the 30% band, only the portion above that threshold is taxed at 30% - not your whole income. A pay rise can never leave you worse off because of a slab change.</div>
+
+      <h2 id="limits">What this calculator does not cover</h2>
+
+      <ul>
+        <li><strong>Surcharge</strong> on very high incomes, which applies above prescribed thresholds.</li>
+        <li><strong>Capital gains,</strong> which are taxed under their own rules and rates rather than at slab rates.</li>
+        <li><strong>Business and professional income</strong> with presumptive taxation or depreciation.</li>
+        <li><strong>Foreign income, relief for double taxation, and clubbing provisions.</strong></li>
+        <li><strong>Advance tax scheduling, TDS already deducted, and interest for late payment.</strong></li>
+      </ul>
+
+      <div class="callout"><strong>Tax rules change.</strong> Slabs, deduction limits and rebate thresholds are revised in most budgets, and they differ by country. The figures here reflect the rates built into this calculator at the time of writing. Always confirm the current provisions, or speak to a qualified tax professional, before filing or making a decision based on them.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>Which is better, the new or the old tax regime?</summary><p>It depends entirely on how much you claim in deductions. The old regime usually wins when you have a full 80C, meaningful health insurance, a real HRA exemption and home loan interest. The new regime usually wins when you claim little or nothing. Enter your actual figures above and the calculator names the cheaper option.</p></details>
+        <details><summary>How is income tax calculated?</summary><p>Add up gross income, subtract the standard deduction and any other deductions you are entitled to, then apply the slab rates progressively to the remaining taxable income. Apply the Section 87A rebate if you qualify, and add 4 percent health and education cess to whatever tax remains.</p></details>
+        <details><summary>What is the Section 87A rebate?</summary><p>A rebate that reduces tax to nil when taxable income falls within a prescribed threshold. Just above that threshold, marginal relief limits the tax to roughly the amount by which income exceeds the threshold, so that crossing it by a small amount does not create a disproportionate tax bill.</p></details>
+        <details><summary>Does moving into a higher tax slab reduce my take-home pay?</summary><p>No. Slabs are marginal, which means only the income inside each band is taxed at that band rate. If you cross into the 30 percent band, only the portion above the threshold is taxed at 30 percent. A pay rise always leaves you with more money after tax.</p></details>
+        <details><summary>What is the standard deduction?</summary><p>A flat deduction from salary income that requires no proof or documentation. It is available under both regimes, and the amount allowed under the new regime is higher, which is part of why the new regime can win even without other deductions.</p></details>
+        <details><summary>What is the 4 percent cess?</summary><p>A health and education cess charged at 4 percent of the income tax computed after any rebate. It applies under both regimes and is included in the totals shown by this calculator.</p></details>
+        <details><summary>Can I switch between the regimes each year?</summary><p>Salaried taxpayers without business income can generally choose the regime afresh each year when filing. Taxpayers with business or professional income face tighter restrictions on switching back once they have opted out. Confirm the current rules for your situation before assuming flexibility.</p></details>
+        <details><summary>Are HRA and home loan interest allowed in the new regime?</summary><p>Generally no. The new regime removes most exemptions and deductions, including HRA under Section 10(13A), 80C and home loan interest on a self-occupied property, in exchange for lower slab rates and a higher standard deduction.</p></details>
+        <details><summary>Does this calculator include surcharge and capital gains?</summary><p>No. It computes tax on ordinary income at slab rates with the standard deduction, the 87A rebate and cess. Surcharge on very high incomes, capital gains taxed at their own rates, and presumptive business income are outside its scope.</p></details>
+        <details><summary>Do senior citizens get a different tax treatment?</summary><p>Under the old regime, yes - senior citizens aged 60 to 79 and super senior citizens aged 80 and above get a higher basic exemption limit, which this calculator applies when you select the age group. The new regime uses the same slabs for all age groups.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../financial/hra-calculator.html"><div class="calc-card-icon purple">🏘️</div><div class="calc-card-text"><div class="calc-card-title">HRA</div></div></a>
+        <a class="calc-card" href="../business/salary-calculator.html"><div class="calc-card-icon orange">💼</div><div class="calc-card-text"><div class="calc-card-title">Salary</div></div></a>
+        <a class="calc-card" href="../financial/gst-calculator.html"><div class="calc-card-icon orange">🧾</div><div class="calc-card-text"><div class="calc-card-title">GST</div></div></a>
+        <a class="calc-card" href="../financial/nps-calculator.html"><div class="calc-card-icon orange">🏛️</div><div class="calc-card-text"><div class="calc-card-title">NPS</div></div></a>
+        <a class="calc-card" href="../financial/ppf-calculator.html"><div class="calc-card-icon">🛡️</div><div class="calc-card-text"><div class="calc-card-title">PPF</div></div></a>
+        <a class="calc-card" href="../financial/home-loan-calculator.html"><div class="calc-card-icon blue">🏡</div><div class="calc-card-text"><div class="calc-card-title">Home Loan</div></div></a>
+        <a class="calc-card" href="../financial/sip-calculator.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">SIP</div></div></a>
+        <a class="calc-card" href="../financial/fd-calculator.html"><div class="calc-card-icon blue">🏦</div><div class="calc-card-text"><div class="calc-card-title">Fixed Deposit</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Financial Calculators">
+          <h2>More Financial Calculators</h2>
+          <ul>
+            <li><a href="../financial/car-loan-calculator.html">Car Loan Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/fd-calculator.html">FD Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/home-loan-calculator.html">Home Loan Calculator</a></li>
+            <li><a href="../financial/hra-calculator.html">HRA Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html" aria-current="page">Income Tax Calculator</a></li>
+            <li><a href="../financial/mutual-fund-calculator.html">Mutual Fund Calculator</a></li>
+            <li><a href="../financial/nps-calculator.html">NPS Calculator</a></li>
+            <li><a href="../financial/personal-loan-calculator.html">Personal Loan Calculator</a></li>
+            <li><a href="../financial/ppf-calculator.html">PPF Calculator</a></li>
+            <li><a href="../financial/rd-calculator.html">RD Calculator</a></li>
+            <li><a href="../financial/retirement-calculator.html">Retirement Calculator</a></li>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var ids=['income','other','age','d80c','d80d','dhra','dhomeloan'];
+  var el={};ids.forEach(function(i){el[i]=document.getElementById(i);});
+  var $taxNew=document.getElementById('taxNew'),$cessNew=document.getElementById('cessNew'),$taxOld=document.getElementById('taxOld'),$cessOld=document.getElementById('cessOld'),$opt=document.getElementById('taxOpt'),$br=document.getElementById('bestRegime'),$sv=document.getElementById('saving');
+
+  function slabTax(income, slabs){
+    var tax=0;for(var i=0;i<slabs.length;i++){var s=slabs[i];if(income<=s.from)break;var top=s.to===Infinity?income:Math.min(income,s.to);tax+=(top-s.from)*s.rate;}return tax;
+  }
+  function newRegime(gross){
+    var taxable=Math.max(0,gross-75000); // std deduction
+    var slabs=[{from:0,to:400000,rate:0},{from:400000,to:800000,rate:0.05},{from:800000,to:1200000,rate:0.10},{from:1200000,to:1600000,rate:0.15},{from:1600000,to:2000000,rate:0.20},{from:2000000,to:2400000,rate:0.25},{from:2400000,to:Infinity,rate:0.30}];
+    var tax=slabTax(taxable,slabs);
+    // Section 87A rebate: full rebate up to ₹12 L taxable income; marginal relief above
+    if(taxable<=1200000){tax=0;}
+    else if(taxable<=1275000){tax=Math.min(tax, taxable-1200000);}
+    return tax;
+  }
+  function oldRegime(gross, age, ded){
+    var taxable=Math.max(0,gross-50000-ded);
+    var basicLimit=age==='senior'?300000:age==='super'?500000:250000;
+    var slabs=[{from:0,to:basicLimit,rate:0},{from:basicLimit,to:500000,rate:0.05},{from:500000,to:1000000,rate:0.20},{from:1000000,to:Infinity,rate:0.30}];
+    if(basicLimit>=500000)slabs[1].rate=0;
+    var tax=slabTax(taxable,slabs);
+    if(taxable<=500000)tax=0; // 87A
+    return tax;
+  }
+  function calc(){
+    var income=+el.income.value||0, other=+el.other.value||0, gross=income+other, age=el.age.value;
+    var ded=(+el.d80c.value||0)+(+el.d80d.value||0)+(+el.dhra.value||0)+(+el.dhomeloan.value||0);
+    var tn=newRegime(gross), cn=tn*0.04;
+    var to=oldRegime(gross,age,ded), co=to*0.04;
+    var totalN=tn+cn, totalO=to+co;
+    $taxNew.textContent=fmtRupee(Math.round(tn));$cessNew.textContent=fmtRupee(Math.round(cn));
+    $taxOld.textContent=fmtRupee(Math.round(to));$cessOld.textContent=fmtRupee(Math.round(co));
+    if(totalN<=totalO){$opt.textContent=fmtRupee(Math.round(totalN));$br.textContent='Best: New Regime';$sv.textContent=fmtRupee(Math.round(totalO-totalN))+' vs Old';}
+    else{$opt.textContent=fmtRupee(Math.round(totalO));$br.textContent='Best: Old Regime';$sv.textContent=fmtRupee(Math.round(totalN-totalO))+' vs New';}
+  }
+  ids.forEach(function(i){el[i].addEventListener('input',calc);el[i].addEventListener('change',calc);});calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random String Generator - Tokens, Keys &amp; IDs | CalcHub</title>
+<meta name="description" content="Free random string generator for API keys, tokens and test IDs. Choose length and character set, generated securely in your browser.">
+<meta name="keywords" content="random string generator, API key generator, token generator, random ID, nonce generator, secret key generator">
+<link rel="canonical" href="https://calchub.example.com/security/random-string.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/security/random-string.html">
+<meta property="og:title" content="Random String Generator - Tokens, Keys &amp; IDs">
+<meta property="og:description" content="Free random string generator for API keys, tokens and test IDs. Choose length and character set, generated securely in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Random String Generator - Tokens, Keys &amp; IDs">
+<meta name="twitter:description" content="Free random string generator for API keys, tokens and test IDs. Choose length and character set, generated securely in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Random String Generator",
+  "url": "https://calchub.example.com/security/random-string.html",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free random string generator for API keys, tokens and test IDs. Choose length and character set, generated securely in your browser.",
+  "featureList": "Custom length and character set, cryptographically secure randomness, bulk generation"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Security Tools",
+      "item": "https://calchub.example.com/#security"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Random String Generator",
+      "item": "https://calchub.example.com/security/random-string.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Random String Generator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Set the length",
+      "text": "Choose how many characters you need."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Pick a character set",
+      "text": "Select which character types to include."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Generate and copy",
+      "text": "Strings are produced instantly and can be copied directly."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long should a random string be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the purpose. Around 8 characters is fine for a cache-busting suffix, while tokens and API keys should be 32 characters or more - roughly 190 bits of entropy for an alphanumeric set. The usual floor for anything security-related is 128 bits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these strings cryptographically secure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The generator uses the browser's cryptographically secure random source rather than an ordinary pseudo-random function, so the output cannot be predicted from previously generated values."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Math.random and a secure random source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Math.random is a pseudo-random generator whose internal state can be reconstructed from enough observed outputs, making all future values predictable. A cryptographically secure source is specifically designed to resist that. Use the secure one for anything that must be unguessable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which character set should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alphanumeric is a sensible default. Use URL-safe characters for tokens appearing in links, hexadecimal where case-insensitivity matters, and an unambiguous set that excludes 0, O, 1, l and I for anything a person will read aloud or type by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this to generate API keys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For development and testing, yes. Production keys should be generated server-side, stored only as a hash, shown once at creation, and prefixed with an identifier so automated scanners can detect accidental leaks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if I accidentally commit an API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rotate it immediately. Removing the commit is not sufficient - the key persists in the repository history, in every fork and clone, and in caching layers. Public repositories are scanned continuously and exposed keys are typically abused within minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why exclude characters like 0 and O?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because they are routinely confused when read aloud or typed by hand, along with 1, l and I. Excluding them costs a little entropy per character, which you recover by adding one more character. Worth doing for voucher codes, pairing codes and recovery keys."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the generated strings stored anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Generation happens entirely in your browser and nothing is transmitted or recorded. Refreshing the page discards everything."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#security">Security</a><span class="sep">/</span>Random String</nav>
+<header class="calc-header"><h1>Random String Generator</h1><p>Generate random strings for API keys, tokens, IDs and other unique identifiers.</p></header>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+<div class="form-group"><label class="form-label" for="len">Length</label><div class="input-wrap"><input type="number" id="len" value="32" min="1" max="1024"></div></div>
+<div class="form-group"><label class="form-label" for="count">Quantity</label><div class="input-wrap"><input type="number" id="count" value="1" min="1" max="100"></div></div>
+</div>
+<div class="form-group"><label class="form-label" for="charset">Character set</label><select class="form-select" id="charset">
+<option value="alphanum" selected>Alphanumeric (A-Z, a-z, 0-9)</option>
+<option value="hex">Hex (0-9, a-f)</option>
+<option value="lower">Lowercase letters</option>
+<option value="upper">Uppercase letters</option>
+<option value="num">Numbers only</option>
+<option value="alphanumsym">Alphanumeric + symbols</option>
+<option value="base58">Base58 (no 0/O/I/l)</option>
+<option value="custom">Custom</option>
+</select></div>
+<div class="form-group hidden" id="customWrap"><label class="form-label" for="custom">Custom character set</label><div class="input-wrap"><input type="text" id="custom" value="abcdef0123456789"></div></div>
+
+<button class="btn btn-primary" id="gen">↻ Generate</button>
+<div class="io-block mt-3"><button class="copy-btn" id="copy">Copy all</button><textarea id="out" class="tool-output" readonly></textarea></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What random strings are for</a></li>
+          <li><a href="#length">Choosing a length</a></li>
+          <li><a href="#charset">Choosing a character set</a></li>
+          <li><a href="#secure">Secure versus ordinary randomness</a></li>
+          <li><a href="#api-keys">Handling API keys and secrets</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What random strings are for</h2>
+
+      <p class="lead">Random strings are the raw material of a great deal of software: API keys, session tokens, password reset links, file names, database identifiers, test fixtures and cache-busting suffixes. What they all need is unpredictability - the whole value of a token is that nobody can guess it.</p>
+
+      <p>This generator uses the browser's cryptographically secure random source, which makes the output suitable for security purposes as well as for test data.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Entropy = length × log₂(character set size); aim for 128 bits or more for secrets.</li>
+          <li>Use a cryptographically secure source for anything security-related.</li>
+          <li>A 32-character alphanumeric string gives about 190 bits - comfortably strong.</li>
+          <li>Removing ambiguous characters helps for anything a human will read aloud or type.</li>
+          <li>Longer and simpler beats shorter and more exotic.</li>
+        </ul>
+      </div>
+
+      <h2 id="length">Choosing a length</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Purpose</th><th class="num">Suggested length</th><th>Character set</th><th class="num">Approximate entropy</th></tr></thead>
+          <tbody>
+            <tr><td>Cache-busting suffix</td><td class="num">8</td><td>Alphanumeric</td><td class="num">~48 bits</td></tr>
+            <tr><td>Short share code</td><td class="num">12</td><td>Alphanumeric</td><td class="num">~71 bits</td></tr>
+            <tr><td>Session token</td><td class="num">32</td><td>Alphanumeric</td><td class="num">~190 bits</td></tr>
+            <tr><td>API key</td><td class="num">32-40</td><td>Alphanumeric</td><td class="num">190-238 bits</td></tr>
+            <tr><td>Password reset token</td><td class="num">32</td><td>URL-safe</td><td class="num">~190 bits</td></tr>
+            <tr><td>Encryption key material</td><td class="num">44</td><td>Base64 (256-bit key)</td><td class="num">256 bits</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">128 bits of entropy is the usual floor for anything that must resist attack. There is little practical benefit above 256.</p>
+
+      <div class="formula-box"><strong>Entropy (bits) = length × log₂(character set size)</strong><br><br>
+        Alphanumeric (62 characters) ≈ 5.95 bits per character<br>
+        Hexadecimal (16 characters) = 4 bits per character<br>
+        Full ASCII printable (94) ≈ 6.55 bits per character
+      </div>
+
+      <h2 id="charset">Choosing a character set</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Set</th><th>Characters</th><th class="num">Size</th><th>Good for</th></tr></thead>
+          <tbody>
+            <tr><td>Hexadecimal</td><td>0-9 a-f</td><td class="num">16</td><td>Hashes, IDs, anything that must be case-insensitive</td></tr>
+            <tr><td>Alphanumeric</td><td>A-Z a-z 0-9</td><td class="num">62</td><td>The general-purpose default</td></tr>
+            <tr><td>URL-safe</td><td>A-Z a-z 0-9 - _</td><td class="num">64</td><td>Tokens appearing in URLs</td></tr>
+            <tr><td>Unambiguous</td><td>Excludes 0 O 1 l I</td><td class="num">~54</td><td>Anything read aloud or typed by hand</td></tr>
+            <tr><td>Full printable</td><td>Everything on the keyboard</td><td class="num">94</td><td>Maximum entropy per character</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Drop the ambiguous characters for anything human-facing.</strong> 0 and O, 1 and l and I, 5 and S, 8 and B are routinely misread and mistyped. Removing them costs a small amount of entropy per character, which you recover instantly by adding one more character. Voucher codes, device pairing codes and recovery keys should all use an unambiguous set.</div>
+
+      <h2 id="secure">Secure versus ordinary randomness</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>Math.random()</th><th>crypto.getRandomValues()</th></tr></thead>
+          <tbody>
+            <tr><td>Predictable from output?</td><td>Yes, with enough samples</td><td>No</td></tr>
+            <tr><td>Suitable for tokens?</td><td>No</td><td>Yes</td></tr>
+            <tr><td>Suitable for test data?</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Speed</td><td>Marginally faster</td><td>Fast enough for any realistic use</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This generator uses the secure source. The performance difference is irrelevant at these volumes, so there is no reason to use the weaker option.</p>
+
+      <div class="callout warn"><strong>The classic vulnerability.</strong> Password reset tokens generated with an ordinary pseudo-random function have been broken repeatedly in real systems. Given enough observed outputs, the generator's internal state can be reconstructed and all future tokens predicted. Always use a cryptographically secure source for anything that must be unguessable.</div>
+
+      <h2 id="api-keys">Handling API keys and secrets</h2>
+
+      <ol>
+        <li><strong>Generate them server-side</strong> for production use. A browser tool is fine for development and testing.</li>
+        <li><strong>Store only a hash</strong> of the key, exactly as you would a password, so a database leak does not expose working credentials.</li>
+        <li><strong>Show the key once</strong> at creation and never again.</li>
+        <li><strong>Prefix keys with an identifier</strong> such as <code>sk_live_</code>, which makes accidental leaks detectable by automated secret scanners.</li>
+        <li><strong>Support rotation</strong> by allowing multiple active keys, so a key can be replaced without downtime.</li>
+        <li><strong>Never commit keys to version control.</strong> Use environment variables or a secret manager, and add a pre-commit scanner.</li>
+      </ol>
+
+      <div class="callout warn"><strong>If a key is ever committed to a repository, rotate it.</strong> Removing the commit is not enough - it persists in the history, in forks, in clones and in any caching layer that saw it. Public repositories are scanned continuously by automated tools, and exposed keys are typically abused within minutes.</div>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> This tool is implemented entirely in client-side JavaScript. Nothing you enter is transmitted to a server, logged or stored, which matters a great deal for anything security-related. You can verify this yourself by opening your browser's network tab and watching it stay empty while you work.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How long should a random string be?</summary><p>It depends on the purpose. Around 8 characters is fine for a cache-busting suffix, while tokens and API keys should be 32 characters or more - roughly 190 bits of entropy for an alphanumeric set. The usual floor for anything security-related is 128 bits.</p></details>
+        <details><summary>Are these strings cryptographically secure?</summary><p>Yes. The generator uses the browser's cryptographically secure random source rather than an ordinary pseudo-random function, so the output cannot be predicted from previously generated values.</p></details>
+        <details><summary>What is the difference between Math.random and a secure random source?</summary><p>Math.random is a pseudo-random generator whose internal state can be reconstructed from enough observed outputs, making all future values predictable. A cryptographically secure source is specifically designed to resist that. Use the secure one for anything that must be unguessable.</p></details>
+        <details><summary>Which character set should I use?</summary><p>Alphanumeric is a sensible default. Use URL-safe characters for tokens appearing in links, hexadecimal where case-insensitivity matters, and an unambiguous set that excludes 0, O, 1, l and I for anything a person will read aloud or type by hand.</p></details>
+        <details><summary>Can I use this to generate API keys?</summary><p>For development and testing, yes. Production keys should be generated server-side, stored only as a hash, shown once at creation, and prefixed with an identifier so automated scanners can detect accidental leaks.</p></details>
+        <details><summary>What should I do if I accidentally commit an API key?</summary><p>Rotate it immediately. Removing the commit is not sufficient - the key persists in the repository history, in every fork and clone, and in caching layers. Public repositories are scanned continuously and exposed keys are typically abused within minutes.</p></details>
+        <details><summary>Why exclude characters like 0 and O?</summary><p>Because they are routinely confused when read aloud or typed by hand, along with 1, l and I. Excluding them costs a little entropy per character, which you recover by adding one more character. Worth doing for voucher codes, pairing codes and recovery keys.</p></details>
+        <details><summary>Are the generated strings stored anywhere?</summary><p>No. Generation happens entirely in your browser and nothing is transmitted or recorded. Refreshing the page discards everything.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../security/uuid-generator.html"><div class="calc-card-icon">🆔</div><div class="calc-card-text"><div class="calc-card-title">UUID</div></div></a>
+        <a class="calc-card" href="../security/password-generator.html"><div class="calc-card-icon">🔑</div><div class="calc-card-text"><div class="calc-card-title">Password Generator</div></div></a>
+        <a class="calc-card" href="../security/pin-generator.html"><div class="calc-card-icon blue">🔢</div><div class="calc-card-text"><div class="calc-card-title">PIN Generator</div></div></a>
+        <a class="calc-card" href="../security/hash-generator.html"><div class="calc-card-icon purple">#️⃣</div><div class="calc-card-text"><div class="calc-card-title">Hash Generator</div></div></a>
+        <a class="calc-card" href="../security/base64.html"><div class="calc-card-icon orange">🔤</div><div class="calc-card-text"><div class="calc-card-title">Base64</div></div></a>
+        <a class="calc-card" href="../security/jwt-decoder.html"><div class="calc-card-icon pink">🎫</div><div class="calc-card-text"><div class="calc-card-title">JWT Decoder</div></div></a>
+        <a class="calc-card" href="../security/password-strength.html"><div class="calc-card-icon blue">🛡️</div><div class="calc-card-text"><div class="calc-card-title">Password Strength</div></div></a>
+        <a class="calc-card" href="../math/random-number.html"><div class="calc-card-icon">🎲</div><div class="calc-card-text"><div class="calc-card-title">Random Number</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Security Tools">
+          <h2>More Security Tools</h2>
+          <ul>
+            <li><a href="../security/base64.html">Base64 Encoder and Decoder</a></li>
+            <li><a href="../security/hash-generator.html">Hash Generator</a></li>
+            <li><a href="../security/jwt-decoder.html">JWT Decoder</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../security/password-strength.html">Password Strength Checker</a></li>
+            <li><a href="../security/pin-generator.html">PIN Generator</a></li>
+            <li><a href="../security/random-string.html" aria-current="page">Random String Generator</a></li>
+            <li><a href="../security/uuid-generator.html">UUID Generator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var sets={alphanum:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',hex:'0123456789abcdef',lower:'abcdefghijklmnopqrstuvwxyz',upper:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',num:'0123456789',alphanumsym:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=',base58:'123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'};
+  var $cs=document.getElementById('charset'),$cw=document.getElementById('customWrap');
+  $cs.addEventListener('change',function(){$cw.classList.toggle('hidden',$cs.value!=='custom');});
+  function gen(){var L=+document.getElementById('len').value,N=+document.getElementById('count').value;
+    var pool=$cs.value==='custom'?document.getElementById('custom').value:sets[$cs.value];
+    if(!pool)return;var rb=new Uint32Array(L*N);crypto.getRandomValues(rb);
+    var out=[],idx=0;
+    for(var n=0;n<N;n++){var s='';for(var i=0;i<L;i++)s+=pool[rb[idx++]%pool.length];out.push(s);}
+    document.getElementById('out').value=out.join('\n');
+  }
+  document.getElementById('gen').addEventListener('click',gen);
+  ['len','count','custom'].forEach(function(i){document.getElementById(i).addEventListener('input',gen);});
+  $cs.addEventListener('change',gen);
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(document.getElementById('out').value,this);});
+  gen();
+})();
+</script>
+</body>
+</html>

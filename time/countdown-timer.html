@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Timer - Live Countdown to Any Date | CalcHub</title>
+<meta name="description" content="Free live countdown timer to any future date and time. Shows days, hours, minutes and seconds remaining, updating every second in your browser.">
+<meta name="keywords" content="countdown timer, countdown to date, days until, event countdown, live countdown clock">
+<link rel="canonical" href="https://calchub.example.com/time/countdown-timer.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/time/countdown-timer.html">
+<meta property="og:title" content="Countdown Timer - Live Countdown">
+<meta property="og:description" content="Free live countdown timer to any future date and time. Shows days, hours, minutes and seconds remaining, updating every second in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Countdown Timer - Live Countdown">
+<meta name="twitter:description" content="Free live countdown timer to any future date and time. Shows days, hours, minutes and seconds remaining, updating every second in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Countdown Timer",
+  "url": "https://calchub.example.com/time/countdown-timer.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free live countdown timer to any future date and time. Shows days, hours, minutes and seconds remaining, updating every second in your browser.",
+  "featureList": "Live per-second countdown, any target date and time, browser-based"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Time Tools",
+      "item": "https://calchub.example.com/#time"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Countdown Timer",
+      "item": "https://calchub.example.com/time/countdown-timer.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Countdown Timer",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Pick a target date and time",
+      "text": "Choose the moment you are counting down to."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Start the countdown",
+      "text": "The display updates every second."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Leave the tab open",
+      "text": "The countdown continues as long as the page is open."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the countdown timer work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It subtracts the current time from your target time and breaks the difference into days, hours, minutes and seconds, recalculating every second from your device's clock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the countdown keep running if I close the tab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It runs in the page, so closing the tab stops it. It is a live display rather than a scheduled reminder - reopening the page resumes the countdown correctly from the current time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the countdown seem to pause in a background tab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Browsers throttle timers in inactive tabs to save battery, so the display updates less often. The remaining time is recalculated from the clock rather than counted down internally, so it is still correct when you return to the tab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which time zone does the countdown use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your device's local time zone. This means a target of \"9pm\" counts down to 9pm wherever the viewer is. For an event with an international audience, anchor to a single absolute moment and state the zone in the label."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens during a daylight saving change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the transition falls between now and the target, the countdown may appear to gain or lose an hour, because the number of actual hours between the two moments changes. This is correct behaviour, though it can look surprising."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I count down to a past date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The timer is designed for future dates. For measuring elapsed time since a past date, the date calculator or age calculator gives the interval directly in days, months and years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are countdown timers on shopping sites genuine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often not. A timer that resets when you refresh, or restarts for every visitor, is manufacturing urgency for a deadline that does not exist. Regulators in the EU, UK and US have taken enforcement action over this practice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my countdown showing the wrong time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost always because the device clock is wrong or set to the wrong time zone. The page can only calculate from what the operating system reports. Enabling automatic time synchronisation resolves it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#time">Time</a><span class="sep">/</span>Countdown Timer</nav>
+<header class="calc-header"><h1>Countdown Timer</h1><p>Set a target date and time, watch a live countdown.</p></header>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto">
+<div><label class="form-label" for="target">Target date & time</label><div class="input-wrap"><input type="datetime-local" id="target" style="text-align:left;padding:14px;font-size:16px"></div></div>
+<div><label class="form-label" for="title">Label (optional)</label><div class="input-wrap"><input type="text" id="title" value="My countdown" style="text-align:left;padding:14px;font-size:16px"></div></div>
+</div>
+
+<div style="margin-top:40px;text-align:center">
+<div id="lbl" style="font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:600">Time remaining</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px;max-width:560px;margin-left:auto;margin-right:auto">
+<div style="background:var(--primary-light);padding:20px 8px;border-radius:14px"><div style="font-size:48px;font-weight:800;color:var(--primary);line-height:1;font-family:monospace" id="d">0</div><div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;margin-top:6px">Days</div></div>
+<div style="background:var(--accent-light);padding:20px 8px;border-radius:14px"><div style="font-size:48px;font-weight:800;color:var(--accent);line-height:1;font-family:monospace" id="h">0</div><div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;margin-top:6px">Hours</div></div>
+<div style="background:#fff4e6;padding:20px 8px;border-radius:14px"><div style="font-size:48px;font-weight:800;color:#b45309;line-height:1;font-family:monospace" id="m">0</div><div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;margin-top:6px">Minutes</div></div>
+<div style="background:#ffe6f0;padding:20px 8px;border-radius:14px"><div style="font-size:48px;font-weight:800;color:#be185d;line-height:1;font-family:monospace" id="s">0</div><div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;margin-top:6px">Seconds</div></div>
+</div>
+<div id="msg" class="mt-3" style="font-size:18px;font-weight:600"></div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What a countdown does</a></li>
+          <li><a href="#method">How it is calculated</a></li>
+          <li><a href="#timezones">Time zones and countdowns</a></li>
+          <li><a href="#uses">Common uses</a></li>
+          <li><a href="#psychology">Urgency, used honestly</a></li>
+          <li><a href="#technical">Browser behaviour worth knowing</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What a countdown does</h2>
+
+      <p class="lead">A countdown timer shows the time remaining until a specific moment, broken into days, hours, minutes and seconds and updating live. It turns an abstract future date into something concrete and immediate.</p>
+
+      <p>That psychological effect is genuine and well documented. A deadline expressed as a live counter feels considerably more pressing than the same deadline written as a date, which is precisely why they appear on checkout pages and event registrations.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>The countdown is calculated from your device's clock and time zone.</li>
+          <li>It updates every second while the tab is open.</li>
+          <li>Background tabs are throttled by browsers, but the elapsed time remains correct.</li>
+          <li>Daylight saving transitions can make a countdown appear to jump an hour.</li>
+          <li>For an event with attendees across time zones, always state the zone explicitly.</li>
+        </ul>
+      </div>
+
+      <h2 id="method">How it is calculated</h2>
+
+      <div class="formula-box"><strong>Remaining = target timestamp - current timestamp<br><br>Days = ⌊remaining ÷ 86,400,000⌋<br>Hours = ⌊(remaining mod 86,400,000) ÷ 3,600,000⌋<br>Minutes = ⌊(remaining mod 3,600,000) ÷ 60,000⌋<br>Seconds = ⌊(remaining mod 60,000) ÷ 1,000⌋</strong>
+      </div>
+
+      <p>Both timestamps are milliseconds since the Unix epoch, so the arithmetic is a simple subtraction. The breakdown into days, hours and minutes is division and remainder.</p>
+
+      <h2 id="timezones">Time zones and countdowns</h2>
+
+      <p>This is where countdowns most often go wrong. The timer runs on the viewer's device clock, in the viewer's local zone.</p>
+
+      <ul>
+        <li><strong>A target of "9pm" means 9pm where the viewer is,</strong> unless you specify a zone.</li>
+        <li><strong>For a global event,</strong> set the target as an absolute moment and state the zone in the label - "8pm GMT" leaves no ambiguity.</li>
+        <li><strong>Daylight saving shifts</strong> can make a countdown appear to gain or lose an hour when the transition occurs between now and the target.</li>
+        <li><strong>An incorrect device clock</strong> produces an incorrect countdown, and there is nothing the page can do about it.</li>
+      </ul>
+
+      <div class="callout"><strong>The classic countdown failure.</strong> A product launch advertised as "midnight" counts down to midnight in each viewer's own zone, so people in different countries see it end at completely different moments. Anchoring to a single absolute instant, and labelling the zone, is the only reliable approach. The <a href="../time/timezone-converter.html">time zone converter</a> helps work out what that instant is locally for each audience.</div>
+
+      <h2 id="uses">Common uses</h2>
+
+      <ul>
+        <li><strong>Product launches and releases.</strong></li>
+        <li><strong>Event and webinar start times.</strong></li>
+        <li><strong>Sale or offer expiry,</strong> where the urgency is the point.</li>
+        <li><strong>Project deadlines</strong> on a dashboard or wall display.</li>
+        <li><strong>Personal milestones</strong> - holidays, birthdays, anniversaries.</li>
+        <li><strong>Maintenance windows</strong> and scheduled downtime notices.</li>
+      </ul>
+
+      <h2 id="psychology">Urgency, used honestly</h2>
+
+      <p>Countdowns work because deadlines change behaviour. Scarcity and time pressure demonstrably increase conversion, which is why they are used so heavily in e-commerce.</p>
+
+      <div class="callout warn"><strong>A fake countdown is a dark pattern, and increasingly an illegal one.</strong> A timer that resets on refresh, or restarts for every visitor, misrepresents a deadline that does not exist. Consumer protection regulators in the EU, UK and US have taken enforcement action over exactly this. If the deadline is real, a countdown is legitimate and effective. If it is not, do not fabricate one.</div>
+
+      <h2 id="technical">Browser behaviour worth knowing</h2>
+
+      <ul>
+        <li><strong>Background tabs are throttled.</strong> Browsers slow timers in inactive tabs to save battery, so the display may not update every second - but the elapsed time is recalculated from the clock, so it stays correct.</li>
+        <li><strong>Sleeping the device pauses updates,</strong> and the countdown corrects itself on wake.</li>
+        <li><strong>The page must stay open.</strong> Closing the tab ends the countdown; it is not a scheduled reminder.</li>
+        <li><strong>Accuracy depends on the device clock,</strong> which is usually synchronised automatically but can drift if it is not.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Nothing you enter is uploaded, logged or stored on a server.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How does the countdown timer work?</summary><p>It subtracts the current time from your target time and breaks the difference into days, hours, minutes and seconds, recalculating every second from your device's clock.</p></details>
+        <details><summary>Does the countdown keep running if I close the tab?</summary><p>No. It runs in the page, so closing the tab stops it. It is a live display rather than a scheduled reminder - reopening the page resumes the countdown correctly from the current time.</p></details>
+        <details><summary>Why does the countdown seem to pause in a background tab?</summary><p>Browsers throttle timers in inactive tabs to save battery, so the display updates less often. The remaining time is recalculated from the clock rather than counted down internally, so it is still correct when you return to the tab.</p></details>
+        <details><summary>Which time zone does the countdown use?</summary><p>Your device's local time zone. This means a target of "9pm" counts down to 9pm wherever the viewer is. For an event with an international audience, anchor to a single absolute moment and state the zone in the label.</p></details>
+        <details><summary>What happens during a daylight saving change?</summary><p>If the transition falls between now and the target, the countdown may appear to gain or lose an hour, because the number of actual hours between the two moments changes. This is correct behaviour, though it can look surprising.</p></details>
+        <details><summary>Can I count down to a past date?</summary><p>The timer is designed for future dates. For measuring elapsed time since a past date, the date calculator or age calculator gives the interval directly in days, months and years.</p></details>
+        <details><summary>Are countdown timers on shopping sites genuine?</summary><p>Often not. A timer that resets when you refresh, or restarts for every visitor, is manufacturing urgency for a deadline that does not exist. Regulators in the EU, UK and US have taken enforcement action over this practice.</p></details>
+        <details><summary>Why is my countdown showing the wrong time?</summary><p>Almost always because the device clock is wrong or set to the wrong time zone. The page can only calculate from what the operating system reports. Enabling automatic time synchronisation resolves it.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../time/timezone-converter.html"><div class="calc-card-icon">🌍</div><div class="calc-card-text"><div class="calc-card-title">Time Zones</div></div></a>
+        <a class="calc-card" href="../time/world-clock.html"><div class="calc-card-icon pink">🕐</div><div class="calc-card-text"><div class="calc-card-title">World Clock</div></div></a>
+        <a class="calc-card" href="../math/date-calculator.html"><div class="calc-card-icon">📅</div><div class="calc-card-text"><div class="calc-card-title">Date Calculator</div></div></a>
+        <a class="calc-card" href="../time/unix-timestamp.html"><div class="calc-card-icon purple">⏱️</div><div class="calc-card-text"><div class="calc-card-title">Unix Timestamp</div></div></a>
+        <a class="calc-card" href="../time/business-days.html"><div class="calc-card-icon blue">🗓️</div><div class="calc-card-text"><div class="calc-card-title">Business Days</div></div></a>
+        <a class="calc-card" href="../productivity/pomodoro-timer.html"><div class="calc-card-icon pink">🍅</div><div class="calc-card-text"><div class="calc-card-title">Pomodoro Timer</div></div></a>
+        <a class="calc-card" href="../math/age-calculator.html"><div class="calc-card-icon blue">🎂</div><div class="calc-card-text"><div class="calc-card-title">Age Calculator</div></div></a>
+        <a class="calc-card" href="../productivity/todo-list.html"><div class="calc-card-icon">✅</div><div class="calc-card-text"><div class="calc-card-title">To-Do List</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Time Tools">
+          <h2>More Time Tools</h2>
+          <ul>
+            <li><a href="../time/business-days.html">Business Days Calculator</a></li>
+            <li><a href="../time/countdown-timer.html" aria-current="page">Countdown Timer</a></li>
+            <li><a href="../time/timezone-converter.html">Time Zone Converter</a></li>
+            <li><a href="../time/unix-timestamp.html">Unix Timestamp Converter</a></li>
+            <li><a href="../time/world-clock.html">World Clock</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $t=document.getElementById('target'),$ti=document.getElementById('title'),$lbl=document.getElementById('lbl'),$msg=document.getElementById('msg');
+  var def=new Date();def.setDate(def.getDate()+30);$t.value=def.toISOString().slice(0,16);
+  function update(){var target=new Date($t.value);if(isNaN(target))return;
+    $lbl.textContent=$ti.value||'Time remaining';
+    var diff=target-new Date();
+    if(diff<=0){document.getElementById('d').textContent='0';document.getElementById('h').textContent='0';document.getElementById('m').textContent='0';document.getElementById('s').textContent='0';$msg.textContent='🎉 Time is up!';$msg.style.color='var(--success)';return;}
+    $msg.textContent='';
+    var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
+    document.getElementById('d').textContent=d;document.getElementById('h').textContent=h<10?'0'+h:h;document.getElementById('m').textContent=m<10?'0'+m:m;document.getElementById('s').textContent=s<10?'0'+s:s;}
+  $t.addEventListener('input',update);$ti.addEventListener('input',update);
+  update();setInterval(update,1000);
+})();
+</script>
+</body>
+</html>

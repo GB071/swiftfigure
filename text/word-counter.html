@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Counter - Words, Characters &amp; Reading Time | CalcHub</title>
+<meta name="description" content="Free online word counter. Count words, characters, sentences and paragraphs, with estimated reading and speaking time, entirely in your browser.">
+<meta name="keywords" content="word counter, count words, word count tool, character count, reading time calculator, essay word counter">
+<link rel="canonical" href="https://calchub.example.com/text/word-counter.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/text/word-counter.html">
+<meta property="og:title" content="Word Counter - Words, Characters &amp; Reading Time">
+<meta property="og:description" content="Free online word counter. Count words, characters, sentences and paragraphs, with estimated reading and speaking time, entirely in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word Counter - Words, Characters &amp; Reading Time">
+<meta name="twitter:description" content="Free online word counter. Count words, characters, sentences and paragraphs, with estimated reading and speaking time, entirely in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Word Counter",
+  "url": "https://calchub.example.com/text/word-counter.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free online word counter. Count words, characters, sentences and paragraphs, with estimated reading and speaking time, entirely in your browser.",
+  "featureList": "Live word and character count, sentences, paragraphs, reading and speaking time"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://calchub.example.com/#text"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Word Counter",
+      "item": "https://calchub.example.com/text/word-counter.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Word Counter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste or type your text",
+      "text": "Enter text into the box; counting begins immediately."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Read the statistics",
+      "text": "Words, characters, sentences, paragraphs and reading time all update as you type."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does this tool count words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It trims the text and splits it on any run of whitespace - spaces, tabs or line breaks - then counts the non-empty tokens. This matches the convention used by most word processors, so results should closely track Word or Google Docs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a hyphenated word counted as one word or two?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One. \"Well-known\" contains no whitespace, so it counts as a single word. Most word processors do the same, though a few tools split on hyphens, which is why counts occasionally differ slightly between applications."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is reading time calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By dividing the word count by an average silent reading speed of about 225 words per minute. Speaking time uses a slower rate of around 140 words per minute. Both are estimates - technical material reads considerably more slowly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many words should I write for a talk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Roughly 130 words per minute of speaking time, so a 10-minute slot is about 1,300 words of script. Most people write far too much the first time, then have to rush or cut on stage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit on how much text I can paste?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No practical limit. The tool runs in your browser, so the only constraint is your device's memory. Very large documents of hundreds of thousands of words may feel slightly slow to update as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text stored or uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All processing happens locally in your browser using JavaScript. Nothing is sent to a server, logged or saved, so it is safe for confidential drafts and client work. Closing the tab discards everything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my word count differ from Microsoft Word?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually because of edge cases such as hyphenated compounds, numbers, standalone symbols or text in headers, footnotes and text boxes. Differences are normally a fraction of a percent and rarely matter for a word limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do word limits usually include references?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It varies. Many academic institutions exclude the bibliography, and some also exclude footnotes, tables and appendices. Always check the specific guidance rather than assuming, since the difference can be several hundred words."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#text">Text</a><span class="sep">/</span>Word Counter</nav>
+<header class="calc-header"><h1>Word Counter</h1><p>Paste or type your text below to get a live count of words, characters, sentences, paragraphs and estimated reading time.</p></header>
+
+<textarea id="t" class="tool-textarea" placeholder="Start typing or paste your text here..."></textarea>
+<div class="tool-stats">
+<div class="tool-stat"><div class="num" id="words">0</div><div class="lbl">Words</div></div>
+<div class="tool-stat"><div class="num" id="chars">0</div><div class="lbl">Characters</div></div>
+<div class="tool-stat"><div class="num" id="charsns">0</div><div class="lbl">No spaces</div></div>
+<div class="tool-stat"><div class="num" id="sents">0</div><div class="lbl">Sentences</div></div>
+<div class="tool-stat"><div class="num" id="paras">0</div><div class="lbl">Paragraphs</div></div>
+<div class="tool-stat"><div class="num" id="read">0m</div><div class="lbl">Reading time</div></div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What this word counter does</a></li>
+          <li><a href="#method">How words are counted</a></li>
+          <li><a href="#timing">Reading and speaking time</a></li>
+          <li><a href="#targets">Common word count targets</a></li>
+          <li><a href="#limits">Writing to a word limit</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What this word counter does</h2>
+
+      <p class="lead">Paste any text and this tool counts words, characters, sentences and paragraphs live as you type, and estimates how long the piece takes to read aloud or silently. There is no button to press and no limit on length.</p>
+
+      <p>Word count matters more than writers would like. Essays have limits, articles have targets, meta descriptions get truncated, and speeches have to fit a slot. Knowing the number as you write is considerably more useful than discovering it afterwards.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>A word is counted as any sequence of characters separated by whitespace.</li>
+          <li>Average silent reading speed is around 200-250 words per minute.</li>
+          <li>Speaking pace is much slower - roughly 130-150 words per minute.</li>
+          <li>Different tools can disagree slightly on hyphenated and numeric tokens.</li>
+          <li>Nothing you paste leaves your browser.</li>
+        </ul>
+      </div>
+
+      <h2 id="method">How words are counted</h2>
+
+      <p>The text is trimmed and split on any run of whitespace - spaces, tabs and line breaks. Each resulting non-empty token counts as one word. This is the same convention used by most word processors, so the result should closely match Word or Google Docs.</p>
+
+      <p>Small differences between tools are normal, and they come down to edge cases:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Text</th><th class="num">Counted here as</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>well-known</td><td class="num">1 word</td><td>No whitespace inside the hyphen</td></tr>
+            <tr><td>New York</td><td class="num">2 words</td><td>Separated by a space</td></tr>
+            <tr><td>don't</td><td class="num">1 word</td><td>The apostrophe does not split it</td></tr>
+            <tr><td>1,250</td><td class="num">1 word</td><td>Numbers count as words</td></tr>
+            <tr><td>-</td><td class="num">1 word</td><td>A standalone symbol is a token</td></tr>
+            <tr><td>a  b (double space)</td><td class="num">2 words</td><td>Runs of whitespace collapse</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="timing">Reading and speaking time</h2>
+
+      <p>Reading time is an estimate based on average pace. Actual speed varies enormously with the difficulty of the material and the reader.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th class="num">Word count</th><th>Silent reading (~225 wpm)</th><th>Speaking aloud (~140 wpm)</th><th>Typical use</th></tr></thead>
+          <tbody>
+            <tr><td class="num">100</td><td>~26 seconds</td><td>~43 seconds</td><td>A short paragraph</td></tr>
+            <tr><td class="num">300</td><td>~1.3 minutes</td><td>~2.1 minutes</td><td>A blog intro or news brief</td></tr>
+            <tr><td class="num">500</td><td>~2.2 minutes</td><td>~3.6 minutes</td><td>A short article</td></tr>
+            <tr><td class="num">1,000</td><td>~4.4 minutes</td><td>~7.1 minutes</td><td>A standard blog post</td></tr>
+            <tr><td class="num">2,000</td><td>~8.9 minutes</td><td>~14.3 minutes</td><td>A long-form article</td></tr>
+            <tr><td class="num">5,000</td><td>~22 minutes</td><td>~36 minutes</td><td>A short paper</td></tr>
+            <tr><td class="num">10,000</td><td>~44 minutes</td><td>~71 minutes</td><td>A dissertation chapter</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Technical or unfamiliar material can halve reading speed. Presentation pace is usually slower still, since you pause, breathe and respond to the room.</p>
+
+      <div class="callout"><strong>Rehearsing a talk?</strong> Plan on roughly 130 words per minute, not 140 or more. A 10-minute slot is about 1,300 words of script - and almost everyone writes too much the first time.</div>
+
+      <h2 id="targets">Common word count targets</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Format</th><th>Typical length</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Tweet / X post</td><td>280 characters</td><td>Counted in characters, not words</td></tr>
+            <tr><td>Meta description</td><td>150-160 characters</td><td>Google truncates beyond roughly this</td></tr>
+            <tr><td>LinkedIn post</td><td>1,300 characters</td><td>Truncated with a "see more" link earlier</td></tr>
+            <tr><td>Blog post</td><td>800-2,000 words</td><td>Longer pieces tend to rank better</td></tr>
+            <tr><td>News article</td><td>400-800 words</td><td></td></tr>
+            <tr><td>University essay</td><td>1,500-5,000 words</td><td>Usually with a strict limit</td></tr>
+            <tr><td>Cover letter</td><td>250-400 words</td><td>One page maximum</td></tr>
+            <tr><td>Conference talk</td><td>130 words per minute</td><td>Script length for a given slot</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="limits">Writing to a word limit</h2>
+
+      <ul>
+        <li><strong>Check whether references count.</strong> Many academic limits exclude the bibliography, and some exclude footnotes and appendices too.</li>
+        <li><strong>Most limits allow a 10% margin either way,</strong> but confirm rather than assume - some are enforced strictly.</li>
+        <li><strong>Cut adverbs and qualifiers first.</strong> "Very", "quite", "really" and "in order to" are almost always removable.</li>
+        <li><strong>Combine sentences</strong> that share a subject rather than deleting whole points.</li>
+        <li><strong>Write long, then cut.</strong> Editing down almost always produces better prose than padding up.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How does this tool count words?</summary><p>It trims the text and splits it on any run of whitespace - spaces, tabs or line breaks - then counts the non-empty tokens. This matches the convention used by most word processors, so results should closely track Word or Google Docs.</p></details>
+        <details><summary>Is a hyphenated word counted as one word or two?</summary><p>One. "Well-known" contains no whitespace, so it counts as a single word. Most word processors do the same, though a few tools split on hyphens, which is why counts occasionally differ slightly between applications.</p></details>
+        <details><summary>How is reading time calculated?</summary><p>By dividing the word count by an average silent reading speed of about 225 words per minute. Speaking time uses a slower rate of around 140 words per minute. Both are estimates - technical material reads considerably more slowly.</p></details>
+        <details><summary>How many words should I write for a talk?</summary><p>Roughly 130 words per minute of speaking time, so a 10-minute slot is about 1,300 words of script. Most people write far too much the first time, then have to rush or cut on stage.</p></details>
+        <details><summary>Is there a limit on how much text I can paste?</summary><p>No practical limit. The tool runs in your browser, so the only constraint is your device's memory. Very large documents of hundreds of thousands of words may feel slightly slow to update as you type.</p></details>
+        <details><summary>Is my text stored or uploaded anywhere?</summary><p>No. All processing happens locally in your browser using JavaScript. Nothing is sent to a server, logged or saved, so it is safe for confidential drafts and client work. Closing the tab discards everything.</p></details>
+        <details><summary>Why does my word count differ from Microsoft Word?</summary><p>Usually because of edge cases such as hyphenated compounds, numbers, standalone symbols or text in headers, footnotes and text boxes. Differences are normally a fraction of a percent and rarely matter for a word limit.</p></details>
+        <details><summary>Do word limits usually include references?</summary><p>It varies. Many academic institutions exclude the bibliography, and some also exclude footnotes, tables and appendices. Always check the specific guidance rather than assuming, since the difference can be several hundred words.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../text/character-counter.html"><div class="calc-card-icon blue">🔡</div><div class="calc-card-text"><div class="calc-card-title">Character Counter</div></div></a>
+        <a class="calc-card" href="../text/sentence-counter.html"><div class="calc-card-icon purple">📝</div><div class="calc-card-text"><div class="calc-card-title">Sentence Counter</div></div></a>
+        <a class="calc-card" href="../text/case-converter.html"><div class="calc-card-icon orange">Aa</div><div class="calc-card-text"><div class="calc-card-title">Case Converter</div></div></a>
+        <a class="calc-card" href="../seo/keyword-density.html"><div class="calc-card-icon orange">🔍</div><div class="calc-card-text"><div class="calc-card-title">Keyword Density</div></div></a>
+        <a class="calc-card" href="../text/remove-extra-spaces.html"><div class="calc-card-icon blue">␣</div><div class="calc-card-text"><div class="calc-card-title">Remove Spaces</div></div></a>
+        <a class="calc-card" href="../text/title-case.html"><div class="calc-card-icon pink">Tt</div><div class="calc-card-text"><div class="calc-card-title">Title Case</div></div></a>
+        <a class="calc-card" href="../text/lorem-ipsum.html"><div class="calc-card-icon orange">📄</div><div class="calc-card-text"><div class="calc-card-title">Lorem Ipsum</div></div></a>
+        <a class="calc-card" href="../seo/meta-description.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Meta Description</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Text Tools">
+          <h2>More Text Tools</h2>
+          <ul>
+            <li><a href="../text/case-converter.html">Case Converter</a></li>
+            <li><a href="../text/character-counter.html">Character Counter</a></li>
+            <li><a href="../text/extract-emails.html">Email Extractor</a></li>
+            <li><a href="../text/html-text.html">HTML to Text Converter</a></li>
+            <li><a href="../text/lorem-ipsum.html">Lorem Ipsum Generator</a></li>
+            <li><a href="../text/markdown-html.html">Markdown to HTML Converter</a></li>
+            <li><a href="../text/remove-extra-spaces.html">Remove Extra Spaces</a></li>
+            <li><a href="../text/reverse-text.html">Reverse Text</a></li>
+            <li><a href="../text/sentence-counter.html">Sentence Counter</a></li>
+            <li><a href="../text/slug-generator.html">Slug Generator</a></li>
+            <li><a href="../text/title-case.html">Title Case Converter</a></li>
+            <li><a href="../text/extract-urls.html">URL Extractor</a></li>
+            <li><a href="../text/word-counter.html" aria-current="page">Word Counter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('t');
+  var ids=['words','chars','charsns','sents','paras','read'];
+  var el={};ids.forEach(function(i){el[i]=document.getElementById(i);});
+  function calc(){var v=t.value;
+    var words=v.trim()?v.trim().split(/\s+/).length:0;
+    var chars=v.length;
+    var charsns=v.replace(/\s/g,'').length;
+    var sents=v.trim()?(v.match(/[^.!?\n]+[.!?]+|[^.!?\n]+$/g)||[]).filter(function(s){return s.trim();}).length:0;
+    var paras=v.trim()?v.split(/\n\s*\n/).filter(function(p){return p.trim();}).length:0;
+    var minutes=words/225;
+    el.words.textContent=words.toLocaleString();el.chars.textContent=chars.toLocaleString();
+    el.charsns.textContent=charsns.toLocaleString();el.sents.textContent=sents;el.paras.textContent=paras;
+    el.read.textContent=minutes<1?Math.ceil(minutes*60)+'s':Math.ceil(minutes)+'m';
+  }
+  t.addEventListener('input',calc);calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regex Tester - Live Match Highlighting &amp; Groups | CalcHub</title>
+<meta name="description" content="Free regex tester with live match highlighting, capture groups and flag support. Test JavaScript regular expressions in your browser.">
+<meta name="keywords" content="regex tester, regular expression tester, regex online, test regex, regex debugger, javascript regex">
+<link rel="canonical" href="https://calchub.example.com/developer/regex-tester.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/regex-tester.html">
+<meta property="og:title" content="Regex Tester - Live Match Highlighting">
+<meta property="og:description" content="Free regex tester with live match highlighting, capture groups and flag support. Test JavaScript regular expressions in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regex Tester - Live Match Highlighting">
+<meta name="twitter:description" content="Free regex tester with live match highlighting, capture groups and flag support. Test JavaScript regular expressions in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+.regex-input{font-family:ui-monospace,monospace;font-size:16px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-soft);width:100%}
+.regex-input:focus{outline:none;border-color:var(--primary);background:var(--bg)}
+.highlight{background:#fef3c7;border-radius:3px;padding:1px 2px;color:var(--text)}
+.test-area{font-family:ui-monospace,monospace;font-size:14px;line-height:1.7;padding:14px;background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;white-space:pre-wrap;word-break:break-word;max-height:400px;overflow:auto}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Regex Tester",
+  "url": "https://calchub.example.com/developer/regex-tester.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free regex tester with live match highlighting, capture groups and flag support. Test JavaScript regular expressions in your browser.",
+  "featureList": "Live match highlighting, capture groups, flags, browser-only"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Regex Tester",
+      "item": "https://calchub.example.com/developer/regex-tester.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Regex Tester",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your pattern",
+      "text": "Type the regular expression you want to test."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Set the flags",
+      "text": "Enable global, case-insensitive, multiline and others as needed."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Paste test text",
+      "text": "Matches are highlighted live as you type."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a regular expression?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A pattern describing a set of strings. A regex engine takes the pattern and some text and finds every part of the text that matches, which makes it the standard tool for searching, validating, extracting and replacing text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between greedy and lazy quantifiers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Greedy quantifiers match as much as possible then backtrack; lazy ones, written with a trailing question mark, match as little as possible. Against &quot;<a><b>&quot;, the pattern <.*> matches everything while <.*?> matches only the first tag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the global flag do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It makes the engine find every match rather than stopping at the first. Without it, methods like replace change only the first occurrence, which is a frequent source of confusion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a non-capturing group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A group written (?:...) that provides grouping for alternation or quantification without storing the match. It keeps your capture group numbering clean and avoids the small cost of capturing text you do not need."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are lookaheads and lookbehinds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zero-width assertions that check whether a position is followed or preceded by a pattern, without consuming any characters. They are useful for conditions such as \"a digit not preceded by a currency symbol\", or for requiring several character types in a password."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should I not parse HTML with regex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because HTML is nested and arbitrarily recursive, and regular expressions cannot express arbitrary nesting - it is a fundamental limitation, not a matter of writing a cleverer pattern. Use a proper HTML parser, which every language has."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is catastrophic backtracking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A performance failure where a pattern with nested quantifiers over overlapping character sets takes exponential time on input that nearly matches. A 30-character string can take effectively forever. It is a genuine denial-of-service vector called ReDoS and has brought down production systems."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I validate an email address?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Loosely. Check there is an @ with something either side and a dot in the domain, then send a confirmation email. The fully RFC-compliant pattern is enormous, rejects some valid addresses, and still cannot tell you whether the mailbox exists."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my pattern or test data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs in your browser using the JavaScript regex engine. Nothing is transmitted or stored."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>Regex Tester</nav>
+<header class="calc-header"><h1>Regex Tester</h1><p>Test JavaScript regular expressions against any text. Matches highlighted in real-time.</p></header>
+
+<div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center">
+<span style="font-family:monospace;font-size:18px;color:var(--text-muted)">/</span>
+<input type="text" id="pattern" class="regex-input" value="\b\w+@\w+\.\w+\b" placeholder="Enter regex pattern...">
+<span style="font-family:monospace;font-size:18px;color:var(--text-muted)">/</span>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+<label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="g" checked> g <span class="text-muted">(global)</span></label>
+<label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="i"> i <span class="text-muted">(ignore case)</span></label>
+<label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="m"> m <span class="text-muted">(multiline)</span></label>
+<label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="s"> s <span class="text-muted">(dotall)</span></label>
+<label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="u"> u <span class="text-muted">(unicode)</span></label>
+</div>
+
+<label class="form-label mt-3">Test text</label>
+<textarea id="text" class="tool-textarea" style="font-family:ui-monospace,monospace">Contact us at hello@example.com or support@calchub.io for help.
+Also try info@anywhere.com</textarea>
+
+<div class="mt-3"><label class="form-label">Result <span id="cnt" class="text-muted" style="font-weight:400;font-size:13px"></span></label>
+<div class="test-area" id="result"></div></div>
+
+<div id="groups" class="mt-3"></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What regular expressions do</a></li>
+          <li><a href="#syntax">Core syntax</a></li>
+          <li><a href="#quantifiers">Quantifiers</a></li>
+          <li><a href="#groups">Groups and references</a></li>
+          <li><a href="#lookarounds">Lookarounds</a></li>
+          <li><a href="#flags">Flags</a></li>
+          <li><a href="#performance">Catastrophic backtracking</a></li>
+          <li><a href="#limits">When not to use regex</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What regular expressions do</h2>
+
+      <p class="lead">A regular expression is a pattern that describes a set of strings. Given a pattern and some text, a regex engine finds every part of the text matching that pattern - which makes regex the standard tool for searching, validating, extracting and replacing text.</p>
+
+      <p>They have a well-earned reputation for being hard to read. Building one incrementally against real test data, which is what this tester is for, is considerably more productive than writing one in your head and hoping.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Build patterns incrementally and test against real data as you go.</li>
+          <li>Quantifiers are greedy by default - add ? to make them lazy.</li>
+          <li>Anchors ^ and $ change meaning with the multiline flag.</li>
+          <li>Escape characters that have special meaning if you mean them literally.</li>
+          <li>Do not parse HTML with regex; use a real parser.</li>
+        </ul>
+      </div>
+
+      <h2 id="syntax">Core syntax</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Pattern</th><th>Matches</th></tr></thead>
+          <tbody>
+            <tr><td>.</td><td>Any character except a newline</td></tr>
+            <tr><td>\d</td><td>Any digit, 0-9</td></tr>
+            <tr><td>\w</td><td>Any word character: letter, digit or underscore</td></tr>
+            <tr><td>\s</td><td>Any whitespace</td></tr>
+            <tr><td>\D \W \S</td><td>The negation of each of the above</td></tr>
+            <tr><td>[abc]</td><td>Any one of a, b or c</td></tr>
+            <tr><td>[^abc]</td><td>Any character except a, b or c</td></tr>
+            <tr><td>[a-z]</td><td>Any character in the range</td></tr>
+            <tr><td>^</td><td>Start of string, or of a line with the m flag</td></tr>
+            <tr><td>$</td><td>End of string, or of a line with the m flag</td></tr>
+            <tr><td>\b</td><td>A word boundary</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="quantifiers">Quantifiers</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Quantifier</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>*</td><td>Zero or more</td><td>ab*c matches ac, abc, abbc</td></tr>
+            <tr><td>+</td><td>One or more</td><td>ab+c matches abc, abbc, not ac</td></tr>
+            <tr><td>?</td><td>Zero or one</td><td>colou?r matches color and colour</td></tr>
+            <tr><td>{n}</td><td>Exactly n</td><td>\d{4} matches a four-digit year</td></tr>
+            <tr><td>{n,}</td><td>n or more</td><td>\d{3,} matches three or more digits</td></tr>
+            <tr><td>{n,m}</td><td>Between n and m</td><td>\d{2,4} matches two to four digits</td></tr>
+            <tr><td>*? +? ??</td><td>The lazy versions</td><td>Match as little as possible</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Greedy versus lazy, the classic example.</strong> Against <code>&lt;a&gt;&lt;b&gt;</code>, the pattern <code>&lt;.*&gt;</code> matches the whole string, because <code>*</code> takes as much as it can and then backtracks only enough to let the final <code>&gt;</code> match. The lazy version <code>&lt;.*?&gt;</code> matches just <code>&lt;a&gt;</code>. This single behaviour accounts for a large share of confusing regex results.</div>
+
+      <h2 id="groups">Groups and references</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Syntax</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>(abc)</td><td>Capturing group - the match is kept</td></tr>
+            <tr><td>(?:abc)</td><td>Non-capturing group - grouping only</td></tr>
+            <tr><td>(?&lt;name&gt;abc)</td><td>Named capturing group</td></tr>
+            <tr><td>\1</td><td>Backreference to the first captured group</td></tr>
+            <tr><td>$1 or \1</td><td>Reference to a group in the replacement string</td></tr>
+            <tr><td>a|b</td><td>Alternation - matches a or b</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Use non-capturing groups when you only need grouping for alternation or quantification. It keeps the capture numbering clean and is marginally faster.</p>
+
+      <h2 id="lookarounds">Lookarounds</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Syntax</th><th>Name</th><th>Matches</th></tr></thead>
+          <tbody>
+            <tr><td>(?=abc)</td><td>Positive lookahead</td><td>A position followed by abc</td></tr>
+            <tr><td>(?!abc)</td><td>Negative lookahead</td><td>A position not followed by abc</td></tr>
+            <tr><td>(?&lt;=abc)</td><td>Positive lookbehind</td><td>A position preceded by abc</td></tr>
+            <tr><td>(?&lt;!abc)</td><td>Negative lookbehind</td><td>A position not preceded by abc</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Lookarounds are zero-width: they assert a condition without consuming characters, so the matched text does not include them.</p>
+
+      <p>A common use is password validation - <code>(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}</code> requires at least one digit, one lowercase and one uppercase letter in a string of eight or more characters. Though as the <a href="../security/password-generator.html">password generator</a> page argues, composition rules of this kind are poor security practice.</p>
+
+      <h2 id="flags">Flags</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Flag</th><th>Name</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>g</td><td>Global</td><td>Find all matches, not just the first</td></tr>
+            <tr><td>i</td><td>Ignore case</td><td>Case-insensitive matching</td></tr>
+            <tr><td>m</td><td>Multiline</td><td>^ and $ match at line boundaries</td></tr>
+            <tr><td>s</td><td>Dot all</td><td>. also matches newlines</td></tr>
+            <tr><td>u</td><td>Unicode</td><td>Enables full Unicode and \p{...} property escapes</td></tr>
+            <tr><td>y</td><td>Sticky</td><td>Match only from the exact lastIndex position</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="performance">Catastrophic backtracking</h2>
+
+      <div class="callout warn"><strong>A badly constructed regex can hang your application.</strong> Patterns with nested quantifiers over overlapping character sets - <code>(a+)+b</code> is the textbook example - can take exponential time on input that nearly matches but ultimately does not. A 30-character string can take years to evaluate. This is a real denial-of-service vector known as ReDoS, and it has taken down production systems.</div>
+
+      <ul>
+        <li><strong>Avoid nested quantifiers</strong> such as <code>(x+)+</code> or <code>(a|a)*</code>.</li>
+        <li><strong>Make character classes mutually exclusive</strong> so the engine has no ambiguous choices to backtrack through.</li>
+        <li><strong>Anchor patterns</strong> where possible to limit the search space.</li>
+        <li><strong>Set a timeout</strong> when running regex against user-supplied input.</li>
+        <li><strong>Prefer a parser</strong> for structured formats rather than an elaborate regex.</li>
+      </ul>
+
+      <h2 id="limits">When not to use regex</h2>
+
+      <ul>
+        <li><strong>HTML and XML.</strong> They are nested and recursive; regex fundamentally cannot handle arbitrary nesting. Use a parser.</li>
+        <li><strong>JSON.</strong> Same reason - use a JSON parser.</li>
+        <li><strong>Email validation.</strong> The fully correct pattern is enormous and still does not prove an address exists. Check for an @ with something either side and send a confirmation.</li>
+        <li><strong>CSV with quoted fields,</strong> where the delimiter can appear inside data.</li>
+        <li><strong>Anything you can do with simple string functions.</strong> A regex for something <code>startsWith</code> handles is harder to read and slower.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your data is processed entirely on your own device - nothing is uploaded, logged or stored. That matters when the payload you are debugging contains customer records, API responses or anything else you should not be pasting into a remote service.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is a regular expression?</summary><p>A pattern describing a set of strings. A regex engine takes the pattern and some text and finds every part of the text that matches, which makes it the standard tool for searching, validating, extracting and replacing text.</p></details>
+        <details><summary>What is the difference between greedy and lazy quantifiers?</summary><p>Greedy quantifiers match as much as possible then backtrack; lazy ones, written with a trailing question mark, match as little as possible. Against &quot;&lt;a&gt;&lt;b&gt;&quot;, the pattern &lt;.*&gt; matches everything while &lt;.*?&gt; matches only the first tag.</p></details>
+        <details><summary>What does the global flag do?</summary><p>It makes the engine find every match rather than stopping at the first. Without it, methods like replace change only the first occurrence, which is a frequent source of confusion.</p></details>
+        <details><summary>What is a non-capturing group?</summary><p>A group written (?:...) that provides grouping for alternation or quantification without storing the match. It keeps your capture group numbering clean and avoids the small cost of capturing text you do not need.</p></details>
+        <details><summary>What are lookaheads and lookbehinds?</summary><p>Zero-width assertions that check whether a position is followed or preceded by a pattern, without consuming any characters. They are useful for conditions such as "a digit not preceded by a currency symbol", or for requiring several character types in a password.</p></details>
+        <details><summary>Why should I not parse HTML with regex?</summary><p>Because HTML is nested and arbitrarily recursive, and regular expressions cannot express arbitrary nesting - it is a fundamental limitation, not a matter of writing a cleverer pattern. Use a proper HTML parser, which every language has.</p></details>
+        <details><summary>What is catastrophic backtracking?</summary><p>A performance failure where a pattern with nested quantifiers over overlapping character sets takes exponential time on input that nearly matches. A 30-character string can take effectively forever. It is a genuine denial-of-service vector called ReDoS and has brought down production systems.</p></details>
+        <details><summary>How should I validate an email address?</summary><p>Loosely. Check there is an @ with something either side and a dot in the domain, then send a confirmation email. The fully RFC-compliant pattern is enormous, rejects some valid addresses, and still cannot tell you whether the mailbox exists.</p></details>
+        <details><summary>Is my pattern or test data sent anywhere?</summary><p>No. Everything runs in your browser using the JavaScript regex engine. Nothing is transmitted or stored.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../text/extract-urls.html"><div class="calc-card-icon blue">🌐</div><div class="calc-card-text"><div class="calc-card-title">Extract URLs</div></div></a>
+        <a class="calc-card" href="../text/extract-emails.html"><div class="calc-card-icon pink">📧</div><div class="calc-card-text"><div class="calc-card-title">Extract Emails</div></div></a>
+        <a class="calc-card" href="../developer/url-encode-decode.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">URL Encode</div></div></a>
+        <a class="calc-card" href="../developer/xml-formatter.html"><div class="calc-card-icon pink">📄</div><div class="calc-card-text"><div class="calc-card-title">XML Formatter</div></div></a>
+        <a class="calc-card" href="../developer/csv-to-json.html"><div class="calc-card-icon orange">📋</div><div class="calc-card-text"><div class="calc-card-title">CSV to JSON</div></div></a>
+        <a class="calc-card" href="../developer/json-validator.html"><div class="calc-card-icon blue">✓</div><div class="calc-card-text"><div class="calc-card-title">JSON Validator</div></div></a>
+        <a class="calc-card" href="../security/hash-generator.html"><div class="calc-card-icon purple">#️⃣</div><div class="calc-card-text"><div class="calc-card-title">Hash Generator</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html" aria-current="page">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $p=document.getElementById('pattern'),$t=document.getElementById('text'),$r=document.getElementById('result'),$c=document.getElementById('cnt'),$g=document.getElementById('groups');
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function calc(){var p=$p.value,t=$t.value;var flags=''+(document.getElementById('g').checked?'g':'')+(document.getElementById('i').checked?'i':'')+(document.getElementById('m').checked?'m':'')+(document.getElementById('s').checked?'s':'')+(document.getElementById('u').checked?'u':'');
+    if(!p){$r.innerHTML=esc(t);$c.textContent='';$g.innerHTML='';return;}
+    try{var re=new RegExp(p,flags);var matches=[],m;
+      if(re.global){while((m=re.exec(t))!==null){matches.push(m);if(m.index===re.lastIndex)re.lastIndex++;}}
+      else{m=re.exec(t);if(m)matches.push(m);}
+      if(!matches.length){$r.innerHTML=esc(t);$c.textContent='0 matches';$g.innerHTML='';return;}
+      var html='',last=0;matches.forEach(function(m){html+=esc(t.slice(last,m.index));html+='<span class="highlight">'+esc(m[0])+'</span>';last=m.index+m[0].length;});
+      html+=esc(t.slice(last));$r.innerHTML=html;$c.textContent=matches.length+' match'+(matches.length>1?'es':'');
+      // groups for first match
+      if(matches[0].length>1){var gh='<strong>Groups (first match):</strong><ul style="margin-top:8px;margin-left:20px;font-family:monospace;font-size:13px">';for(var i=1;i<matches[0].length;i++)gh+='<li>$'+i+': '+esc(matches[0][i]||'')+'</li>';gh+='</ul>';$g.innerHTML=gh;}
+      else $g.innerHTML='';
+    }catch(e){$r.innerHTML='<span style="color:var(--danger)">'+esc(e.message)+'</span>';$c.textContent='';$g.innerHTML='';}}
+  ['pattern','text','g','i','m','s','u'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

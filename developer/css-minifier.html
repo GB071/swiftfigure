@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Minifier &amp; Beautifier - Compress Stylesheets | CalcHub</title>
+<meta name="description" content="Free CSS minifier and beautifier. Strip comments and whitespace for production, or reformat minified CSS for readability, in your browser.">
+<meta name="keywords" content="CSS minifier, minify CSS, CSS compressor, CSS beautifier, format CSS, optimize CSS">
+<link rel="canonical" href="https://calchub.example.com/developer/css-minifier.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/developer/css-minifier.html">
+<meta property="og:title" content="CSS Minifier &amp; Beautifier">
+<meta property="og:description" content="Free CSS minifier and beautifier. Strip comments and whitespace for production, or reformat minified CSS for readability, in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSS Minifier &amp; Beautifier">
+<meta name="twitter:description" content="Free CSS minifier and beautifier. Strip comments and whitespace for production, or reformat minified CSS for readability, in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CSS Minifier",
+  "url": "https://calchub.example.com/developer/css-minifier.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free CSS minifier and beautifier. Strip comments and whitespace for production, or reformat minified CSS for readability, in your browser.",
+  "featureList": "Minification and beautification, comment stripping, size comparison"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Developer Tools",
+      "item": "https://calchub.example.com/#developer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CSS Minifier",
+      "item": "https://calchub.example.com/developer/css-minifier.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the CSS Minifier",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your CSS",
+      "text": "Drop in the stylesheet you want to process."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose minify or beautify",
+      "text": "Compress for production, or expand for readability."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the result",
+      "text": "The processed CSS is ready to use."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does minifying CSS do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It removes everything the browser does not need - comments, indentation, line breaks, spaces around colons and braces, and the final semicolon in each block. The stylesheet behaves identically and is typically 20 to 40 percent smaller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does minification actually save?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Around 20 to 40 percent of raw size, but only a few extra percentage points once gzip or Brotli compression is applied, because those algorithms already compress whitespace very effectively. It is worth doing, but it is not the dominant factor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is minified CSS slower to parse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, slightly faster if anything, since there is less text to read. The browser does not care about formatting - the parser treats whitespace as a separator and discards it either way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I minify CSS by hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Minification belongs in your build process, run automatically on every deployment. Keep the readable source in version control so diffs stay reviewable, and treat the minified file as a generated artefact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I recover the original CSS from a minified file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can restore the formatting by beautifying it, which makes it readable again. You cannot recover the comments - those are removed permanently, which is another reason to keep the original source."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What gives a bigger performance win than minification?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Removing unused CSS, by a wide margin. Most sites ship rules no page ever matches, especially when a full framework is included. Stripping what is genuinely unused routinely cuts a stylesheet by 80 to 90 percent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does CSS size affect page speed so much?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because CSS is render-blocking - the browser will not paint anything until it has parsed the stylesheets in the head. Every kilobyte directly delays first paint and Largest Contentful Paint, which is a Core Web Vital."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is critical CSS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The minimum set of rules needed to render what is visible without scrolling. Inlining it in the head lets the browser paint immediately while the full stylesheet loads asynchronously, which improves perceived speed considerably."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#dev">Dev</a><span class="sep">/</span>CSS Minifier</nav>
+<header class="calc-header"><h1>CSS Minifier & Beautifier</h1><p>Paste CSS and minify for production, or beautify minified CSS with proper indentation.</p></header>
+
+<div class="tool-actions"><button class="tool-action-btn active" data-m="minify">Minify</button><button class="tool-action-btn" data-m="beautify">Beautify (Un-minify)</button></div>
+
+<div class="tool-grid mt-3">
+<div><label class="form-label">Input</label><textarea id="in" class="tool-textarea" spellcheck="false"></textarea></div>
+<div class="io-block"><label class="form-label" id="outLbl">Output</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly spellcheck="false"></textarea></div>
+</div>
+<div id="stats" class="text-muted mt-2" style="font-size:13px"></div>
+<div class="mt-2"><button class="btn btn-outline" id="dl">Download .css</button></div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What minification does</a></li>
+          <li><a href="#operations">What gets removed</a></li>
+          <li><a href="#gzip">Minification versus compression</a></li>
+          <li><a href="#performance">Why CSS size matters for performance</a></li>
+          <li><a href="#strategy">A sensible CSS delivery strategy</a></li>
+          <li><a href="#workflow">Keep the readable source</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What minification does</h2>
+
+      <p class="lead">Minifying CSS removes everything a browser does not need: comments, indentation, line breaks, the space after a colon, the final semicolon in a block. The result is functionally identical and considerably smaller.</p>
+
+      <p>Typical savings are 20-40% before compression. That is worth having, though as the section on gzip below explains, the benefit is smaller than the raw numbers suggest once transport compression is in play.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Minification removes whitespace and comments without changing behaviour.</li>
+          <li>Expect 20-40% size reduction before compression.</li>
+          <li>Gzip and Brotli already compress whitespace well, so the incremental gain is modest.</li>
+          <li>The bigger win is usually removing unused CSS, not compressing what you ship.</li>
+          <li>Always keep the readable source; minified CSS is a build output.</li>
+        </ul>
+      </div>
+
+      <h2 id="operations">What gets removed</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Operation</th><th>Before</th><th>After</th></tr></thead>
+          <tbody>
+            <tr><td>Strip comments</td><td>/* header styles */</td><td>(removed)</td></tr>
+            <tr><td>Remove whitespace</td><td>color: red;</td><td>color:red</td></tr>
+            <tr><td>Remove the last semicolon</td><td>{color:red;}</td><td>{color:red}</td></tr>
+            <tr><td>Collapse line breaks</td><td>Multiple lines</td><td>One line</td></tr>
+            <tr><td>Shorten hex colours</td><td>#FFFFFF</td><td>#FFF</td></tr>
+            <tr><td>Trim zero units</td><td>0px</td><td>0</td></tr>
+            <tr><td>Drop leading zeros</td><td>0.5em</td><td>.5em</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">More aggressive minifiers also merge duplicate selectors and reorder properties. This tool performs the safe transformations only.</p>
+
+      <h2 id="gzip">Minification versus compression</h2>
+
+      <p>This is the part most people misjudge. Gzip and Brotli are extremely good at compressing repetitive text, and whitespace is about as repetitive as text gets. So minification and compression overlap substantially.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>State</th><th>Typical size</th><th>Saving versus original</th></tr></thead>
+          <tbody>
+            <tr><td>Original CSS</td><td>100 KB</td><td>-</td></tr>
+            <tr><td>Minified</td><td>~70 KB</td><td>30%</td></tr>
+            <tr><td>Original + gzip</td><td>~20 KB</td><td>80%</td></tr>
+            <tr><td>Minified + gzip</td><td>~17 KB</td><td>83%</td></tr>
+            <tr><td>Minified + Brotli</td><td>~15 KB</td><td>85%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Illustrative figures. Minification on top of gzip typically adds only a few percentage points - worth doing, but not the dramatic win the standalone numbers imply.</p>
+
+      <div class="callout"><strong>The bigger opportunity is usually unused CSS.</strong> Most sites ship a great deal of CSS that no page actually uses, particularly when a large framework is included wholesale. Removing unused rules routinely cuts a stylesheet by 80-90%, which dwarfs anything minification achieves. Tools that analyse your actual markup and strip what is never matched are where the real savings are.</div>
+
+      <h2 id="performance">Why CSS size matters for performance</h2>
+
+      <ul>
+        <li><strong>CSS is render-blocking.</strong> The browser will not paint until it has parsed the stylesheets in the head, so every kilobyte delays first paint directly.</li>
+        <li><strong>It delays Largest Contentful Paint,</strong> which is a Core Web Vital and a ranking factor.</li>
+        <li><strong>Parse time scales with size,</strong> and matters disproportionately on low-end mobile devices.</li>
+        <li><strong>Unused CSS still costs</strong> download, parse and memory even though it never matches anything.</li>
+      </ul>
+
+      <h2 id="strategy">A sensible CSS delivery strategy</h2>
+
+      <ol>
+        <li><strong>Remove unused CSS</strong> first - the largest single win by a wide margin.</li>
+        <li><strong>Minify</strong> as part of the build, never by hand.</li>
+        <li><strong>Enable Brotli</strong> on the server, falling back to gzip.</li>
+        <li><strong>Inline critical CSS</strong> for above-the-fold content and load the rest asynchronously.</li>
+        <li><strong>Split by route</strong> so a page loads only the CSS it needs.</li>
+        <li><strong>Set long cache headers</strong> with a content hash in the filename.</li>
+        <li><strong>Preload the main stylesheet</strong> so the browser discovers it immediately.</li>
+      </ol>
+
+      <h2 id="workflow">Keep the readable source</h2>
+
+      <div class="callout warn"><strong>Minified CSS is a build artefact, not source code.</strong> Never edit it by hand and never commit it as the only copy. Keep your readable stylesheet in version control and generate the minified version during the build, so diffs stay reviewable and the next developer is not confronted with a single 70-kilobyte line.</div>
+
+      <p>If you only have a minified file - inherited from an old project, say - beautifying it restores readable formatting. It cannot restore the comments, which are gone permanently.</p>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Your code and files are processed entirely on your own device - nothing is uploaded, logged or stored.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What does minifying CSS do?</summary><p>It removes everything the browser does not need - comments, indentation, line breaks, spaces around colons and braces, and the final semicolon in each block. The stylesheet behaves identically and is typically 20 to 40 percent smaller.</p></details>
+        <details><summary>How much does minification actually save?</summary><p>Around 20 to 40 percent of raw size, but only a few extra percentage points once gzip or Brotli compression is applied, because those algorithms already compress whitespace very effectively. It is worth doing, but it is not the dominant factor.</p></details>
+        <details><summary>Is minified CSS slower to parse?</summary><p>No, slightly faster if anything, since there is less text to read. The browser does not care about formatting - the parser treats whitespace as a separator and discards it either way.</p></details>
+        <details><summary>Should I minify CSS by hand?</summary><p>No. Minification belongs in your build process, run automatically on every deployment. Keep the readable source in version control so diffs stay reviewable, and treat the minified file as a generated artefact.</p></details>
+        <details><summary>Can I recover the original CSS from a minified file?</summary><p>You can restore the formatting by beautifying it, which makes it readable again. You cannot recover the comments - those are removed permanently, which is another reason to keep the original source.</p></details>
+        <details><summary>What gives a bigger performance win than minification?</summary><p>Removing unused CSS, by a wide margin. Most sites ship rules no page ever matches, especially when a full framework is included. Stripping what is genuinely unused routinely cuts a stylesheet by 80 to 90 percent.</p></details>
+        <details><summary>Why does CSS size affect page speed so much?</summary><p>Because CSS is render-blocking - the browser will not paint anything until it has parsed the stylesheets in the head. Every kilobyte directly delays first paint and Largest Contentful Paint, which is a Core Web Vital.</p></details>
+        <details><summary>What is critical CSS?</summary><p>The minimum set of rules needed to render what is visible without scrolling. Inlining it in the head lets the browser paint immediately while the full stylesheet loads asynchronously, which improves perceived speed considerably.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../developer/js-minifier.html"><div class="calc-card-icon">📦</div><div class="calc-card-text"><div class="calc-card-title">JS Minifier</div></div></a>
+        <a class="calc-card" href="../developer/color-picker.html"><div class="calc-card-icon purple">🎨</div><div class="calc-card-text"><div class="calc-card-title">Color Picker</div></div></a>
+        <a class="calc-card" href="../developer/hex-rgb.html"><div class="calc-card-icon pink">🔴</div><div class="calc-card-text"><div class="calc-card-title">HEX to RGB</div></div></a>
+        <a class="calc-card" href="../developer/meta-tag-generator.html"><div class="calc-card-icon">🏷️</div><div class="calc-card-text"><div class="calc-card-title">Meta Tags</div></div></a>
+        <a class="calc-card" href="../developer/json-formatter.html"><div class="calc-card-icon">{}</div><div class="calc-card-text"><div class="calc-card-title">JSON Formatter</div></div></a>
+        <a class="calc-card" href="../developer/image-base64.html"><div class="calc-card-icon orange">🖼️</div><div class="calc-card-text"><div class="calc-card-title">Image to Base64</div></div></a>
+        <a class="calc-card" href="../developer/regex-tester.html"><div class="calc-card-icon purple">⚡</div><div class="calc-card-text"><div class="calc-card-title">Regex Tester</div></div></a>
+        <a class="calc-card" href="../seo/serp-preview.html"><div class="calc-card-icon blue">🔍</div><div class="calc-card-text"><div class="calc-card-title">SERP Preview</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Developer Tools">
+          <h2>More Developer Tools</h2>
+          <ul>
+            <li><a href="../developer/color-picker.html">Color Picker</a></li>
+            <li><a href="../developer/css-minifier.html" aria-current="page">CSS Minifier</a></li>
+            <li><a href="../developer/csv-to-json.html">CSV to JSON Converter</a></li>
+            <li><a href="../developer/hex-rgb.html">HEX to RGB Converter</a></li>
+            <li><a href="../developer/image-base64.html">Image to Base64 Converter</a></li>
+            <li><a href="../developer/js-minifier.html">JavaScript Minifier</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../developer/json-to-csv.html">JSON to CSV Converter</a></li>
+            <li><a href="../developer/json-validator.html">JSON Validator</a></li>
+            <li><a href="../developer/meta-tag-generator.html">Meta Tag Generator</a></li>
+            <li><a href="../developer/regex-tester.html">Regex Tester</a></li>
+            <li><a href="../developer/url-encode-decode.html">URL Encoder and Decoder</a></li>
+            <li><a href="../developer/xml-formatter.html">XML Formatter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var mode='minify',inp=document.getElementById('in'),out=document.getElementById('out'),outLbl=document.getElementById('outLbl'),stats=document.getElementById('stats');
+
+  function minify(css){
+    return css
+      .replace(/\/\*[\s\S]*?\*\//g, '')          // remove comments
+      .replace(/\s+/g, ' ')                       // collapse whitespace
+      .replace(/\s*([{}:;,>+~])\s*/g, '$1')       // trim around special chars
+      .replace(/;}/g, '}')                        // remove trailing semicolons
+      .replace(/^\s+|\s+$/g, '');                 // trim
+  }
+  function beautify(css){
+    // First minify to normalize
+    var c = minify(css);
+    // Insert newlines and indent
+    var indent = 0, out = '', inSelector = true;
+    for (var i = 0; i < c.length; i++) {
+      var ch = c[i];
+      if (ch === '{') {
+        out += ' {\n';
+        indent++;
+        out += '  '.repeat(indent);
+      } else if (ch === '}') {
+        out = out.replace(/\s+$/, '');
+        indent = Math.max(0, indent - 1);
+        out += '\n' + '  '.repeat(indent) + '}\n';
+        if (indent === 0 && i < c.length - 1) out += '\n';
+        else if (indent > 0) out += '  '.repeat(indent);
+      } else if (ch === ';') {
+        out += ';\n' + '  '.repeat(indent);
+      } else if (ch === ':' && indent > 0) {
+        out += ': ';
+      } else if (ch === ',' && indent === 0) {
+        out += ',\n';
+      } else {
+        out += ch;
+      }
+    }
+    return out.replace(/\n\s*\n\s*\n/g, '\n\n').trim() + '\n';
+  }
+  function run(){
+    var v=inp.value;if(!v){out.value='';stats.textContent='';return;}
+    var result=mode==='minify'?minify(v):beautify(v);
+    out.value=result;
+    var inLen=v.length,outLen=result.length;
+    if(mode==='minify'){var saved=inLen-outLen;var pct=inLen?(saved/inLen*100):0;stats.textContent='Input: '+inLen.toLocaleString()+' chars | Output: '+outLen.toLocaleString()+' chars | Saved '+saved.toLocaleString()+' chars ('+pct.toFixed(1)+'%)';}
+    else{stats.textContent='Input: '+inLen.toLocaleString()+' chars | Output: '+outLen.toLocaleString()+' chars';}
+  }
+  document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('active',x===b);});outLbl.textContent=mode==='minify'?'Minified':'Beautified';run();});});
+  inp.addEventListener('input',run);
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  document.getElementById('dl').addEventListener('click',function(){var b=new Blob([out.value],{type:'text/css'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=mode==='minify'?'style.min.css':'style.css';a.click();});
+  inp.value='/* Sample CSS */\n.container {\n  width: 100%;\n  max-width: 1200px;\n  margin: 0 auto;\n  padding: 16px 24px;\n}\n\n.card { background: white; border-radius: 12px; padding: 20px; }\n.card:hover { transform: translateY(-2px); }';
+  run();
+})();
+</script>
+</body>
+</html>

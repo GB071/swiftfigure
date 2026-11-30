@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMR Calculator - Basal Metabolic Rate &amp; TDEE | CalcHub</title>
+<meta name="description" content="Free BMR and TDEE calculator using the Mifflin-St Jeor equation. Find the calories you burn at rest and the daily total for your activity level.">
+<meta name="keywords" content="BMR calculator, basal metabolic rate, TDEE calculator, Mifflin St Jeor, daily calorie needs, maintenance calories, metabolism calculator">
+<link rel="canonical" href="https://calchub.example.com/health/bmr-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/health/bmr-calculator.html">
+<meta property="og:title" content="BMR Calculator - Basal Metabolic Rate &amp; TDEE">
+<meta property="og:description" content="Free BMR and TDEE calculator using the Mifflin-St Jeor equation. Find the calories you burn at rest and the daily total for your activity level.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMR Calculator - Basal Metabolic Rate &amp; TDEE">
+<meta name="twitter:description" content="Free BMR and TDEE calculator using the Mifflin-St Jeor equation. Find the calories you burn at rest and the daily total for your activity level.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BMR Calculator",
+  "url": "https://calchub.example.com/health/bmr-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free BMR and TDEE calculator using the Mifflin-St Jeor equation. Find the calories you burn at rest and the daily total for your activity level.",
+  "featureList": "Mifflin-St Jeor BMR, five activity multipliers, maintenance and weight-change targets"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Health Calculators",
+      "item": "https://calchub.example.com/#health"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "BMR Calculator",
+      "item": "https://calchub.example.com/health/bmr-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the BMR Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your details",
+      "text": "Select gender and enter your age, height in centimetres and weight in kilograms."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose your activity level",
+      "text": "Pick the option that honestly reflects a typical week, not your best week."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Read your BMR and TDEE",
+      "text": "BMR is what you burn at complete rest; TDEE is your total daily energy expenditure."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Use the targets",
+      "text": "The panel also shows calorie targets for maintaining, losing or gaining weight."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is BMR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Basal Metabolic Rate is the number of calories your body burns at complete rest just to keep functioning - breathing, circulation, temperature regulation and tissue repair. It typically accounts for 60 to 70 percent of the calories most people burn in a day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between BMR and TDEE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BMR is what you burn at rest. TDEE, or Total Daily Energy Expenditure, is BMR multiplied by an activity factor to include movement, exercise and digestion. TDEE is the number to use for diet planning, because it reflects what you actually burn in a normal day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which BMR formula is most accurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Mifflin-St Jeor equation, used here, is generally considered the most accurate for the general population. The older Harris-Benedict equation tends to overestimate. The Katch-McArdle formula can be more accurate still, but it requires a known body fat percentage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is a BMR calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most people it lands within about 10 percent of measured values, which is close enough to plan from. It cannot account for body composition, thyroid function, medication or genetics, so treat the number as a starting estimate and adjust based on two or three weeks of real results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calories should I eat to lose weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A deficit of 300 to 500 calories below your TDEE gives roughly 0.25 to 0.5 kg of loss a week, which is sustainable for most people. Larger deficits lose weight faster but tend to cost muscle and are harder to maintain. Avoid eating below your BMR for extended periods without medical supervision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I eat below my BMR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally no. Sustained intake below BMR risks nutrient deficiencies and muscle loss, and it usually reduces spontaneous daily movement, which lowers your total expenditure and stalls progress. Very low calorie approaches should only be done under medical supervision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which activity level should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose the one that describes your average week including rest days. A desk job with three or four training sessions is usually lightly to moderately active, not very active. Most people overestimate, so if you are between two options, take the lower one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BMR decrease with age?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, gradually - the equation subtracts five calories per year of age. Much of that decline is driven by loss of muscle mass rather than age directly, which is why resistance training is one of the more effective ways to slow it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I increase my BMR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To a degree. Building and keeping muscle through resistance training raises it, since lean tissue is metabolically active. Eating adequate protein and avoiding prolonged severe restriction also help. Claims about foods or supplements meaningfully boosting metabolism are largely overstated."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#health">Health</a><span class="sep">/</span>BMR Calculator</nav>
+<header class="calc-header"><h1>BMR Calculator</h1><p>Calculate your Basal Metabolic Rate - the calories your body burns at complete rest.</p></header>
+<div class="calc-layout">
+<div class="calc-form">
+<div class="form-group"><label class="form-label" for="gender">Gender</label><select class="form-select" id="gender"><option value="male" selected>Male</option><option value="female">Female</option></select></div>
+<div class="form-group"><label class="form-label" for="age">Age</label><div class="input-wrap"><input type="number" id="age" value="30" min="15" max="100"><span class="suffix">Yr</span></div></div>
+<div class="form-group"><label class="form-label" for="height">Height (cm)</label><div class="input-wrap"><input type="number" id="height" value="170" min="100" max="250"><span class="suffix">cm</span></div></div>
+<div class="form-group"><label class="form-label" for="weight">Weight (kg)</label><div class="input-wrap"><input type="number" id="weight" value="70" min="30" max="250"><span class="suffix">kg</span></div></div>
+<div class="form-group"><label class="form-label" for="activity">Activity level</label><select class="form-select" id="activity">
+<option value="1.2">Sedentary (little/no exercise)</option>
+<option value="1.375" selected>Lightly active (1-3 days/week)</option>
+<option value="1.55">Moderately active (3-5 days/week)</option>
+<option value="1.725">Very active (6-7 days/week)</option>
+<option value="1.9">Extra active (physical job + training)</option>
+</select></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">BMR (calories/day at rest)</div><div class="value" id="bmr">0</div></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">TDEE (with activity)</div><div class="value" id="tdee">0 kcal</div></div>
+<div class="result-row interest"><div class="key">Maintenance</div><div class="value" id="maintain">0 kcal</div></div>
+<div class="result-row tax"><div class="key">Mild weight loss (-250)</div><div class="value" id="loss1">0 kcal</div></div>
+<div class="result-row tax"><div class="key">Weight loss (-500)</div><div class="value" id="loss2">0 kcal</div></div>
+<div class="result-row total"><div class="key">Weight gain (+500)</div><div class="value" id="gain">0 kcal</div></div>
+</div>
+</aside>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What are BMR and TDEE?</a></li>
+          <li><a href="#how-to-use">How to use this BMR calculator</a></li>
+          <li><a href="#formula">The Mifflin-St Jeor equation</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#activity">Activity multipliers explained</a></li>
+          <li><a href="#targets">Turning TDEE into a plan</a></li>
+          <li><a href="#factors">What changes your metabolic rate</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What are BMR and TDEE?</h2>
+
+      <p class="lead">Basal Metabolic Rate (BMR) is the energy your body uses simply to stay alive - breathing, circulating blood, maintaining temperature, repairing tissue - measured at complete rest. Total Daily Energy Expenditure (TDEE) is BMR plus everything else you do: moving, working, exercising and digesting food.</p>
+
+      <p>BMR is the larger of the two by far. For most people it accounts for roughly 60-70% of the calories they burn in a day, which is why "eating less than you burn" is mostly a question of what your body does while you are sitting still.</p>
+
+      <p>TDEE is the number that actually matters for diet planning. Eat at your TDEE and your weight stays roughly stable; eat consistently below it and you lose; above it and you gain.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>BMR is energy burnt at complete rest; TDEE is BMR multiplied by an activity factor.</li>
+          <li>This calculator uses the Mifflin-St Jeor equation, currently the most accurate general-purpose formula.</li>
+          <li>A deficit of about 500 calories a day corresponds to roughly 0.5 kg of weight loss a week.</li>
+          <li>Most people overestimate their activity level - choosing one step lower is usually more accurate.</li>
+          <li>Individual metabolism varies by 10% or more either side of any equation.</li>
+        </ul>
+      </div>
+
+      <h2 id="how-to-use">How to use this BMR calculator</h2>
+
+      <ol class="step-list">
+        <li><strong>Enter gender, age, height and weight.</strong> All four change the result, and age matters more than people expect.</li>
+        <li><strong>Choose an activity level honestly.</strong> Deskbound with three gym sessions a week is "lightly active", not "very active".</li>
+        <li><strong>Read BMR and TDEE.</strong> BMR is your floor; TDEE is your maintenance level.</li>
+        <li><strong>Pick a target.</strong> The panel shows maintenance plus deficits and a surplus.</li>
+        <li><strong>Re-run it as your weight changes.</strong> A lighter body burns fewer calories, so a target set three months ago will already be wrong.</li>
+      </ol>
+
+      <h2 id="formula">The Mifflin-St Jeor equation</h2>
+
+      <h3>For men</h3>
+
+      <div class="formula-box"><strong>BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age) + 5</strong>
+      </div>
+
+      <h3>For women</h3>
+
+      <div class="formula-box"><strong>BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age) - 161</strong>
+      </div>
+
+      <p>Mifflin-St Jeor was published in 1990 and has since been found more accurate for the general population than the older Harris-Benedict equation, which tends to overestimate. Neither accounts for body composition, which is why a very muscular person will burn more than either formula predicts.</p>
+
+      <h2 id="example">Worked example</h2>
+
+      <p>A 30-year-old man, 175 cm tall, weighing 70 kg:</p>
+
+      <ul>
+        <li>BMR = (10 × 70) + (6.25 × 175) - (5 × 30) + 5</li>
+        <li>BMR = 700 + 1,093.75 - 150 + 5</li>
+        <li>BMR ≈ <strong>1,649 calories a day</strong></li>
+        <li>At "lightly active" (× 1.375), TDEE ≈ <strong>2,267 calories a day</strong></li>
+      </ul>
+
+      <h2 id="activity">Activity multipliers explained</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Activity level</th><th class="num">Multiplier</th><th>What it actually means</th><th class="num">TDEE for the example above</th></tr></thead>
+          <tbody>
+            <tr><td>Sedentary</td><td class="num">1.200</td><td>Desk job, little or no deliberate exercise</td><td class="num">1,979</td></tr>
+            <tr><td>Lightly active</td><td class="num">1.375</td><td>Light exercise or sport 1-3 days a week</td><td class="num">2,267</td></tr>
+            <tr><td>Moderately active</td><td class="num">1.550</td><td>Moderate exercise 3-5 days a week</td><td class="num">2,556</td></tr>
+            <tr><td>Very active</td><td class="num">1.725</td><td>Hard exercise 6-7 days a week</td><td class="num">2,844</td></tr>
+            <tr><td>Extra active</td><td class="num">1.900</td><td>Physical job plus daily training</td><td class="num">3,133</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">The gap between sedentary and extra active is over 1,150 calories a day for the same body - which is why choosing this honestly matters more than any other input.</p>
+
+      <div class="callout"><strong>Most people pick one level too high.</strong> Activity multipliers are meant to describe your average week including rest days, commuting and everything else. If you have a desk job and train four times a week, "moderately active" is usually generous. When in doubt, choose the lower option and adjust after two or three weeks of real-world results.</div>
+
+      <h2 id="targets">Turning TDEE into a plan</h2>
+
+      <p>Roughly 7,700 calories correspond to a kilogram of body fat, which gives the familiar rules of thumb:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Goal</th><th>Daily calories vs TDEE</th><th>Expected rate of change</th></tr></thead>
+          <tbody>
+            <tr><td>Maintain weight</td><td>TDEE</td><td>Stable</td></tr>
+            <tr><td>Gentle fat loss</td><td>TDEE - 300 to 500</td><td>About 0.25-0.5 kg per week</td></tr>
+            <tr><td>Faster fat loss</td><td>TDEE - 500 to 1,000</td><td>About 0.5-1 kg per week</td></tr>
+            <tr><td>Lean gain</td><td>TDEE + 250 to 500</td><td>About 0.25-0.5 kg per week</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Very aggressive deficits tend to cost muscle as well as fat and are harder to sustain. A slower rate that you can actually maintain beats a fast one you abandon.</p>
+
+      <div class="callout warn"><strong>Do not eat below your BMR for long.</strong> Sustained very low intake risks nutrient deficiency and muscle loss, and it tends to reduce spontaneous movement, which quietly lowers TDEE and stalls progress. Any aggressive deficit should be medically supervised.</div>
+
+      <h2 id="factors">What changes your metabolic rate</h2>
+
+      <ul>
+        <li><strong>Lean body mass.</strong> The single biggest driver. Muscle is metabolically active tissue; more of it raises BMR.</li>
+        <li><strong>Body size.</strong> A larger body costs more to maintain, which is why weight appears directly in the formula.</li>
+        <li><strong>Age.</strong> BMR declines gradually with age, largely through loss of muscle mass rather than age itself.</li>
+        <li><strong>Sex.</strong> Men average more lean mass at the same height and weight, hence the different constants.</li>
+        <li><strong>Genetics.</strong> Two people with identical measurements can differ by several hundred calories a day.</li>
+        <li><strong>Thyroid function and some medications,</strong> which can move BMR substantially in either direction.</li>
+        <li><strong>Large weight loss,</strong> after which BMR often sits somewhat below what the equation predicts.</li>
+      </ul>
+
+      <div class="callout"><strong>This is general information, not medical advice.</strong> Every formula here is a population-level estimate built from averages, and no calculator can account for your medical history, medication, body composition or individual circumstances. Talk to a doctor or a registered dietitian before making significant changes to your diet, exercise or weight.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is BMR?</summary><p>Basal Metabolic Rate is the number of calories your body burns at complete rest just to keep functioning - breathing, circulation, temperature regulation and tissue repair. It typically accounts for 60 to 70 percent of the calories most people burn in a day.</p></details>
+        <details><summary>What is the difference between BMR and TDEE?</summary><p>BMR is what you burn at rest. TDEE, or Total Daily Energy Expenditure, is BMR multiplied by an activity factor to include movement, exercise and digestion. TDEE is the number to use for diet planning, because it reflects what you actually burn in a normal day.</p></details>
+        <details><summary>Which BMR formula is most accurate?</summary><p>The Mifflin-St Jeor equation, used here, is generally considered the most accurate for the general population. The older Harris-Benedict equation tends to overestimate. The Katch-McArdle formula can be more accurate still, but it requires a known body fat percentage.</p></details>
+        <details><summary>How accurate is a BMR calculator?</summary><p>For most people it lands within about 10 percent of measured values, which is close enough to plan from. It cannot account for body composition, thyroid function, medication or genetics, so treat the number as a starting estimate and adjust based on two or three weeks of real results.</p></details>
+        <details><summary>How many calories should I eat to lose weight?</summary><p>A deficit of 300 to 500 calories below your TDEE gives roughly 0.25 to 0.5 kg of loss a week, which is sustainable for most people. Larger deficits lose weight faster but tend to cost muscle and are harder to maintain. Avoid eating below your BMR for extended periods without medical supervision.</p></details>
+        <details><summary>Should I eat below my BMR?</summary><p>Generally no. Sustained intake below BMR risks nutrient deficiencies and muscle loss, and it usually reduces spontaneous daily movement, which lowers your total expenditure and stalls progress. Very low calorie approaches should only be done under medical supervision.</p></details>
+        <details><summary>Which activity level should I choose?</summary><p>Choose the one that describes your average week including rest days. A desk job with three or four training sessions is usually lightly to moderately active, not very active. Most people overestimate, so if you are between two options, take the lower one.</p></details>
+        <details><summary>Does BMR decrease with age?</summary><p>Yes, gradually - the equation subtracts five calories per year of age. Much of that decline is driven by loss of muscle mass rather than age directly, which is why resistance training is one of the more effective ways to slow it.</p></details>
+        <details><summary>Can I increase my BMR?</summary><p>To a degree. Building and keeping muscle through resistance training raises it, since lean tissue is metabolically active. Eating adequate protein and avoiding prolonged severe restriction also help. Claims about foods or supplements meaningfully boosting metabolism are largely overstated.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../health/calorie-calculator.html"><div class="calc-card-icon">🍎</div><div class="calc-card-text"><div class="calc-card-title">Calorie</div></div></a>
+        <a class="calc-card" href="../health/bmi-calculator.html"><div class="calc-card-icon blue">⚖️</div><div class="calc-card-text"><div class="calc-card-title">BMI</div></div></a>
+        <a class="calc-card" href="../health/body-fat-calculator.html"><div class="calc-card-icon purple">📏</div><div class="calc-card-text"><div class="calc-card-title">Body Fat</div></div></a>
+        <a class="calc-card" href="../health/ideal-weight-calculator.html"><div class="calc-card-icon pink">🎯</div><div class="calc-card-text"><div class="calc-card-title">Ideal Weight</div></div></a>
+        <a class="calc-card" href="../health/water-intake.html"><div class="calc-card-icon blue">💧</div><div class="calc-card-text"><div class="calc-card-title">Water Intake</div></div></a>
+        <a class="calc-card" href="../math/weight-converter.html"><div class="calc-card-icon orange">🏋️</div><div class="calc-card-text"><div class="calc-card-title">Weight Converter</div></div></a>
+        <a class="calc-card" href="../math/age-calculator.html"><div class="calc-card-icon blue">🎂</div><div class="calc-card-text"><div class="calc-card-title">Age</div></div></a>
+        <a class="calc-card" href="../health/pregnancy-due-date-calculator.html"><div class="calc-card-icon pink">👶</div><div class="calc-card-text"><div class="calc-card-title">Due Date</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Health Calculators">
+          <h2>More Health Calculators</h2>
+          <ul>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../health/bmr-calculator.html" aria-current="page">BMR Calculator</a></li>
+            <li><a href="../health/body-fat-calculator.html">Body Fat Calculator</a></li>
+            <li><a href="../health/calorie-calculator.html">Calorie Calculator</a></li>
+            <li><a href="../health/ideal-weight-calculator.html">Ideal Weight Calculator</a></li>
+            <li><a href="../health/pregnancy-due-date-calculator.html">Pregnancy Due Date Calculator</a></li>
+            <li><a href="../health/water-intake.html">Water Intake Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $g=document.getElementById('gender'),$a=document.getElementById('age'),$h=document.getElementById('height'),$w=document.getElementById('weight'),$ac=document.getElementById('activity');
+  var $b=document.getElementById('bmr'),$t=document.getElementById('tdee'),$m=document.getElementById('maintain'),$l1=document.getElementById('loss1'),$l2=document.getElementById('loss2'),$gn=document.getElementById('gain');
+  function calc(){
+    var w=+$w.value||0,h=+$h.value||0,a=+$a.value||0,g=$g.value,act=+$ac.value||1.2;
+    var bmr=10*w+6.25*h-5*a+(g==='male'?5:-161);
+    var tdee=bmr*act;
+    $b.textContent=Math.round(bmr)+' kcal';$t.textContent=Math.round(tdee)+' kcal';$m.textContent=Math.round(tdee)+' kcal';
+    $l1.textContent=Math.round(tdee-250)+' kcal';$l2.textContent=Math.round(tdee-500)+' kcal';$gn.textContent=Math.round(tdee+500)+' kcal';
+  }
+  [$g,$a,$h,$w,$ac].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});calc();
+})();
+</script>
+</body>
+</html>

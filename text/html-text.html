@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML to Text Converter - Strip Tags Both Ways | CalcHub</title>
+<meta name="description" content="Free HTML to text converter. Strip HTML tags to get clean plain text, or wrap plain text in basic HTML markup, instantly in your browser.">
+<meta name="keywords" content="html to text, strip html tags, remove html, text to html converter, html tag remover, plain text extractor">
+<link rel="canonical" href="https://calchub.example.com/text/html-text.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/text/html-text.html">
+<meta property="og:title" content="HTML to Text Converter - Strip Tags Both Ways">
+<meta property="og:description" content="Free HTML to text converter. Strip HTML tags to get clean plain text, or wrap plain text in basic HTML markup, instantly in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTML to Text Converter - Strip Tags Both Ways">
+<meta name="twitter:description" content="Free HTML to text converter. Strip HTML tags to get clean plain text, or wrap plain text in basic HTML markup, instantly in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HTML to Text Converter",
+  "url": "https://calchub.example.com/text/html-text.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free HTML to text converter. Strip HTML tags to get clean plain text, or wrap plain text in basic HTML markup, instantly in your browser.",
+  "featureList": "Strip tags to plain text, wrap text in HTML, entity decoding"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://calchub.example.com/#text"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "HTML to Text Converter",
+      "item": "https://calchub.example.com/text/html-text.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the HTML to Text Converter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your content",
+      "text": "Enter HTML to strip, or plain text to wrap."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Choose a direction",
+      "text": "HTML to text, or text to HTML."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the result",
+      "text": "The converted output appears immediately."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I strip HTML tags from text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the HTML into the tool and choose the HTML to text direction. It removes script and style blocks entirely, converts block-level elements to line breaks, strips remaining tags, decodes HTML entities and collapses excess whitespace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does stripping tags keep the link URLs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only the anchor text survives, so a link becomes just the words that were clickable. If you need the destinations too, run the HTML through a URL extractor before stripping the tags."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to HTML entities?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are decoded back to the characters they represent - &amp; becomes an ampersand, becomes a space, < becomes a less-than sign. Leaving them encoded would produce text full of visible entity codes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some tags create line breaks and others do not?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because block-level elements such as p, div and h1 start on a new line in rendered HTML, so a line break preserves that structure. Inline elements such as span, strong and a flow within a line, so removing them leaves no gap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is stripping HTML tags enough to make user input safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Tag stripping is not sanitisation. Attackers can smuggle executable content past naive strippers using malformed tags, unusual encodings or surviving event handlers. Use an established sanitising library with an allow-list, and escape on output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert plain text into HTML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose the text to HTML direction. Blank lines become paragraph tags, single line breaks become br tags, and reserved characters such as angle brackets and ampersands are escaped so they display as intended rather than being parsed as markup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this to clean text pasted from Word?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and it is one of the better uses for it. Word carries a very large amount of proprietary markup into any paste. Converting to plain text and then back to HTML strips all of it and leaves clean, minimal markup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my content uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Conversion runs entirely in your browser and nothing is transmitted or stored. Closing the tab discards it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#text">Text</a><span class="sep">/</span>HTML to Text</nav>
+<header class="calc-header"><h1>HTML to Text Converter</h1><p>Strip HTML tags from any markup, or wrap plain text in basic HTML.</p></header>
+<div class="tool-actions"><button class="tool-action-btn active" data-m="strip">HTML to Text</button><button class="tool-action-btn" data-m="wrap">Text to HTML</button></div>
+<div class="tool-grid mt-3">
+<div><label class="form-label" id="inL">HTML</label><textarea id="in" class="tool-textarea" spellcheck="false"></textarea></div>
+<div class="io-block"><label class="form-label" id="outL">Text</label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Converting between HTML and plain text</a></li>
+          <li><a href="#html-to-text">HTML to text</a></li>
+          <li><a href="#text-to-html">Text to HTML</a></li>
+          <li><a href="#elements">Block versus inline elements</a></li>
+          <li><a href="#uses">Where this is useful</a></li>
+          <li><a href="#security">Stripping tags is not sanitising</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Converting between HTML and plain text</h2>
+
+      <p class="lead">This tool works in both directions. Strip HTML to pull clean readable text out of markup, or wrap plain text in basic HTML paragraphs to get valid markup from a draft.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Stripping tags leaves the text content and decodes HTML entities.</li>
+          <li>Block-level elements become line breaks; inline elements do not.</li>
+          <li>Script and style contents are removed entirely, not converted to text.</li>
+          <li>Wrapping text in HTML escapes the reserved characters so they display correctly.</li>
+          <li>Stripping tags is not the same as sanitising untrusted input.</li>
+        </ul>
+      </div>
+
+      <h2 id="html-to-text">HTML to text</h2>
+
+      <p>Stripping HTML involves more than deleting anything between angle brackets:</p>
+
+      <ol>
+        <li><strong>Remove script and style blocks entirely,</strong> including their contents, which are code rather than readable text.</li>
+        <li><strong>Convert block-level elements to line breaks</strong> so paragraph structure survives.</li>
+        <li><strong>Remove all remaining tags,</strong> keeping the text between them.</li>
+        <li><strong>Decode HTML entities</strong> - &amp;amp; becomes &amp;, &amp;nbsp; becomes a space.</li>
+        <li><strong>Collapse excess whitespace,</strong> since HTML source is usually indented.</li>
+      </ol>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>HTML input</th><th>Plain text output</th></tr></thead>
+          <tbody>
+            <tr><td>&lt;p&gt;Hello &lt;strong&gt;world&lt;/strong&gt;&lt;/p&gt;</td><td>Hello world</td></tr>
+            <tr><td>&lt;h1&gt;Title&lt;/h1&gt;&lt;p&gt;Body&lt;/p&gt;</td><td>Title ⏎ Body</td></tr>
+            <tr><td>&lt;a href="#"&gt;Click&lt;/a&gt;</td><td>Click</td></tr>
+            <tr><td>Fish &amp;amp; chips</td><td>Fish & chips</td></tr>
+            <tr><td>&lt;script&gt;alert(1)&lt;/script&gt;Text</td><td>Text</td></tr>
+            <tr><td>&lt;br&gt;</td><td>A line break</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Links lose their destination.</strong> Stripping tags keeps the anchor text but discards the href entirely, so "&lt;a href=&quot;https://example.com&quot;&gt;click here&lt;/a&gt;" becomes just "click here". If you need the URLs, run the HTML through the <a href="../text/extract-urls.html">URL extractor</a> first.</div>
+
+      <h2 id="text-to-html">Text to HTML</h2>
+
+      <p>Going the other way wraps text in basic markup and escapes anything that would otherwise be interpreted as HTML:</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Character</th><th>Escaped as</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>&lt;</td><td>&amp;lt;</td><td>Would otherwise start a tag</td></tr>
+            <tr><td>&gt;</td><td>&amp;gt;</td><td>Would otherwise close a tag</td></tr>
+            <tr><td>&amp;</td><td>&amp;amp;</td><td>Starts an entity reference</td></tr>
+            <tr><td>"</td><td>&amp;quot;</td><td>Can break out of an attribute</td></tr>
+            <tr><td>'</td><td>&amp;#39;</td><td>Can break out of an attribute</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Blank lines become paragraph breaks and single line breaks become <br> tags, which mirrors how most people expect plain text to translate.</p>
+
+      <h2 id="elements">Block versus inline elements</h2>
+
+      <p>Whether an element becomes a line break depends on how it displays:</p>
+
+      <ul>
+        <li><strong>Block elements</strong> - p, div, h1 to h6, li, tr, blockquote, section - start on a new line, so they become line breaks.</li>
+        <li><strong>Inline elements</strong> - span, a, strong, em, code, small - flow within a line, so they leave no trace at all.</li>
+        <li><strong>Void elements</strong> - br produces a break, hr often becomes a separator, img may leave its alt text or nothing.</li>
+      </ul>
+
+      <h2 id="uses">Where this is useful</h2>
+
+      <ul>
+        <li><strong>Getting clean text out of a web page</strong> without the formatting noise.</li>
+        <li><strong>Preparing a plain-text version of an HTML email,</strong> which improves deliverability.</li>
+        <li><strong>Extracting content for word counting</strong> or readability analysis.</li>
+        <li><strong>Cleaning content pasted from a word processor,</strong> which carries enormous amounts of junk markup.</li>
+        <li><strong>Converting a draft into valid HTML</strong> to paste into a CMS.</li>
+        <li><strong>Producing accessible text alternatives</strong> from rich content.</li>
+      </ul>
+
+      <h2 id="security">Stripping tags is not sanitising</h2>
+
+      <div class="callout warn"><strong>Do not rely on tag stripping as an XSS defence.</strong> Removing tags from untrusted input is not the same as sanitising it. Attackers have many ways to smuggle executable content past naive strippers - malformed tags, unusual encodings, event handlers in surviving attributes. For user-generated content, use an established sanitising library with an allow-list of permitted elements and attributes, and escape on output.</div>
+
+      <p>This tool is a convenience for content you control, not a security boundary.</p>
+
+      <div class="callout"><strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How do I strip HTML tags from text?</summary><p>Paste the HTML into the tool and choose the HTML to text direction. It removes script and style blocks entirely, converts block-level elements to line breaks, strips remaining tags, decodes HTML entities and collapses excess whitespace.</p></details>
+        <details><summary>Does stripping tags keep the link URLs?</summary><p>No. Only the anchor text survives, so a link becomes just the words that were clickable. If you need the destinations too, run the HTML through a URL extractor before stripping the tags.</p></details>
+        <details><summary>What happens to HTML entities?</summary><p>They are decoded back to the characters they represent - &amp;amp; becomes an ampersand, &amp;nbsp; becomes a space, &amp;lt; becomes a less-than sign. Leaving them encoded would produce text full of visible entity codes.</p></details>
+        <details><summary>Why do some tags create line breaks and others do not?</summary><p>Because block-level elements such as p, div and h1 start on a new line in rendered HTML, so a line break preserves that structure. Inline elements such as span, strong and a flow within a line, so removing them leaves no gap.</p></details>
+        <details><summary>Is stripping HTML tags enough to make user input safe?</summary><p>No. Tag stripping is not sanitisation. Attackers can smuggle executable content past naive strippers using malformed tags, unusual encodings or surviving event handlers. Use an established sanitising library with an allow-list, and escape on output.</p></details>
+        <details><summary>How do I convert plain text into HTML?</summary><p>Choose the text to HTML direction. Blank lines become paragraph tags, single line breaks become br tags, and reserved characters such as angle brackets and ampersands are escaped so they display as intended rather than being parsed as markup.</p></details>
+        <details><summary>Can I use this to clean text pasted from Word?</summary><p>Yes, and it is one of the better uses for it. Word carries a very large amount of proprietary markup into any paste. Converting to plain text and then back to HTML strips all of it and leaves clean, minimal markup.</p></details>
+        <details><summary>Is my content uploaded anywhere?</summary><p>No. Conversion runs entirely in your browser and nothing is transmitted or stored. Closing the tab discards it.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../text/markdown-html.html"><div class="calc-card-icon purple">⬇️</div><div class="calc-card-text"><div class="calc-card-title">Markdown to HTML</div></div></a>
+        <a class="calc-card" href="../text/remove-extra-spaces.html"><div class="calc-card-icon blue">␣</div><div class="calc-card-text"><div class="calc-card-title">Remove Spaces</div></div></a>
+        <a class="calc-card" href="../text/extract-urls.html"><div class="calc-card-icon blue">🌐</div><div class="calc-card-text"><div class="calc-card-title">Extract URLs</div></div></a>
+        <a class="calc-card" href="../text/case-converter.html"><div class="calc-card-icon orange">Aa</div><div class="calc-card-text"><div class="calc-card-title">Case Converter</div></div></a>
+        <a class="calc-card" href="../text/word-counter.html"><div class="calc-card-icon">🔤</div><div class="calc-card-text"><div class="calc-card-title">Word Counter</div></div></a>
+        <a class="calc-card" href="../text/character-counter.html"><div class="calc-card-icon blue">🔡</div><div class="calc-card-text"><div class="calc-card-title">Character Counter</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../text/lorem-ipsum.html"><div class="calc-card-icon orange">📄</div><div class="calc-card-text"><div class="calc-card-title">Lorem Ipsum</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Text Tools">
+          <h2>More Text Tools</h2>
+          <ul>
+            <li><a href="../text/case-converter.html">Case Converter</a></li>
+            <li><a href="../text/character-counter.html">Character Counter</a></li>
+            <li><a href="../text/extract-emails.html">Email Extractor</a></li>
+            <li><a href="../text/html-text.html" aria-current="page">HTML to Text Converter</a></li>
+            <li><a href="../text/lorem-ipsum.html">Lorem Ipsum Generator</a></li>
+            <li><a href="../text/markdown-html.html">Markdown to HTML Converter</a></li>
+            <li><a href="../text/remove-extra-spaces.html">Remove Extra Spaces</a></li>
+            <li><a href="../text/reverse-text.html">Reverse Text</a></li>
+            <li><a href="../text/sentence-counter.html">Sentence Counter</a></li>
+            <li><a href="../text/slug-generator.html">Slug Generator</a></li>
+            <li><a href="../text/title-case.html">Title Case Converter</a></li>
+            <li><a href="../text/extract-urls.html">URL Extractor</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var mode='strip',inp=document.getElementById('in'),out=document.getElementById('out'),inL=document.getElementById('inL'),outL=document.getElementById('outL');
+  function strip(html){var div=document.createElement('div');div.innerHTML=html.replace(/<\/?(p|div|br|h[1-6]|li|tr)[^>]*>/gi,'\n$&');var t=div.textContent||div.innerText||'';return t.replace(/\n{3,}/g,'\n\n').trim();}
+  function wrap(t){var esc=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');return esc.split(/\n\s*\n/).map(function(p){return '<p>'+p.replace(/\n/g,'<br>')+'</p>';}).join('\n');}
+  function calc(){out.value=mode==='strip'?strip(inp.value):wrap(inp.value);}
+  document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('active',x===b);});inL.textContent=mode==='strip'?'HTML':'Text';outL.textContent=mode==='strip'?'Text':'HTML';calc();});});
+  inp.addEventListener('input',calc);
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  inp.value='<h1>Hello</h1><p>This is <strong>bold</strong> and <a href="#">a link</a>.</p>';calc();
+})();
+</script>
+</body>
+</html>

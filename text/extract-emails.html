@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Extractor - Pull Email Addresses From Text | CalcHub</title>
+<meta name="description" content="Free email extractor. Find every email address in any block of text, deduplicate and sort the results, entirely in your browser.">
+<meta name="keywords" content="email extractor, extract emails from text, find email addresses, email finder, bulk email extraction, email parser">
+<link rel="canonical" href="https://calchub.example.com/text/extract-emails.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/text/extract-emails.html">
+<meta property="og:title" content="Email Extractor - Pull Addresses From Text">
+<meta property="og:description" content="Free email extractor. Find every email address in any block of text, deduplicate and sort the results, entirely in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Email Extractor - Pull Addresses From Text">
+<meta name="twitter:description" content="Free email extractor. Find every email address in any block of text, deduplicate and sort the results, entirely in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Email Extractor",
+  "url": "https://calchub.example.com/text/extract-emails.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free email extractor. Find every email address in any block of text, deduplicate and sort the results, entirely in your browser.",
+  "featureList": "Regex-based extraction, deduplication, sorting, browser-only processing"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://calchub.example.com/#text"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Email Extractor",
+      "item": "https://calchub.example.com/text/extract-emails.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Email Extractor",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your text",
+      "text": "Drop in any text containing email addresses."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Extract",
+      "text": "Every address is found and listed."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy the results",
+      "text": "Deduplicated and sorted addresses are ready to copy."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the email extractor work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It scans your text with a regular expression that matches the standard email address pattern - a local part, an @ symbol, a domain and a top-level domain of at least two characters. Matches are then deduplicated and sorted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the extracted addresses sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Extraction runs entirely in your browser using JavaScript. No addresses are uploaded, logged or stored, which matters a great deal given that email addresses are personal data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it find every email address?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It finds the overwhelming majority. Some technically valid but very rare forms are missed, such as quoted local parts or IP-literal domains, and deliberately obfuscated addresses like \"name (at) example.com\" are not matched by design."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it validate that the addresses are real?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It checks the shape only. An address can be perfectly formatted and not exist at all. The only way to confirm an address works is to send a message to it, which is exactly what confirmation emails are for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it legal to extract email addresses from a website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Extracting them may be, but emailing them generally is not. GDPR requires a lawful basis for processing personal data, CAN-SPAM expressly prohibits address harvesting, and CASL and the Australian Spam Act take similar positions. Penalties are significant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this to build a marketing list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not from scraped sources. Build lists through explicit opt-in with a clear description of what subscribers will receive, use double opt-in to prove consent, keep records, and honour unsubscribes immediately. Bought lists perform badly and risk blacklisting your domain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some addresses written as \"name (at) example.com\"?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a deliberate anti-scraping measure. Writing the @ symbol as text stops automated harvesters from matching the address while leaving it readable to humans. This tool does not attempt to decode such forms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I extract addresses from a PDF or spreadsheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, indirectly. Copy the text out of the document and paste it in. The tool works on plain text, so any format you can copy from will work."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#text">Text</a><span class="sep">/</span>Extract Emails</nav>
+<header class="calc-header"><h1>Email Extractor</h1><p>Paste any text and get all email addresses. Optionally deduplicate and sort.</p></header>
+<div class="tool-grid">
+<div><label class="form-label">Input</label><textarea id="t" class="tool-textarea" placeholder="Paste any text containing emails..."></textarea></div>
+<div class="io-block"><label class="form-label">Emails found <span id="cnt" class="text-muted" style="font-weight:400;font-size:13px"></span></label><button class="copy-btn" id="copy" style="top:34px">Copy</button><textarea id="out" class="tool-output" readonly></textarea></div>
+</div>
+<div class="tool-actions">
+<label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="dedupe" checked> Deduplicate</label>
+<label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="sort"> Sort A-Z</label>
+<label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="lower"> Lowercase</label>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Pulling addresses out of messy text</a></li>
+          <li><a href="#method">How extraction works</a></li>
+          <li><a href="#uses">Legitimate uses</a></li>
+          <li><a href="#legal">The legal position on scraped addresses</a></li>
+          <li><a href="#better">Building a list the right way</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Pulling addresses out of messy text</h2>
+
+      <p class="lead">This tool scans any block of text and pulls out every email address it contains, removing duplicates and sorting the results. It is useful when you have a wall of text - an exported thread, a signup list, a document - and need just the addresses.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Addresses are found using a pattern match, then deduplicated and sorted.</li>
+          <li>Everything runs in your browser - no addresses are uploaded anywhere.</li>
+          <li>The pattern catches standard addresses; rare valid forms may be missed.</li>
+          <li>Extracting addresses is easy; using them lawfully is the harder part.</li>
+          <li>Sending unsolicited email to scraped addresses is illegal in most jurisdictions.</li>
+        </ul>
+      </div>
+
+      <h2 id="method">How extraction works</h2>
+
+      <p>A regular expression scans for the standard address shape: a local part, an @ symbol, a domain, and a top-level domain of at least two characters.</p>
+
+      <div class="formula-box"><strong>[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}</strong>
+      </div>
+
+      <p>Matches are collected, lowercased for comparison, deduplicated and sorted. This catches the overwhelming majority of real addresses.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Input</th><th class="num">Extracted?</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>john@example.com</td><td class="num">Yes</td><td>Standard form</td></tr>
+            <tr><td>first.last+tag@sub.example.co.uk</td><td class="num">Yes</td><td>Plus addressing and subdomains work</td></tr>
+            <tr><td>user@localhost</td><td class="num">No</td><td>No dotted top-level domain</td></tr>
+            <tr><td>"odd name"@example.com</td><td class="num">No</td><td>Quoted local parts are valid but very rare</td></tr>
+            <tr><td>user@[192.168.1.1]</td><td class="num">No</td><td>IP literals are valid but almost never used</td></tr>
+            <tr><td>Contact us at sales(at)example.com</td><td class="num">No</td><td>Deliberately obfuscated</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout"><strong>Fully validating an email address by regex is effectively impossible.</strong> The official specification permits comments, quoted strings and nested constructs that no practical pattern handles. The only real validation is sending a message and seeing whether it arrives, which is why confirmation emails exist.</div>
+
+      <h2 id="uses">Legitimate uses</h2>
+
+      <ul>
+        <li><strong>Cleaning up your own contact exports</strong> from a CRM or mail client.</li>
+        <li><strong>Pulling addresses from a form submission dump</strong> or survey export.</li>
+        <li><strong>Extracting recipients from a long email thread</strong> for a follow-up.</li>
+        <li><strong>Auditing a document</strong> for exposed addresses before publishing it.</li>
+        <li><strong>Migrating a list</strong> between systems that will not talk to each other.</li>
+        <li><strong>Data cleaning</strong> where addresses are buried in a free-text field.</li>
+      </ul>
+
+      <h2 id="legal">The legal position on scraped addresses</h2>
+
+      <div class="callout warn"><strong>Extracting addresses from a web page and emailing them is unlawful in most of the world.</strong> GDPR requires a lawful basis for processing personal data, and an email address is personal data. CAN-SPAM in the US specifically prohibits address harvesting. Similar rules apply under PECR in the UK, CASL in Canada and the Privacy Act in Australia. Penalties are substantial and enforcement is real.</div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Jurisdiction</th><th>Law</th><th>Position on scraped addresses</th></tr></thead>
+          <tbody>
+            <tr><td>EU / EEA</td><td>GDPR</td><td>Requires a lawful basis; consent normally needed for marketing</td></tr>
+            <tr><td>United Kingdom</td><td>UK GDPR + PECR</td><td>Consent required for marketing to individuals</td></tr>
+            <tr><td>United States</td><td>CAN-SPAM</td><td>Harvesting is expressly prohibited; aggravated penalties apply</td></tr>
+            <tr><td>Canada</td><td>CASL</td><td>Express or implied consent required; among the strictest regimes</td></tr>
+            <tr><td>Australia</td><td>Spam Act</td><td>Consent required; address-harvesting software is prohibited</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This is general information, not legal advice. If you are building a mailing list, take proper advice for the jurisdictions you operate in.</p>
+
+      <h2 id="better">Building a list the right way</h2>
+
+      <ol>
+        <li><strong>Collect addresses with explicit consent</strong> through a signup form that says what you will send.</li>
+        <li><strong>Use double opt-in.</strong> A confirmation email proves consent and filters out typos and bad actors.</li>
+        <li><strong>Keep records</strong> of when and how each subscriber consented.</li>
+        <li><strong>Include an unsubscribe link</strong> in every message and honour it immediately.</li>
+        <li><strong>Clean your list regularly.</strong> Bounces and inactive addresses damage deliverability.</li>
+        <li><strong>Never buy a list.</strong> They are almost always scraped, they perform terribly, and they can get your sending domain blacklisted.</li>
+      </ol>
+
+      <div class="callout"><strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How does the email extractor work?</summary><p>It scans your text with a regular expression that matches the standard email address pattern - a local part, an @ symbol, a domain and a top-level domain of at least two characters. Matches are then deduplicated and sorted.</p></details>
+        <details><summary>Are the extracted addresses sent anywhere?</summary><p>No. Extraction runs entirely in your browser using JavaScript. No addresses are uploaded, logged or stored, which matters a great deal given that email addresses are personal data.</p></details>
+        <details><summary>Will it find every email address?</summary><p>It finds the overwhelming majority. Some technically valid but very rare forms are missed, such as quoted local parts or IP-literal domains, and deliberately obfuscated addresses like "name (at) example.com" are not matched by design.</p></details>
+        <details><summary>Does it validate that the addresses are real?</summary><p>No. It checks the shape only. An address can be perfectly formatted and not exist at all. The only way to confirm an address works is to send a message to it, which is exactly what confirmation emails are for.</p></details>
+        <details><summary>Is it legal to extract email addresses from a website?</summary><p>Extracting them may be, but emailing them generally is not. GDPR requires a lawful basis for processing personal data, CAN-SPAM expressly prohibits address harvesting, and CASL and the Australian Spam Act take similar positions. Penalties are significant.</p></details>
+        <details><summary>Can I use this to build a marketing list?</summary><p>Not from scraped sources. Build lists through explicit opt-in with a clear description of what subscribers will receive, use double opt-in to prove consent, keep records, and honour unsubscribes immediately. Bought lists perform badly and risk blacklisting your domain.</p></details>
+        <details><summary>Why are some addresses written as "name (at) example.com"?</summary><p>It is a deliberate anti-scraping measure. Writing the @ symbol as text stops automated harvesters from matching the address while leaving it readable to humans. This tool does not attempt to decode such forms.</p></details>
+        <details><summary>Can I extract addresses from a PDF or spreadsheet?</summary><p>Yes, indirectly. Copy the text out of the document and paste it in. The tool works on plain text, so any format you can copy from will work.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../text/extract-urls.html"><div class="calc-card-icon blue">🌐</div><div class="calc-card-text"><div class="calc-card-title">Extract URLs</div></div></a>
+        <a class="calc-card" href="../text/word-counter.html"><div class="calc-card-icon">🔤</div><div class="calc-card-text"><div class="calc-card-title">Word Counter</div></div></a>
+        <a class="calc-card" href="../text/character-counter.html"><div class="calc-card-icon blue">🔡</div><div class="calc-card-text"><div class="calc-card-title">Character Counter</div></div></a>
+        <a class="calc-card" href="../text/remove-extra-spaces.html"><div class="calc-card-icon blue">␣</div><div class="calc-card-text"><div class="calc-card-title">Remove Spaces</div></div></a>
+        <a class="calc-card" href="../developer/regex-tester.html"><div class="calc-card-icon purple">⚡</div><div class="calc-card-text"><div class="calc-card-title">Regex Tester</div></div></a>
+        <a class="calc-card" href="../text/case-converter.html"><div class="calc-card-icon orange">Aa</div><div class="calc-card-text"><div class="calc-card-title">Case Converter</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../seo/keyword-density.html"><div class="calc-card-icon orange">🔍</div><div class="calc-card-text"><div class="calc-card-title">Keyword Density</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Text Tools">
+          <h2>More Text Tools</h2>
+          <ul>
+            <li><a href="../text/case-converter.html">Case Converter</a></li>
+            <li><a href="../text/character-counter.html">Character Counter</a></li>
+            <li><a href="../text/extract-emails.html" aria-current="page">Email Extractor</a></li>
+            <li><a href="../text/html-text.html">HTML to Text Converter</a></li>
+            <li><a href="../text/lorem-ipsum.html">Lorem Ipsum Generator</a></li>
+            <li><a href="../text/markdown-html.html">Markdown to HTML Converter</a></li>
+            <li><a href="../text/remove-extra-spaces.html">Remove Extra Spaces</a></li>
+            <li><a href="../text/reverse-text.html">Reverse Text</a></li>
+            <li><a href="../text/sentence-counter.html">Sentence Counter</a></li>
+            <li><a href="../text/slug-generator.html">Slug Generator</a></li>
+            <li><a href="../text/title-case.html">Title Case Converter</a></li>
+            <li><a href="../text/extract-urls.html">URL Extractor</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('t'),out=document.getElementById('out'),cnt=document.getElementById('cnt');
+  function calc(){var v=t.value;var re=/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/g;var emails=v.match(re)||[];
+    if(document.getElementById('lower').checked)emails=emails.map(function(e){return e.toLowerCase();});
+    if(document.getElementById('dedupe').checked)emails=Array.from(new Set(emails));
+    if(document.getElementById('sort').checked)emails.sort();
+    out.value=emails.join('\n');cnt.textContent=emails.length?'('+emails.length+' found)':'';}
+  ['t','dedupe','sort','lower'].forEach(function(i){document.getElementById(i).addEventListener('input',calc);document.getElementById(i).addEventListener('change',calc);});
+  document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});
+  t.value='Contact us at hello@example.com or support@calchub.io.\nAlso try info+marketing@anywhere.co.uk';calc();
+})();
+</script>
+</body>
+</html>

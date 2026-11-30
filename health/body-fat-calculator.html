@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Body Fat Calculator - US Navy Tape Method | CalcHub</title>
+<meta name="description" content="Free body fat percentage calculator using the US Navy tape method. Enter your measurements to see body fat percent, fat mass and lean mass.">
+<meta name="keywords" content="body fat calculator, body fat percentage, US Navy body fat, fat mass lean mass, body composition calculator, waist neck measurement">
+<link rel="canonical" href="https://calchub.example.com/health/body-fat-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/health/body-fat-calculator.html">
+<meta property="og:title" content="Body Fat Calculator - US Navy Tape Method">
+<meta property="og:description" content="Free body fat percentage calculator using the US Navy tape method. Enter your measurements to see body fat percent, fat mass and lean mass.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Body Fat Calculator - US Navy Tape Method">
+<meta name="twitter:description" content="Free body fat percentage calculator using the US Navy tape method. Enter your measurements to see body fat percent, fat mass and lean mass.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Body Fat Calculator",
+  "url": "https://calchub.example.com/health/body-fat-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free body fat percentage calculator using the US Navy tape method. Enter your measurements to see body fat percent, fat mass and lean mass.",
+  "featureList": "US Navy circumference method, body fat category, fat mass and lean mass breakdown"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Health Calculators",
+      "item": "https://calchub.example.com/#health"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Body Fat Calculator",
+      "item": "https://calchub.example.com/health/body-fat-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Body Fat Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Select your gender",
+      "text": "The formula uses different measurements for men and women."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Measure your neck and waist",
+      "text": "Use a flexible tape, snug but not compressing the skin."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Measure your hips if female",
+      "text": "The female formula also requires hip circumference."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Enter height and weight",
+      "text": "These convert the percentage into fat mass and lean mass."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Read the result",
+      "text": "The gauge shows your body fat percentage and category, with the mass breakdown below."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is body fat percentage calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This calculator uses the US Navy circumference method, which estimates body fat from tape measurements and height. Men need neck and waist measurements; women need neck, waist and hips. The formula applies logarithms to those circumferences to produce a percentage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is the US Navy body fat method?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is typically within 3 to 4 percentage points of a DEXA scan, which makes it considerably more informative than BMI and roughly comparable to skinfold callipers. Its main weakness is sensitivity to tape placement, so consistent technique matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a healthy body fat percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For men, roughly 14 to 24 percent covers the fitness and average ranges; for women, roughly 21 to 31 percent. Women require more essential fat than men for hormonal function, so the ranges are genuinely different rather than being adjusted for convenience."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do women have higher body fat than men?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Women carry more essential fat - around 10 to 13 percent compared with 2 to 5 percent in men - because of hormonal and reproductive requirements. This is a physiological difference, not a fitness difference, which is why the healthy ranges are set separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I measure my waist correctly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Men should measure at the navel at the end of a normal exhale. Women should measure at the narrowest point of the torso, usually just above the navel. Keep the tape snug but not compressing the skin, stand relaxed without sucking in, and take the average of three attempts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is body fat percentage better than BMI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For assessing an individual, yes. BMI cannot distinguish muscle from fat, so it misclassifies athletes and misses high body fat in people with low muscle mass. Body fat percentage measures the thing that actually matters, though it takes slightly more effort to obtain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly can I lower my body fat percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A rate of about 0.5 to 1 percent per month is realistic and sustainable while preserving muscle. Faster loss usually means losing lean tissue as well. Combining a moderate calorie deficit with resistance training and adequate protein is what keeps the loss weighted towards fat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can body fat percentage be too low?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Below the essential fat range, hormone production, immune function and bone density are all impaired, and in women menstrual function is commonly disrupted. The very low percentages seen in physique competition are held briefly around a contest, not maintained."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my smart scale give a different number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bioelectrical impedance scales pass a small current through the body and infer composition from resistance, which makes them highly sensitive to hydration, recent food and even foot moisture. They can swing several points day to day. Use one method consistently rather than comparing across methods."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#financial">Financial</a><a href="../#health">Health</a><a href="../#math">Math</a><a href="../about.html">About</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#health">Health</a><span class="sep">/</span>Body Fat Calculator</nav>
+<header class="calc-header"><h1>Body Fat Calculator</h1><p>Estimate body fat percentage using the US Navy circumference method.</p></header>
+<div class="calc-layout">
+<div class="calc-form">
+<div class="form-group"><label class="form-label" for="gender">Gender</label><select class="form-select" id="gender"><option value="male" selected>Male</option><option value="female">Female</option></select></div>
+<div class="form-group"><label class="form-label" for="height">Height (cm)</label><div class="input-wrap"><input type="number" id="height" value="170" min="100" max="250"><span class="suffix">cm</span></div></div>
+<div class="form-group"><label class="form-label" for="neck">Neck (cm)</label><div class="input-wrap"><input type="number" id="neck" value="38" min="20" max="80"><span class="suffix">cm</span></div></div>
+<div class="form-group"><label class="form-label" for="waist">Waist (cm)</label><div class="input-wrap"><input type="number" id="waist" value="85" min="40" max="200"><span class="suffix">cm</span></div></div>
+<div class="form-group hidden" id="hipGroup"><label class="form-label" for="hip">Hip (cm)</label><div class="input-wrap"><input type="number" id="hip" value="95" min="50" max="200"><span class="suffix">cm</span></div></div>
+<div class="form-group"><label class="form-label" for="weight">Weight (kg)</label><div class="input-wrap"><input type="number" id="weight" value="70" min="30" max="250"><span class="suffix">kg</span></div></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Body fat percentage</div><div class="value" id="bf">0%</div><div class="label mt-1" id="cat"></div></div>
+<div class="gauge-wrap"><canvas id="gauge"></canvas></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">Fat mass</div><div class="value" id="fm">0 kg</div></div>
+<div class="result-row interest"><div class="key">Lean mass</div><div class="value" id="lm">0 kg</div></div>
+<div class="result-row total"><div class="key">BMI</div><div class="value" id="bmi">0</div></div>
+</div>
+</aside>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What is body fat percentage?</a></li>
+          <li><a href="#measuring">How to measure correctly</a></li>
+          <li><a href="#formula">The US Navy formula</a></li>
+          <li><a href="#categories">Body fat categories</a></li>
+          <li><a href="#methods">How this compares with other methods</a></li>
+          <li><a href="#composition">Fat mass, lean mass and why they matter</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What is body fat percentage?</h2>
+
+      <p class="lead">Body fat percentage is the proportion of your total body weight that is fat tissue. Unlike BMI, which only knows your weight and height, it distinguishes between the two things that make up that weight: fat mass and everything else - muscle, bone, organs and water.</p>
+
+      <p>That distinction is why body fat percentage is a far more informative number than BMI for anyone who trains. Two people at 80 kg and 180 cm have an identical BMI of 24.7; one may be 12% body fat and the other 30%. Their health profiles are not remotely comparable.</p>
+
+      <p>This calculator uses the US Navy circumference method, which estimates body fat from tape measurements. It needs no equipment beyond a tape measure, and it is considerably better than BMI at describing composition - though it remains an estimate, not a measurement.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Body fat percentage separates fat mass from lean mass; BMI cannot.</li>
+          <li>The US Navy method uses neck and waist for men, plus hips for women, along with height.</li>
+          <li>Expect accuracy within roughly 3-4 percentage points against a DEXA scan.</li>
+          <li>Women naturally carry more essential fat than men, so the healthy ranges differ.</li>
+          <li>Measurement technique matters - a 2 cm error at the waist meaningfully shifts the result.</li>
+        </ul>
+      </div>
+
+      <h2 id="measuring">How to measure correctly</h2>
+
+      <p>The formula is only as good as the tape work. Measure in the morning before eating, standing relaxed, using a flexible non-stretch tape held snug against the skin without compressing it.</p>
+
+      <ul>
+        <li><strong>Neck.</strong> Just below the larynx, with the tape sloping slightly downward at the front. Do not flare the shoulders.</li>
+        <li><strong>Waist (men).</strong> At the navel, at the end of a normal exhale. Do not suck in.</li>
+        <li><strong>Waist (women).</strong> At the narrowest point of the torso, usually above the navel.</li>
+        <li><strong>Hips (women).</strong> At the widest point of the buttocks, feet together.</li>
+        <li><strong>Height.</strong> Without shoes, standing straight against a wall.</li>
+      </ul>
+
+      <div class="callout"><strong>Take each measurement three times and use the average.</strong> Tape placement is the single largest source of error in this method. Being consistent from one month to the next matters more than being perfectly accurate once - a trend built from slightly-off measurements is still a useful trend.</div>
+
+      <h2 id="formula">The US Navy formula</h2>
+
+      <h3>For men</h3>
+
+      <div class="formula-box"><strong>%BF = 495 / [1.0324 - 0.19077 × log<sub>10</sub>(waist - neck) + 0.15456 × log<sub>10</sub>(height)] - 450</strong>
+      </div>
+
+      <h3>For women</h3>
+
+      <div class="formula-box"><strong>%BF = 495 / [1.29579 - 0.35004 × log<sub>10</sub>(waist + hip - neck) + 0.22100 × log<sub>10</sub>(height)] - 450</strong>
+      </div>
+
+      <p>All measurements are in centimetres. Fat mass is then body fat percentage multiplied by weight, and lean mass is whatever remains. The female formula includes hip circumference because women store proportionally more fat around the hips and thighs, which the male formula would otherwise miss entirely.</p>
+
+      <h2 id="categories">Body fat categories</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Category</th><th>Men</th><th>Women</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Essential fat</td><td>2-5%</td><td>10-13%</td><td>The minimum needed for basic physiological function</td></tr>
+            <tr><td>Athletes</td><td>6-13%</td><td>14-20%</td><td>Typical of competitive endurance and physique athletes</td></tr>
+            <tr><td>Fitness</td><td>14-17%</td><td>21-24%</td><td>Lean and visibly conditioned</td></tr>
+            <tr><td>Average</td><td>18-24%</td><td>25-31%</td><td>Typical of the general adult population</td></tr>
+            <tr><td>Above average</td><td>25%+</td><td>32%+</td><td>Associated with raised metabolic risk</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Women require substantially more essential fat than men for hormonal and reproductive function. Comparing a woman's percentage against male ranges is a common and misleading error.</p>
+
+      <div class="callout warn"><strong>Extremely low body fat is not a health goal.</strong> Dropping below the essential range impairs hormone production, immune function, bone density and, in women, menstrual regularity. The very low figures quoted by physique competitors are held for days around a contest, not year-round.</div>
+
+      <h2 id="methods">How this compares with other methods</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Method</th><th>Typical accuracy</th><th>Cost</th><th>Practicality</th></tr></thead>
+          <tbody>
+            <tr><td>US Navy tape (this page)</td><td>±3-4 percentage points</td><td>Free</td><td>Excellent - a tape measure and two minutes</td></tr>
+            <tr><td>Bioelectrical impedance scales</td><td>±4-8 points</td><td>Low</td><td>Easy, but very sensitive to hydration</td></tr>
+            <tr><td>Skinfold callipers</td><td>±3-5 points</td><td>Low</td><td>Good in trained hands, poor in untrained ones</td></tr>
+            <tr><td>DEXA scan</td><td>±1-2 points</td><td>High</td><td>Requires a clinic appointment</td></tr>
+            <tr><td>Hydrostatic weighing</td><td>±2-3 points</td><td>High</td><td>Rarely available outside research settings</td></tr>
+            <tr><td>Air displacement (Bod Pod)</td><td>±2-3 points</td><td>High</td><td>Limited availability</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">For tracking change over time, consistency beats absolute accuracy. A method that is reliably 3 points off will still show your progress correctly.</p>
+
+      <h2 id="composition">Fat mass, lean mass and why they matter</h2>
+
+      <p>Splitting your weight into fat mass and lean mass turns a vague goal into a specific one. Someone at 80 kg and 25% body fat carries 20 kg of fat and 60 kg of lean mass. Losing 5 kg is only a good outcome if most of it comes from the first number.</p>
+
+      <ul>
+        <li><strong>Track lean mass, not just weight.</strong> If lean mass is falling during a diet, the deficit is too aggressive or protein is too low.</li>
+        <li><strong>Body recomposition is real</strong> for beginners and people returning after a layoff - fat can fall while muscle rises, leaving scale weight unchanged.</li>
+        <li><strong>Lean mass drives metabolic rate,</strong> so protecting it protects your ability to keep eating a reasonable amount of food.</li>
+        <li><strong>Resistance training plus adequate protein</strong> is the reliable way to keep lean mass while losing fat.</li>
+      </ul>
+
+      <div class="callout"><strong>This is general information, not medical advice.</strong> Every formula here is a population-level estimate built from averages, and no calculator can account for your medical history, medication, body composition or individual circumstances. Talk to a doctor or a registered dietitian before making significant changes to your diet, exercise or weight.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How is body fat percentage calculated?</summary><p>This calculator uses the US Navy circumference method, which estimates body fat from tape measurements and height. Men need neck and waist measurements; women need neck, waist and hips. The formula applies logarithms to those circumferences to produce a percentage.</p></details>
+        <details><summary>How accurate is the US Navy body fat method?</summary><p>It is typically within 3 to 4 percentage points of a DEXA scan, which makes it considerably more informative than BMI and roughly comparable to skinfold callipers. Its main weakness is sensitivity to tape placement, so consistent technique matters.</p></details>
+        <details><summary>What is a healthy body fat percentage?</summary><p>For men, roughly 14 to 24 percent covers the fitness and average ranges; for women, roughly 21 to 31 percent. Women require more essential fat than men for hormonal function, so the ranges are genuinely different rather than being adjusted for convenience.</p></details>
+        <details><summary>Why do women have higher body fat than men?</summary><p>Women carry more essential fat - around 10 to 13 percent compared with 2 to 5 percent in men - because of hormonal and reproductive requirements. This is a physiological difference, not a fitness difference, which is why the healthy ranges are set separately.</p></details>
+        <details><summary>How do I measure my waist correctly?</summary><p>Men should measure at the navel at the end of a normal exhale. Women should measure at the narrowest point of the torso, usually just above the navel. Keep the tape snug but not compressing the skin, stand relaxed without sucking in, and take the average of three attempts.</p></details>
+        <details><summary>Is body fat percentage better than BMI?</summary><p>For assessing an individual, yes. BMI cannot distinguish muscle from fat, so it misclassifies athletes and misses high body fat in people with low muscle mass. Body fat percentage measures the thing that actually matters, though it takes slightly more effort to obtain.</p></details>
+        <details><summary>How quickly can I lower my body fat percentage?</summary><p>A rate of about 0.5 to 1 percent per month is realistic and sustainable while preserving muscle. Faster loss usually means losing lean tissue as well. Combining a moderate calorie deficit with resistance training and adequate protein is what keeps the loss weighted towards fat.</p></details>
+        <details><summary>Can body fat percentage be too low?</summary><p>Yes. Below the essential fat range, hormone production, immune function and bone density are all impaired, and in women menstrual function is commonly disrupted. The very low percentages seen in physique competition are held briefly around a contest, not maintained.</p></details>
+        <details><summary>Why does my smart scale give a different number?</summary><p>Bioelectrical impedance scales pass a small current through the body and infer composition from resistance, which makes them highly sensitive to hydration, recent food and even foot moisture. They can swing several points day to day. Use one method consistently rather than comparing across methods.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../health/bmi-calculator.html"><div class="calc-card-icon blue">⚖️</div><div class="calc-card-text"><div class="calc-card-title">BMI</div></div></a>
+        <a class="calc-card" href="../health/bmr-calculator.html"><div class="calc-card-icon orange">🔥</div><div class="calc-card-text"><div class="calc-card-title">BMR & TDEE</div></div></a>
+        <a class="calc-card" href="../health/calorie-calculator.html"><div class="calc-card-icon">🍎</div><div class="calc-card-text"><div class="calc-card-title">Calorie</div></div></a>
+        <a class="calc-card" href="../health/ideal-weight-calculator.html"><div class="calc-card-icon pink">🎯</div><div class="calc-card-text"><div class="calc-card-title">Ideal Weight</div></div></a>
+        <a class="calc-card" href="../math/weight-converter.html"><div class="calc-card-icon orange">🏋️</div><div class="calc-card-text"><div class="calc-card-title">Weight Converter</div></div></a>
+        <a class="calc-card" href="../health/water-intake.html"><div class="calc-card-icon blue">💧</div><div class="calc-card-text"><div class="calc-card-title">Water Intake</div></div></a>
+        <a class="calc-card" href="../math/age-calculator.html"><div class="calc-card-icon blue">🎂</div><div class="calc-card-text"><div class="calc-card-title">Age</div></div></a>
+        <a class="calc-card" href="../health/pregnancy-due-date-calculator.html"><div class="calc-card-icon pink">👶</div><div class="calc-card-text"><div class="calc-card-title">Due Date</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Health Calculators">
+          <h2>More Health Calculators</h2>
+          <ul>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../health/bmr-calculator.html">BMR Calculator</a></li>
+            <li><a href="../health/body-fat-calculator.html" aria-current="page">Body Fat Calculator</a></li>
+            <li><a href="../health/calorie-calculator.html">Calorie Calculator</a></li>
+            <li><a href="../health/ideal-weight-calculator.html">Ideal Weight Calculator</a></li>
+            <li><a href="../health/pregnancy-due-date-calculator.html">Pregnancy Due Date Calculator</a></li>
+            <li><a href="../health/water-intake.html">Water Intake Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $g=document.getElementById('gender'),$h=document.getElementById('height'),$n=document.getElementById('neck'),$wa=document.getElementById('waist'),$hi=document.getElementById('hip'),$w=document.getElementById('weight');
+  var $bf=document.getElementById('bf'),$cat=document.getElementById('cat'),$fm=document.getElementById('fm'),$lm=document.getElementById('lm'),$bmi=document.getElementById('bmi'),$hg=document.getElementById('hipGroup');
+  function calc(){
+    var g=$g.value,h=+$h.value||0,n=+$n.value||0,wa=+$wa.value||0,hi=+$hi.value||0,w=+$w.value||0;
+    if(g==='female')$hg.classList.remove('hidden');else $hg.classList.add('hidden');
+    var bf;
+    // US Navy / Hodgdon-Beckett formula in centimeters
+    // Male:   %BF = 495 / (1.0324 - 0.19077*log10(waist-neck) + 0.15456*log10(height)) - 450
+    // Female: %BF = 495 / (1.29579 - 0.35004*log10(waist+hip-neck) + 0.22100*log10(height)) - 450
+    if(g==='male'){
+      var dM=1.0324 - 0.19077*Math.log10(Math.max(1, wa-n)) + 0.15456*Math.log10(Math.max(1, h));
+      bf = 495/dM - 450;
+    }else{
+      var dF=1.29579 - 0.35004*Math.log10(Math.max(1, wa+hi-n)) + 0.22100*Math.log10(Math.max(1, h));
+      bf = 495/dF - 450;
+    }
+    if(!isFinite(bf)||bf<0)bf=0;if(bf>60)bf=60;
+    var fm=w*bf/100,lm=w-fm;
+    $bf.textContent=bf.toFixed(1)+'%';$fm.textContent=fm.toFixed(1)+' kg';$lm.textContent=lm.toFixed(1)+' kg';
+    var bmi=h>0?w/Math.pow(h/100,2):0;$bmi.textContent=bmi.toFixed(1);
+    var c='';if(g==='male'){if(bf<6)c='Essential';else if(bf<14)c='Athletes';else if(bf<18)c='Fitness';else if(bf<25)c='Average';else c='Obese';}
+    else{if(bf<14)c='Essential';else if(bf<21)c='Athletes';else if(bf<25)c='Fitness';else if(bf<32)c='Average';else c='Obese';}
+    $cat.textContent=c;
+    var ranges = g==='male'
+      ? [{from:0,to:6,label:'Ess',color:'#93C5FD'},{from:6,to:14,label:'Athlete',color:'#10B981'},{from:14,to:18,label:'Fit',color:'#34D399'},{from:18,to:25,label:'Avg',color:'#F59E0B'},{from:25,to:40,label:'Obese',color:'#EF4444'}]
+      : [{from:0,to:14,label:'Ess',color:'#93C5FD'},{from:14,to:21,label:'Athlete',color:'#10B981'},{from:21,to:25,label:'Fit',color:'#34D399'},{from:25,to:32,label:'Avg',color:'#F59E0B'},{from:32,to:45,label:'Obese',color:'#EF4444'}];
+    drawGauge(document.getElementById('gauge'), bf, ranges, {valueLabel: bf.toFixed(1)+'%'});
+  }
+  [$g,$h,$n,$wa,$hi,$w].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+  window.addEventListener('resize',calc);calc();
+})();
+</script>
+</body>
+</html>

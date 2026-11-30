@@ -1,0 +1,93 @@
+# Domain
+
+> **LOCKED - NOT PURCHASED.** `swiftfigure.com` is the chosen domain but has
+> not been bought. Do **not** run `tools/set-domain.js`, write the domain into
+> canonical URLs, or configure DNS/hosting for it until the owner confirms the
+> purchase. Until then the site keeps the placeholder
+> `https://calchub.example.com`.
+
+## Chosen domain
+
+| | |
+| --- | --- |
+| Domain | `swiftfigure.com` |
+| Status | Not purchased (as of 2026-11-30) |
+| Availability | Confirmed unregistered on 2026-11-30 via the Verisign .com RDAP registry. Availability can change at any time |
+| Meaning | "Swift" = quick; "figure" = a number / to work something out. Reads as "quick answers" |
+| Backup | `handyfigure.com` (also unregistered on 2026-11-30) |
+| Why `.com` | Neutral for US/UK/EU. A country TLD such as `.in` would signal India to Google |
+
+Before buying: check the price and **renewal** price at checkout, and run a
+quick trademark search at the USPTO (US) and UKIPO (UK).
+
+## Purchase plan (lowest total cost)
+
+Budget constraint: Rs 0-5,000 in total, so the domain should be the only
+recurring cost.
+
+1. **Buy for one year** at the cheapest first-year price. The owner found
+   Hostinger cheapest. Hostinger's low price is typically a first-year promo;
+   check the renewal price. Buy no add-ons (hosting, email, SEO tools, extra
+   TLDs). Make sure WHOIS privacy is on and free.
+2. **Point the nameservers at Cloudflare** (free plan) straight away. This
+   gives free DNS and free email forwarding, and is required to use the bare
+   `swiftfigure.com` as a Cloudflare Pages custom domain. The domain can stay
+   registered at Hostinger; only the nameservers change.
+3. **Transfer to Cloudflare Registrar** 1-2 months before the first renewal
+   (registrars lock new domains for 60 days). Cloudflare sells at cost with
+   no renewal markup; the transfer charges one year and adds it to the term.
+4. Turn on auto-renew. Never let it lapse.
+
+### Price reference (third-party sources, November 2026)
+
+| Registrar | .com per year (approx.) |
+| --- | --- |
+| Cloudflare | US$10.5-11, same on renewal (at cost; Verisign wholesale reported rising from $10.26 to $10.97 on 2026-11-01) |
+| Porkbun | ~US$11 |
+| Namecheap | cheap first year, ~US$18.50 renewal |
+| Hostinger | cheap first year; renewal not checked |
+
+Roughly Rs 950-1,000 a year at Cloudflare. Confirm at checkout.
+
+## Email (free, any registrar)
+
+No paid mailbox is needed.
+
+- **Receive:** Cloudflare Email Routing forwards `hello@swiftfigure.com` (and
+  `privacy@swiftfigure.com`) to the owner's Gmail. Requires nameservers on
+  Cloudflare.
+- **Send:** Gmail > Settings > Accounts > "Send mail as", add the domain
+  address, using Gmail's SMTP with an app password.
+
+Planned addresses: `hello@swiftfigure.com` (contact page),
+`privacy@swiftfigure.com` (privacy policy). These replace the current
+`hello@example.com` / `privacy@example.com` placeholders.
+
+## Once purchased - checklist
+
+- [ ] Run `node tools/set-domain.js https://swiftfigure.com` (or the Next.js
+      equivalent after migration) and rebuild the sitemap
+- [ ] Rebrand CalcHub to SwiftFigure (logo, titles, JSON-LD, about page)
+- [ ] Nameservers to Cloudflare; email routing set up and tested
+- [ ] Pick one canonical host (bare `swiftfigure.com` or `www`) and redirect the other
+- [ ] HTTPS on, HTTP redirects to HTTPS
+- [ ] `robots.txt` points at `https://swiftfigure.com/sitemap.xml`
+- [ ] Contact and privacy pages show the real addresses
+- [ ] Verify in Google Search Console; submit the sitemap
+- [ ] Diary note: transfer to Cloudflare Registrar before the first renewal
+
+## Names considered and rejected
+
+All registered as of 2026-11-30 (checked against the registry): calchub,
+toolhub, toolshub, calcly, everycalc, calcnest, toolnest, toolora, swiftkit,
+tooliva, quickora, handykit, toolpilot, usemint, utilitydeck, toolsphere,
+toolstack, digitalkit, smartutility, webtoolkit, toolforge, utilityflow,
+zentro, qwixo, toolsy, utlio, zivora, kivora, and about 100 others.
+
+Available but rejected: `neattoolshub.com` (generic, awkward to say),
+`toolsorchard.com` (meaning does not fit), `swifigo.com` (misspellable),
+`calcinch.com` / `calcheron.com` (hard to say aloud).
+
+Why a "figure" name over "calc": about 30% of the tools are not calculators
+(text, developer, security, SEO). Keywords in the domain give no ranking
+benefit; page titles do that work.

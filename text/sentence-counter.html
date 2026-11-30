@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentence Counter - Sentences, Paragraphs &amp; Length | CalcHub</title>
+<meta name="description" content="Free sentence counter. Count sentences and paragraphs, and see average sentence length - a key readability signal for clearer writing.">
+<meta name="keywords" content="sentence counter, count sentences, paragraph counter, average sentence length, readability checker, sentence length analyser">
+<link rel="canonical" href="https://calchub.example.com/text/sentence-counter.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/text/sentence-counter.html">
+<meta property="og:title" content="Sentence Counter - Sentences &amp; Readability">
+<meta property="og:description" content="Free sentence counter. Count sentences and paragraphs, and see average sentence length - a key readability signal for clearer writing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sentence Counter - Sentences &amp; Readability">
+<meta name="twitter:description" content="Free sentence counter. Count sentences and paragraphs, and see average sentence length - a key readability signal for clearer writing.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sentence Counter",
+  "url": "https://calchub.example.com/text/sentence-counter.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free sentence counter. Count sentences and paragraphs, and see average sentence length - a key readability signal for clearer writing.",
+  "featureList": "Sentence and paragraph counts, average sentence length, readability guidance"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://calchub.example.com/#text"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Sentence Counter",
+      "item": "https://calchub.example.com/text/sentence-counter.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Sentence Counter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste your text",
+      "text": "Enter the text you want to analyse."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Read the statistics",
+      "text": "Sentence count, paragraph count and average sentence length update live."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good average sentence length?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fifteen to twenty words for general audiences. Plain-language guidance for public information often recommends fifteen or fewer. Academic and legal writing typically runs longer, but that is a description of convention rather than an endorsement of it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this tool detect sentences?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It splits on full stops, question marks and exclamation marks followed by whitespace. This is reliable for ordinary prose but over-counts text containing abbreviations such as \"Dr.\" or \"fig.\", since those full stops look identical to sentence endings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my sentence count higher than expected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost always because of abbreviations. \"Dr. Smith arrived.\" looks like two sentences to any full-stop-based detector. Text with many titles, abbreviations or ellipses will over-count, so treat the figure as approximate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should a paragraph be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the medium. Print books support four to eight sentences comfortably, web articles read better at two to four, and mobile-first content often works best at one to three. Screens are more tiring to read than paper, so shorter is safer online."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should all my sentences be short?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Uniformly short sentences read monotonously and can feel condescending. The most readable writing varies length deliberately - a longer sentence to develop an idea, then a short one to land it. Use the average as a diagnostic, not a target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Flesch Reading Ease score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A readability formula combining average sentence length and average syllables per word into a score out of 100. Sixty to seventy is considered plain English for a general audience; below thirty is very difficult. It measures structure only, not whether the writing makes sense."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I shorten a long sentence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look for a conjunction - a sentence joined by \"and\", \"but\" or \"which\" is usually two sentences. Switch passive constructions to active, cut phrases like \"it is important to note that\", and turn embedded lists into actual lists. Reading aloud reveals the worst offenders immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All analysis happens in your browser and nothing is uploaded or stored, so you can safely paste confidential drafts. Closing the tab discards everything."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#text">Text</a><span class="sep">/</span>Sentence Counter</nav>
+<header class="calc-header"><h1>Sentence Counter</h1><p>Count sentences, paragraphs and average length. Useful for essays, blog posts and SEO content.</p></header>
+<textarea id="t" class="tool-textarea" placeholder="Paste text..."></textarea>
+<div class="tool-stats">
+<div class="tool-stat"><div class="num" id="sents">0</div><div class="lbl">Sentences</div></div>
+<div class="tool-stat"><div class="num" id="paras">0</div><div class="lbl">Paragraphs</div></div>
+<div class="tool-stat"><div class="num" id="words">0</div><div class="lbl">Words</div></div>
+<div class="tool-stat"><div class="num" id="avgW">0</div><div class="lbl">Avg words/sent</div></div>
+<div class="tool-stat"><div class="num" id="longest">0</div><div class="lbl">Longest sent</div></div>
+<div class="tool-stat"><div class="num" id="shortest">0</div><div class="lbl">Shortest sent</div></div>
+</div>
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Why sentence length matters</a></li>
+          <li><a href="#method">How sentences are detected</a></li>
+          <li><a href="#benchmarks">What average sentence length tells you</a></li>
+          <li><a href="#fixing">Fixing sentences that run long</a></li>
+          <li><a href="#paragraphs">Paragraph length</a></li>
+          <li><a href="#formulas">Readability formulas</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Why sentence length matters</h2>
+
+      <p class="lead">Average sentence length is one of the strongest single predictors of how readable a piece of writing is. Every major readability formula uses it, because long sentences force readers to hold more in working memory before the meaning resolves.</p>
+
+      <p>This tool counts sentences and paragraphs and reports the average, so you can see at a glance whether your prose is running long.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Aim for an average of 15-20 words per sentence for general audiences.</li>
+          <li>Variation matters as much as the average - uniform sentences read monotonously.</li>
+          <li>A sentence over 30 words usually contains two ideas that want separating.</li>
+          <li>Paragraphs of three to five sentences suit print; two to three suit screens.</li>
+          <li>Sentence detection is imperfect because abbreviations and decimals use full stops too.</li>
+        </ul>
+      </div>
+
+      <h2 id="method">How sentences are detected</h2>
+
+      <p>The text is split on sentence-ending punctuation - full stops, question marks and exclamation marks - followed by whitespace. It is a reliable heuristic rather than a perfect one, because the full stop is overloaded in English.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Text</th><th class="num">Counted as</th><th>Correct?</th></tr></thead>
+          <tbody>
+            <tr><td>Dr. Smith arrived.</td><td class="num">2 sentences</td><td>No - "Dr." is an abbreviation</td></tr>
+            <tr><td>It cost 3.5 million.</td><td class="num">1 sentence</td><td>Yes - decimals are handled</td></tr>
+            <tr><td>Wait... what?</td><td class="num">2 sentences</td><td>Arguably - ellipses are ambiguous</td></tr>
+            <tr><td>He said "Stop!" and left.</td><td class="num">2 sentences</td><td>No - the quote is embedded</td></tr>
+            <tr><td>See fig. 4 below.</td><td class="num">2 sentences</td><td>No - another abbreviation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Abbreviations are the main source of over-counting. If your text is full of titles and abbreviations, treat the sentence count as approximate.</p>
+
+      <h2 id="benchmarks">What average sentence length tells you</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Average words per sentence</th><th>Reading difficulty</th><th>Typical of</th></tr></thead>
+          <tbody>
+            <tr><td>8-11</td><td>Very easy</td><td>Children's books, tabloid press</td></tr>
+            <tr><td>11-14</td><td>Easy</td><td>Popular fiction, consumer marketing</td></tr>
+            <tr><td>15-17</td><td>Standard</td><td>Quality journalism, good business writing</td></tr>
+            <tr><td>18-21</td><td>Fairly difficult</td><td>Broadsheet features, trade press</td></tr>
+            <tr><td>22-25</td><td>Difficult</td><td>Academic and technical writing</td></tr>
+            <tr><td>26+</td><td>Very difficult</td><td>Legal documents, dense academic prose</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Most style guides recommend an average of 15 to 20 words for general audiences. Plain-language guidance for public information often specifies 15 or fewer.</p>
+
+      <div class="callout"><strong>Vary the length; do not just shorten it.</strong> A page of uniformly short sentences reads like machine-gun fire and feels condescending. The most readable prose mixes lengths - a long sentence that develops an idea, then a short one that lands it. The average is a diagnostic, not a target to hit mechanically.</div>
+
+      <h2 id="fixing">Fixing sentences that run long</h2>
+
+      <ul>
+        <li><strong>Split on the conjunction.</strong> A sentence joined by "and", "but" or "which" is usually two sentences wearing a coat.</li>
+        <li><strong>Cut subordinate clauses</strong> that merely restate or qualify without adding information.</li>
+        <li><strong>Prefer active voice.</strong> "The committee approved the plan" is shorter and clearer than "The plan was approved by the committee".</li>
+        <li><strong>Remove throat-clearing.</strong> "It is important to note that" adds seven words and no meaning.</li>
+        <li><strong>Turn a list inside a sentence into an actual list.</strong></li>
+        <li><strong>Read it aloud.</strong> Any sentence you cannot finish in one breath is too long.</li>
+      </ul>
+
+      <h2 id="paragraphs">Paragraph length</h2>
+
+      <p>Paragraphs are counted by blank-line separation. Ideal length depends heavily on the medium.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Medium</th><th>Sentences per paragraph</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Print books</td><td>4-8</td><td>The eye tracks well on a narrow, high-contrast page</td></tr>
+            <tr><td>Web articles</td><td>2-4</td><td>Screens are tiring; white space aids scanning</td></tr>
+            <tr><td>Mobile-first content</td><td>1-3</td><td>A four-line paragraph can fill a phone screen</td></tr>
+            <tr><td>Academic writing</td><td>5-10</td><td>One developed argument per paragraph</td></tr>
+            <tr><td>Email</td><td>1-3</td><td>Readers scan rather than read</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="formulas">Readability formulas</h2>
+
+      <p>Sentence length feeds directly into the standard readability measures:</p>
+
+      <div class="formula-box"><strong>Flesch Reading Ease = 206.835 - 1.015 × (words/sentence) - 84.6 × (syllables/word)<br><br>Flesch-Kincaid Grade = 0.39 × (words/sentence) + 11.8 × (syllables/word) - 15.59</strong>
+      </div>
+
+      <p>A Flesch Reading Ease score of 60-70 is considered plain English suitable for a general audience. Note that both formulas depend only on sentence length and word length - neither has any idea whether your writing actually makes sense, which is why they should inform your judgement rather than replace it.</p>
+
+      <div class="callout"><strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is a good average sentence length?</summary><p>Fifteen to twenty words for general audiences. Plain-language guidance for public information often recommends fifteen or fewer. Academic and legal writing typically runs longer, but that is a description of convention rather than an endorsement of it.</p></details>
+        <details><summary>How does this tool detect sentences?</summary><p>It splits on full stops, question marks and exclamation marks followed by whitespace. This is reliable for ordinary prose but over-counts text containing abbreviations such as "Dr." or "fig.", since those full stops look identical to sentence endings.</p></details>
+        <details><summary>Why is my sentence count higher than expected?</summary><p>Almost always because of abbreviations. "Dr. Smith arrived." looks like two sentences to any full-stop-based detector. Text with many titles, abbreviations or ellipses will over-count, so treat the figure as approximate.</p></details>
+        <details><summary>How long should a paragraph be?</summary><p>It depends on the medium. Print books support four to eight sentences comfortably, web articles read better at two to four, and mobile-first content often works best at one to three. Screens are more tiring to read than paper, so shorter is safer online.</p></details>
+        <details><summary>Should all my sentences be short?</summary><p>No. Uniformly short sentences read monotonously and can feel condescending. The most readable writing varies length deliberately - a longer sentence to develop an idea, then a short one to land it. Use the average as a diagnostic, not a target.</p></details>
+        <details><summary>What is the Flesch Reading Ease score?</summary><p>A readability formula combining average sentence length and average syllables per word into a score out of 100. Sixty to seventy is considered plain English for a general audience; below thirty is very difficult. It measures structure only, not whether the writing makes sense.</p></details>
+        <details><summary>How do I shorten a long sentence?</summary><p>Look for a conjunction - a sentence joined by "and", "but" or "which" is usually two sentences. Switch passive constructions to active, cut phrases like "it is important to note that", and turn embedded lists into actual lists. Reading aloud reveals the worst offenders immediately.</p></details>
+        <details><summary>Is my text sent to a server?</summary><p>No. All analysis happens in your browser and nothing is uploaded or stored, so you can safely paste confidential drafts. Closing the tab discards everything.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../text/word-counter.html"><div class="calc-card-icon">🔤</div><div class="calc-card-text"><div class="calc-card-title">Word Counter</div></div></a>
+        <a class="calc-card" href="../text/character-counter.html"><div class="calc-card-icon blue">🔡</div><div class="calc-card-text"><div class="calc-card-title">Character Counter</div></div></a>
+        <a class="calc-card" href="../seo/keyword-density.html"><div class="calc-card-icon orange">🔍</div><div class="calc-card-text"><div class="calc-card-title">Keyword Density</div></div></a>
+        <a class="calc-card" href="../text/case-converter.html"><div class="calc-card-icon orange">Aa</div><div class="calc-card-text"><div class="calc-card-title">Case Converter</div></div></a>
+        <a class="calc-card" href="../text/title-case.html"><div class="calc-card-icon pink">Tt</div><div class="calc-card-text"><div class="calc-card-title">Title Case</div></div></a>
+        <a class="calc-card" href="../text/remove-extra-spaces.html"><div class="calc-card-icon blue">␣</div><div class="calc-card-text"><div class="calc-card-title">Remove Spaces</div></div></a>
+        <a class="calc-card" href="../seo/meta-description.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Meta Description</div></div></a>
+        <a class="calc-card" href="../text/lorem-ipsum.html"><div class="calc-card-icon orange">📄</div><div class="calc-card-text"><div class="calc-card-title">Lorem Ipsum</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Text Tools">
+          <h2>More Text Tools</h2>
+          <ul>
+            <li><a href="../text/case-converter.html">Case Converter</a></li>
+            <li><a href="../text/character-counter.html">Character Counter</a></li>
+            <li><a href="../text/extract-emails.html">Email Extractor</a></li>
+            <li><a href="../text/html-text.html">HTML to Text Converter</a></li>
+            <li><a href="../text/lorem-ipsum.html">Lorem Ipsum Generator</a></li>
+            <li><a href="../text/markdown-html.html">Markdown to HTML Converter</a></li>
+            <li><a href="../text/remove-extra-spaces.html">Remove Extra Spaces</a></li>
+            <li><a href="../text/reverse-text.html">Reverse Text</a></li>
+            <li><a href="../text/sentence-counter.html" aria-current="page">Sentence Counter</a></li>
+            <li><a href="../text/slug-generator.html">Slug Generator</a></li>
+            <li><a href="../text/title-case.html">Title Case Converter</a></li>
+            <li><a href="../text/extract-urls.html">URL Extractor</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('t');
+  function calc(){var v=t.value;var sList=v.trim()?(v.match(/[^.!?\n]+[.!?]+|[^.!?\n]+$/g)||[]).map(function(s){return s.trim();}).filter(Boolean):[];
+    var paras=v.trim()?v.split(/\n\s*\n/).filter(function(p){return p.trim();}).length:0;
+    var words=v.trim()?v.trim().split(/\s+/).length:0;
+    var wc=sList.map(function(s){return s.split(/\s+/).filter(Boolean).length;});
+    var longest=wc.length?Math.max.apply(null,wc):0;
+    var shortest=wc.length?Math.min.apply(null,wc):0;
+    var avg=sList.length?(words/sList.length).toFixed(1):0;
+    document.getElementById('sents').textContent=sList.length;
+    document.getElementById('paras').textContent=paras;
+    document.getElementById('words').textContent=words;
+    document.getElementById('avgW').textContent=avg;
+    document.getElementById('longest').textContent=longest;
+    document.getElementById('shortest').textContent=shortest;}
+  t.addEventListener('input',calc);calc();
+})();
+</script>
+</body>
+</html>

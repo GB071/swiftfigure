@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary Calculator - Hourly, Daily, Monthly, Yearly | CalcHub</title>
+<meta name="description" content="Free salary calculator. Convert pay between hourly, daily, weekly, monthly and annual figures using your actual hours and working weeks.">
+<meta name="keywords" content="salary calculator, hourly to annual salary, annual to hourly, pay converter, wage calculator, monthly salary calculator">
+<link rel="canonical" href="https://calchub.example.com/business/salary-calculator.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/business/salary-calculator.html">
+<meta property="og:title" content="Salary Calculator - Convert Any Pay Period">
+<meta property="og:description" content="Free salary calculator. Convert pay between hourly, daily, weekly, monthly and annual figures using your actual hours and working weeks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salary Calculator - Convert Any Pay Period">
+<meta name="twitter:description" content="Free salary calculator. Convert pay between hourly, daily, weekly, monthly and annual figures using your actual hours and working weeks.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Salary Calculator",
+  "url": "https://calchub.example.com/business/salary-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free salary calculator. Convert pay between hourly, daily, weekly, monthly and annual figures using your actual hours and working weeks.",
+  "featureList": "Convert between any pay period, custom hours per week and weeks per year"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Business Calculators",
+      "item": "https://calchub.example.com/#business"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Salary Calculator",
+      "item": "https://calchub.example.com/business/salary-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Salary Calculator",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter your pay",
+      "text": "Type the amount you are paid."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Select the pay period",
+      "text": "Choose whether that figure is hourly, daily, weekly, monthly or annual."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Set your hours and weeks",
+      "text": "Enter hours worked per week and paid weeks per year."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Read every equivalent",
+      "text": "The calculator shows the same pay expressed in every other period."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert an hourly wage to an annual salary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the hourly rate by hours worked per week, then by paid weeks per year. At 500 an hour for 40 hours a week over 52 weeks, that is 500 × 40 × 52 = 10,40,000 a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many working hours are in a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard full-time assumption is 2,080 hours, which is 40 hours a week for 52 weeks. If your leave is unpaid, use 48 weeks for 1,920 hours. A 37.5 hour week over 52 weeks gives 1,950."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert weekly pay to monthly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply weekly pay by 52 and divide by 12, or equivalently multiply by 4.333. Do not simply multiply by 4 - that understates monthly pay by about 8 percent, which adds up to nearly a month of salary over a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this calculator showing gross or net pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gross - the figure before income tax, social security, provident fund and any other deductions. Net take-home pay is meaningfully lower. Use the income tax calculator to estimate what actually reaches your account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between CTC and salary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CTC, or Cost to Company, is everything the employer spends on you, including their provident fund contribution, gratuity provision, insurance premiums and variable bonuses. Your actual salary is the portion paid to you, and take-home pay is typically 65 to 75 percent of CTC before income tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare two job offers with different hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Convert both to an hourly rate using the hours each job realistically expects rather than the contractual figure. A higher salary at 55 hours a week is often a lower hourly rate than a modest one at 38, and the hourly comparison is what makes that visible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use 48 or 52 weeks per year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use 52 if you are a salaried employee whose holiday is paid, since you are paid for all 52 weeks. Use 46 to 48 if you are a contractor or freelancer paid only for days actually worked, because unpaid leave reduces your billable weeks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a quick way to estimate annual salary from an hourly rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Double the hourly rate and add three zeros. A rate of 25 an hour is roughly 50,000 a year. The shortcut works because full-time hours of 2,080 are close to 2,000."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#finance">Finance</a><span class="sep">/</span>Salary Calculator</nav>
+<header class="calc-header"><h1>Salary Calculator</h1><p>Convert salary between hourly, daily, weekly, monthly and annual.</p></header>
+
+<div class="calc-layout">
+<div class="calc-form">
+<div class="currency-picker-wrap"><span class="currency-label">Currency</span><div data-currency-picker></div></div>
+<div class="form-group"><label class="form-label" for="amount">Salary amount</label><div class="input-wrap"><span class="prefix" data-currency-symbol>$</span><input type="number" id="amount" value="60000" min="0"></div></div>
+<div class="form-group"><label class="form-label" for="period">Pay period</label><select class="form-select" id="period"><option value="hour">Per hour</option><option value="day">Per day</option><option value="week">Per week</option><option value="month">Per month</option><option value="year" selected>Per year</option></select></div>
+<div class="form-group"><label class="form-label" for="hours">Hours per week</label><div class="input-wrap"><input type="number" id="hours" value="40" min="1" max="80"><span class="suffix">hrs</span></div></div>
+<div class="form-group"><label class="form-label" for="weeks">Weeks per year</label><div class="input-wrap"><input type="number" id="weeks" value="52" min="1" max="52"><span class="suffix">wks</span></div></div>
+</div>
+<aside class="calc-result">
+<div class="result-summary"><div class="label">Annual gross</div><div class="value" id="annual"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-breakdown">
+<div class="result-row principal"><div class="key">Per hour</div><div class="value" id="phour"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row interest"><div class="key">Per day (8h)</div><div class="value" id="pday"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row tax"><div class="key">Per week</div><div class="value" id="pweek"><span data-currency-symbol>$</span>0</div></div>
+<div class="result-row total"><div class="key">Per month</div><div class="value" id="pmonth"><span data-currency-symbol>$</span>0</div></div>
+</div>
+</aside>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Converting between pay periods</a></li>
+          <li><a href="#formulas">The conversion formulas</a></li>
+          <li><a href="#example">Worked example</a></li>
+          <li><a href="#hours">Standard working hours reference</a></li>
+          <li><a href="#gross-net">Gross pay is not take-home pay</a></li>
+          <li><a href="#ctc">CTC is not salary</a></li>
+          <li><a href="#comparing">Comparing two job offers properly</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Converting between pay periods</h2>
+
+      <p class="lead">Job offers arrive in inconsistent units. One role quotes an hourly rate, another a monthly figure, a third an annual package. Comparing them means converting everything to the same basis - and that requires knowing not just the money but the hours behind it.</p>
+
+      <p>This calculator converts in any direction, using your actual hours per week and paid weeks per year rather than assuming a standard. That matters: the same annual salary is a very different deal at 35 hours a week than at 55.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Annual pay = hourly rate × hours per week × weeks per year.</li>
+          <li>The standard full-time assumption is 40 hours × 52 weeks = 2,080 hours a year.</li>
+          <li>Monthly pay is annual ÷ 12, not weekly × 4 - there are about 4.33 weeks in a month.</li>
+          <li>These are gross figures; tax and deductions come out separately.</li>
+          <li>Always compare offers on hourly rate, since that is the only measure that accounts for hours worked.</li>
+        </ul>
+      </div>
+
+      <h2 id="formulas">The conversion formulas</h2>
+
+      <div class="formula-box"><strong>Annual = Hourly × Hours per week × Weeks per year<br><br>Hourly = Annual ÷ (Hours per week × Weeks per year)<br><br>Monthly = Annual ÷ 12<br><br>Weekly = Annual ÷ Weeks per year<br><br>Daily = Hourly × Hours per day</strong>
+      </div>
+
+      <div class="callout warn"><strong>A month is not four weeks.</strong> There are 52 weeks in a year and 12 months, so the average month is about 4.33 weeks. Multiplying weekly pay by 4 understates monthly pay by roughly 8%, which over a year is nearly a month's salary.</div>
+
+      <h2 id="example">Worked example</h2>
+
+      <p>An hourly rate of 500, working 40 hours a week for 52 weeks:</p>
+
+      <ul>
+        <li>Annual = 500 × 40 × 52 = <strong>10,40,000</strong></li>
+        <li>Monthly = 10,40,000 ÷ 12 ≈ <strong>86,667</strong></li>
+        <li>Weekly = 500 × 40 = <strong>20,000</strong></li>
+        <li>Daily (8 hours) = 500 × 8 = <strong>4,000</strong></li>
+      </ul>
+
+      <h2 id="hours">Standard working hours reference</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Pattern</th><th class="num">Hours/week</th><th class="num">Weeks/year</th><th class="num">Total hours</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Full time</td><td class="num">40</td><td class="num">52</td><td class="num">2,080</td><td>The usual default assumption</td></tr>
+            <tr><td>Full time with 4 weeks leave</td><td class="num">40</td><td class="num">48</td><td class="num">1,920</td><td>If leave is unpaid</td></tr>
+            <tr><td>Standard UK week</td><td class="num">37.5</td><td class="num">52</td><td class="num">1,950</td><td>Excludes an unpaid lunch break</td></tr>
+            <tr><td>Part time</td><td class="num">20</td><td class="num">52</td><td class="num">1,040</td><td>Half of full time</td></tr>
+            <tr><td>Six-day week</td><td class="num">48</td><td class="num">52</td><td class="num">2,496</td><td>Common in some sectors</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Salaried employees are normally paid for holiday, so 52 weeks is the right figure. Contractors paid only for days worked should use 46 to 48.</p>
+
+      <div class="callout"><strong>The quick mental conversion.</strong> To turn an hourly rate into a rough annual salary, double it and add three zeros. A rate of 25 an hour is about 50,000 a year. It works because 2,080 hours is close to 2,000.</div>
+
+      <h2 id="gross-net">Gross pay is not take-home pay</h2>
+
+      <p>Everything on this page is gross - the figure before anything is deducted. What actually reaches your account is lower, typically by a substantial margin.</p>
+
+      <ul>
+        <li><strong>Income tax,</strong> at whatever rate your total income attracts.</li>
+        <li><strong>Social security or provident fund</strong> contributions, often a fixed percentage.</li>
+        <li><strong>Professional tax</strong> in some jurisdictions.</li>
+        <li><strong>Health insurance premiums</strong> where deducted at source.</li>
+        <li><strong>Pension contributions,</strong> voluntary or mandatory.</li>
+      </ul>
+
+      <p>Use the <a href="../financial/income-tax-calculator.html">income tax calculator</a> to estimate what remains, and the <a href="../financial/hra-calculator.html">HRA calculator</a> if part of your package is a housing allowance.</p>
+
+      <h2 id="ctc">CTC is not salary</h2>
+
+      <p>Cost to Company is the total an employer spends on you, which is considerably more than what you are paid. It typically includes:</p>
+
+      <ul>
+        <li>Basic salary and allowances - the part you actually see</li>
+        <li>The employer's provident fund contribution</li>
+        <li>Gratuity provision, which you only receive after a qualifying period</li>
+        <li>Health and life insurance premiums paid on your behalf</li>
+        <li>Performance bonuses, which are usually variable and not guaranteed</li>
+        <li>Occasionally, notional costs such as office space or equipment</li>
+      </ul>
+
+      <div class="callout"><strong>Take-home pay is often 65-75% of CTC</strong> before income tax, and lower after. When comparing offers, always ask for the monthly in-hand figure rather than accepting the headline CTC number.</div>
+
+      <h2 id="comparing">Comparing two job offers properly</h2>
+
+      <ol>
+        <li><strong>Convert both to an hourly rate</strong> using the real hours each job expects, not the contractual ones.</li>
+        <li><strong>Count paid leave</strong> - 30 days of holiday is worth roughly 12% more than 15 days at the same salary.</li>
+        <li><strong>Value the benefits</strong> that would otherwise cost you money: health insurance, pension matching, transport, meals.</li>
+        <li><strong>Separate guaranteed from variable pay.</strong> A bonus that depends on company performance is not salary.</li>
+        <li><strong>Adjust for cost of living</strong> if the roles are in different cities.</li>
+        <li><strong>Include commuting time and cost,</strong> which is unpaid but very real.</li>
+      </ol>
+
+      <p>A higher headline salary at 55 hours a week is frequently a lower hourly rate than a modest one at 38. The hourly figure is what makes that visible.</p>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>How do I convert an hourly wage to an annual salary?</summary><p>Multiply the hourly rate by hours worked per week, then by paid weeks per year. At 500 an hour for 40 hours a week over 52 weeks, that is 500 × 40 × 52 = 10,40,000 a year.</p></details>
+        <details><summary>How many working hours are in a year?</summary><p>The standard full-time assumption is 2,080 hours, which is 40 hours a week for 52 weeks. If your leave is unpaid, use 48 weeks for 1,920 hours. A 37.5 hour week over 52 weeks gives 1,950.</p></details>
+        <details><summary>How do I convert weekly pay to monthly?</summary><p>Multiply weekly pay by 52 and divide by 12, or equivalently multiply by 4.333. Do not simply multiply by 4 - that understates monthly pay by about 8 percent, which adds up to nearly a month of salary over a year.</p></details>
+        <details><summary>Is this calculator showing gross or net pay?</summary><p>Gross - the figure before income tax, social security, provident fund and any other deductions. Net take-home pay is meaningfully lower. Use the income tax calculator to estimate what actually reaches your account.</p></details>
+        <details><summary>What is the difference between CTC and salary?</summary><p>CTC, or Cost to Company, is everything the employer spends on you, including their provident fund contribution, gratuity provision, insurance premiums and variable bonuses. Your actual salary is the portion paid to you, and take-home pay is typically 65 to 75 percent of CTC before income tax.</p></details>
+        <details><summary>How do I compare two job offers with different hours?</summary><p>Convert both to an hourly rate using the hours each job realistically expects rather than the contractual figure. A higher salary at 55 hours a week is often a lower hourly rate than a modest one at 38, and the hourly comparison is what makes that visible.</p></details>
+        <details><summary>Should I use 48 or 52 weeks per year?</summary><p>Use 52 if you are a salaried employee whose holiday is paid, since you are paid for all 52 weeks. Use 46 to 48 if you are a contractor or freelancer paid only for days actually worked, because unpaid leave reduces your billable weeks.</p></details>
+        <details><summary>Is a quick way to estimate annual salary from an hourly rate?</summary><p>Double the hourly rate and add three zeros. A rate of 25 an hour is roughly 50,000 a year. The shortcut works because full-time hours of 2,080 are close to 2,000.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../business/freelance-rate.html"><div class="calc-card-icon blue">🧑‍💻</div><div class="calc-card-text"><div class="calc-card-title">Freelance Rate</div></div></a>
+        <a class="calc-card" href="../financial/income-tax-calculator.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Income Tax</div></div></a>
+        <a class="calc-card" href="../financial/hra-calculator.html"><div class="calc-card-icon purple">🏘️</div><div class="calc-card-text"><div class="calc-card-title">HRA</div></div></a>
+        <a class="calc-card" href="../business/roi-calculator.html"><div class="calc-card-icon purple">💹</div><div class="calc-card-text"><div class="calc-card-title">ROI</div></div></a>
+        <a class="calc-card" href="../business/profit-margin.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">Profit Margin</div></div></a>
+        <a class="calc-card" href="../math/percentage-calculator.html"><div class="calc-card-icon pink">％</div><div class="calc-card-text"><div class="calc-card-title">Percentage</div></div></a>
+        <a class="calc-card" href="../financial/emi-calculator.html"><div class="calc-card-icon blue">🧮</div><div class="calc-card-text"><div class="calc-card-title">EMI</div></div></a>
+        <a class="calc-card" href="../financial/sip-calculator.html"><div class="calc-card-icon">📈</div><div class="calc-card-text"><div class="calc-card-title">SIP</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Business Calculators">
+          <h2>More Business Calculators</h2>
+          <ul>
+            <li><a href="../business/freelance-rate.html">Freelance Rate Calculator</a></li>
+            <li><a href="../business/profit-margin.html">Profit Margin Calculator</a></li>
+            <li><a href="../business/roi-calculator.html">ROI Calculator</a></li>
+            <li><a href="../business/salary-calculator.html" aria-current="page">Salary Calculator</a></li>
+            <li><a href="../business/tip-calculator.html">Tip Calculator</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var $a=document.getElementById('amount'),$p=document.getElementById('period'),$h=document.getElementById('hours'),$w=document.getElementById('weeks');
+  function calc(){var amt=+$a.value||0,p=$p.value,h=+$h.value||40,w=+$w.value||52;
+    var hoursPerYear=h*w;
+    var annual;
+    if(p==='hour')annual=amt*hoursPerYear;
+    else if(p==='day')annual=amt*5*w; // 5 days/wk
+    else if(p==='week')annual=amt*w;
+    else if(p==='month')annual=amt*12;
+    else annual=amt;
+    var perHour=hoursPerYear?annual/hoursPerYear:0;
+    document.getElementById('annual').textContent=fmtMoney(annual,0);
+    document.getElementById('phour').textContent=fmtMoney(perHour,2);
+    document.getElementById('pday').textContent=fmtMoney(perHour*8,2);
+    document.getElementById('pweek').textContent=fmtMoney(annual/w,2);
+    document.getElementById('pmonth').textContent=fmtMoney(annual/12,2);}
+  [$a,$p,$h,$w].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});window.addEventListener('currencychange',calc);calc();
+})();
+</script>
+</body>
+</html>

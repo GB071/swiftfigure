@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Counter - With &amp; Without Spaces | CalcHub</title>
+<meta name="description" content="Free character counter with live limits for tweets, SMS, meta titles and descriptions. Counts with and without spaces, right in your browser.">
+<meta name="keywords" content="character counter, count characters, character limit checker, tweet counter, SMS character count, letter counter">
+<link rel="canonical" href="https://calchub.example.com/text/character-counter.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/text/character-counter.html">
+<meta property="og:title" content="Character Counter - With &amp; Without Spaces">
+<meta property="og:description" content="Free character counter with live limits for tweets, SMS, meta titles and descriptions. Counts with and without spaces, right in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Character Counter - With &amp; Without Spaces">
+<meta name="twitter:description" content="Free character counter with live limits for tweets, SMS, meta titles and descriptions. Counts with and without spaces, right in your browser.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Character Counter",
+  "url": "https://calchub.example.com/text/character-counter.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free character counter with live limits for tweets, SMS, meta titles and descriptions. Counts with and without spaces, right in your browser.",
+  "featureList": "Characters with and without spaces, live platform limit indicators"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Text Tools",
+      "item": "https://calchub.example.com/#text"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Character Counter",
+      "item": "https://calchub.example.com/text/character-counter.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Character Counter",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste or type your text",
+      "text": "The count updates instantly as you type."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Check the limits",
+      "text": "Indicators show how you stand against common platform character limits."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do spaces count as characters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for almost every platform limit. Twitter, SMS and meta tags all count spaces. This tool shows both figures, with and without spaces, because some academic and publishing contexts specify the without-spaces count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many characters are in an SMS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "160 for a standard message using the GSM alphabet. If the message contains any character outside that set - an emoji, a curly quote, an accented letter - the whole message switches to Unicode encoding and the limit drops to 70."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many characters can a tweet be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "280 characters for a standard post. Links are counted as a fixed length regardless of their actual length, and images and quoted posts do not consume characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the ideal meta description length?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Around 150 to 160 characters. Google truncates by pixel width rather than a strict character count, so the exact cut-off varies with the letters used, but 155 is a safe target. Put the important words first in case it is cut."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do emojis count as more than one character?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because most systems count UTF-16 code units rather than visible glyphs. A common emoji uses two, and composed emojis such as family groupings can use eight or more. This is why an emoji-heavy message hits a limit sooner than it appears to."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between characters and bytes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A character is what you see; a byte is how it is stored. In UTF-8, plain English letters use one byte each, accented letters two, most CJK characters three and emojis four. A database column limited by bytes fills up faster than the character count suggests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my pasted text have more characters than I expect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pasted content frequently carries invisible characters - non-breaking spaces, zero-width joiners, or trailing line breaks - that count towards the total but are not visible. Retyping the text or pasting as plain text usually removes them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Counting happens entirely in your browser and nothing is transmitted or stored. You can safely paste confidential content, and closing the tab discards it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#text">Text</a><span class="sep">/</span>Character Counter</nav>
+<header class="calc-header"><h1>Character Counter</h1><p>Count characters with live progress bars for common limits (tweet, SMS, SEO).</p></header>
+
+<textarea id="t" class="tool-textarea" placeholder="Type or paste text..."></textarea>
+<div class="tool-stats">
+<div class="tool-stat"><div class="num" id="chars">0</div><div class="lbl">Total chars</div></div>
+<div class="tool-stat"><div class="num" id="ns">0</div><div class="lbl">No spaces</div></div>
+<div class="tool-stat"><div class="num" id="bytes">0</div><div class="lbl">UTF-8 bytes</div></div>
+<div class="tool-stat"><div class="num" id="words">0</div><div class="lbl">Words</div></div>
+</div>
+<div style="margin-top:24px;display:grid;gap:14px">
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Tweet (280)</span><span id="tweetN">0/280</span></div><div class="tool-meter"><div class="tool-meter-fill" id="tweet"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>SMS (160)</span><span id="smsN">0/160</span></div><div class="tool-meter"><div class="tool-meter-fill" id="sms"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Meta description (160)</span><span id="metaN">0/160</span></div><div class="tool-meter"><div class="tool-meter-fill" id="meta"></div></div></div>
+<div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Meta title (60)</span><span id="titleN">0/60</span></div><div class="tool-meter"><div class="tool-meter-fill" id="title"></div></div></div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">Why character counts matter</a></li>
+          <li><a href="#limits">Common character limits</a></li>
+          <li><a href="#encoding">Characters, bytes and code points</a></li>
+          <li><a href="#writing">Writing to a character limit</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">Why character counts matter</h2>
+
+      <p class="lead">Character limits are everywhere, and unlike word counts they are usually enforced absolutely. A meta description one character too long gets truncated in search results; an SMS one character over silently becomes two messages and costs twice as much.</p>
+
+      <p>This counter shows characters both with and without spaces, and flags the common platform limits as you type.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Spaces are characters and count towards nearly every limit.</li>
+          <li>SMS uses 160 characters, dropping to 70 if any non-GSM character is present.</li>
+          <li>A single emoji can consume two or more characters of a limit.</li>
+          <li>Google truncates search snippets by pixel width, not strictly by character count.</li>
+          <li>URLs are often shortened to a fixed length regardless of their actual length.</li>
+        </ul>
+      </div>
+
+      <h2 id="limits">Common character limits</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Where</th><th class="num">Limit</th><th>What happens if you exceed it</th></tr></thead>
+          <tbody>
+            <tr><td>SMS (single message)</td><td class="num">160</td><td>Splits into multiple billed messages</td></tr>
+            <tr><td>SMS with any Unicode</td><td class="num">70</td><td>Any emoji or accent drops the whole message to 70</td></tr>
+            <tr><td>Tweet / X post</td><td class="num">280</td><td>Cannot post</td></tr>
+            <tr><td>Meta title</td><td class="num">~60</td><td>Truncated with an ellipsis in search results</td></tr>
+            <tr><td>Meta description</td><td class="num">~155-160</td><td>Truncated in search results</td></tr>
+            <tr><td>LinkedIn post</td><td class="num">3,000</td><td>Collapsed behind "see more" after about 210</td></tr>
+            <tr><td>Instagram caption</td><td class="num">2,200</td><td>Truncated in the feed after about 125</td></tr>
+            <tr><td>YouTube title</td><td class="num">100</td><td>Cannot save</td></tr>
+            <tr><td>YouTube description</td><td class="num">5,000</td><td>Only the first ~157 show before "show more"</td></tr>
+            <tr><td>Google Ads headline</td><td class="num">30</td><td>Rejected</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn"><strong>The SMS trap.</strong> A plain GSM-alphabet message fits 160 characters. Include a single emoji, curly quote or accented letter and the whole message switches to Unicode encoding, cutting the limit to 70. A 100-character message with one emoji becomes two billed messages.</div>
+
+      <h2 id="encoding">Characters, bytes and code points</h2>
+
+      <p>What counts as "one character" is less obvious than it looks, and different systems measure differently.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Text</th><th class="num">Visible characters</th><th class="num">UTF-16 units</th><th class="num">UTF-8 bytes</th></tr></thead>
+          <tbody>
+            <tr><td>abc</td><td class="num">3</td><td class="num">3</td><td class="num">3</td></tr>
+            <tr><td>café</td><td class="num">4</td><td class="num">4</td><td class="num">5</td></tr>
+            <tr><td>日本語</td><td class="num">3</td><td class="num">3</td><td class="num">9</td></tr>
+            <tr><td>😀</td><td class="num">1</td><td class="num">2</td><td class="num">4</td></tr>
+            <tr><td>👨‍👩‍👧</td><td class="num">1 (visually)</td><td class="num">8</td><td class="num">18</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">This counter reports what most platforms use for their limits. A database column limited by bytes will fill up faster than the visible character count suggests.</p>
+
+      <h2 id="writing">Writing to a character limit</h2>
+
+      <ul>
+        <li><strong>Front-load the important words.</strong> If truncation happens, it takes the end - so put the key message first.</li>
+        <li><strong>Cut filler before content.</strong> "In order to" becomes "to"; "at this point in time" becomes "now".</li>
+        <li><strong>Use digits, not words.</strong> "5" saves three characters over "five".</li>
+        <li><strong>Use an ampersand</strong> where the style allows - "&" saves two characters over "and".</li>
+        <li><strong>Drop the trailing full stop</strong> in a title if you are one character over.</li>
+        <li><strong>Beware invisible characters.</strong> Pasted text often carries non-breaking spaces or zero-width characters that count but do not show.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>Do spaces count as characters?</summary><p>Yes, for almost every platform limit. Twitter, SMS and meta tags all count spaces. This tool shows both figures, with and without spaces, because some academic and publishing contexts specify the without-spaces count.</p></details>
+        <details><summary>How many characters are in an SMS?</summary><p>160 for a standard message using the GSM alphabet. If the message contains any character outside that set - an emoji, a curly quote, an accented letter - the whole message switches to Unicode encoding and the limit drops to 70.</p></details>
+        <details><summary>How many characters can a tweet be?</summary><p>280 characters for a standard post. Links are counted as a fixed length regardless of their actual length, and images and quoted posts do not consume characters.</p></details>
+        <details><summary>What is the ideal meta description length?</summary><p>Around 150 to 160 characters. Google truncates by pixel width rather than a strict character count, so the exact cut-off varies with the letters used, but 155 is a safe target. Put the important words first in case it is cut.</p></details>
+        <details><summary>Why do emojis count as more than one character?</summary><p>Because most systems count UTF-16 code units rather than visible glyphs. A common emoji uses two, and composed emojis such as family groupings can use eight or more. This is why an emoji-heavy message hits a limit sooner than it appears to.</p></details>
+        <details><summary>What is the difference between characters and bytes?</summary><p>A character is what you see; a byte is how it is stored. In UTF-8, plain English letters use one byte each, accented letters two, most CJK characters three and emojis four. A database column limited by bytes fills up faster than the character count suggests.</p></details>
+        <details><summary>Why does my pasted text have more characters than I expect?</summary><p>Pasted content frequently carries invisible characters - non-breaking spaces, zero-width joiners, or trailing line breaks - that count towards the total but are not visible. Retyping the text or pasting as plain text usually removes them.</p></details>
+        <details><summary>Is my text sent anywhere?</summary><p>No. Counting happens entirely in your browser and nothing is transmitted or stored. You can safely paste confidential content, and closing the tab discards it.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../text/word-counter.html"><div class="calc-card-icon">🔤</div><div class="calc-card-text"><div class="calc-card-title">Word Counter</div></div></a>
+        <a class="calc-card" href="../text/sentence-counter.html"><div class="calc-card-icon purple">📝</div><div class="calc-card-text"><div class="calc-card-title">Sentence Counter</div></div></a>
+        <a class="calc-card" href="../seo/meta-description.html"><div class="calc-card-icon">📋</div><div class="calc-card-text"><div class="calc-card-title">Meta Description</div></div></a>
+        <a class="calc-card" href="../text/case-converter.html"><div class="calc-card-icon orange">Aa</div><div class="calc-card-text"><div class="calc-card-title">Case Converter</div></div></a>
+        <a class="calc-card" href="../text/remove-extra-spaces.html"><div class="calc-card-icon blue">␣</div><div class="calc-card-text"><div class="calc-card-title">Remove Spaces</div></div></a>
+        <a class="calc-card" href="../text/slug-generator.html"><div class="calc-card-icon">🔗</div><div class="calc-card-text"><div class="calc-card-title">Slug Generator</div></div></a>
+        <a class="calc-card" href="../text/title-case.html"><div class="calc-card-icon pink">Tt</div><div class="calc-card-text"><div class="calc-card-title">Title Case</div></div></a>
+        <a class="calc-card" href="../seo/keyword-density.html"><div class="calc-card-icon orange">🔍</div><div class="calc-card-text"><div class="calc-card-title">Keyword Density</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Text Tools">
+          <h2>More Text Tools</h2>
+          <ul>
+            <li><a href="../text/case-converter.html">Case Converter</a></li>
+            <li><a href="../text/character-counter.html" aria-current="page">Character Counter</a></li>
+            <li><a href="../text/extract-emails.html">Email Extractor</a></li>
+            <li><a href="../text/html-text.html">HTML to Text Converter</a></li>
+            <li><a href="../text/lorem-ipsum.html">Lorem Ipsum Generator</a></li>
+            <li><a href="../text/markdown-html.html">Markdown to HTML Converter</a></li>
+            <li><a href="../text/remove-extra-spaces.html">Remove Extra Spaces</a></li>
+            <li><a href="../text/reverse-text.html">Reverse Text</a></li>
+            <li><a href="../text/sentence-counter.html">Sentence Counter</a></li>
+            <li><a href="../text/slug-generator.html">Slug Generator</a></li>
+            <li><a href="../text/title-case.html">Title Case Converter</a></li>
+            <li><a href="../text/extract-urls.html">URL Extractor</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('t');
+  function meter(id,nId,len,max){var f=document.getElementById(id),n=document.getElementById(nId);var pct=Math.min(100,len/max*100);f.style.width=pct+'%';f.style.background=len>max?'var(--danger)':len>max*0.9?'var(--warning)':'var(--primary)';n.textContent=len+'/'+max;}
+  function calc(){var v=t.value;
+    var ch=v.length, ns=v.replace(/\s/g,'').length, by=new Blob([v]).size, wd=v.trim()?v.trim().split(/\s+/).length:0;
+    document.getElementById('chars').textContent=ch.toLocaleString();
+    document.getElementById('ns').textContent=ns.toLocaleString();
+    document.getElementById('bytes').textContent=by.toLocaleString();
+    document.getElementById('words').textContent=wd.toLocaleString();
+    meter('tweet','tweetN',ch,280);meter('sms','smsN',ch,160);meter('meta','metaN',ch,160);meter('title','titleN',ch,60);
+  }
+  t.addEventListener('input',calc);calc();
+})();
+</script>
+</body>
+</html>

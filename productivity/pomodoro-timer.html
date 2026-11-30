@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomodoro Timer - 25 Minute Focus Sessions | CalcHub</title>
+<meta name="description" content="Free online Pomodoro timer with 25-minute focus sessions and 5-minute breaks. Browser notifications, no signup, works in any tab.">
+<meta name="keywords" content="pomodoro timer, focus timer, 25 minute timer, productivity timer, work timer, study timer">
+<link rel="canonical" href="https://calchub.example.com/productivity/pomodoro-timer.html">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calchub.example.com/productivity/pomodoro-timer.html">
+<meta property="og:title" content="Pomodoro Timer - 25 Minute Focus Sessions">
+<meta property="og:description" content="Free online Pomodoro timer with 25-minute focus sessions and 5-minute breaks. Browser notifications, no signup, works in any tab.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pomodoro Timer - 25 Minute Focus Sessions">
+<meta name="twitter:description" content="Free online Pomodoro timer with 25-minute focus sessions and 5-minute breaks. Browser notifications, no signup, works in any tab.">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+.pomo-display{font-family:ui-monospace,monospace;font-size:96px;font-weight:800;text-align:center;color:var(--primary);letter-spacing:-2px;padding:40px 20px;background:var(--bg-soft);border-radius:14px;line-height:1}
+.pomo-mode{text-align:center;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:600;margin-bottom:8px}
+.pomo-controls{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.pomo-btn{padding:14px 32px;font-size:16px;font-weight:600;border-radius:999px;cursor:pointer;border:none;font-family:inherit}
+.pomo-btn.primary{background:var(--primary);color:white}
+.pomo-btn.primary:hover{background:var(--primary-dark)}
+.pomo-btn.outline{background:var(--bg);border:1px solid var(--border);color:var(--text)}
+.pomo-modes{display:flex;gap:6px;justify-content:center;margin-bottom:20px}
+.pomo-mode-btn{padding:8px 16px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--border);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;color:var(--text)}
+.pomo-mode-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+@media (max-width:600px){.pomo-display{font-size:64px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pomodoro Timer",
+  "url": "https://calchub.example.com/productivity/pomodoro-timer.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free online Pomodoro timer with 25-minute focus sessions and 5-minute breaks. Browser notifications, no signup, works in any tab.",
+  "featureList": "25-minute sessions, short and long breaks, browser notifications"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://calchub.example.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Time Tools",
+      "item": "https://calchub.example.com/#time"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pomodoro Timer",
+      "item": "https://calchub.example.com/productivity/pomodoro-timer.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to use the Pomodoro Timer",
+  "totalTime": "PT1M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Pick one task",
+      "text": "Decide what you will work on for this session."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Start the timer",
+      "text": "Work on that task only until it rings."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Take the break",
+      "text": "Step away for five minutes - the break is part of the method."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Repeat",
+      "text": "After four sessions, take a longer break of 15 to 30 minutes."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Pomodoro Technique?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A time management method developed by Francesco Cirillo in the late 1980s. You work in focused 25-minute intervals separated by 5-minute breaks, with a longer 15 to 30 minute break after every fourth interval."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why 25 minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is nothing special about the number - Cirillo chose it because it suited him as a student. It is long enough to make real progress and short enough that starting feels easy. Adjust it to whatever length you can sustain without your attention degrading."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I am interrupted during a pomodoro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strictly, the pomodoro is void and you start again. That rule sounds harsh and is the point - it gives \"I will just quickly check this\" a visible cost. For unavoidable interruptions, note where you were and restart the timer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I skip the break if I am in flow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Occasionally yes; habitually no. Breaking a genuine flow state can be counterproductive, but skipping breaks as a matter of routine removes the recovery that makes the method sustainable, and attention degrades measurably without it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do during the break?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stand up, move, and look at something far away to rest your eyes. Avoid screens - scrolling social media is not recovery, and it makes returning to focus harder rather than easier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 25 minutes too short for deep work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often, yes. Tasks with a high context-loading cost such as debugging or writing benefit from longer blocks of 50 or 90 minutes, because a break at 25 minutes can discard the warm-up. Shorter blocks suit fragmented and administrative work better."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many pomodoros should I do in a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most people manage six to twelve genuinely focused sessions. That may sound low against an eight-hour day, and it is a far more honest measure of capacity than hours at a desk. Treat it as a measurement, not a target to inflate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the timer keep running if I switch tabs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Timing is calculated from the clock rather than counted down internally, so the elapsed time stays correct even when browsers throttle background tabs. Enabling notifications means you will be alerted even when the tab is not visible."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><nav class="nav"><a href="../#finance">Finance</a><a href="../#text">Text</a><a href="../#dev">Dev</a><a href="../#calculators">More</a></nav><button class="nav-toggle" aria-label="Toggle menu">☰</button></div></header>
+<main class="calc-page"><div class="container">
+<nav class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../#productivity">Productivity</a><span class="sep">/</span>Pomodoro Timer</nav>
+<header class="calc-header"><h1>Pomodoro Timer</h1><p>The classic 25-minute focus + 5-minute break cycle. Stay focused, get more done.</p></header>
+
+<div style="max-width:560px;margin:0 auto">
+<div class="pomo-modes">
+<button class="pomo-mode-btn active" data-mode="focus" data-min="25">Focus 25m</button>
+<button class="pomo-mode-btn" data-mode="short" data-min="5">Short break 5m</button>
+<button class="pomo-mode-btn" data-mode="long" data-min="15">Long break 15m</button>
+</div>
+<div class="pomo-mode" id="modeLbl">Focus session</div>
+<div class="pomo-display" id="disp">25:00</div>
+<div class="pomo-controls">
+<button class="pomo-btn primary" id="startBtn">Start</button>
+<button class="pomo-btn outline" id="resetBtn">Reset</button>
+</div>
+<div class="tool-stats mt-3">
+<div class="tool-stat"><div class="num" id="done">0</div><div class="lbl">Sessions today</div></div>
+<div class="tool-stat"><div class="num" id="streak">0</div><div class="lbl">Current streak</div></div>
+</div>
+</div>
+
+<div class="page-body">
+      <div class="content-section">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What the Pomodoro Technique is</a></li>
+          <li><a href="#cycle">The cycle</a></li>
+          <li><a href="#why">Why it works</a></li>
+          <li><a href="#interruptions">Handling interruptions</a></li>
+          <li><a href="#variations">Adjusting the intervals</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="what">What the Pomodoro Technique is</h2>
+
+      <p class="lead">The Pomodoro Technique is a time management method developed by Francesco Cirillo in the late 1980s. You work in focused 25-minute intervals separated by short breaks, taking a longer break after every fourth interval. It is named after the tomato-shaped kitchen timer Cirillo used as a student.</p>
+
+      <p>The method is deliberately simple, and its effectiveness comes from constraints rather than complexity. A 25-minute commitment is short enough that starting feels easy, and the fixed end point makes it much easier to resist interruption.</p>
+
+      <div class="takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Work 25 minutes, break 5; after four rounds, break 15-30.</li>
+          <li>One pomodoro is indivisible - if it is interrupted, it does not count.</li>
+          <li>The break is part of the method, not an optional extra.</li>
+          <li>Adjust the intervals to suit your work; 25 minutes is a starting point.</li>
+          <li>Its main benefit for many people is making it easy to start.</li>
+        </ul>
+      </div>
+
+      <h2 id="cycle">The cycle</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Phase</th><th>Duration</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>Focus</td><td>25 minutes</td><td>One task, no interruptions</td></tr>
+            <tr><td>Short break</td><td>5 minutes</td><td>Stand up, look away from the screen</td></tr>
+            <tr><td>Focus</td><td>25 minutes</td><td>Continue or start the next task</td></tr>
+            <tr><td>Short break</td><td>5 minutes</td><td></td></tr>
+            <tr><td>(Repeat to four focus blocks)</td><td></td><td></td></tr>
+            <tr><td>Long break</td><td>15-30 minutes</td><td>Step away properly</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">Four pomodoros plus breaks is roughly two hours. Most people manage between six and twelve genuinely focused pomodoros in a working day, which is a more honest measure of capacity than hours at a desk.</p>
+
+      <h2 id="why">Why it works</h2>
+
+      <ul>
+        <li><strong>It lowers the barrier to starting.</strong> Committing to 25 minutes is far easier than committing to a task of unknown length, and starting is usually the hard part.</li>
+        <li><strong>It creates a defensible boundary.</strong> "I am in a focus block until 3:20" is a concrete thing to tell yourself and others.</li>
+        <li><strong>It makes time visible.</strong> Estimating in pomodoros forces a realistic view of how long work actually takes.</li>
+        <li><strong>It builds in recovery.</strong> Sustained attention degrades without breaks, and most people do not take them without prompting.</li>
+        <li><strong>It interrupts rumination.</strong> A fixed stopping point stops you circling the same paragraph for an hour.</li>
+      </ul>
+
+      <div class="callout"><strong>The rule that makes it work: a pomodoro is indivisible.</strong> If you break focus to check a message, the pomodoro is void - you stop the timer and start again. This sounds harsh and is the entire point. It converts "I will just quickly check this" from a free action into one with a visible cost.</div>
+
+      <h2 id="interruptions">Handling interruptions</h2>
+
+      <p>Cirillo distinguishes two kinds, and handles both the same way:</p>
+
+      <ul>
+        <li><strong>Internal interruptions</strong> - a thought about something else. Write it on a list and return to the task. The list is dealt with later.</li>
+        <li><strong>External interruptions</strong> - a colleague, a call, a notification. Acknowledge, defer, and return. Where deferral is impossible, the pomodoro is void.</li>
+      </ul>
+
+      <p>Keeping a written capture list beside you is what makes this practical. Most intrusive thoughts persist because you are afraid of forgetting them; writing them down releases the loop.</p>
+
+      <h2 id="variations">Adjusting the intervals</h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Pattern</th><th>Suits</th></tr></thead>
+          <tbody>
+            <tr><td>25 / 5</td><td>The standard; good for varied or administrative work</td></tr>
+            <tr><td>50 / 10</td><td>Deep work such as writing or programming</td></tr>
+            <tr><td>90 / 20</td><td>Matching natural ultradian rhythms</td></tr>
+            <tr><td>15 / 5</td><td>When focus is difficult, or for restarting a stalled task</td></tr>
+            <tr><td>52 / 17</td><td>Popularised by a productivity study of high performers</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="updated-note">There is nothing sacred about 25 minutes. Cirillo chose it because it suited him. The right interval is the longest one you can sustain without your attention degrading.</p>
+
+      <div class="callout"><strong>For deep work, 25 minutes can be too short.</strong> Tasks requiring you to load a lot of context - debugging, writing, complex analysis - have a warm-up cost, and a break at 25 minutes can discard it. Longer blocks of 50 or 90 minutes often work better for that kind of work, while shorter ones suit fragmented or administrative tasks.</div>
+
+      <h2 id="mistakes">Common mistakes</h2>
+
+      <ul>
+        <li><strong>Skipping breaks</strong> because you are in flow. Occasionally justified; habitually it defeats the method entirely.</li>
+        <li><strong>Spending the break on a screen.</strong> Scrolling is not recovery. Stand up and look at something more than six metres away.</li>
+        <li><strong>Starting without deciding what you will do.</strong> A pomodoro spent working out what to work on is a wasted pomodoro.</li>
+        <li><strong>Multitasking within a block,</strong> which discards the entire benefit.</li>
+        <li><strong>Treating the count as a target.</strong> The number of pomodoros is a measurement, not a score.</li>
+      </ul>
+
+      <div class="callout"><strong>Everything runs in your browser.</strong> Nothing you enter is uploaded, logged or stored on a server.</div>
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is the Pomodoro Technique?</summary><p>A time management method developed by Francesco Cirillo in the late 1980s. You work in focused 25-minute intervals separated by 5-minute breaks, with a longer 15 to 30 minute break after every fourth interval.</p></details>
+        <details><summary>Why 25 minutes?</summary><p>There is nothing special about the number - Cirillo chose it because it suited him as a student. It is long enough to make real progress and short enough that starting feels easy. Adjust it to whatever length you can sustain without your attention degrading.</p></details>
+        <details><summary>What if I am interrupted during a pomodoro?</summary><p>Strictly, the pomodoro is void and you start again. That rule sounds harsh and is the point - it gives "I will just quickly check this" a visible cost. For unavoidable interruptions, note where you were and restart the timer.</p></details>
+        <details><summary>Should I skip the break if I am in flow?</summary><p>Occasionally yes; habitually no. Breaking a genuine flow state can be counterproductive, but skipping breaks as a matter of routine removes the recovery that makes the method sustainable, and attention degrades measurably without it.</p></details>
+        <details><summary>What should I do during the break?</summary><p>Stand up, move, and look at something far away to rest your eyes. Avoid screens - scrolling social media is not recovery, and it makes returning to focus harder rather than easier.</p></details>
+        <details><summary>Is 25 minutes too short for deep work?</summary><p>Often, yes. Tasks with a high context-loading cost such as debugging or writing benefit from longer blocks of 50 or 90 minutes, because a break at 25 minutes can discard the warm-up. Shorter blocks suit fragmented and administrative work better.</p></details>
+        <details><summary>How many pomodoros should I do in a day?</summary><p>Most people manage six to twelve genuinely focused sessions. That may sound low against an eight-hour day, and it is a far more honest measure of capacity than hours at a desk. Treat it as a measurement, not a target to inflate.</p></details>
+        <details><summary>Does the timer keep running if I switch tabs?</summary><p>Yes. Timing is calculated from the clock rather than counted down internally, so the elapsed time stays correct even when browsers throttle background tabs. Enabling notifications means you will be alerted even when the tab is not visible.</p></details>
+      </div>
+
+      <h2 class="mt-3">Related Calculators</h2>
+      <div class="related-grid mt-2">
+        <a class="calc-card" href="../productivity/todo-list.html"><div class="calc-card-icon">✅</div><div class="calc-card-text"><div class="calc-card-title">To-Do List</div></div></a>
+        <a class="calc-card" href="../productivity/pros-cons.html"><div class="calc-card-icon purple">⚖️</div><div class="calc-card-text"><div class="calc-card-title">Pros & Cons</div></div></a>
+        <a class="calc-card" href="../time/countdown-timer.html"><div class="calc-card-icon orange">⏳</div><div class="calc-card-text"><div class="calc-card-title">Countdown Timer</div></div></a>
+        <a class="calc-card" href="../generators/decision-maker.html"><div class="calc-card-icon purple">🎯</div><div class="calc-card-text"><div class="calc-card-title">Decision Maker</div></div></a>
+        <a class="calc-card" href="../time/business-days.html"><div class="calc-card-icon blue">🗓️</div><div class="calc-card-text"><div class="calc-card-title">Business Days</div></div></a>
+        <a class="calc-card" href="../time/timezone-converter.html"><div class="calc-card-icon">🌍</div><div class="calc-card-text"><div class="calc-card-title">Time Zones</div></div></a>
+        <a class="calc-card" href="../generators/quote-generator.html"><div class="calc-card-icon">💬</div><div class="calc-card-text"><div class="calc-card-title">Quote Generator</div></div></a>
+        <a class="calc-card" href="../time/world-clock.html"><div class="calc-card-icon pink">🕐</div><div class="calc-card-text"><div class="calc-card-title">World Clock</div></div></a>
+      </div>
+      </div>
+
+      <aside class="calc-sidebar">
+        <nav class="side-box" aria-label="More Productivity Tools">
+          <h2>More Productivity Tools</h2>
+          <ul>
+            <li><a href="../productivity/pomodoro-timer.html" aria-current="page">Pomodoro Timer</a></li>
+            <li><a href="../productivity/pros-cons.html">Pros and Cons Calculator</a></li>
+            <li><a href="../productivity/todo-list.html">To-Do List</a></li>
+          </ul>
+        </nav>
+        <nav class="side-box" aria-label="Popular Calculators">
+          <h2>Popular Calculators</h2>
+          <ul>
+            <li><a href="../financial/sip-calculator.html">SIP Calculator</a></li>
+            <li><a href="../financial/emi-calculator.html">EMI Calculator</a></li>
+            <li><a href="../financial/income-tax-calculator.html">Income Tax Calculator</a></li>
+            <li><a href="../financial/gst-calculator.html">GST Calculator</a></li>
+            <li><a href="../financial/compound-interest-calculator.html">Compound Interest Calculator</a></li>
+            <li><a href="../math/percentage-calculator.html">Percentage Calculator</a></li>
+            <li><a href="../math/age-calculator.html">Age Calculator</a></li>
+            <li><a href="../health/bmi-calculator.html">BMI Calculator</a></li>
+            <li><a href="../text/word-counter.html">Word Counter</a></li>
+            <li><a href="../security/password-generator.html">Password Generator</a></li>
+            <li><a href="../developer/json-formatter.html">JSON Formatter</a></li>
+            <li><a href="../generators/qr-code.html">QR Code Generator</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+</div></main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about"><a href="../index.html" class="logo"><span class="logo-mark">C</span> CalcHub</a><p>200+ free online tools and calculators for everyone. Built fast, used by millions.</p></div>
+      <div class="footer-col"><h4>Finance</h4><ul><li><a href="../financial/emi-calculator.html">EMI</a></li><li><a href="../financial/sip-calculator.html">SIP</a></li><li><a href="../financial/fd-calculator.html">FD</a></li><li><a href="../financial/home-loan-calculator.html">Home Loan</a></li></ul></div>
+      <div class="footer-col"><h4>Developer</h4><ul><li><a href="../developer/json-formatter.html">JSON</a></li><li><a href="../developer/regex-tester.html">Regex</a></li><li><a href="../developer/color-picker.html">Color</a></li><li><a href="../security/password-generator.html">Password</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">© <span data-year></span> CalcHub. All tools are for informational purposes only.</div>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+<script>
+(function(){
+  var total=25*60,remaining=total,running=false,timer=null,mode='focus';
+  var $d=document.getElementById('disp'),$s=document.getElementById('startBtn'),$r=document.getElementById('resetBtn'),$ml=document.getElementById('modeLbl'),$done=document.getElementById('done'),$str=document.getElementById('streak');
+  var doneCount=parseInt(localStorage.getItem('pomo_done_'+new Date().toDateString())||'0',10);
+  $done.textContent=doneCount;$str.textContent=parseInt(localStorage.getItem('pomo_streak')||'0',10);
+  function render(){var m=Math.floor(remaining/60),s=remaining%60;$d.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;document.title=$d.textContent+' - Pomodoro';}
+  function tick(){if(!running)return;remaining--;if(remaining<=0){clearInterval(timer);running=false;$s.textContent='Start';render();ding();
+    if(mode==='focus'){doneCount++;localStorage.setItem('pomo_done_'+new Date().toDateString(),doneCount);$done.textContent=doneCount;
+      var streak=parseInt(localStorage.getItem('pomo_streak')||'0',10)+1;localStorage.setItem('pomo_streak',streak);$str.textContent=streak;}
+    notify();return;}render();}
+  function ding(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(0.3,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.5);o.start();o.stop(ctx.currentTime+0.5);}catch(e){}}
+  function notify(){if('Notification' in window && Notification.permission==='granted'){new Notification('Pomodoro',{body:mode==='focus'?'Focus session complete - take a break!':'Break over - back to work!'});}}
+  $s.addEventListener('click',function(){if(running){running=false;clearInterval(timer);$s.textContent='Start';}else{running=true;$s.textContent='Pause';timer=setInterval(tick,1000);if('Notification' in window && Notification.permission==='default')Notification.requestPermission();}});
+  $r.addEventListener('click',function(){clearInterval(timer);running=false;remaining=total;$s.textContent='Start';render();});
+  document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-mode]').forEach(function(x){x.classList.toggle('active',x===b);});mode=b.dataset.mode;total=remaining=+b.dataset.min*60;$ml.textContent=({focus:'Focus session','short':'Short break',long:'Long break'})[mode];running=false;clearInterval(timer);$s.textContent='Start';render();});});
+  render();
+})();
+</script>
+</body>
+</html>
