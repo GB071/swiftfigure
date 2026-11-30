@@ -1,6 +1,6 @@
 # SwiftFigure documentation
 
-SwiftFigure (formerly the working name CalcHub) is a site of 91 free online
+SwiftFigure (formerly the working name CalcHub) is a site of free online
 calculators and tools, aimed at US, UK and European search traffic and funded
 by display ads. Today it is a plain static site; it is moving to Next.js
 (static export) hosted free on Cloudflare Pages.
@@ -50,11 +50,11 @@ use only the standard library, and there is no `package.json` by design.
 
 ## Current state
 
-- **91 tool pages** across 11 categories, plus 5 information pages
+- **Tool pages** across 11 categories, plus 5 information pages
   (`index`, `about`, `contact`, `privacy`, `terms`).
 - Every tool page carries long-form content (1,000-2,390 words), 8-10 FAQs and
   four kinds of structured data.
-- All pages validate clean and all 3,961 internal links resolve.
+- All pages validate clean and all internal links resolve.
 - The domain `swiftfigure.com` is chosen but **not purchased**, so every
   absolute URL still uses the placeholder `https://calchub.example.com`. Do
   not swap it until the purchase is confirmed; see

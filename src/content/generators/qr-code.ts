@@ -1,0 +1,308 @@
+// Converted from the static site on 2026-11-30. This file is now the source.
+import type { ToolContent } from "@/site/types";
+
+const content: ToolContent = {
+  "h1": "QR Code Generator",
+  "intro": "Create QR codes for URLs, text, WiFi credentials and contact cards. Download as PNG.",
+  "title": "QR Code Generator - URLs, WiFi, vCards, Free",
+  "ogTitle": "QR Code Generator - URLs, WiFi, vCards",
+  "description": "Free QR code generator for links, text, WiFi credentials and contact cards. Download as PNG, unlimited and with no tracking or expiry.",
+  "keywords": "QR code generator, free QR code, WiFi QR code, vCard QR code, QR code maker, create QR code",
+  "features": "URL, text, WiFi and vCard formats, PNG download, no expiry or tracking",
+  "appCategory": "UtilitiesApplication",
+  "howto": [
+    {
+      "name": "Choose the content type",
+      "text": "A link, plain text, WiFi credentials or a contact card."
+    },
+    {
+      "name": "Enter the details",
+      "text": "Fill in the fields for that type."
+    },
+    {
+      "name": "Download the code",
+      "text": "Save the QR code as a PNG image."
+    }
+  ],
+  "body": [
+    {
+      "h2": "How QR codes work",
+      "id": "what"
+    },
+    {
+      "lead": "A QR code is a two-dimensional barcode that stores data as a grid of black and white squares. Unlike a traditional barcode, which only encodes along one axis, a QR code holds information in both directions - which is why it can carry thousands of characters in a small square."
+    },
+    {
+      "p": "The three large squares in the corners are position markers, letting a scanner find and orient the code from any angle. That is why a QR code works upside down or at a slant."
+    },
+    {
+      "takeaways": [
+        "QR codes are static images - the data is in the pattern itself.",
+        "Error correction lets a code work even when partly damaged or obscured.",
+        "A shorter URL produces a simpler, more reliable code.",
+        "Codes generated here contain no tracking and never expire.",
+        "Always test a code with a real phone before printing it."
+      ]
+    },
+    {
+      "h2": "What you can encode",
+      "id": "types"
+    },
+    {
+      "table": {
+        "head": [
+          "Type",
+          "Format",
+          "What happens on scan"
+        ],
+        "rows": [
+          [
+            "URL",
+            "https://example.com",
+            "Opens the link"
+          ],
+          [
+            "Plain text",
+            "Any text",
+            "Displays the text"
+          ],
+          [
+            "WiFi",
+            "WIFI:S:name;T:WPA;P:password;;",
+            "Offers to join the network"
+          ],
+          [
+            "Contact",
+            "vCard or MECARD format",
+            "Offers to save the contact"
+          ],
+          [
+            "Email",
+            "mailto:someone@example.com",
+            "Opens a new email"
+          ],
+          [
+            "Phone",
+            "tel:+441234567890",
+            "Starts a call"
+          ],
+          [
+            "SMS",
+            "sms:+441234567890",
+            "Opens a message"
+          ],
+          [
+            "Location",
+            "geo:51.5074,-0.1278",
+            "Opens a map"
+          ]
+        ]
+      }
+    },
+    {
+      "callout": "<strong>The WiFi QR code is the most underused of these.</strong> Encoding your guest network credentials means visitors join by pointing a camera at a card on the wall, with no password to read out or mistype. Both iOS and Android support it natively with no app required."
+    },
+    {
+      "h2": "Error correction",
+      "id": "error-correction"
+    },
+    {
+      "p": "QR codes include redundant data so they still scan when partially damaged, dirty or covered. There are four levels, and the trade-off is between resilience and capacity."
+    },
+    {
+      "table": {
+        "head": [
+          "Level",
+          "Recoverable damage",
+          "Capacity cost",
+          "Use for"
+        ],
+        "rows": [
+          [
+            "L (Low)",
+            "~7%",
+            "Smallest code",
+            "Clean digital display"
+          ],
+          [
+            "M (Medium)",
+            "~15%",
+            "Slightly larger",
+            "The general-purpose default"
+          ],
+          [
+            "Q (Quartile)",
+            "~25%",
+            "Larger",
+            "Industrial or outdoor use"
+          ],
+          [
+            "H (High)",
+            "~30%",
+            "Largest",
+            "Codes with a logo overlaid"
+          ]
+        ],
+        "note": "High error correction is what makes it possible to place a logo in the centre of a QR code - the covered modules fall within the recoverable margin."
+      }
+    },
+    {
+      "h2": "Capacity",
+      "id": "capacity"
+    },
+    {
+      "table": {
+        "head": [
+          "Data type",
+          "Maximum characters"
+        ],
+        "num": [
+          1
+        ],
+        "rows": [
+          [
+            "Numeric only",
+            "7,089"
+          ],
+          [
+            "Alphanumeric",
+            "4,296"
+          ],
+          [
+            "Binary / UTF-8",
+            "2,953 bytes"
+          ],
+          [
+            "Kanji",
+            "1,817"
+          ]
+        ],
+        "note": "These are theoretical maximums at the lowest error correction. In practice, keep the payload short - more data means a denser grid, which is harder to scan."
+      }
+    },
+    {
+      "callout": "<strong>Shorter data makes a better code.</strong> A long URL produces a dense pattern of tiny modules that needs a steady hand, good light and a decent camera. Shortening the URL first produces a visibly simpler code that scans instantly from further away. This matters enormously for print."
+    },
+    {
+      "h2": "Printing QR codes",
+      "id": "printing"
+    },
+    {
+      "ol": [
+        "<strong>Minimum 2 × 2 cm</strong> for close scanning; larger for anything read at a distance.",
+        "<strong>A useful rule:</strong> the code should be at least one tenth of the scanning distance. A code read from 2 metres should be at least 20 cm across.",
+        "<strong>Keep the quiet zone.</strong> A clear margin of at least four modules around the code is part of the specification, not decoration.",
+        "<strong>Maintain contrast.</strong> Dark on light. Inverted codes fail on many scanners.",
+        "<strong>Never stretch it.</strong> A QR code must stay square.",
+        "<strong>Avoid glossy or curved surfaces</strong> where reflections and distortion interfere.",
+        "<strong>Test the actual printed piece</strong> with several phones before the full run."
+      ]
+    },
+    {
+      "callout": "<strong>Always test before printing at volume.</strong> A QR code that fails on ten thousand printed flyers is an expensive and entirely avoidable mistake. Print one, scan it with an old phone in poor light, and only then approve the run.",
+      "warn": true
+    },
+    {
+      "h2": "Static versus dynamic codes",
+      "id": "static-dynamic"
+    },
+    {
+      "table": {
+        "head": [
+          "",
+          "Static (this tool)",
+          "Dynamic (paid services)"
+        ],
+        "rows": [
+          [
+            "Data location",
+            "Encoded in the image",
+            "Points at a redirect service"
+          ],
+          [
+            "Can change the destination?",
+            "No",
+            "Yes"
+          ],
+          [
+            "Scan analytics",
+            "No",
+            "Yes"
+          ],
+          [
+            "Expires?",
+            "Never",
+            "If the subscription lapses"
+          ],
+          [
+            "Third-party dependency",
+            "None",
+            "Yes"
+          ],
+          [
+            "Cost",
+            "Free",
+            "Usually a subscription"
+          ]
+        ],
+        "note": "A static code works forever with no dependency on anyone. A dynamic code stops working entirely if the provider shuts down or you stop paying - which has caught out organisations with codes already printed on physical products."
+      }
+    },
+    {
+      "p": "If you want to change the destination later without a subscription, encode a URL on a domain you control and set up your own redirect. You keep both the flexibility and the independence."
+    },
+    {
+      "callout": "<strong>Everything runs in your browser.</strong> Nothing you enter is uploaded, logged or stored on a server."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are these QR codes free to use commercially?",
+      "a": "Yes. The codes are generated in your browser, contain no tracking, never expire and carry no usage restrictions. QR code technology itself is patent-free for standard use."
+    },
+    {
+      "q": "Do the QR codes expire?",
+      "a": "No. These are static codes - the data is encoded directly in the image pattern, with no dependency on any service. The code will work for as long as the destination it points to exists."
+    },
+    {
+      "q": "What is the difference between static and dynamic QR codes?",
+      "a": "A static code contains the data itself and works forever with no dependency. A dynamic code points at a redirect service, which allows the destination to be changed and scans to be tracked, but stops working entirely if that service ends or the subscription lapses."
+    },
+    {
+      "q": "How much data can a QR code hold?",
+      "a": "Up to about 4,296 alphanumeric characters or 7,089 digits at maximum capacity. In practice you should keep the payload much shorter, because more data means a denser pattern that is harder to scan."
+    },
+    {
+      "q": "What is error correction in a QR code?",
+      "a": "Redundant data allowing the code to be read even when partly damaged or covered. Four levels exist, recovering roughly 7 to 30 percent. High correction is what allows a logo to be placed in the centre of a code."
+    },
+    {
+      "q": "How large should a printed QR code be?",
+      "a": "At least 2 by 2 centimetres for close scanning. A useful rule is that the code should be about one tenth of the intended scanning distance, so a poster read from 2 metres needs a code around 20 centimetres across."
+    },
+    {
+      "q": "Why is my QR code not scanning?",
+      "a": "Common causes are insufficient size, missing quiet zone margin, poor contrast, a stretched non-square image, a glossy or curved surface, or too much data creating an overly dense pattern. Test on a real device before printing."
+    },
+    {
+      "q": "Can I put my logo in the middle of a QR code?",
+      "a": "Yes, if you use high error correction. The covered modules then fall within the recoverable margin. Keep the logo to roughly 20 to 30 percent of the code area and always test the result before using it."
+    },
+    {
+      "q": "How do WiFi QR codes work?",
+      "a": "They encode the network name, security type and password in a standard format. Both iOS and Android recognise it natively and offer to join the network, so guests connect without typing a password. No app is required."
+    }
+  ],
+  "related": [
+    "generators/business-name",
+    "generators/random-name",
+    "generators/decision-maker",
+    "generators/quote-generator",
+    "seo/utm-builder",
+    "text/slug-generator",
+    "math/random-number",
+    "text/lorem-ipsum"
+  ]
+};
+
+export default content;

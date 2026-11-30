@@ -6,9 +6,9 @@ regions of each page.
 
 ## Why
 
-91 pages each need a title, a meta description, four JSON-LD blocks, a table of
+Every page needs a title, a meta description, four JSON-LD blocks, a table of
 contents, an article, 8-10 FAQs, a related-links grid and a sidebar. Keeping
-that in HTML means a structural change is 91 near-identical edits and the
+that in HTML means a structural change is 86 near-identical edits and the
 inevitable drift between them. Keeping the prose in a data file means the
 markup is generated identically every time, and a change to page structure is a
 change to one function.

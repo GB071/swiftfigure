@@ -1,0 +1,260 @@
+// Converted from the static site on 2026-11-30. This file is now the source.
+import type { ToolContent } from "@/site/types";
+
+const content: ToolContent = {
+  "h1": "Pregnancy Due Date Calculator",
+  "intro": "Estimate your baby's due date and track your current pregnancy week.",
+  "title": "Due Date Calculator - Pregnancy Weeks &amp; Trimester",
+  "ogTitle": "Due Date Calculator - Pregnancy Weeks &amp; Trimester",
+  "description": "Free pregnancy due date calculator using LMP or conception date. See your estimated due date, current week, trimester and days remaining.",
+  "keywords": "due date calculator, pregnancy calculator, EDD calculator, Naegele rule, pregnancy weeks calculator, conception date calculator",
+  "features": "LMP and conception date methods, adjustable cycle length, current week and trimester, days remaining",
+  "appCategory": "HealthApplication",
+  "howto": [
+    {
+      "name": "Choose your method",
+      "text": "Calculate from the first day of your last menstrual period, or from a known conception date."
+    },
+    {
+      "name": "Enter the date",
+      "text": "Pick the relevant date from the calendar."
+    },
+    {
+      "name": "Adjust your cycle length",
+      "text": "If using LMP and your cycle is not 28 days, enter your actual average length."
+    },
+    {
+      "name": "Read the results",
+      "text": "The calculator shows your estimated due date, current week, trimester and days remaining."
+    }
+  ],
+  "body": [
+    {
+      "h2": "How is a due date calculated?",
+      "id": "what"
+    },
+    {
+      "lead": "A pregnancy due date - clinically the Estimated Date of Delivery (EDD) - is conventionally set at 280 days, or 40 weeks, from the first day of your last menstrual period. This calculator applies that standard method, adjusts for cycle length, and can also work backwards from a known conception date."
+    },
+    {
+      "p": "The 280-day convention contains a deliberate quirk worth understanding: pregnancy is dated from the last period, which is roughly two weeks <em>before</em> conception actually occurs. So at the moment of conception you are already considered \"two weeks pregnant\". Actual gestation is around 38 weeks; the 40-week figure includes those two notional weeks."
+    },
+    {
+      "takeaways": [
+        "The standard method adds 280 days to the first day of your last menstrual period.",
+        "Pregnancy is dated from the last period, so week 1 precedes conception by about two weeks.",
+        "A due date is an estimate - only about 4% of babies arrive on it exactly.",
+        "Most births occur between 37 and 42 weeks, and anywhere in that window is normal.",
+        "An early ultrasound dates a pregnancy more accurately than any calculation."
+      ]
+    },
+    {
+      "h2": "How to use this due date calculator",
+      "id": "how-to-use"
+    },
+    {
+      "steps": [
+        "<strong>Choose your method.</strong> LMP is the standard clinical approach; conception date is useful if you know it precisely, for example after IVF or tracked ovulation.",
+        "<strong>Enter the date.</strong> For LMP, use the <em>first</em> day of bleeding, not the last.",
+        "<strong>Set your cycle length</strong> if it differs from 28 days. A longer cycle means later ovulation and a later due date.",
+        "<strong>Read the results</strong> - estimated due date, the week you are currently in, your trimester and days remaining."
+      ]
+    },
+    {
+      "h2": "Naegele's rule",
+      "id": "formula"
+    },
+    {
+      "p": "The traditional calculation, published by Franz Naegele in the early nineteenth century, is still what most clinicians use:"
+    },
+    {
+      "formula": "EDD = First day of LMP + 1 year - 3 months + 7 days",
+      "where": [
+        "Equivalent to simply adding 280 days",
+        "Assumes a regular 28-day cycle with ovulation on day 14"
+      ]
+    },
+    {
+      "h3": "Adjusting for cycle length"
+    },
+    {
+      "formula": "EDD = LMP + 280 days + (cycle length - 28)",
+      "where": [
+        "A 35-day cycle shifts the due date 7 days later",
+        "A 21-day cycle shifts it 7 days earlier"
+      ]
+    },
+    {
+      "h3": "From a conception date"
+    },
+    {
+      "formula": "EDD = Conception date + 266 days",
+      "where": [
+        "266 days = 38 weeks of actual gestation"
+      ]
+    },
+    {
+      "h2": "Worked example",
+      "id": "example"
+    },
+    {
+      "p": "Last menstrual period beginning 1 January, with a regular 28-day cycle:"
+    },
+    {
+      "ul": [
+        "EDD = 1 January + 280 days = <strong>8 October</strong>",
+        "Estimated conception ≈ 15 January (about 14 days after the LMP)",
+        "End of first trimester ≈ 2 April (week 13)",
+        "End of second trimester ≈ 9 July (week 27)"
+      ]
+    },
+    {
+      "p": "With a 35-day cycle instead, ovulation happens about a week later, and the due date moves to roughly 15 October."
+    },
+    {
+      "h2": "The three trimesters",
+      "id": "trimesters"
+    },
+    {
+      "table": {
+        "head": [
+          "Trimester",
+          "Weeks",
+          "What is broadly happening"
+        ],
+        "rows": [
+          [
+            "First",
+            "1 - 13",
+            "Organ formation; morning sickness and fatigue are common; the highest risk of miscarriage"
+          ],
+          [
+            "Second",
+            "14 - 27",
+            "Often the most comfortable stage; movement usually first felt around weeks 18-22; anatomy scan takes place"
+          ],
+          [
+            "Third",
+            "28 - 40+",
+            "Rapid fetal growth and weight gain; increasing physical discomfort; preparation for birth"
+          ]
+        ],
+        "note": "Trimester boundaries vary slightly between sources and countries; these are the most commonly used divisions."
+      }
+    },
+    {
+      "h2": "How likely is birth on the due date?",
+      "id": "accuracy"
+    },
+    {
+      "table": {
+        "head": [
+          "Timing",
+          "Clinical term",
+          "Approximate share of births"
+        ],
+        "rows": [
+          [
+            "Before 37 weeks",
+            "Preterm",
+            "Around 10%"
+          ],
+          [
+            "37 - 38 weeks",
+            "Early term",
+            "Around 25%"
+          ],
+          [
+            "39 - 40 weeks",
+            "Full term",
+            "Around 40%"
+          ],
+          [
+            "41 weeks",
+            "Late term",
+            "Around 20%"
+          ],
+          [
+            "42 weeks and beyond",
+            "Post term",
+            "Under 5%"
+          ]
+        ],
+        "note": "Only about 4% of babies are born on their exact due date. Shares are broad approximations that vary by population and by how many previous pregnancies a person has had."
+      }
+    },
+    {
+      "callout": "<strong>Think of it as a due month, not a due date.</strong> A single date is clinically convenient for scheduling scans and monitoring, but the realistic window spans several weeks. First pregnancies tend to run slightly longer than subsequent ones."
+    },
+    {
+      "h2": "When ultrasound dating takes over",
+      "id": "ultrasound"
+    },
+    {
+      "p": "A dating scan in the first trimester, measuring crown-rump length, estimates gestational age to within about five to seven days - more accurately than any calculation from dates. Clinicians will usually revise the EDD to the scan if it differs from the LMP-based date by more than about a week."
+    },
+    {
+      "ul": [
+        "<strong>Irregular cycles</strong> make LMP-based dating unreliable, because ovulation timing is unpredictable.",
+        "<strong>An uncertain LMP date</strong> is common and a good reason to rely on the scan.",
+        "<strong>Recent hormonal contraception</strong> can disrupt cycle regularity for several months.",
+        "<strong>Bleeding in early pregnancy</strong> is sometimes mistaken for a period, shifting the calculated date by a month.",
+        "<strong>IVF pregnancies</strong> are dated from the transfer date, which is known precisely and is more accurate than either method here."
+      ]
+    },
+    {
+      "callout": "<strong>This calculator is an estimate, not antenatal care.</strong> It cannot account for irregular cycles, multiple pregnancy, or any medical factor affecting your pregnancy. Your midwife, obstetrician or doctor - supported by an ultrasound scan - is the authority on your due date and your care. Seek prompt medical advice for any bleeding, severe pain, reduced fetal movement or other concern.",
+      "warn": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "How is a pregnancy due date calculated?",
+      "a": "The standard method adds 280 days, or 40 weeks, to the first day of your last menstrual period. This is Naegele's rule, and it assumes a regular 28-day cycle. If your cycle is longer or shorter, the due date shifts by the difference."
+    },
+    {
+      "q": "Why is pregnancy dated from the last period rather than conception?",
+      "a": "Because the date of the last period is usually known, while the exact date of conception rarely is. It means that at the moment of conception you are already counted as about two weeks pregnant, and that the 40-week figure includes those two notional weeks. Actual gestation is around 38 weeks."
+    },
+    {
+      "q": "How accurate is a due date?",
+      "a": "Only about 4 percent of babies are born on their exact due date. Roughly 60 percent arrive within a week either side, and most births happen between 37 and 42 weeks. It is more useful to think in terms of a due month than a due date."
+    },
+    {
+      "q": "What if my cycle is not 28 days?",
+      "a": "Enter your actual average cycle length and the calculator adjusts the due date accordingly. A longer cycle means you ovulate later, so the due date moves later by the same number of days - a 35-day cycle shifts it about a week."
+    },
+    {
+      "q": "Can I calculate a due date from the conception date?",
+      "a": "Yes. Switch the method to conception date and the calculator adds 266 days, which is 38 weeks of actual gestation. This is useful if you tracked ovulation or know the date from IVF or fertility treatment."
+    },
+    {
+      "q": "Which is more accurate, LMP or an ultrasound scan?",
+      "a": "An ultrasound in the first trimester is more accurate, estimating gestational age within about five to seven days by measuring crown-rump length. Clinicians usually revise the due date to the scan if it differs from the LMP calculation by more than roughly a week."
+    },
+    {
+      "q": "What are the three trimesters?",
+      "a": "The first trimester runs from weeks 1 to 13, the second from 14 to 27 and the third from 28 to birth. The divisions are conventional rather than biological, and they vary slightly between countries and sources."
+    },
+    {
+      "q": "How is a due date calculated for IVF?",
+      "a": "IVF pregnancies are dated from the embryo transfer date, adjusted for the age of the embryo at transfer, which makes them the most precisely dated of all. Your fertility clinic will provide the due date rather than it being calculated from a last period."
+    },
+    {
+      "q": "What happens if I go past my due date?",
+      "a": "It is common and usually not a problem - around 20 percent of pregnancies reach 41 weeks. Care teams typically increase monitoring after the due date and will discuss induction somewhere between 41 and 42 weeks. That decision belongs with your midwife or obstetrician."
+    }
+  ],
+  "related": [
+    "math/age-calculator",
+    "health/bmi-calculator",
+    "health/water-intake",
+    "health/calorie-calculator",
+    "health/bmr-calculator",
+    "health/ideal-weight-calculator",
+    "health/body-fat-calculator",
+    "math/weight-converter"
+  ]
+};
+
+export default content;

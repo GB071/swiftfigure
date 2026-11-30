@@ -1,0 +1,162 @@
+"use client";
+
+import { useState } from "react";
+import { Donut } from "@/components/charts";
+import { CurrencyPicker, CurrencySymbol, ModeTabs, Money, SliderField } from "@/components/controls";
+import { CHART_COLORS } from "@/lib/charts";
+import { num } from "@/lib/format";
+import { lumpSumFV, monthlyContributionFV, totalContributed } from "@/formulas/investment";
+
+type Mode = "monthly" | "lumpsum";
+
+export default function Calculator() {
+  const [mode, setMode] = useState<Mode>("monthly");
+  const [amount, setAmount] = useState("500");
+  const [lump, setLump] = useState("10000");
+  const [rate, setRate] = useState("7");
+  const [years, setYears] = useState("10");
+  const [stepup, setStepup] = useState("0");
+
+  const r = num(rate);
+  const y = num(years);
+  const fv = mode === "monthly" ? monthlyContributionFV(num(amount), r, y, num(stepup)) : lumpSumFV(num(lump), r, y);
+  const invested = mode === "monthly" ? totalContributed(num(amount), y, num(stepup)) : num(lump);
+  const returns = fv - invested;
+
+  const sym = (
+    <span className="label-hint">
+      <CurrencySymbol />
+    </span>
+  );
+
+  return (
+    <div className="calc-layout">
+      <div className="calc-form">
+        <CurrencyPicker />
+        <ModeTabs
+          ariaLabel="Investment type"
+          value={mode}
+          onChange={setMode}
+          modes={[
+            { value: "monthly", label: "Monthly" },
+            { value: "lumpsum", label: "Lump sum" },
+          ]}
+        />
+        {mode === "monthly" && (
+          <SliderField
+            id="amount"
+            label={<>Monthly contribution {sym}</>}
+            value={amount}
+            onChange={setAmount}
+            min={50}
+            max={10000}
+            step={50}
+            inputMin={1}
+            inputMax={1000000}
+            prefix="currency"
+            bounds={["50", "10K"]}
+          />
+        )}
+        {mode === "lumpsum" && (
+          <SliderField
+            id="lump"
+            label={<>Lump sum {sym}</>}
+            value={lump}
+            onChange={setLump}
+            min={0}
+            max={1000000}
+            step={1000}
+            inputMax={100000000}
+            prefix="currency"
+            bounds={["0", "1M"]}
+          />
+        )}
+        <SliderField
+          id="rate"
+          label={
+            <>
+              Expected annual return <span className="label-hint">% per year</span>
+            </>
+          }
+          value={rate}
+          onChange={setRate}
+          min={0}
+          max={20}
+          step={0.1}
+          inputMax={50}
+          suffix="%"
+          bounds={["0%", "20%"]}
+        />
+        <SliderField
+          id="years"
+          label={
+            <>
+              Time period <span className="label-hint">years</span>
+            </>
+          }
+          value={years}
+          onChange={setYears}
+          min={1}
+          max={50}
+          inputMax={60}
+          suffix="Yr"
+          bounds={["1 Yr", "50 Yr"]}
+        />
+        {mode === "monthly" && (
+          <SliderField
+            id="stepup"
+            label={
+              <>
+                Yearly increase <span className="label-hint">optional, % per year</span>
+              </>
+            }
+            value={stepup}
+            onChange={setStepup}
+            min={0}
+            max={25}
+            suffix="%"
+            bounds={["0%", "25%"]}
+            hint="Raise your monthly contribution by this percentage each year, for example in line with pay rises."
+          />
+        )}
+      </div>
+
+      <aside className="calc-result">
+        <div className="result-summary">
+          <div className="label" id="fvLabel">
+            {mode === "lumpsum" ? "Maturity value" : "Future value"}
+          </div>
+          <div className="value" id="fv">
+            <Money value={Math.round(fv)} />
+          </div>
+        </div>
+        <Donut
+          segments={[
+            { value: invested, color: CHART_COLORS.invested },
+            { value: Math.max(returns, 0), color: CHART_COLORS.returns },
+          ]}
+        />
+        <div className="result-breakdown">
+          <div className="result-row principal">
+            <div className="key">Total contributed</div>
+            <div className="value" id="invested">
+              <Money value={Math.round(invested)} />
+            </div>
+          </div>
+          <div className="result-row interest">
+            <div className="key">Estimated growth</div>
+            <div className="value" id="returns">
+              <Money value={Math.round(returns)} />
+            </div>
+          </div>
+          <div className="result-row total">
+            <div className="key">Total value</div>
+            <div className="value" id="total">
+              <Money value={Math.round(fv)} />
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  );
+}

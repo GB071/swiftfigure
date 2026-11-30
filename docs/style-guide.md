@@ -85,7 +85,9 @@ came for an answer, not for reassurance.
   density has not been a ranking factor for a decade. Honesty about the tool's
   limits is more useful than promotion of it.
 - **No hype.** Nothing is revolutionary, game-changing or the ultimate guide.
-- **British spelling** throughout: analyse, optimise, colour, behaviour.
+- **Design tokens** live in `src/app/globals.css` `:root`; colors come from the logo (see `brand/README.md`). Font: Geist. Icons: Lucide, assigned per tool in `src/site/tools.ts` (`icon`) and rendered by `src/components/tool-icon.tsx`.
+- **No browser dialogs**: use `<Notice>` / `useFlash()` from `src/components/notice.tsx`.
+- **US spelling** throughout: analyze, optimize, color, behavior (decided 2026-11-30). Older pages may still have British spellings until they are converted.
 
 ### Structure
 

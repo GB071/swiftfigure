@@ -1,0 +1,138 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { AdSlot } from "./ad-slot";
+import { Article } from "./article";
+import { ToolIcon } from "./tool-icon";
+import { absUrl, CATEGORIES, fullTitle, plain, POPULAR, SITE, decode } from "@/site/config";
+import { getTool, toolPath, toolsInCategory } from "@/site/registry";
+import type { SidebarBox, ToolContent } from "@/site/types";
+
+/** Page metadata for a tool page. */
+export function toolMetadata(id: string, c: ToolContent): Metadata {
+  const url = toolPath(id);
+  const social = decode(c.ogTitle || c.title);
+  return {
+    title: { absolute: decode(fullTitle(c.title)) },
+    description: decode(c.description),
+    keywords: c.keywords,
+    alternates: { canonical: url },
+    robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
+    openGraph: { type: "website", url, title: social, description: decode(c.description), siteName: SITE.name },
+    twitter: { card: "summary_large_image", title: social, description: decode(c.description) },
+  };
+}
+
+function jsonLd(id: string, c: ToolContent) {
+  const tool = getTool(id);
+  const url = absUrl(toolPath(id));
+  const cat = CATEGORIES[tool.category];
+  const blocks: object[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: tool.name,
+      url,
+      applicationCategory: c.appCategory || "UtilitiesApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      description: plain(c.schemaDescription || c.description),
+      ...(c.features ? { featureList: c.features } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absUrl("/") },
+        { "@type": "ListItem", position: 2, name: cat.breadcrumb, item: `${absUrl("/")}#${cat.home}` },
+        { "@type": "ListItem", position: 3, name: tool.name, item: url },
+      ],
+    },
+  ];
+  if (c.howto?.length) {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: `How to use the ${tool.name}`,
+      totalTime: "PT1M",
+      step: c.howto.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: plain(s.name), text: plain(s.text) })),
+    });
+  }
+  blocks.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: c.faq.map((f) => ({ "@type": "Question", name: plain(f.q), acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })),
+  });
+  return blocks;
+}
+
+function defaultSidebar(id: string): SidebarBox[] {
+  const tool = getTool(id);
+  const siblings = toolsInCategory(tool.category).map((t) => t.id);
+  const rail = siblings.length >= 2 ? { title: CATEGORIES[tool.category].rail, links: siblings } : null;
+  const popular = { title: "Popular Calculators", links: POPULAR.filter((p) => !rail?.links.includes(p)) };
+  return [rail, popular].filter((b): b is SidebarBox => !!b && b.links.length > 0);
+}
+
+function Sidebar({ id, boxes }: { id: string; boxes: SidebarBox[] }) {
+  return (
+    <aside className="calc-sidebar">
+      {boxes.map((box) => (
+        <nav key={box.title} className="side-box" aria-label={box.title}>
+          <h2>{box.title}</h2>
+          <ul>
+            {box.links.map((l) => (
+              <li key={l}>
+                {l === id ? (
+                  <a href={toolPath(l)} aria-current="page">
+                    <ToolIcon name={getTool(l).icon} size={16} />
+                    {getTool(l).name}
+                  </a>
+                ) : (
+                  <Link href={toolPath(l)}>
+                    <ToolIcon name={getTool(l).icon} size={16} />
+                    {getTool(l).name}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+      <AdSlot placement="tool-sidebar" />
+    </aside>
+  );
+}
+
+/** The full tool page: breadcrumb, header, calculator, article and sidebar. */
+export function ToolPage({ id, content, children }: { id: string; content: ToolContent; children: ReactNode }) {
+  const tool = getTool(id);
+  const cat = CATEGORIES[tool.category];
+  return (
+    <main className="calc-page">
+      <div className="container">
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span className="sep">/</span>
+          <Link href={`/#${cat.home}`}>{cat.label}</Link>
+          <span className="sep">/</span>
+          {tool.name}
+        </nav>
+        <header className="calc-header">
+          <h1 dangerouslySetInnerHTML={{ __html: content.h1 }} />
+          <p dangerouslySetInnerHTML={{ __html: content.intro }} />
+        </header>
+        {children}
+        <AdSlot placement="tool-below-calculator" />
+        <div className="page-body">
+          <Article content={content} />
+          <Sidebar id={id} boxes={content.sidebar || defaultSidebar(id)} />
+        </div>
+      </div>
+      {jsonLd(id, content).map((b, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(b).replace(/</g, "\\u003c") }} />
+      ))}
+    </main>
+  );
+}

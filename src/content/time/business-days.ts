@@ -1,0 +1,268 @@
+// Converted from the static site on 2026-11-30. This file is now the source.
+import type { ToolContent } from "@/site/types";
+
+const content: ToolContent = {
+  "h1": "Business Days Calculator",
+  "intro": "Count business days between two dates, or add/subtract business days. Weekends are skipped.",
+  "title": "Business Days Calculator - Working Days Between Dates",
+  "ogTitle": "Business Days Calculator - Working Days",
+  "description": "Free business days calculator. Count working days between two dates or add working days to a date, skipping weekends and holidays.",
+  "keywords": "business days calculator, working days between dates, add business days, weekday calculator, net working days",
+  "features": "Count working days, add or subtract business days, weekend exclusion",
+  "appCategory": "UtilitiesApplication",
+  "howto": [
+    {
+      "name": "Choose what to calculate",
+      "text": "Count the working days between two dates, or add working days to one date."
+    },
+    {
+      "name": "Enter the dates",
+      "text": "Pick the start date and either an end date or a number of days."
+    },
+    {
+      "name": "Read the result",
+      "text": "Weekends are excluded from the count automatically."
+    }
+  ],
+  "body": [
+    {
+      "h2": "Why business days differ from calendar days",
+      "id": "what"
+    },
+    {
+      "lead": "A great many real-world deadlines are expressed in working days rather than calendar days - payment terms, notice periods, delivery estimates, statutory response times. Counting them by hand is error-prone, because the answer depends on which day of the week you start."
+    },
+    {
+      "p": "Ten business days from a Monday is a fortnight later. Ten business days from a Friday is sixteen calendar days later. Neither is obvious without counting."
+    },
+    {
+      "takeaways": [
+        "Business days exclude Saturdays and Sundays.",
+        "Five business days is one calendar week; ten is two.",
+        "The calendar span depends on which weekday you start from.",
+        "Public holidays vary by country and region and must be handled separately.",
+        "Contracts should always state whether days are business or calendar days."
+      ]
+    },
+    {
+      "h2": "How the count works",
+      "id": "method"
+    },
+    {
+      "p": "Counting between two dates:"
+    },
+    {
+      "ol": [
+        "Take the total number of calendar days.",
+        "Count the complete weeks and multiply by five.",
+        "Add the remaining weekdays, skipping any Saturday or Sunday."
+      ]
+    },
+    {
+      "p": "Adding business days works the other way: step forward one day at a time, counting only weekdays, until the required number is reached."
+    },
+    {
+      "table": {
+        "head": [
+          "Start day",
+          "Add 5 business days",
+          "Calendar days elapsed"
+        ],
+        "num": [
+          2
+        ],
+        "rows": [
+          [
+            "Monday",
+            "Following Monday",
+            "7"
+          ],
+          [
+            "Tuesday",
+            "Following Tuesday",
+            "7"
+          ],
+          [
+            "Wednesday",
+            "Following Wednesday",
+            "7"
+          ],
+          [
+            "Thursday",
+            "Following Thursday",
+            "7"
+          ],
+          [
+            "Friday",
+            "Following Friday",
+            "7"
+          ]
+        ],
+        "note": "Five business days is always exactly one calendar week. The picture changes once the count is not a multiple of five."
+      }
+    },
+    {
+      "table": {
+        "head": [
+          "Start day",
+          "Add 3 business days",
+          "Calendar days elapsed"
+        ],
+        "num": [
+          2
+        ],
+        "rows": [
+          [
+            "Monday",
+            "Thursday",
+            "3"
+          ],
+          [
+            "Wednesday",
+            "Monday",
+            "5"
+          ],
+          [
+            "Thursday",
+            "Tuesday",
+            "5"
+          ],
+          [
+            "Friday",
+            "Wednesday",
+            "5"
+          ]
+        ],
+        "note": "The same three business days span either three or five calendar days depending on where the weekend falls."
+      }
+    },
+    {
+      "h2": "Public holidays",
+      "id": "holidays"
+    },
+    {
+      "p": "This calculator excludes weekends. Public holidays vary so much by country, region and even by industry that no default set would be correct for most users."
+    },
+    {
+      "ul": [
+        "<strong>Holidays differ by country</strong> and often by state or province within one.",
+        "<strong>Some move each year.</strong> Easter is the obvious case, and many countries observe holidays on the following Monday when they fall at a weekend.",
+        "<strong>Religious holidays follow different calendars,</strong> so their Gregorian dates shift annually.",
+        "<strong>Industries differ.</strong> Banking holidays are not the same as retail closures, and international shipping observes yet another set."
+      ]
+    },
+    {
+      "callout": "<strong>For contractual deadlines, always check the specific holiday calendar that applies.</strong> A payment due in \"10 business days\" from a UK bank means something different around Christmas than it does in June, and something different again if the counterparty is in a country with a separate holiday schedule."
+    },
+    {
+      "h2": "Where business day counting matters",
+      "id": "uses"
+    },
+    {
+      "table": {
+        "head": [
+          "Context",
+          "Typical term",
+          "Note"
+        ],
+        "rows": [
+          [
+            "Invoice payment terms",
+            "Net 30 - usually calendar days",
+            "Check which is meant; it is often ambiguous"
+          ],
+          [
+            "Bank transfers",
+            "1-3 business days",
+            "Weekends genuinely halt processing"
+          ],
+          [
+            "Notice periods",
+            "Often calendar days",
+            "Employment contracts vary"
+          ],
+          [
+            "Delivery estimates",
+            "Business days",
+            "Couriers rarely deliver at weekends"
+          ],
+          [
+            "Statutory response times",
+            "Usually business days",
+            "Defined in the relevant legislation"
+          ],
+          [
+            "Cooling-off periods",
+            "Usually calendar days",
+            "Consumer protection rules commonly use calendar days"
+          ]
+        ],
+        "note": "The single most useful habit is to ask which definition applies rather than assuming. The difference on a 30-day term is roughly two weeks."
+      }
+    },
+    {
+      "h2": "Working weeks that are not Monday to Friday",
+      "id": "variations"
+    },
+    {
+      "ul": [
+        "<strong>Some Middle Eastern countries</strong> observe Friday-Saturday or Friday-only weekends.",
+        "<strong>Retail and hospitality</strong> operate seven days, with rest days rotating.",
+        "<strong>Some organisations use a four-day week,</strong> compressing hours into fewer days.",
+        "<strong>Shift patterns</strong> in manufacturing and healthcare may run continuously."
+      ]
+    },
+    {
+      "p": "This calculator uses the Monday-to-Friday convention, which is the standard assumption in most commercial contexts internationally."
+    },
+    {
+      "callout": "<strong>Everything runs in your browser.</strong> Nothing you enter is uploaded, logged or stored on a server."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a business day?",
+      "a": "A day when normal commercial operations take place - conventionally Monday to Friday, excluding weekends and public holidays. It is also called a working day, and it is the basis for most commercial deadlines."
+    },
+    {
+      "q": "How many business days are in a week?",
+      "a": "Five, under the standard Monday to Friday convention. That means five business days always span exactly one calendar week, regardless of which weekday you start from."
+    },
+    {
+      "q": "Why does adding three business days give different results?",
+      "a": "Because it depends where the weekend falls. Three business days from a Monday is Thursday, three calendar days later. Three business days from a Wednesday is the following Monday, five calendar days later."
+    },
+    {
+      "q": "Does this calculator exclude public holidays?",
+      "a": "It excludes weekends only. Public holidays vary so much by country, region and industry that no default set would be correct for most users. Subtract any applicable holidays from the result yourself."
+    },
+    {
+      "q": "Does \"net 30\" mean 30 business days?",
+      "a": "Usually calendar days, but it is genuinely ambiguous and worth confirming. The difference is substantial - 30 business days is about six weeks, while 30 calendar days is just over four."
+    },
+    {
+      "q": "How do I count business days across countries?",
+      "a": "Weekends are straightforward, but holiday calendars differ entirely and some countries do not observe a Saturday-Sunday weekend at all. For cross-border deadlines, agree explicitly which calendar governs."
+    },
+    {
+      "q": "Is the start date included in the count?",
+      "a": "Conventionally no - counting starts from the next business day. If your contract says \"within 5 business days of receipt\", day one is normally the first working day after receipt, but the wording should be checked."
+    },
+    {
+      "q": "What about countries with different weekends?",
+      "a": "Several Middle Eastern countries observe Friday-Saturday weekends rather than Saturday-Sunday. This calculator uses the Monday to Friday convention, which is standard in most international commercial contexts."
+    }
+  ],
+  "related": [
+    "math/date-calculator",
+    "math/age-calculator",
+    "time/countdown-timer",
+    "time/timezone-converter",
+    "time/unix-timestamp",
+    "time/world-clock",
+    "productivity/todo-list",
+    "time/time-duration-calculator"
+  ]
+};
+
+export default content;

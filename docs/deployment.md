@@ -49,7 +49,7 @@ grep -rc 'calchub.example.com' --include=*.html . | grep -v ':0' || echo "clean"
 ```bash
 node tools/build-content.js        # everything regenerated from packs
 node tools/sync-sidebar.js         # pages outside a pack kept in step
-node tools/validate-pages.js       # 91 pages, must report 0 failed
+node tools/validate-pages.js       # 86 pages, must report 0 failed
 node tools/validate-tabs.js        # mode-tab wiring
 node tools/clean-chars.js --check . # typography, must report 0
 node tools/build-sitemap.js        # regenerate after any page change
@@ -106,5 +106,5 @@ packs by running the builder, so packs plus calculator markup are the things
 genuinely worth protecting.
 
 **Note:** this project is not currently a git repository. Initialising one
-before launch is strongly advisable, since the builder rewrites 91 files in
+before launch is strongly advisable, since the builder rewrites 86 files in
 place and there is otherwise no way to see or undo what changed.

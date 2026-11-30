@@ -1,0 +1,879 @@
+// Every tool on the site. Order within a category does not matter; the
+// homepage order is in home.ts. Converted 2026-11-30.
+import type { Tool } from "./types";
+
+export const TOOLS: Tool[] = [
+  {
+    "id": "financial/car-loan-calculator",
+    "category": "financial",
+    "name": "Car Loan Calculator",
+    "short": "Car Loan",
+    "desc": "Monthly payment and total cost of a car loan",
+    "icon": "Car",
+    "color": "orange"
+  },
+  {
+    "id": "financial/compound-interest-calculator",
+    "category": "financial",
+    "name": "Compound Interest Calculator",
+    "short": "Compound Interest",
+    "desc": "See savings grow with interest on interest",
+    "icon": "TrendingUp",
+    "color": "purple"
+  },
+  {
+    "id": "financial/loan-calculator",
+    "category": "financial",
+    "name": "Loan Calculator",
+    "short": "Loan",
+    "desc": "Monthly payment and total interest on any loan",
+    "icon": "Banknote",
+    "color": "blue"
+  },
+  {
+    "id": "financial/cd-calculator",
+    "category": "financial",
+    "name": "CD Calculator",
+    "short": "CD",
+    "desc": "Maturity value and interest on a CD or fixed bond",
+    "icon": "Landmark",
+    "color": "blue"
+  },
+  {
+    "id": "financial/mortgage-calculator",
+    "category": "financial",
+    "name": "Mortgage Calculator",
+    "short": "Mortgage",
+    "desc": "Monthly mortgage payment and amortization schedule",
+    "icon": "House",
+    "color": "blue"
+  },
+  {
+    "id": "financial/mutual-fund-calculator",
+    "category": "financial",
+    "name": "Mutual Fund Calculator",
+    "short": "Mutual Fund",
+    "desc": "Fund growth from monthly or lump sum investing",
+    "icon": "ChartLine",
+    "color": "orange"
+  },
+  {
+    "id": "financial/personal-loan-calculator",
+    "category": "financial",
+    "name": "Personal Loan Calculator",
+    "short": "Personal Loan",
+    "desc": "Monthly payment and cost of a personal loan",
+    "icon": "Wallet",
+    "color": "pink"
+  },
+  {
+    "id": "financial/savings-calculator",
+    "category": "financial",
+    "name": "Savings Calculator",
+    "short": "Savings",
+    "desc": "How regular monthly deposits grow over time",
+    "icon": "PiggyBank",
+    "color": "purple"
+  },
+  {
+    "id": "financial/retirement-calculator",
+    "category": "financial",
+    "name": "Retirement Calculator",
+    "short": "Retirement",
+    "desc": "Savings needed to retire and how to get there",
+    "icon": "Sunset",
+    "color": "purple"
+  },
+  {
+    "id": "financial/investment-calculator",
+    "category": "financial",
+    "name": "Investment Calculator",
+    "short": "Investment",
+    "desc": "Growth of monthly investing or a lump sum",
+    "icon": "ChartNoAxesCombined",
+    "color": "blue"
+  },
+  {
+    "id": "health/bmi-calculator",
+    "category": "health",
+    "name": "BMI Calculator",
+    "short": "BMI",
+    "desc": "Body mass index from height and weight",
+    "icon": "Scale",
+    "color": "blue"
+  },
+  {
+    "id": "health/bmr-calculator",
+    "category": "health",
+    "name": "BMR Calculator",
+    "short": "BMR & TDEE",
+    "desc": "Calories your body burns at rest and per day",
+    "icon": "Flame",
+    "color": "orange"
+  },
+  {
+    "id": "health/body-fat-calculator",
+    "category": "health",
+    "name": "Body Fat Calculator",
+    "short": "Body Fat",
+    "desc": "Estimate body fat percentage from measurements",
+    "icon": "Percent",
+    "color": "blue"
+  },
+  {
+    "id": "health/calorie-calculator",
+    "category": "health",
+    "name": "Calorie Calculator",
+    "short": "Calorie",
+    "desc": "Daily calories to lose, keep or gain weight",
+    "icon": "Apple",
+    "color": "pink"
+  },
+  {
+    "id": "health/ideal-weight-calculator",
+    "category": "health",
+    "name": "Ideal Weight Calculator",
+    "short": "Ideal Weight",
+    "desc": "Healthy weight range for your height",
+    "icon": "Weight",
+    "color": "purple"
+  },
+  {
+    "id": "health/pregnancy-due-date-calculator",
+    "category": "health",
+    "name": "Pregnancy Due Date Calculator",
+    "short": "Due Date",
+    "desc": "Estimated due date and pregnancy milestones",
+    "icon": "Baby",
+    "color": "pink"
+  },
+  {
+    "id": "health/water-intake",
+    "category": "health",
+    "name": "Water Intake Calculator",
+    "short": "Water Intake",
+    "desc": "How much water to drink each day",
+    "icon": "Droplet",
+    "color": "purple"
+  },
+  {
+    "id": "math/age-calculator",
+    "category": "math",
+    "name": "Age Calculator",
+    "short": "Age",
+    "desc": "Exact age in years, months and days",
+    "icon": "Cake",
+    "color": "blue"
+  },
+  {
+    "id": "math/area-calculator",
+    "category": "math",
+    "name": "Area Calculator",
+    "short": "Area",
+    "desc": "Area of squares, circles, triangles and more",
+    "icon": "Square",
+    "color": "orange"
+  },
+  {
+    "id": "math/date-calculator",
+    "category": "math",
+    "name": "Date Calculator",
+    "short": "Date",
+    "desc": "Days between dates, or add and subtract days",
+    "icon": "CalendarDays",
+    "color": "purple"
+  },
+  {
+    "id": "math/length-converter",
+    "category": "math",
+    "name": "Length Converter",
+    "short": "Length",
+    "desc": "Convert meters, feet, miles and more",
+    "icon": "Ruler",
+    "color": "orange"
+  },
+  {
+    "id": "math/percentage-calculator",
+    "category": "math",
+    "name": "Percentage Calculator",
+    "short": "Percentage",
+    "desc": "Percent of a number, change and difference",
+    "icon": "Percent",
+    "color": "pink"
+  },
+  {
+    "id": "math/random-number",
+    "category": "math",
+    "name": "Random Number Generator",
+    "short": "Random Number",
+    "desc": "Random whole numbers in any range",
+    "icon": "Dices",
+    "color": "blue"
+  },
+  {
+    "id": "math/scientific-calculator",
+    "category": "math",
+    "name": "Scientific Calculator",
+    "short": "Scientific",
+    "desc": "Trig, logs, powers and more in your browser",
+    "icon": "Calculator",
+    "color": "orange"
+  },
+  {
+    "id": "math/speed-distance-time",
+    "category": "math",
+    "name": "Speed Distance Time Calculator",
+    "short": "Speed & Distance",
+    "desc": "Solve for speed, distance or time",
+    "icon": "Gauge",
+    "color": ""
+  },
+  {
+    "id": "math/temperature-converter",
+    "category": "math",
+    "name": "Temperature Converter",
+    "short": "Temperature",
+    "desc": "Convert Celsius, Fahrenheit and Kelvin",
+    "icon": "Thermometer",
+    "color": "pink"
+  },
+  {
+    "id": "math/volume-calculator",
+    "category": "math",
+    "name": "Volume Calculator",
+    "short": "Volume",
+    "desc": "Volume of cubes, cylinders, spheres and more",
+    "icon": "Box",
+    "color": "blue"
+  },
+  {
+    "id": "math/weight-converter",
+    "category": "math",
+    "name": "Weight Converter",
+    "short": "Weight Converter",
+    "desc": "Convert kilograms, pounds, ounces and grams",
+    "icon": "Weight",
+    "color": "blue"
+  },
+  {
+    "id": "business/freelance-rate",
+    "category": "business",
+    "name": "Freelance Rate Calculator",
+    "short": "Freelance Rate",
+    "desc": "Hourly rate you need to hit your income goal",
+    "icon": "Briefcase",
+    "color": "blue"
+  },
+  {
+    "id": "business/profit-margin",
+    "category": "business",
+    "name": "Profit Margin Calculator",
+    "short": "Profit Margin",
+    "desc": "Profit margin, markup and selling price",
+    "icon": "Coins",
+    "color": ""
+  },
+  {
+    "id": "business/roi-calculator",
+    "category": "business",
+    "name": "ROI Calculator",
+    "short": "ROI",
+    "desc": "Return on investment, total and per year",
+    "icon": "CircleDollarSign",
+    "color": "blue"
+  },
+  {
+    "id": "business/salary-calculator",
+    "category": "business",
+    "name": "Salary Calculator",
+    "short": "Salary",
+    "desc": "Convert pay between hourly, monthly and yearly",
+    "icon": "HandCoins",
+    "color": "orange"
+  },
+  {
+    "id": "business/tip-calculator",
+    "category": "business",
+    "name": "Tip Calculator",
+    "short": "Tip",
+    "desc": "Tip amount and how to split the bill",
+    "icon": "Receipt",
+    "color": "pink"
+  },
+  {
+    "id": "business/discount-calculator",
+    "category": "business",
+    "name": "Discount Calculator",
+    "short": "Discount",
+    "desc": "Sale price, savings and stacked discounts",
+    "icon": "Tag",
+    "color": "pink"
+  },
+  {
+    "id": "developer/color-picker",
+    "category": "developer",
+    "name": "Color Picker",
+    "short": "Color Picker",
+    "desc": "Pick colors and convert HEX, RGB and HSL",
+    "icon": "Palette",
+    "color": "pink"
+  },
+  {
+    "id": "developer/css-minifier",
+    "category": "developer",
+    "name": "CSS Minifier",
+    "short": "CSS Minifier",
+    "desc": "Minify or beautify CSS",
+    "icon": "FileCode",
+    "color": "orange"
+  },
+  {
+    "id": "developer/csv-to-json",
+    "category": "developer",
+    "name": "CSV to JSON Converter",
+    "short": "CSV to JSON",
+    "desc": "Convert CSV rows into JSON",
+    "icon": "Table",
+    "color": "pink"
+  },
+  {
+    "id": "developer/hex-rgb",
+    "category": "developer",
+    "name": "HEX to RGB Converter",
+    "short": "HEX to RGB",
+    "desc": "Convert HEX color codes to RGB and back",
+    "icon": "Paintbrush",
+    "color": "blue"
+  },
+  {
+    "id": "developer/image-base64",
+    "category": "developer",
+    "name": "Image to Base64 Converter",
+    "short": "Image to Base64",
+    "desc": "Turn images into Base64 data URLs and back",
+    "icon": "Image",
+    "color": "orange"
+  },
+  {
+    "id": "developer/js-minifier",
+    "category": "developer",
+    "name": "JavaScript Minifier",
+    "short": "JS Minifier",
+    "desc": "Minify or beautify JavaScript",
+    "icon": "FileCode2",
+    "color": ""
+  },
+  {
+    "id": "developer/json-formatter",
+    "category": "developer",
+    "name": "JSON Formatter",
+    "short": "JSON Formatter",
+    "desc": "Pretty-print, minify and sort JSON",
+    "icon": "Braces",
+    "color": ""
+  },
+  {
+    "id": "developer/json-to-csv",
+    "category": "developer",
+    "name": "JSON to CSV Converter",
+    "short": "JSON to CSV",
+    "desc": "Convert a JSON array into CSV",
+    "icon": "FileJson",
+    "color": "orange"
+  },
+  {
+    "id": "developer/json-validator",
+    "category": "developer",
+    "name": "JSON Validator",
+    "short": "JSON Validator",
+    "desc": "Find and explain JSON syntax errors",
+    "icon": "ShieldCheck",
+    "color": "blue"
+  },
+  {
+    "id": "developer/meta-tag-generator",
+    "category": "developer",
+    "name": "Meta Tag Generator",
+    "short": "Meta Tags",
+    "desc": "Build SEO, Open Graph and Twitter meta tags",
+    "icon": "Code",
+    "color": "pink"
+  },
+  {
+    "id": "developer/regex-tester",
+    "category": "developer",
+    "name": "Regex Tester",
+    "short": "Regex Tester",
+    "desc": "Test regular expressions with live matches",
+    "icon": "Regex",
+    "color": "purple"
+  },
+  {
+    "id": "developer/url-encode-decode",
+    "category": "developer",
+    "name": "URL Encoder and Decoder",
+    "short": "URL Encode",
+    "desc": "Percent-encode or decode URLs",
+    "icon": "Link",
+    "color": "purple"
+  },
+  {
+    "id": "developer/xml-formatter",
+    "category": "developer",
+    "name": "XML Formatter",
+    "short": "XML Formatter",
+    "desc": "Format, validate and minify XML",
+    "icon": "CodeXml",
+    "color": "pink"
+  },
+  {
+    "id": "developer/html-formatter",
+    "category": "developer",
+    "name": "HTML Formatter",
+    "short": "HTML Formatter",
+    "desc": "Beautify or minify HTML code",
+    "icon": "FileText",
+    "color": "orange"
+  },
+  {
+    "id": "security/base64",
+    "category": "security",
+    "name": "Base64 Encoder and Decoder",
+    "short": "Base64",
+    "desc": "Encode or decode Base64 text",
+    "icon": "Binary",
+    "color": "purple"
+  },
+  {
+    "id": "security/hash-generator",
+    "category": "security",
+    "name": "Hash Generator",
+    "short": "Hash Generator",
+    "desc": "MD5, SHA-1 and SHA-256 hashes of text",
+    "icon": "Hash",
+    "color": "blue"
+  },
+  {
+    "id": "security/jwt-decoder",
+    "category": "security",
+    "name": "JWT Decoder",
+    "short": "JWT Decoder",
+    "desc": "Decode and inspect JSON Web Tokens",
+    "icon": "KeyRound",
+    "color": "pink"
+  },
+  {
+    "id": "security/password-generator",
+    "category": "security",
+    "name": "Password Generator",
+    "short": "Password Generator",
+    "desc": "Strong random passwords, made in your browser",
+    "icon": "Lock",
+    "color": ""
+  },
+  {
+    "id": "security/password-strength",
+    "category": "security",
+    "name": "Password Strength Checker",
+    "short": "Password Strength",
+    "desc": "How long a password would take to crack",
+    "icon": "Shield",
+    "color": "orange"
+  },
+  {
+    "id": "security/pin-generator",
+    "category": "security",
+    "name": "PIN Generator",
+    "short": "PIN Generator",
+    "desc": "Random numeric PINs, avoiding weak patterns",
+    "icon": "Key",
+    "color": "blue"
+  },
+  {
+    "id": "security/random-string",
+    "category": "security",
+    "name": "Random String Generator",
+    "short": "Random String",
+    "desc": "Random strings for tokens and IDs",
+    "icon": "Shuffle",
+    "color": "purple"
+  },
+  {
+    "id": "security/uuid-generator",
+    "category": "security",
+    "name": "UUID Generator",
+    "short": "UUID",
+    "desc": "Random version 4 UUIDs in bulk",
+    "icon": "Fingerprint",
+    "color": "pink"
+  },
+  {
+    "id": "text/case-converter",
+    "category": "text",
+    "name": "Case Converter",
+    "short": "Case Converter",
+    "desc": "UPPER, lower, Title and sentence case",
+    "icon": "CaseSensitive",
+    "color": "orange"
+  },
+  {
+    "id": "text/character-counter",
+    "category": "text",
+    "name": "Character Counter",
+    "short": "Character Counter",
+    "desc": "Count characters with and without spaces",
+    "icon": "Type",
+    "color": "blue"
+  },
+  {
+    "id": "text/extract-emails",
+    "category": "text",
+    "name": "Email Extractor",
+    "short": "Extract Emails",
+    "desc": "Pull every email address out of text",
+    "icon": "Mail",
+    "color": "blue"
+  },
+  {
+    "id": "text/extract-urls",
+    "category": "text",
+    "name": "URL Extractor",
+    "short": "Extract URLs",
+    "desc": "Pull every link out of text",
+    "icon": "Globe",
+    "color": "orange"
+  },
+  {
+    "id": "text/html-text",
+    "category": "text",
+    "name": "HTML to Text Converter",
+    "short": "HTML to Text",
+    "desc": "Strip HTML tags to get plain text",
+    "icon": "Eraser",
+    "color": ""
+  },
+  {
+    "id": "text/lorem-ipsum",
+    "category": "text",
+    "name": "Lorem Ipsum Generator",
+    "short": "Lorem Ipsum",
+    "desc": "Placeholder paragraphs, sentences or words",
+    "icon": "Pilcrow",
+    "color": "purple"
+  },
+  {
+    "id": "text/markdown-html",
+    "category": "text",
+    "name": "Markdown to HTML Converter",
+    "short": "Markdown to HTML",
+    "desc": "Convert Markdown to HTML with a preview",
+    "icon": "ArrowLeftRight",
+    "color": "purple"
+  },
+  {
+    "id": "text/remove-extra-spaces",
+    "category": "text",
+    "name": "Remove Extra Spaces",
+    "short": "Remove Spaces",
+    "desc": "Clean up extra spaces and blank lines",
+    "icon": "WrapText",
+    "color": "pink"
+  },
+  {
+    "id": "text/reverse-text",
+    "category": "text",
+    "name": "Reverse Text",
+    "short": "Reverse Text",
+    "desc": "Reverse text, words or lines",
+    "icon": "Repeat",
+    "color": "blue"
+  },
+  {
+    "id": "text/sentence-counter",
+    "category": "text",
+    "name": "Sentence Counter",
+    "short": "Sentence Counter",
+    "desc": "Count sentences, paragraphs and lines",
+    "icon": "AlignLeft",
+    "color": "purple"
+  },
+  {
+    "id": "text/slug-generator",
+    "category": "text",
+    "name": "Slug Generator",
+    "short": "Slug Generator",
+    "desc": "Turn titles into clean URL slugs",
+    "icon": "Link2",
+    "color": "blue"
+  },
+  {
+    "id": "text/title-case",
+    "category": "text",
+    "name": "Title Case Converter",
+    "short": "Title Case",
+    "desc": "Capitalize headlines the right way",
+    "icon": "Heading",
+    "color": "orange"
+  },
+  {
+    "id": "text/word-counter",
+    "category": "text",
+    "name": "Word Counter",
+    "short": "Word Counter",
+    "desc": "Words, characters and reading time",
+    "icon": "ScanText",
+    "color": ""
+  },
+  {
+    "id": "text/remove-duplicate-lines",
+    "category": "text",
+    "name": "Remove Duplicate Lines",
+    "short": "Remove Duplicates",
+    "desc": "Delete repeated lines and keep the order",
+    "icon": "Copy",
+    "color": "orange"
+  },
+  {
+    "id": "text/text-sorter",
+    "category": "text",
+    "name": "Text Sorter",
+    "short": "Text Sorter",
+    "desc": "Sort lines A-Z, naturally or by length",
+    "icon": "ArrowDownAZ",
+    "color": "purple"
+  },
+  {
+    "id": "text/find-and-replace",
+    "category": "text",
+    "name": "Find and Replace",
+    "short": "Find & Replace",
+    "desc": "Find and replace text, with regex support",
+    "icon": "Replace",
+    "color": "blue"
+  },
+  {
+    "id": "text/text-compare",
+    "category": "text",
+    "name": "Text Compare",
+    "short": "Text Compare",
+    "desc": "Highlight the differences between two texts",
+    "icon": "GitCompareArrows",
+    "color": "pink"
+  },
+  {
+    "id": "seo/hashtag-generator",
+    "category": "seo",
+    "name": "Hashtag Generator",
+    "short": "Hashtag Generator",
+    "desc": "Hashtags from your topic or post",
+    "icon": "Tags",
+    "color": "blue"
+  },
+  {
+    "id": "seo/keyword-density",
+    "category": "seo",
+    "name": "Keyword Density Checker",
+    "short": "Keyword Density",
+    "desc": "Keyword frequency and density of a page",
+    "icon": "TextSearch",
+    "color": "pink"
+  },
+  {
+    "id": "seo/meta-description",
+    "category": "seo",
+    "name": "Meta Description Checker",
+    "short": "Meta Description",
+    "desc": "Check meta description length and wording",
+    "icon": "AlignLeft",
+    "color": "blue"
+  },
+  {
+    "id": "seo/meta-title",
+    "category": "seo",
+    "name": "Meta Title Checker",
+    "short": "Meta Title",
+    "desc": "Check title length and pixel width",
+    "icon": "Heading",
+    "color": "purple"
+  },
+  {
+    "id": "seo/serp-preview",
+    "category": "seo",
+    "name": "SERP Preview Tool",
+    "short": "SERP Preview",
+    "desc": "Preview how a page looks in Google",
+    "icon": "Search",
+    "color": "orange"
+  },
+  {
+    "id": "seo/utm-builder",
+    "category": "seo",
+    "name": "UTM Link Builder",
+    "short": "UTM Builder",
+    "desc": "Build campaign links with UTM tags",
+    "icon": "Megaphone",
+    "color": "orange"
+  },
+  {
+    "id": "seo/robots-txt-generator",
+    "category": "seo",
+    "name": "Robots.txt Generator",
+    "short": "Robots.txt",
+    "desc": "Create a robots.txt file for crawlers",
+    "icon": "Bot",
+    "color": ""
+  },
+  {
+    "id": "seo/xml-sitemap-generator",
+    "category": "seo",
+    "name": "XML Sitemap Generator",
+    "short": "XML Sitemap",
+    "desc": "Build an XML sitemap from a list of URLs",
+    "icon": "Map",
+    "color": "blue"
+  },
+  {
+    "id": "seo/schema-markup-generator",
+    "category": "seo",
+    "name": "Schema Markup Generator",
+    "short": "Schema Markup",
+    "desc": "JSON-LD structured data for rich results",
+    "icon": "Puzzle",
+    "color": "purple"
+  },
+  {
+    "id": "seo/open-graph-preview",
+    "category": "seo",
+    "name": "Open Graph Preview",
+    "short": "OG Preview",
+    "desc": "Preview your link card on social media",
+    "icon": "Share2",
+    "color": "pink"
+  },
+  {
+    "id": "time/business-days",
+    "category": "time",
+    "name": "Business Days Calculator",
+    "short": "Business Days",
+    "desc": "Working days between dates, skipping weekends",
+    "icon": "CalendarCheck",
+    "color": "blue"
+  },
+  {
+    "id": "time/countdown-timer",
+    "category": "time",
+    "name": "Countdown Timer",
+    "short": "Countdown Timer",
+    "desc": "Live countdown to any date and time",
+    "icon": "Hourglass",
+    "color": "pink"
+  },
+  {
+    "id": "time/timezone-converter",
+    "category": "time",
+    "name": "Time Zone Converter",
+    "short": "Time Zones",
+    "desc": "Convert a time between time zones",
+    "icon": "Earth",
+    "color": "blue"
+  },
+  {
+    "id": "time/unix-timestamp",
+    "category": "time",
+    "name": "Unix Timestamp Converter",
+    "short": "Unix Timestamp",
+    "desc": "Convert Unix timestamps to dates and back",
+    "icon": "Clock3",
+    "color": "orange"
+  },
+  {
+    "id": "time/world-clock",
+    "category": "time",
+    "name": "World Clock",
+    "short": "World Clock",
+    "desc": "Current time in cities around the world",
+    "icon": "Globe2",
+    "color": "pink"
+  },
+  {
+    "id": "time/time-duration-calculator",
+    "category": "time",
+    "name": "Time Duration Calculator",
+    "short": "Time Duration",
+    "desc": "Time between two times, or add hours",
+    "icon": "Timer",
+    "color": "blue"
+  },
+  {
+    "id": "generators/business-name",
+    "category": "generators",
+    "name": "Business Name Generator",
+    "short": "Business Name",
+    "desc": "Name ideas for a business or brand",
+    "icon": "Lightbulb",
+    "color": "blue"
+  },
+  {
+    "id": "generators/decision-maker",
+    "category": "generators",
+    "name": "Decision Maker",
+    "short": "Decision Maker",
+    "desc": "Let chance pick between your options",
+    "icon": "Dices",
+    "color": "orange"
+  },
+  {
+    "id": "generators/qr-code",
+    "category": "generators",
+    "name": "QR Code Generator",
+    "short": "QR Code",
+    "desc": "QR codes for links, text, Wi-Fi and contacts",
+    "icon": "QrCode",
+    "color": "blue"
+  },
+  {
+    "id": "generators/quote-generator",
+    "category": "generators",
+    "name": "Random Quote Generator",
+    "short": "Quote Generator",
+    "desc": "Random inspiring quotes to share",
+    "icon": "Quote",
+    "color": "pink"
+  },
+  {
+    "id": "generators/random-name",
+    "category": "generators",
+    "name": "Random Name Generator",
+    "short": "Random Name",
+    "desc": "Random first and last names",
+    "icon": "UserRound",
+    "color": "pink"
+  },
+  {
+    "id": "productivity/pomodoro-timer",
+    "category": "productivity",
+    "name": "Pomodoro Timer",
+    "short": "Pomodoro Timer",
+    "desc": "Focus timer with 25/5 work cycles",
+    "icon": "Clock",
+    "color": "pink"
+  },
+  {
+    "id": "productivity/pros-cons",
+    "category": "productivity",
+    "name": "Pros and Cons Calculator",
+    "short": "Pros & Cons",
+    "desc": "Weigh pros and cons to make a decision",
+    "icon": "ListChecks",
+    "color": "purple"
+  },
+  {
+    "id": "productivity/todo-list",
+    "category": "productivity",
+    "name": "To-Do List",
+    "short": "To-Do List",
+    "desc": "Simple to-do list saved in your browser",
+    "icon": "ListTodo",
+    "color": "blue"
+  }
+];

@@ -55,7 +55,7 @@ country, RPM and revenue, organic clicks and keyword rankings.
 
 ## Where the site stands
 
-- 91 tool pages + 5 info pages, built as a plain static site (see
+- 86 tool pages + 5 info pages, built as a plain static site (see
   [../architecture.md](../architecture.md)). All validate clean; all internal
   links resolve.
 - Long-form article on every tool page (1,000-2,390 words), 8-10 FAQs, four
@@ -64,7 +64,6 @@ country, RPM and revenue, organic clicks and keyword rankings.
 
 | Pages | Issue |
 | --- | --- |
-| GST, PPF, NPS, HRA, Income Tax (India) | India-only tools; hard-coded rupee output; labelled "(India)" on the homepage |
 | SIP, Mutual Fund, FD, RD, EMI | Indian search terms. US/UK equivalents: investment, CD/savings, loan payment calculators |
 | EMI, Home Loan, Personal Loan, Retirement articles | Examples in lakh with Indian rates |
 

@@ -98,7 +98,7 @@ and never change it after launch.
    article, FAQ, related grid, metadata and JSON-LD.
 5. Extract each calculator's formula from its page's inline `<script>` into a
    shared function; build the calculator as a client component.
-6. Port all 91 tools. **Scripted parity check**: for each tool, run the same
+6. Port all 86 tools. **Scripted parity check**: for each tool, run the same
    inputs through the old and new formula and require identical results.
 7. `sitemap.ts`, `robots.ts`, `not-found.tsx` (404).
 8. Port validators; run on `out/`.

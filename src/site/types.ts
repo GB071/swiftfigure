@@ -1,0 +1,83 @@
+export type CategoryId =
+  | "financial"
+  | "health"
+  | "math"
+  | "business"
+  | "developer"
+  | "security"
+  | "text"
+  | "seo"
+  | "time"
+  | "generators"
+  | "productivity";
+
+export type CardColor = "" | "blue" | "orange" | "purple" | "pink";
+
+/** One tool, as listed in the registry (src/site/tools.ts). */
+export type Tool = {
+  /** "<category>/<slug>", which is also the URL path without the leading slash. */
+  id: string;
+  category: CategoryId;
+  /** Full display name, used in schema, breadcrumbs and the sidebar. */
+  name: string;
+  /** Short title for related-calculator cards. */
+  short: string;
+  /** One-line description for homepage cards and search. */
+  desc: string;
+  icon: string;
+  color: CardColor | string;
+};
+
+export type HomeSection = {
+  id: string;
+  pill: string;
+  title: string;
+  subtitle: string;
+  /** Tool ids in display order. */
+  tools: string[];
+};
+
+/**
+ * Article body blocks. Strings may contain inline HTML (<strong>, <em>, <a>,
+ * <sup>, <sub>, <br>); escape literal < and >.
+ */
+export type Block =
+  | string
+  | { p: string }
+  | { lead: string }
+  | { h2: string; id: string; toc?: string }
+  | { h3: string }
+  | { takeaways: string[]; title?: string }
+  | { callout: string; warn?: boolean }
+  | { formula: string; where?: string[] }
+  | { ul: string[] }
+  | { ol: string[] }
+  | { steps: string[] }
+  | { table: { head: string[]; rows: string[][]; num?: number[]; note?: string } }
+  /** Raw HTML. Only for legacy content awaiting conversion to blocks. */
+  | { html: string };
+
+export type SidebarBox = { title: string; links: string[] };
+
+export type ToolContent = {
+  h1: string;
+  /** One-line description under the h1. */
+  intro: string;
+  /** Without the brand; the brand is appended when it fits in 65 characters. */
+  title: string;
+  ogTitle?: string;
+  /** 110-165 characters. */
+  description: string;
+  keywords: string;
+  features?: string;
+  schemaDescription?: string;
+  appCategory: string;
+  howto?: { name: string; text: string }[];
+  body: Block[];
+  faq: { q: string; a: string }[];
+  /** Tool ids. */
+  related: string[];
+  sidebar?: SidebarBox[];
+  /** Set while a page's article still needs rewriting; shown nowhere. */
+  rewrite?: string;
+};

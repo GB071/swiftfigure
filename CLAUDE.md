@@ -1,6 +1,6 @@
 # SwiftFigure
 
-Free online calculators and tools site (91 tools), aimed at **US, UK and
+Free online calculators and tools site, aimed at **US, UK and
 European** search traffic and funded by **display ads** (AdSense first).
 Formerly the working name "CalcHub"; that name is still in the code until the
 rebrand.
@@ -53,8 +53,9 @@ route handlers, middleware, ISR, `cookies()`/`headers()`, or default
 inactivity, so no page may depend on a database. Vercel was rejected because
 its free Hobby plan is non-commercial. Details in `tech-stack.md`.
 
-Open decisions (in `decisions.md`): what to do with the India-only pages, US
-vs British spelling, repo visibility. Ask rather than assume.
+Open decisions (in `decisions.md`): local currency display, other languages.
+Ask rather than assume. Settled 2026-11-30: India-only pages deleted, US
+spelling for everyone (not by location), repo private.
 
 ## The critical rule
 
@@ -68,7 +69,23 @@ component and the figure-generating script.
 
 If a figure cannot be verified, do not publish it.
 
-## Commands (current static site)
+## Commands (Next.js site, branch `nextjs-migration`)
+
+```bash
+npm run dev          # local dev server
+npm run check        # typecheck + parity tests + static build + validator
+npm test             # parity tests only (old page vs new component)
+npm run build        # static export to out/
+npm run validate     # SEO/structure/link checks on out/
+node tools/figures/<slug>.mts   # print the figures used in that article
+node tools/brand/build-icons.mjs # favicons, logo, share image from brand/original/
+```
+
+Porting and adding calculators: [docs/porting-calculators.md](docs/porting-calculators.md).
+Each formula lives once in `src/formulas/`, used by the component and the
+figure script. Article content is in `src/content/<category>/<slug>.ts`.
+
+## Commands (old static site, kept as the parity reference)
 
 ```bash
 node tools/build-content.js [pack]   # regenerate article + SEO markup
@@ -80,8 +97,7 @@ node tools/clean-chars.js [--check] .# normalise typography to ASCII
 node tools/set-domain.js https://... # domain swap - LOCKED until purchase
 ```
 
-No `package.json`, no dependencies; the scripts use only the Node standard
-library. That will change with the Next.js migration.
+The old scripts use only the Node standard library.
 
 ## What is generated vs hand-written (static site)
 
@@ -107,8 +123,9 @@ not in any pack. Its article is edited directly in the HTML.
 - Plain ASCII punctuation. No em dashes, en dashes, Unicode minus, curly quotes
   or prose arrows; run `clean-chars.js` after content changes. Genuine maths
   notation and functional UI icons stay.
-- British spelling (analyse, optimise, colour, behaviour) - **under review**:
-  US spelling may be adopted for the US market. Do not convert until decided.
+- US spelling (analyze, optimize, color, behavior), decided 2026-11-30. The
+  existing pages are still British until the conversion is done; new content
+  is written in US English.
 - Titles max 65 characters, meta descriptions 110-165. The validator enforces
   both.
 - Escape `<` and `>` in prose or they parse as markup.
@@ -133,19 +150,24 @@ not in any pack. Its article is edited directly in the HTML.
 
 ## Current state (2026-11-30)
 
-- 91 tool pages + 5 info pages; all validate clean, all 3,961 internal links
-  resolve. Pages run 1,000-2,390 words with 8-10 FAQs and four schema types.
-- SIP, Mutual Fund and Compound Interest have mode tabs.
-- Written India-first; retargeting to US/UK/EU is pending (roadmap Phase 2).
-- Not yet launched: no domain, no ads, no analytics, no 404 page, placeholder
-  `example.com` emails on contact and privacy pages.
-- Static site and project docs committed to `main`; Next.js migration not
-  started.
+- Next.js 16 static export on branch `nextjs-migration` (not committed yet):
+  every tool from the old site ported with parity tests against the old
+  pages, plus new browser-only tools; `out/` validates clean.
+- Never state a tool count in site copy (it changes).
+- Renamed for US/UK: Investment (was SIP), Loan (EMI), Mortgage (Home Loan),
+  CD (FD), Savings (RD). All 10 finance articles rewritten for US/UK/EU with
+  script-generated figures (`tools/figures/`). No Indian references on the site.
+- Default currency guessed from the browser region; no rupee option.
+- Old-page bugs found during the port are fixed (see
+  [docs/migration-notes.md](docs/migration-notes.md)). No alert/confirm/prompt:
+  in-page notices only (`src/components/notice.tsx`), enforced by a test.
+- Not yet launched: no domain, no ads, no analytics; placeholder
+  `example.com` emails; privacy policy says no ad cookies (rewrite before ads).
 
 ## Working style
 
 - Verify claims against the code or a computation rather than asserting them.
-- Prefer fixing the generator over fixing 91 pages.
+- Prefer fixing the generator over fixing every page.
 - Run the validators after changes; each one caught a real bug.
 - Update `docs/project/roadmap.md` and `decisions.md` when something is done or
   decided, with the date.

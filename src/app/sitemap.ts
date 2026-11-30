@@ -1,0 +1,37 @@
+import type { MetadataRoute } from "next";
+import { absUrl } from "@/site/config";
+import { toolPath, TOOLS } from "@/site/registry";
+
+export const dynamic = "force-static";
+
+// Priority by category, with a few high-value pages promoted individually.
+const CATEGORY_PRIORITY: Record<string, number> = {
+  financial: 0.85, health: 0.8, math: 0.75, business: 0.75, developer: 0.7, security: 0.7,
+  text: 0.7, seo: 0.7, time: 0.65, generators: 0.65, productivity: 0.6,
+};
+const PAGE_PRIORITY: Record<string, number> = {
+  "financial/loan-calculator": 0.95,
+  "financial/investment-calculator": 0.95,
+  "financial/mortgage-calculator": 0.95,
+  "health/bmi-calculator": 0.9,
+  "math/percentage-calculator": 0.85,
+};
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  return [
+    { url: absUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
+    ...TOOLS.map((t) => ({
+      url: absUrl(toolPath(t.id)),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: PAGE_PRIORITY[t.id] ?? CATEGORY_PRIORITY[t.category] ?? 0.5,
+    })),
+    ...([["about", 0.5], ["contact", 0.4], ["privacy", 0.3], ["terms", 0.3]] as const).map(([p, priority]) => ({
+      url: absUrl("/" + p),
+      lastModified: now,
+      changeFrequency: "yearly" as const,
+      priority,
+    })),
+  ];
+}

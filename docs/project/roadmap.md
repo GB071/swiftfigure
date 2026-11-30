@@ -15,37 +15,39 @@ Status as of 2026-11-30. Tick items off here as they are done.
 
 Detail in [tech-stack.md](tech-stack.md#migration-plan).
 
-- [ ] Scaffold Next.js (TypeScript, App Router, static export) alongside the static site
-- [ ] Shared layout: header, footer, sidebar, search, currency picker, theme
-- [ ] Port the stylesheet and design tokens
-- [ ] Content-pack loader: article, FAQ, related grid, SEO metadata, JSON-LD
-- [ ] Extract each calculator's formula into a shared, testable function
-- [ ] Port all 91 tools; scripted parity check against the static version
-- [ ] Clean URLs (no `.html`) in canonicals, sitemap and internal links
-- [ ] Port validators to run on the build output (`out/`)
-- [ ] `sitemap.ts`, `robots.ts`, `not-found.tsx` (404)
+- [x] Scaffold Next.js (TypeScript, App Router, static export) alongside the static site
+- [x] Shared layout: header, footer, sidebar, search, currency picker (no theme toggle exists)
+- [x] Port the stylesheet and design tokens
+- [x] Content-pack loader: article, FAQ, related grid, SEO metadata, JSON-LD
+- [x] Extract each calculator's formula into a shared, testable function
+- [x] Port all 86 tools; scripted parity check against the static version (2026-11-30)
+- [x] Clean URLs (no `.html`) in canonicals, sitemap and internal links
+- [x] Port validators to run on the build output (`out/`)
+- [x] `sitemap.ts`, `robots.ts`, `not-found.tsx` (404)
 - [ ] Connect Cloudflare Pages to GitHub; preview deployments on every push
-- [ ] At parity: remove the old static HTML, `assets/` and build scripts in one reviewed commit
+- [ ] Fix the old-page bugs in [migration-notes.md](../migration-notes.md), then remove the old static HTML, `assets/` and build scripts in one reviewed commit
 
 ## Phase 2 - Retarget to US / UK / Europe
 
-- [ ] India-only pages (GST, PPF, NPS, HRA, Income Tax India): drop or keep (open decision)
-- [ ] Rename and reframe SIP, Mutual Fund, FD, RD, EMI for US/UK search terms
-- [ ] Replace lakh/rupee examples in loan and retirement articles (regenerate figures by script)
-- [ ] Spelling: US or British (open decision)
+- [x] India-only pages (GST, PPF, NPS, HRA, Income Tax India) deleted 2026-11-30
+- [x] Rename and reframe SIP, Mutual Fund, FD, RD, EMI for US/UK search terms (2026-11-30)
+- [x] Rewrite all 10 finance articles for US/UK/EU with script-generated figures (2026-11-30)
+- [ ] Convert spelling to US English in the non-finance articles (decided 2026-11-30; finance articles done)
 - [ ] New high-value pages, highest priority first:
-  - [ ] Mortgage calculator (US and UK)
+  - [ ] Mortgage calculator extras: property tax, insurance, PMI, overpayments (basic mortgage page exists)
   - [ ] US paycheck / take-home pay
   - [ ] UK take-home pay / income tax
   - [ ] VAT calculator (UK/EU; can reuse GST logic)
   - [ ] 401(k), credit card payoff, inflation, savings goal, UK stamp duty
   - [ ] Browser-only image tools (compress, resize, convert) and PDF tools (PDF to JPG etc.)
+- [ ] Browser-only tools added 2026-11-30: discount, time duration, remove duplicate lines, text sorter, find and replace, text compare, HTML formatter, robots.txt generator, XML sitemap generator, schema markup generator, Open Graph preview
+- [ ] **Pending, need a small server** (browsers cannot read other websites because of CORS): website status checker, redirect checker, meta tag analyzer for a live URL. Plan: one Cloudflare Pages Function (free tier) after the domain is bought; the site stays a static export. See [decisions.md](decisions.md#open)
 - [ ] Every new page passes the numeric-accuracy rule
 
 ## Phase 3 - Launch
 
 - [ ] Buy `swiftfigure.com` (see [domain.md](domain.md)) - **unlocks the domain**
-- [ ] Rebrand CalcHub to SwiftFigure everywhere
+- [x] Rebrand CalcHub to SwiftFigure in the Next.js site (old static site keeps CalcHub until removed)
 - [ ] Swap the placeholder domain; regenerate sitemap
 - [ ] Hostinger nameservers to Cloudflare; add `swiftfigure.com` as the Cloudflare Pages custom domain
 - [ ] Cloudflare email routing, HTTPS, single canonical host

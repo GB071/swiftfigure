@@ -1,0 +1,175 @@
+// Homepage sections, in display order. Converted 2026-11-30.
+import type { HomeSection } from "./types";
+
+export const HOME_SECTIONS: HomeSection[] = [
+  {
+    "id": "finance",
+    "pill": "Business & Finance",
+    "title": "Finance & Business Tools",
+    "subtitle": "Loans, mortgages, savings, investments and business calculators",
+    "tools": [
+      "financial/loan-calculator",
+      "financial/investment-calculator",
+      "financial/cd-calculator",
+      "financial/savings-calculator",
+      "financial/mortgage-calculator",
+      "financial/car-loan-calculator",
+      "financial/personal-loan-calculator",
+      "financial/mutual-fund-calculator",
+      "financial/compound-interest-calculator",
+      "financial/retirement-calculator",
+      "business/profit-margin",
+      "business/roi-calculator",
+      "business/tip-calculator",
+      "business/salary-calculator",
+      "business/freelance-rate",
+      "business/discount-calculator"
+    ]
+  },
+  {
+    "id": "text",
+    "pill": "Text",
+    "title": "Text & Writing Tools",
+    "subtitle": "Count, convert, clean, generate and analyze text",
+    "tools": [
+      "text/word-counter",
+      "text/character-counter",
+      "text/case-converter",
+      "text/remove-extra-spaces",
+      "text/lorem-ipsum",
+      "text/slug-generator",
+      "text/reverse-text",
+      "text/title-case",
+      "text/sentence-counter",
+      "seo/keyword-density",
+      "text/html-text",
+      "text/markdown-html",
+      "text/extract-emails",
+      "text/extract-urls",
+      "text/remove-duplicate-lines",
+      "text/text-sorter",
+      "text/find-and-replace",
+      "text/text-compare"
+    ]
+  },
+  {
+    "id": "dev",
+    "pill": "Developer",
+    "title": "Developer Tools",
+    "subtitle": "JSON, regex, color, encoding, formatters",
+    "tools": [
+      "developer/json-formatter",
+      "developer/json-validator",
+      "developer/json-to-csv",
+      "developer/csv-to-json",
+      "developer/url-encode-decode",
+      "developer/regex-tester",
+      "developer/hex-rgb",
+      "developer/color-picker",
+      "developer/xml-formatter",
+      "developer/css-minifier",
+      "developer/js-minifier",
+      "developer/image-base64",
+      "developer/meta-tag-generator",
+      "developer/html-formatter"
+    ]
+  },
+  {
+    "id": "security",
+    "pill": "Security",
+    "title": "Security & Encoding Tools",
+    "subtitle": "Passwords, hashes, encoding, UUIDs",
+    "tools": [
+      "security/password-generator",
+      "security/password-strength",
+      "security/hash-generator",
+      "security/base64",
+      "security/uuid-generator",
+      "security/random-string",
+      "security/pin-generator",
+      "security/jwt-decoder"
+    ]
+  },
+  {
+    "id": "calculators",
+    "pill": "Calculators",
+    "title": "General Calculators",
+    "subtitle": "Math, conversions, health, everyday calculators",
+    "tools": [
+      "math/percentage-calculator",
+      "math/scientific-calculator",
+      "health/bmi-calculator",
+      "health/bmr-calculator",
+      "health/calorie-calculator",
+      "health/body-fat-calculator",
+      "health/ideal-weight-calculator",
+      "health/pregnancy-due-date-calculator",
+      "math/length-converter",
+      "math/weight-converter",
+      "math/temperature-converter",
+      "math/speed-distance-time",
+      "math/area-calculator",
+      "math/volume-calculator",
+      "math/random-number",
+      "health/water-intake"
+    ]
+  },
+  {
+    "id": "time",
+    "pill": "Time & Date",
+    "title": "Time & Date Tools",
+    "subtitle": "Time zones, dates, calendars",
+    "tools": [
+      "math/age-calculator",
+      "math/date-calculator",
+      "time/timezone-converter",
+      "time/unix-timestamp",
+      "time/world-clock",
+      "time/countdown-timer",
+      "time/business-days",
+      "time/time-duration-calculator"
+    ]
+  },
+  {
+    "id": "seo",
+    "pill": "SEO & Marketing",
+    "title": "SEO & Marketing Tools",
+    "subtitle": "Meta tags, keywords, social previews",
+    "tools": [
+      "seo/meta-title",
+      "seo/meta-description",
+      "seo/serp-preview",
+      "seo/keyword-density",
+      "seo/hashtag-generator",
+      "seo/utm-builder",
+      "seo/robots-txt-generator",
+      "seo/xml-sitemap-generator",
+      "seo/schema-markup-generator",
+      "seo/open-graph-preview"
+    ]
+  },
+  {
+    "id": "generators",
+    "pill": "Generators",
+    "title": "Generators",
+    "subtitle": "QR codes, names, content ideas",
+    "tools": [
+      "generators/qr-code",
+      "generators/decision-maker",
+      "generators/random-name",
+      "generators/business-name",
+      "generators/quote-generator"
+    ]
+  },
+  {
+    "id": "productivity",
+    "pill": "Productivity",
+    "title": "Productivity Tools",
+    "subtitle": "Focus, planning, decision-making",
+    "tools": [
+      "productivity/pomodoro-timer",
+      "productivity/todo-list",
+      "productivity/pros-cons"
+    ]
+  }
+];

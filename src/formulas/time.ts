@@ -1,0 +1,197 @@
+// Date and time helpers for the time tools (business days, countdown, time
+// zones, Unix time), ported from the static pages' inline scripts.
+// Business-day dates are calendar days: they use the UTC-midnight convention
+// of ./dates.ts (UTC getters, formatted in UTC), so results do not depend on
+// the visitor's time zone. Date-time fields ("YYYY-MM-DDTHH:mm") are the
+// visitor's local wall time, which is what `new Date(value)` reads them as.
+
+/* ---------------------------------------------------------- Business days */
+
+/** Inclusive count of weekdays and calendar days between two day Dates (either order). */
+export function bizCount(a: Date, b: Date): { bd: number; total: number; weekend: number } {
+  if (a > b) {
+    const t = a;
+    a = b;
+    b = t;
+  }
+  let bd = 0;
+  let total = 0;
+  const d = new Date(a);
+  while (d <= b) {
+    const w = d.getUTCDay();
+    if (w >= 1 && w <= 5) bd++;
+    total++;
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+  return { bd, total, weekend: total - bd };
+}
+
+/** Largest business-day count the "add" mode accepts (keeps the loop short). */
+export const BIZ_ADD_MAX = 10000;
+
+/** Move `n` weekdays forward (or back when negative) from the day Date `start`. */
+export function bizAdd(start: Date, n: number): Date {
+  const d = new Date(start);
+  const dir = n >= 0 ? 1 : -1;
+  n = Math.abs(n);
+  while (n > 0) {
+    d.setUTCDate(d.getUTCDate() + dir);
+    const w = d.getUTCDay();
+    if (w >= 1 && w <= 5) n--;
+  }
+  return d;
+}
+
+export function fmtBizDate(d: Date): string {
+  return d.toLocaleDateString("en-US", { weekday: "short", year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+}
+
+/* -------------------------------------------------------------- Countdown */
+
+export type CountdownParts = { done: boolean; d: string; h: string; m: string; s: string };
+
+const pad2 = (n: number) => (n < 10 ? "0" + n : String(n));
+
+/** Remaining time split into days/hours/minutes/seconds, as the old page shows it. */
+export function countdownParts(diff: number): CountdownParts {
+  if (diff <= 0) return { done: true, d: "0", h: "0", m: "0", s: "0" };
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff / 3600000) % 24;
+  const m = Math.floor(diff / 60000) % 60;
+  const s = Math.floor(diff / 1000) % 60;
+  return { done: false, d: String(d), h: pad2(h), m: pad2(m), s: pad2(s) };
+}
+
+/** A Date as a local date-time field value, "YYYY-MM-DDTHH:mm". */
+export function localDateTime(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/**
+ * Default target: the same local wall time 30 days from now. (The old page
+ * meant this but wrote the UTC wall time into the local field.)
+ */
+export function defaultCountdownTarget(now: Date): string {
+  const def = new Date(now);
+  def.setDate(def.getDate() + 30);
+  return localDateTime(def);
+}
+
+/* ------------------------------------------------------------- Time zones */
+
+export const CONVERTER_ZONES = [
+  "UTC",
+  "America/New_York",
+  "America/Chicago",
+  "America/Denver",
+  "America/Los_Angeles",
+  "America/Sao_Paulo",
+  "America/Mexico_City",
+  "Europe/London",
+  "Europe/Paris",
+  "Europe/Berlin",
+  "Europe/Moscow",
+  "Africa/Cairo",
+  "Africa/Johannesburg",
+  "Asia/Dubai",
+  "Asia/Shanghai",
+  "Asia/Tokyo",
+  "Asia/Singapore",
+  "Asia/Seoul",
+  "Australia/Sydney",
+  "Pacific/Auckland",
+];
+
+export const WORLD_CLOCK_ZONES = [
+  "UTC",
+  "America/New_York",
+  "America/Los_Angeles",
+  "America/Chicago",
+  "America/Sao_Paulo",
+  "Europe/London",
+  "Europe/Paris",
+  "Europe/Berlin",
+  "Europe/Moscow",
+  "Africa/Cairo",
+  "Africa/Johannesburg",
+  "Asia/Dubai",
+  "Asia/Bangkok",
+  "Asia/Shanghai",
+  "Asia/Tokyo",
+  "Asia/Seoul",
+  "Asia/Singapore",
+  "Australia/Sydney",
+  "Pacific/Auckland",
+];
+
+export const WORLD_CLOCK_DEFAULT = ["UTC", "America/New_York", "Europe/London", "Europe/Paris", "Asia/Tokyo"];
+
+/** Offset of `tz` from UTC at `date`, in minutes (via locale strings, as the old page did). */
+export function tzOffset(date: Date, tz: string): number {
+  const d = new Date(date.toLocaleString("en-US", { timeZone: tz }));
+  const u = new Date(date.toLocaleString("en-US", { timeZone: "UTC" }));
+  return (d.getTime() - u.getTime()) / 60000;
+}
+
+export function fmtZoned(d: Date, tz: string): string {
+  return d.toLocaleString("en-US", {
+    timeZone: tz,
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    weekday: "short",
+  });
+}
+
+/** Read "YYYY-MM-DDTHH:mm" as wall time in `fromTz` and format it in `toTz`. */
+export function convertZoned(value: string, fromTz: string, toTz: string): string {
+  const parts = value.split(/[-T:]/);
+  const asTz1 = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2], +parts[3], +parts[4]));
+  const off1 = tzOffset(asTz1, fromTz);
+  const actualUTC = new Date(asTz1.getTime() - off1 * 60000);
+  return fmtZoned(actualUTC, toTz);
+}
+
+/** Current wall time in `tz` as a date-time field value. */
+export function nowInZone(now: Date, tz: string): string {
+  return now
+    .toLocaleString("sv", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+    .replace(" ", "T")
+    .slice(0, 16);
+}
+
+/** Short city label: last path segment, first underscore replaced (as before). */
+export function zoneCity(z: string): string {
+  return (z.split("/").pop() as string).replace("_", " ");
+}
+
+export function clockHHMM(now: Date, tz: string): string {
+  return now.toLocaleTimeString("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false });
+}
+
+export function clockHHMMSS(now: Date, tz: string): string {
+  return now.toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
+export function clockDate(now: Date, tz: string): string {
+  return now.toLocaleDateString("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric" });
+}
+
+/* -------------------------------------------------------------- Unix time */
+
+/** "5m ago", "in 3d" and so on, relative to `nowMs`. */
+export function relTime(date: Date, nowMs: number): string {
+  const diff = (nowMs - date.getTime()) / 1000;
+  const abs = Math.abs(diff);
+  const sgn = diff < 0 ? "in " : "";
+  const suffix = diff < 0 ? "" : " ago";
+  if (abs < 60) return sgn + Math.round(abs) + "s" + suffix;
+  if (abs < 3600) return sgn + Math.round(abs / 60) + "m" + suffix;
+  if (abs < 86400) return sgn + Math.round(abs / 3600) + "h" + suffix;
+  if (abs < 2592000) return sgn + Math.round(abs / 86400) + "d" + suffix;
+  if (abs < 31536000) return sgn + Math.round(abs / 2592000) + "mo" + suffix;
+  return sgn + Math.round(abs / 31536000) + "y" + suffix;
+}
