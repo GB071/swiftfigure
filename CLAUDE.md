@@ -68,7 +68,7 @@ component and the figure-generating script.
 
 If a figure cannot be verified, do not publish it.
 
-## Commands (Next.js site, branch `nextjs-migration`)
+## Commands
 
 ```bash
 npm run dev          # local dev server
@@ -144,8 +144,8 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 
 ## Current state (2026-11-30)
 
-- Next.js 16 static export on branch `nextjs-migration` (pushed, not merged
-  to `main`): every tool from the old site ported with parity tests against
+- Next.js 16 static export on `main`, the only branch (`nextjs-migration`
+  merged and deleted 2026-11-30): every tool from the old site ported with parity tests against
   the old pages, plus new browser-only tools; `out/` validates clean. Old
   static site removed from the root 2026-11-30.
 - Never state a tool count in site copy (it changes).
