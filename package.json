@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "prebuild": "node tools/dev/copy-pdfjs-assets.mjs",
+    "build": "next build --webpack",
     "lint": "eslint",
     "typecheck": "tsc --noEmit --incremental false",
     "test": "vitest run",
@@ -12,8 +13,14 @@
     "check": "npm run typecheck && npm test && npm run build && npm run validate"
   },
   "dependencies": {
+    "@jsquash/jpeg": "1.6.0",
+    "@jsquash/oxipng": "2.3.0",
+    "@jsquash/webp": "1.5.0",
+    "fflate": "0.8.3",
+    "image-q": "4.0.0",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
+    "pdfjs-dist": "6.5.438",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
