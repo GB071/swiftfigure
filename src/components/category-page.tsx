@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMeta } from "@/site/seo";
 import { ArrowRight } from "lucide-react";
 import { ToolIcon } from "./tool-icon";
 import { absUrl, CATEGORIES, SITE } from "@/site/config";
@@ -12,7 +13,7 @@ export function categoryMetadata(id: CategoryId): Metadata {
     title: { absolute: `${c.title} - Free Online | ${SITE.name}` },
     description: c.description,
     alternates: { canonical: `/${id}` },
-    openGraph: { type: "website", url: `/${id}`, title: c.title, description: c.description, siteName: SITE.name },
+    ...socialMeta({ title: c.title, description: c.description, path: `/${id}` }),
   };
 }
 
@@ -36,7 +37,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: c.title,
-    itemListElement: tools.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: absUrl(toolPath(t.id)) })),
+    itemListElement: tools.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: absUrl(toolPath(t.id)) })),
   };
   return (
     <main className="category-page">

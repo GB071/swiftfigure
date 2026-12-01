@@ -1,0 +1,12 @@
+# Response headers for Cloudflare Pages (copied to out/_headers by the build).
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# frame-ancestors / X-Frame-Options stop other sites framing ours
+# (clickjacking); they do not affect ad iframes we embed later.
+# Permissions-Policy leaves web-share on for the Share button.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

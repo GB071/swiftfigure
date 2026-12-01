@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMeta } from "@/site/seo";
 import { ArrowRight, LayoutGrid } from "lucide-react";
 import { ToolIcon } from "@/components/tool-icon";
 import { CATEGORIES, SITE } from "@/site/config";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   description:
     "Browse every SwiftFigure category: financial, business, health and math calculators, developer, security, text, SEO and time tools, generators and more.",
   alternates: { canonical: "/categories" },
+  ...socialMeta({ title: `All Categories | ${SITE.name}`, description: "Browse every SwiftFigure category: financial, business, health and math calculators, developer, security, text, SEO and time tools, generators and more.", path: "/categories" }),
 };
 
 const ORDER: CategoryId[] = ["financial", "business", "health", "math", "developer", "text", "seo", "security", "time", "generators", "image", "productivity"];

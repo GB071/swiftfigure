@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
+import { socialMeta } from "@/site/seo";
 import { ArrowRight, BadgeCheck, ChevronRight, LayoutGrid, ShieldCheck, Zap } from "lucide-react";
 import Link from "next/link";
 import { AdSlot } from "@/components/ad-slot";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   description: "Free online calculators and tools for loans, mortgages, investments, health, math, text, developer and SEO tasks. Fast, private and no signup needed.",
   keywords: "online calculators, free calculators, loan calculator, mortgage calculator, text tools, developer tools, free online tools",
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: "/", title: `${SITE.name} - Free Online Calculators and Tools`, description: "Free online calculators and tools with instant results.", siteName: SITE.name },
+  ...socialMeta({ title: `${SITE.name} - Free Online Calculators and Tools`, description: "Free online calculators and tools with instant results. Everything runs in your browser.", path: "/" }),
 };
 
 const CHIPS: [string, string][] = [
@@ -27,6 +28,7 @@ const CHIPS: [string, string][] = [
   ["/text", "Text"],
   ["/seo", "SEO"],
   ["/time", "Time & Date"],
+  ["/image", "Image & PDF"],
 ];
 
 /** Phone category grid: seven categories plus "All". */
@@ -61,17 +63,27 @@ export default function Home() {
     name: SITE.name,
     url: absUrl("/"),
     description: "Free online calculators and tools.",
+    publisher: { "@id": absUrl("/#organization") },
+  };
+  // Lets Google tie the brand name and logo to the site.
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": absUrl("/#organization"),
+    name: SITE.name,
+    url: absUrl("/"),
+    logo: { "@type": "ImageObject", url: absUrl("/icon-512.png"), width: 512, height: 512 },
   };
   return (
     <main>
       <section className="hero">
         <div className="hero-bg"></div>
         <div className="container">
-          <span className="hero-badge">Free online tools</span>
+          <span className="hero-badge">No signup. Nothing uploaded.</span>
           <h1>
-            Everything you need.
+            Free online calculators
             <br />
-            <span className="accent">All in one place.</span>
+            <span className="accent">and tools, all in one place.</span>
           </h1>
           <p>Calculators, developer utilities, text tools and SEO tools. Fast, free and private: everything runs in your browser, and nothing you type is sent anywhere.</p>
           <nav className="hero-chips" aria-label="Browse categories">
@@ -183,6 +195,7 @@ export default function Home() {
         </Fragment>
       ))}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
     </main>
   );
 }

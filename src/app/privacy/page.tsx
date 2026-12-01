@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMeta } from "@/site/seo";
 import { description, title, updated } from "@/content/info/privacy";
 import { SITE } from "@/site/config";
 
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} - ${SITE.name}` },
   description,
   alternates: { canonical: "/privacy" },
+  ...socialMeta({ title: `${title} - ${SITE.name}`, description: description, path: "/privacy" }),
 };
 
 export default function Page() {

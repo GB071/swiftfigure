@@ -7,7 +7,7 @@ const content: ToolContent = {
   intro: "See how long it takes to clear a credit card balance and how much interest you pay, or the monthly payment needed to clear it by a date.",
   title: "Credit Card Payoff Calculator - Time and Interest",
   description:
-    "Free credit card payoff calculator. See how long a balance takes to clear, the total interest, the payment needed to be debt-free by a date, and minimum payments.",
+    "Free credit card payoff calculator. See how long a balance takes to clear, the total interest, and the payment needed to be debt-free by a date.",
   keywords:
     "credit card payoff calculator, credit card interest calculator, how long to pay off credit card, credit card minimum payment calculator, debt payoff calculator, pay off credit card in 12 months",
   features:

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
+import { socialMeta } from "@/site/seo";
 import { description, title } from "@/content/info/contact";
 import { SITE } from "@/site/config";
 import { Bug, Lightbulb, Mail } from "lucide-react";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} - ${SITE.name}` },
   description,
   alternates: { canonical: "/contact" },
+  ...socialMeta({ title: `${title} - ${SITE.name}`, description: description, path: "/contact" }),
 };
 
 export default function Page() {
@@ -25,7 +27,7 @@ export default function Page() {
             <ContactForm to={SITE.email} />
           </div>
           <aside className="contact-aside">
-            <h3>Other ways to reach us</h3>
+            <h2>Other ways to reach us</h2>
             <a className="contact-link" href={`mailto:${SITE.email}`}>
               <div className="icon">
                 <Mail size={18} aria-hidden="true" />

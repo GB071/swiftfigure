@@ -7,7 +7,7 @@ const content: ToolContent = {
   intro: "Resize a photo or graphic to an exact width and height in pixels, or by percentage, and save it as JPG, PNG or WebP. It all runs in your browser.",
   title: "Image Resizer - Resize Photos by Pixels or Percentage",
   description:
-    "Free image resizer that works in your browser. Set width and height in pixels with the aspect ratio locked, or scale by percent, then download as JPG, PNG or WebP.",
+    "Free image resizer that works in your browser. Set width and height in pixels with the aspect ratio locked, or scale by percent, then download.",
   keywords:
     "image resizer, resize image, resize photo, change image size, resize image in pixels, resize image by percentage, reduce image dimensions, resize jpg, resize png, resize image online free",
   features:

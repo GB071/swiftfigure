@@ -44,15 +44,15 @@ export default function Calculator() {
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginTop: 24 }}>
         <div>
-          <h3 style={{ fontSize: 16, marginBottom: 8 }}>Top 1-word</h3>
+          <h2 style={{ fontSize: 16, marginBottom: 8 }}>Top 1-word</h2>
           <List id="w1" rows={w1} />
         </div>
         <div>
-          <h3 style={{ fontSize: 16, marginBottom: 8 }}>Top 2-word</h3>
+          <h2 style={{ fontSize: 16, marginBottom: 8 }}>Top 2-word</h2>
           <List id="w2" rows={w2} />
         </div>
         <div>
-          <h3 style={{ fontSize: 16, marginBottom: 8 }}>Top 3-word</h3>
+          <h2 style={{ fontSize: 16, marginBottom: 8 }}>Top 3-word</h2>
           <List id="w3" rows={w3} />
         </div>
       </div>

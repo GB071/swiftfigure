@@ -7,7 +7,6 @@ import { SITE } from "@/site/config";
 export const metadata: Metadata = {
   title: { absolute: `More | ${SITE.name}` },
   description: "SwiftFigure settings and information: choose your default currency, clear saved and recent tools, and read about us, contact, privacy and terms.",
-  alternates: { canonical: "/more" },
   // App settings page: not useful in search results.
   robots: { index: false, follow: true },
 };

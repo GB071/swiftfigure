@@ -7,7 +7,7 @@ const content: ToolContent = {
   intro: "Delete repeated lines from a list while keeping the original order, with options for case, spaces and blank lines.",
   title: "Remove Duplicate Lines - Free Online Dedupe Tool",
   ogTitle: "Remove Duplicate Lines - Free Online Dedupe Tool",
-  description: "Remove duplicate lines from any list instantly. Ignore case, trim spaces, keep the first or last copy and see how many lines were removed. Runs in your browser.",
+  description: "Remove duplicate lines from any list instantly. Ignore case, trim spaces, keep the first or last copy and see how many were removed.",
   keywords: "remove duplicate lines, delete duplicate lines, dedupe list, remove duplicates from list, unique lines, duplicate line remover",
   features: "Keeps original order, ignore case, trim spaces before comparing, keep first or last occurrence, keep blank lines, line counts",
   appCategory: "UtilitiesApplication",

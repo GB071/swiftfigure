@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMeta } from "@/site/seo";
 import { BadgeCheck, Calculator, Globe, Lock, Smartphone, Zap, type LucideIcon } from "lucide-react";
 import { description, title } from "@/content/info/about";
 import { SITE } from "@/site/config";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} - ${SITE.name}` },
   description,
   alternates: { canonical: "/about" },
+  ...socialMeta({ title: `${title} - ${SITE.name}`, description: description, path: "/about" }),
 };
 
 const POINTS: { Icon: LucideIcon; title: string; text: string }[] = [

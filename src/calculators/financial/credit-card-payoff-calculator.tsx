@@ -136,7 +136,7 @@ export default function Calculator() {
             />
           )}
 
-          <h3 style={{ fontSize: 15, margin: "18px 0 8px" }}>Compare with minimum payments</h3>
+          <h2 style={{ fontSize: 15, margin: "18px 0 8px" }}>Compare with minimum payments</h2>
           <SliderField
             id="min-pct"
             label={

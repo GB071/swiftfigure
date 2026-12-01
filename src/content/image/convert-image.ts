@@ -8,7 +8,7 @@ const content: ToolContent = {
   intro: "Convert images between JPG, PNG and WebP, and turn GIF, BMP or AVIF files into one of them. The conversion runs entirely in your browser.",
   title: "Image Converter - Convert JPG, PNG and WebP Online",
   description:
-    "Free image converter that runs in your browser. Convert JPG to PNG, PNG to JPG, WebP to JPG or PNG, and GIF, BMP or AVIF to JPG, PNG or WebP. No upload needed.",
+    "Free image converter that runs in your browser. Convert JPG to PNG, PNG to JPG, WebP to JPG or PNG, and more formats. No upload needed.",
   keywords:
     "image converter, convert image, jpg to png, png to jpg, webp to jpg, webp to png, png to webp, jpg to webp, avif to jpg, gif to png, bmp to jpg, image format converter",
   features:

@@ -1,17 +1,17 @@
 # Domain
 
-> **LOCKED - NOT PURCHASED.** `swiftfigure.com` is the chosen domain but has
-> not been bought. Do **not** change `url` in `src/site/config.ts`, write the domain into
-> canonical URLs, or configure DNS/hosting for it until the owner confirms the
-> purchase. Until then the site keeps the placeholder
-> `https://calchub.example.com`.
+> **SET IN CODE, NOT PURCHASED.** On 2026-12-01 the owner locked
+> `swiftfigure.com` into the code (`SITE.url`), so canonicals, the sitemap,
+> Open Graph and schema use it. It has **not been bought yet**: buy it before
+> anything goes public, and do not configure DNS, email routing or the
+> Cloudflare custom domain until the owner confirms the purchase.
 
 ## Chosen domain
 
 | | |
 | --- | --- |
 | Domain | `swiftfigure.com` |
-| Status | Not purchased (as of 2026-11-30) |
+| Status | Not purchased; set in code 2026-12-01 |
 | Availability | Confirmed unregistered on 2026-11-30 via the Verisign .com RDAP registry. Availability can change at any time |
 | Meaning | "Swift" = quick; "figure" = a number / to work something out. Reads as "quick answers" |
 | Backup | `handyfigure.com` (also unregistered on 2026-11-30) |

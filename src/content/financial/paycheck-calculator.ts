@@ -8,7 +8,7 @@ const content: ToolContent = {
   intro: "Estimate your US take-home pay per paycheck and per year after federal income tax, Social Security, Medicare, 401(k) and state tax.",
   title: "Paycheck Calculator 2026 - US Take-Home Pay After Taxes",
   description:
-    "Free 2026 US paycheck calculator. Enter a salary or hourly wage to see federal income tax, Social Security, Medicare, 401(k) and take-home pay per paycheck.",
+    "Free 2026 US paycheck calculator. Enter a salary or hourly wage to see federal tax, Social Security, Medicare, 401(k) and take-home pay.",
   keywords:
     "paycheck calculator, take home pay calculator, salary after tax calculator, net pay calculator, hourly paycheck calculator, 2026 tax brackets, biweekly paycheck calculator, FICA calculator",
   features:

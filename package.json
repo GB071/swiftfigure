@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit --incremental false",
     "test": "vitest run",
     "validate": "node tools/validate-out.mjs",
-    "check": "npm run typecheck && npm test && npm run build && npm run validate"
+    "check": "npm run typecheck && npm test && npm run build && npm run validate && npm run seo",
+    "seo": "node tools/seo-audit.mjs"
   },
   "dependencies": {
     "@jsquash/jpeg": "1.6.0",

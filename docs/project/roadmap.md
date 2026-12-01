@@ -49,9 +49,9 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 
 ## Phase 3 - Launch
 
-- [ ] Buy `swiftfigure.com` (see [domain.md](domain.md)) - **unlocks the domain**
+- [ ] Buy `swiftfigure.com` (see [domain.md](domain.md)) - already set in code since 2026-12-01; **buy before anything goes public**
 - [x] Rebrand CalcHub to SwiftFigure in the Next.js site (old static site removed 2026-11-30)
-- [ ] Swap the placeholder domain; regenerate sitemap
+- [x] Swap the placeholder domain; regenerate sitemap (done in code 2026-12-01 at the owner's request; domain still to be bought)
 - [ ] Hostinger nameservers to Cloudflare; add `swiftfigure.com` as the Cloudflare Pages custom domain
 - [ ] Cloudflare email routing, HTTPS, single canonical host
 - [ ] Real contact/privacy addresses; review about, privacy, terms

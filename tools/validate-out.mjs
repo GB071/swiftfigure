@@ -114,8 +114,11 @@ function validate(file) {
     if (!desc) errs.push("no meta description");
     else if (desc.length < DESC_MIN || desc.length > DESC_MAX) errs.push(`meta description ${desc.length} chars (want ${DESC_MIN}-${DESC_MAX})`);
     const canon = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
-    if (!canon) errs.push("no canonical");
-    else if (!/^https?:\/\//.test(canon) || /\.html$/.test(canon) || /[^/]\/$/.test(canon.replace(/^https?:\/\/[^/]+\/$/, ""))) errs.push(`bad canonical ${canon}`);
+    // noindex pages (Saved, More, Privacy settings) carry no canonical: the two signals conflict.
+    const noindex = /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html);
+    if (noindex && canon) errs.push("noindex page with a canonical (mixed signals)");
+    if (!canon && !noindex) errs.push("no canonical");
+    else if (canon && (!/^https?:\/\//.test(canon) || /\.html$/.test(canon) || /[^/]\/$/.test(canon.replace(/^https?:\/\/[^/]+\/$/, "")))) errs.push(`bad canonical ${canon}`);
   }
 
   const h1 = (body.match(/<h1[ >]/g) || []).length;

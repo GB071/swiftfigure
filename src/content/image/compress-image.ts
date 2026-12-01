@@ -8,7 +8,7 @@ const content: ToolContent = {
   intro: "Make JPG, PNG and WebP images smaller with advanced encoders that run in your browser. Your files are never uploaded.",
   title: "Image Compressor - Reduce JPG, PNG and WebP File Size",
   description:
-    "Free image compressor that runs in your browser. Shrink JPG, PNG and WebP files with automatic or manual quality, batch download as ZIP. Nothing is uploaded.",
+    "Free image compressor that runs in your browser. Shrink JPG, PNG and WebP files with automatic or manual quality and download as ZIP. No upload.",
   keywords:
     "image compressor, compress image, reduce image size, compress jpg, compress png, compress webp, shrink photo file size, compress screenshot, image compressor online free, compress image without uploading",
   features:

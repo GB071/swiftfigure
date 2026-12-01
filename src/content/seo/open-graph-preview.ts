@@ -9,7 +9,7 @@ const content: ToolContent = {
   intro: "See how a link will look when shared on Facebook, LinkedIn and X, catch missing images and long titles, and copy the meta tags.",
   title: "Open Graph Preview - Check Social Share Cards",
   ogTitle: "Open Graph Preview and Meta Tag Checker",
-  description: "Free Open Graph preview tool. See mock Facebook, LinkedIn and X (Twitter) share cards, get warnings for missing images or long titles, and copy the OG tags.",
+  description: "Free Open Graph preview tool. See mock Facebook, LinkedIn and X share cards, get warnings for missing images or long titles, and copy the tags.",
   keywords: "open graph preview, og tags checker, social share preview, twitter card preview, facebook link preview, og:image, open graph meta tags",
   features: "Large-card and X card previews, summary and summary_large_image, truncation at typical lengths, warnings, paste-and-parse existing tags, generated OG and Twitter tags with copy",
   appCategory: "DeveloperApplication",

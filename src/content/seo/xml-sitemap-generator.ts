@@ -17,7 +17,7 @@ const content: ToolContent = {
   intro: "Paste a list of URLs and get a valid sitemap.xml, with duplicates removed and invalid lines flagged.",
   title: "XML Sitemap Generator - Create sitemap.xml from URLs",
   ogTitle: "XML Sitemap Generator",
-  description: "Free XML sitemap generator. Paste your URLs to build a valid sitemap.xml with lastmod, changefreq and priority. Removes duplicates and escapes XML entities.",
+  description: "Free XML sitemap generator. Paste your URLs to build a valid sitemap.xml with lastmod, changefreq and priority, with duplicates removed.",
   keywords: "XML sitemap generator, sitemap.xml generator, create sitemap, sitemap from URL list, lastmod, sitemap protocol, Google sitemap",
   features: "URL list to sitemap.xml, lastmod (today, custom date or none), changefreq and priority, duplicate removal, URL validation, XML entity escaping, 50,000 URL limit warning, copy and download",
   appCategory: "DeveloperApplication",

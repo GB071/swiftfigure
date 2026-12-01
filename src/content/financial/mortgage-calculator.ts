@@ -9,7 +9,7 @@ const content: ToolContent = {
   "h1": "Mortgage Calculator",
   "intro": "Estimate your full monthly mortgage payment with property tax, insurance, PMI and HOA, and see how extra payments shorten the loan.",
   "title": "Mortgage Calculator with PMI, Taxes and Extra Payments",
-  "description": "Free mortgage calculator with down payment, property tax, insurance, PMI and HOA. See your full monthly payment, payoff date and what extra payments save.",
+  "description": "Free mortgage calculator with down payment, property tax, insurance, PMI and HOA. See your full monthly payment and what extra payments save.",
   "keywords": "mortgage calculator, mortgage payment calculator, mortgage calculator with pmi, mortgage calculator with taxes and insurance, mortgage overpayment calculator, extra payment mortgage calculator, amortization schedule, piti calculator",
   "features": "Home price and down payment as an amount or percentage, principal and interest, property tax, homeowners insurance, PMI with the US 78% and 80% removal rules, HOA fee, extra monthly payments with months and interest saved, payoff date, year-by-year amortization schedule, works in dollars, pounds, euros and other currencies",
   "appCategory": "FinanceApplication",

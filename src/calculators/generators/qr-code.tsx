@@ -27,7 +27,7 @@ const COLOR = { width: "100%", height: 48, border: "1px solid var(--border)", bo
 
 export default function Calculator() {
   const [type, setType] = useState<QRType>("text");
-  const [f, setF] = useState<QRFields>({ txt: "https://calchub.example.com", wssid: "", wpass: "", wenc: "WPA", email: "", phone: "", smsTo: "", smsBody: "" });
+  const [f, setF] = useState<QRFields>({ txt: "https://swiftfigure.com", wssid: "", wpass: "", wenc: "WPA", email: "", phone: "", smsTo: "", smsBody: "" });
   const [size, setSize] = useState("300");
   const [ec, setEc] = useState("M");
   // Lower case: browsers normalise colour input values that way.

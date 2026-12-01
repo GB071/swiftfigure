@@ -7,7 +7,6 @@ import { SITE } from "@/site/config";
 export const metadata: Metadata = {
   title: { absolute: `Privacy Settings | ${SITE.name}` },
   description: "See what SwiftFigure stores in this browser and clear it, and manage your choices about ad and analytics cookies when the site uses them.",
-  alternates: { canonical: "/privacy-settings" },
   // A control panel, not content: keep it out of search results.
   robots: { index: false, follow: true },
 };

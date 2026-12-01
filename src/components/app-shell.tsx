@@ -106,12 +106,12 @@ export function BottomNav() {
     { href: "/", label: "Home", Icon: House, active: path === "/" },
     { href: "/categories", label: "Categories", Icon: LayoutGrid, active: inCategories },
     { href: "/saved", label: "Saved", Icon: Star, active: path === "/saved" },
-    { href: "/more", label: "More", Icon: Menu, active: ["/more", "/about", "/contact", "/privacy", "/terms"].includes(path) },
+    { href: "/more", label: "More", aria: "More settings and information", Icon: Menu, active: ["/more", "/about", "/contact", "/privacy", "/terms"].includes(path) },
   ];
   return (
     <nav className="bottom-nav" aria-label="App">
-      {tabs.map(({ href, label, Icon, active }) => (
-        <Link key={label} href={href} className={"bottom-nav-item" + (active ? " active" : "")} aria-current={active ? "page" : undefined}>
+      {tabs.map(({ href, label, aria, Icon, active }) => (
+        <Link key={label} href={href} className={"bottom-nav-item" + (active ? " active" : "")} aria-current={active ? "page" : undefined} aria-label={aria}>
           <Icon size={22} strokeWidth={active ? 2.3 : 1.9} />
           <span>{label}</span>
         </Link>

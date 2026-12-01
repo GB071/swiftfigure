@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { expectParityX, legacy, react, run, type Case } from "./legacy-tools";
+import { expectParityX, legacy, react, run, type Case, type Step } from "./legacy-tools";
 import { noopContext } from "../setup";
 import BusinessName from "@/calculators/generators/business-name";
 import DecisionMaker from "@/calculators/generators/decision-maker";
@@ -136,9 +136,11 @@ describe("qr code parity", () => {
   const E = { click: '[data-t="email"]' };
   const P = { click: '[data-t="phone"]' };
   const S = { click: '[data-t="sms"]' };
-  const cases: Case[] = [{ name: "default", steps: [] }];
+  // The old page defaults to the old placeholder URL and the new one to
+  // swiftfigure.com, so the "default" case sets the old default on both sides.
+  const cases: Case[] = [{ name: "default", steps: [{ set: "txt", value: "https://calchub.example.com" }] }];
   for (const txt of ["https://example.com", "a", "Hello, world!", "1", "12345678901234567890", "Ünïcødé text", "日本語", "😀 emoji", "x".repeat(300), "y".repeat(1200), ""])
-    for (const ec of ["L", "M", "Q", "H"]) cases.push({ steps: [T, { set: "txt", value: txt }, { set: "ec", value: ec }] });
+    for (const ec of ["L", "M", "Q", "H"]) cases.push({ steps: [T, { set: "txt", value: "https://calchub.example.com" }, { set: "txt", value: txt }, { set: "ec", value: ec }] });
   cases.push({ name: "too long for version 40", steps: [{ set: "ec", value: "H" }, { set: "txt", value: "z".repeat(1300) }] });
   for (const size of ["300", "100", "57", "1000", "5000", "", "abc", "333"]) cases.push({ steps: [{ set: "size", value: size }] });
   cases.push({ steps: [{ set: "fg", value: "#FF0000" }, { set: "bg", value: "#00ff00" }] });
@@ -155,8 +157,11 @@ describe("qr code parity", () => {
   it("qr code matches qr-code.html (options, matrix, colours, size)", () => {
     for (const c of cases) {
       const label = c.name || JSON.stringify(c.steps);
+      // Both pages start from the same text: the old page's default is the old
+      // placeholder URL, the new page's is swiftfigure.com.
+      const steps: Step[] = [{ set: "txt", value: "https://calchub.example.com" }, ...c.steps];
       const old = legacy("generators/qr-code.html", { patchHtml });
-      run(old, c.steps, "legacy");
+      run(old, steps, "legacy");
       const stub = old.el("#qrBox .qr-stub");
       const opts = stub ? JSON.parse(stub.textContent || "{}") : null;
       const wantStatus = old.read("qrStatus");
@@ -164,7 +169,7 @@ describe("qr code parity", () => {
       old.close();
 
       const neu = react(QrCode);
-      run(neu, c.steps, "react");
+      run(neu, steps, "react");
       const canvas = neu.el("#qrBox canvas") as HTMLCanvasElement | null;
       const gotStatus = neu.read("qrStatus");
       const gotTitle = neu.read("attr:title:qrBox");

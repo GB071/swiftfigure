@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { OG_IMAGE } from "@/site/seo";
 import { Geist } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { BottomNav, SearchHost } from "@/components/app-shell";
@@ -23,8 +24,8 @@ export const metadata: Metadata = {
   // Installed to the home screen, it opens like an app (see manifest.ts).
   appleWebApp: { capable: true, title: SITE.name, statusBarStyle: "default" },
   // Default share image; pages without their own image use this.
-  openGraph: { images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE.name }] },
-  twitter: { images: ["/og-image.png"] },
+  openGraph: { type: "website", siteName: SITE.name, locale: "en_US", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
 export const viewport: Viewport = {

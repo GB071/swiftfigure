@@ -7,7 +7,7 @@ const content: ToolContent = {
   intro: "Turn every page of a PDF into a JPG or PNG image at the resolution you choose. The PDF is opened in your browser and never uploaded.",
   title: "PDF to JPG Converter - Convert PDF Pages to Images",
   description:
-    "Free PDF to JPG converter that runs in your browser. Turn each PDF page into a JPG or PNG at 72 to 300 DPI, preview the pages and download one or all. No upload.",
+    "Free PDF to JPG converter that runs in your browser. Turn each PDF page into a JPG or PNG at 72 to 300 DPI and download one or all. No upload.",
   keywords:
     "pdf to jpg, pdf to jpg converter, pdf to png, convert pdf to image, pdf page to jpg, pdf to jpeg, save pdf as image, pdf to jpg high quality, pdf to image without uploading",
   features:

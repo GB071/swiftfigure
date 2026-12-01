@@ -8,7 +8,7 @@ const content: ToolContent = {
   intro: "Add VAT to a net price or take VAT out of a gross price, at UK rates or any rate you enter.",
   title: "VAT Calculator - Add or Remove VAT at Any Rate",
   description:
-    "Free VAT calculator. Add VAT to a net price or remove it from a VAT-inclusive price at the UK 20%, 5% or 0% rate or any custom rate, and see net, VAT and gross.",
+    "Free VAT calculator. Add VAT to a net price or remove it from a gross price at the UK 20%, 5% or 0% rate or any custom rate.",
   keywords:
     "vat calculator, add vat, remove vat, reverse vat calculator, calculate vat, 20 percent vat, vat inclusive, vat exclusive, net to gross, gross to net",
   features:

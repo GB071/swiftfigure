@@ -253,7 +253,7 @@ export function SiteFooter({ year }: { year: number }) {
           </div>
           {FOOTER_COLS.map(([title, links]) => (
             <div key={title} className="footer-col">
-              <h4>{title}</h4>
+              <p className="footer-title">{title}</p>
               <ul>
                 {links.map(([href, label]) => (
                   <li key={href}>

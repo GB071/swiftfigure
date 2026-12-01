@@ -7,7 +7,6 @@ import { SITE } from "@/site/config";
 export const metadata: Metadata = {
   title: { absolute: `Saved Tools | ${SITE.name}` },
   description: "Your saved and recently used SwiftFigure tools. The list is stored only in this browser on this device, so nothing about you is sent anywhere.",
-  alternates: { canonical: "/saved" },
   // Personal, empty for crawlers: keep it out of search results.
   robots: { index: false, follow: true },
 };

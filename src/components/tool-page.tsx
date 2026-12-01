@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMeta } from "@/site/seo";
 import type { ReactNode } from "react";
 import { AdSlot } from "./ad-slot";
 import { RecentTracker, ResultBar } from "./app-shell";
@@ -20,8 +21,7 @@ export function toolMetadata(id: string, c: ToolContent): Metadata {
     keywords: c.keywords,
     alternates: { canonical: url },
     robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
-    openGraph: { type: "website", url, title: social, description: decode(c.description), siteName: SITE.name },
-    twitter: { card: "summary_large_image", title: social, description: decode(c.description) },
+    ...socialMeta({ title: social, description: decode(c.description), path: url }),
   };
 }
 
@@ -38,7 +38,7 @@ function jsonLd(id: string, c: ToolContent) {
       applicationCategory: c.appCategory || "UtilitiesApplication",
       operatingSystem: "Any",
       browserRequirements: "Requires JavaScript",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
       description: plain(c.schemaDescription || c.description),
       ...(c.features ? { featureList: c.features } : {}),
     },

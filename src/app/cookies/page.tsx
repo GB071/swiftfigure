@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { socialMeta } from "@/site/seo";
 import { updated } from "@/content/info/privacy";
 import { STORED_ITEMS } from "@/lib/site-storage";
 import { SITE } from "@/site/config";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: `Cookie Policy - ${SITE.name}` },
   description: "SwiftFigure cookie policy: we set no cookies and use no ads or analytics. See exactly what a few features store in your browser and how to clear it.",
   alternates: { canonical: "/cookies" },
+  ...socialMeta({ title: `Cookie Policy - ${SITE.name}`, description: "SwiftFigure cookie policy: we set no cookies and use no ads or analytics. See exactly what a few features store in your browser and how to clear it.", path: "/cookies" }),
 };
 
 export default function Page() {

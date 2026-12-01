@@ -22,10 +22,11 @@ static site worked is in [`docs/legacy/`](docs/legacy/) (historical).
 
 ## Hard stops
 
-- **The domain is locked.** `swiftfigure.com` is chosen but **not purchased**.
-  Do not change `url` in `src/site/config.ts`, put the domain in canonical URLs, or set up
-  DNS/hosting for it until the owner confirms the purchase. The placeholder
-  `https://calchub.example.com` stays until then.
+- **The domain is `swiftfigure.com`**, locked into the code by the owner on
+  2026-12-01 (`SITE.url` in `src/site/config.ts`; canonicals, sitemap and
+  schema follow it). It is **not purchased yet**: do not set up DNS, email
+  routing or a custom domain on Cloudflare until the owner confirms the
+  purchase.
 - **Do not commit or push without being asked.** Remote is
   `https://github.com/GB071/swiftfigure.git`, branch `main`. Commits use the
   owner's git identity (Ghanshyam Bhingradiya).
@@ -38,7 +39,7 @@ static site worked is in [`docs/legacy/`](docs/legacy/) (historical).
 
 | | |
 | --- | --- |
-| Domain | `swiftfigure.com` - locked, not purchased (backup: `handyfigure.com`) |
+| Domain | `swiftfigure.com` - set in code 2026-12-01, purchase pending (backup: `handyfigure.com`) |
 | Stack | Next.js (TypeScript, App Router, `output: 'export'`) on **Cloudflare Pages** (free); Supabase or D1 only if a feature needs a database |
 | URLs | Clean, no `.html`, category-first, no trailing slash: `/financial/mortgage-calculator` |
 | Budget | Rs 0-5,000 total; the domain should be the only recurring cost |
@@ -74,10 +75,12 @@ If a figure cannot be verified, do not publish it.
 
 ```bash
 npm run dev          # local dev server
-npm run check        # typecheck + parity tests + static build + validator
+npm run check        # typecheck + parity tests + static build + validator + SEO audit
 npm test             # tests, incl. parity (old page vs new component)
 npm run build        # static export to out/
 npm run validate     # SEO/structure/link checks on out/
+npm run seo          # SEO audit of out/: OG/Twitter tags, alt text, heading order,
+                     # schema fields, duplicates, sitemap/robots, orphan pages
 node tools/figures/<slug>.mts   # print the figures used in that article
 node tools/brand/build-icons.mjs # favicons, logo, share image from brand/original/
 node tools/dev/serve-out.mjs 4000  # serve out/ with clean URLs, like Cloudflare
@@ -150,6 +153,9 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - **Deleting a tool means more than deleting the route:** remove it from
   `src/site/tools.ts`, `src/site/home.ts`, every `related` list in
   `src/content/`, and its parity test. Then run `npm run check`.
+- **Set Open Graph tags only through `socialMeta()`** (`src/site/seo.ts`). Next.js
+  replaces a parent's `openGraph` when a page sets its own, which silently
+  dropped the share image from every tool page until 2026-12-01.
 - **Category pages follow the homepage order** (`src/site/home.ts`), not
   alphabetical; reorder there.
 
@@ -180,8 +186,8 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - Old-page bugs found during the port are fixed (see
   [docs/migration-notes.md](docs/migration-notes.md)). No alert/confirm/prompt:
   in-page notices only (`src/components/notice.tsx`), enforced by a test.
-- Not yet launched: no domain, no ads, no analytics; placeholder
-  `example.com` emails. Privacy/Cookie policies describe a cookie-free site;
+- Not yet launched: domain set in code but not bought, no ads, no analytics.
+  Contact email `hello@swiftfigure.com` works only after email routing. Privacy/Cookie policies describe a cookie-free site;
   update them before ads (see `docs/project/privacy-compliance.md`). Any new
   localStorage key goes in `src/lib/site-storage.ts` (a test enforces it).
 

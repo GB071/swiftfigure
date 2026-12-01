@@ -7,6 +7,8 @@ not reopen settled questions.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-01 | `swiftfigure.com` set in code (SITE.url, emails, canonicals, sitemap, schema) before purchase | Owner instruction, so content and SEO work can use the real domain. DNS, email routing and the Cloudflare custom domain still wait for the purchase |
+| 2026-12-01 | SEO crawl fixes: security headers via `public/_headers` (nosniff, referrer policy, no framing, permissions); titles and descriptions kept within Google's pixel widths (580px / 990px, checked by `npm run seo`); no canonical on noindex pages; ItemList items and Offer availability added. Skipped on purpose: HowTo images and WebSite SearchAction (Google retired those rich results), meta keywords, llms.txt | Owner asked for required fixes only |
 | 2026-12-01 | Production build uses webpack (`next build --webpack`); dev stays on Turbopack | Turbopack's production build hangs on the WebAssembly encoder packages (@jsquash); webpack builds them and the static export works |
 | 2026-12-01 | Image compressor: mozjpeg / libwebp / image-q + oxipng in the browser, Auto quality by SSIM search (q50-90, threshold 0.9875 = TinyPNG's measured score on the owner's sample), never returns a bigger file. Owner's sample: 89,927 to 51,104 bytes (-43%) vs TinyPNG 56,578 (-37%) | Owner: results must match TinyPNG/iLovePDF or the tools go. Photos not yet compared against TinyPNG |
 | 2026-12-01 | No new calculators for now; Google-widget tools (unit converters, timer, coin flip, color picker...) moved last in their sections | Owner decision; effort goes to launch |
