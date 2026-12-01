@@ -52,9 +52,11 @@ route handlers, middleware, ISR, `cookies()`/`headers()`, or default
 inactivity, so no page may depend on a database. Vercel was rejected because
 its free Hobby plan is non-commercial. Details in `tech-stack.md`.
 
-Open decisions (in `decisions.md`): local currency display, other languages.
-Ask rather than assume. Settled 2026-11-30: India-only pages deleted, US
-spelling for everyone (not by location), repo private.
+Open decision (in `decisions.md`): analytics (Cloudflare Web Analytics
+recommended). Deferred on purpose: other languages and the server-based SEO
+tools. Ask rather than assume. Settled: India-only pages deleted, US spelling
+for everyone, repo private, number format by browser locale, no new
+calculators for now (2026-12-01).
 
 ## The critical rule
 
@@ -109,9 +111,9 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - Plain ASCII punctuation. No em dashes, en dashes, Unicode minus, curly quotes
   or prose arrows; run `clean-chars.js` after content changes. Genuine maths
   notation and functional UI icons stay.
-- US spelling (analyze, optimize, color, behavior), decided 2026-11-30. Some
-  non-finance articles are still British until the conversion is done; new
-  content is written in US English.
+- US spelling (analyze, optimize, color, behavior) everywhere, decided
+  2026-11-30 and applied to every article. Two anchor ids stay British
+  (`colour-blindness`, `flavours`) so existing links keep working.
 - Titles max 65 characters, meta descriptions 110-165. The validator enforces
   both.
 - Escape `<` and `>` in prose or they parse as markup.

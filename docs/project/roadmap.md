@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of 2026-11-30. Tick items off here as they are done.
+Status as of 2026-12-01. Tick items off here as they are done.
 
 ## Phase 0 - Foundations
 
@@ -55,7 +55,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [ ] Hostinger nameservers to Cloudflare; add `swiftfigure.com` as the Cloudflare Pages custom domain
 - [ ] Cloudflare email routing, HTTPS, single canonical host
 - [ ] Real contact/privacy addresses; review about, privacy, terms
-- [ ] Phone spot-check; link check; validators clean
+- [ ] Phone spot-check; link check; validators clean (validators clean and new pages checked on phone/desktop 2026-12-01; repeat after the domain swap)
 - [ ] Google Search Console + Bing Webmaster Tools; submit sitemap
 - [ ] Analytics: Cloudflare Web Analytics (cookieless, no consent needed) recommended over GA4, which would need consent; decide
 
@@ -65,7 +65,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [ ] Update privacy and cookie policies for ads and analytics (draft points in [privacy-compliance.md](privacy-compliance.md))
 - [ ] Google-certified consent banner for UK/EEA/Switzerland (AdSense "Privacy & messaging", free) plus its US state message; check the "Change choices" button on Privacy settings
 - [ ] Operator name and address in the privacy policy; ask an adviser whether a UK/EU representative is needed
-- [ ] Design ad slots into the layout without pushing calculators below the fold
+- [x] Design ad slots into the layout without pushing calculators below the fold (built 2026-11-30 behind `SITE.adsEnabled`, off until approval)
 - [ ] `ads.txt`
 - [ ] Apply to AdSense
 - [ ] Later: Journey by Mediavine once traffic qualifies (verify current thresholds)
