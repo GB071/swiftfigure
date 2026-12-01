@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormat } from "@/lib/currency";
 import { useEffect, useState } from "react";
 import { DateInput } from "@/components/date-input";
 import { Notice } from "@/components/notice";
@@ -7,6 +8,7 @@ import { ageBetween, fmtShortDate, parseDay, todayValue } from "@/formulas/dates
 import { useLastValid } from "../health/fields";
 
 export default function Calculator() {
+  const { num: fmtNum } = useFormat();
   const [dob, setDob] = useState("");
   const [ref, setRef] = useState("");
   const [ready, setReady] = useState(false);
@@ -77,7 +79,7 @@ export default function Calculator() {
           <div className="result-row tax">
             <div className="key">In days</div>
             <div className="value" id="days">
-              {a ? a.totalDays.toLocaleString() + " days" : "0"}
+              {a ? fmtNum(a.totalDays) + " days" : "0"}
             </div>
           </div>
           <div className="result-row total">

@@ -9,7 +9,8 @@ export type CategoryId =
   | "seo"
   | "time"
   | "generators"
-  | "productivity";
+  | "productivity"
+  | "image";
 
 export type CardColor = "" | "blue" | "orange" | "purple" | "pink";
 

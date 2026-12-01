@@ -132,7 +132,7 @@ const content: ToolContent = {
           [
             "Japan",
             "None",
-            "Tipping can cause genuine offence"
+            "Tipping can cause genuine offense"
           ],
           [
             "China",
@@ -150,7 +150,7 @@ const content: ToolContent = {
             "Service charge is common but often does not reach staff"
           ]
         ],
-        "note": "Customs change and vary by establishment and city. When travelling, a quick check for current local practice is worthwhile - over-tipping in Japan is as awkward as under-tipping in New York."
+        "note": "Customs change and vary by establishment and city. When traveling, a quick check for current local practice is worthwhile - over-tipping in Japan is as awkward as under-tipping in New York."
       }
     },
     {
@@ -160,7 +160,7 @@ const content: ToolContent = {
     {
       "ul": [
         "<strong>Even split.</strong> Simplest and works well when everyone ordered similarly. What this calculator does by default.",
-        "<strong>Itemised split.</strong> Each person pays for what they ordered, plus a proportional share of tip and tax. Fairer when orders differ a lot.",
+        "<strong>Itemized split.</strong> Each person pays for what they ordered, plus a proportional share of tip and tax. Fairer when orders differ a lot.",
         "<strong>Split by pairs or couples,</strong> which is often the practical middle ground.",
         "<strong>Rotating payment,</strong> where one person pays each time in a regular group - it evens out and avoids the arithmetic entirely."
       ]
@@ -240,7 +240,7 @@ const content: ToolContent = {
     },
     {
       "q": "How much should I tip at a restaurant?",
-      "a": "It depends entirely on the country. In the United States 18 to 22 percent is standard and effectively expected. In the UK 10 to 15 percent is normal, in most of Europe 5 to 10 percent or simply rounding up, and in Japan tipping is not practised at all."
+      "a": "It depends entirely on the country. In the United States 18 to 22 percent is standard and effectively expected. In the UK 10 to 15 percent is normal, in most of Europe 5 to 10 percent or simply rounding up, and in Japan tipping is not practiced at all."
     },
     {
       "q": "How do I work out 15 percent in my head?",
@@ -256,11 +256,11 @@ const content: ToolContent = {
     },
     {
       "q": "How do I split a bill when people ordered different amounts?",
-      "a": "Either split evenly for simplicity, which works when orders were broadly similar, or itemise so each person pays for what they ordered plus a proportional share of tip and tax. Splitting by couples is often the practical compromise."
+      "a": "Either split evenly for simplicity, which works when orders were broadly similar, or itemize so each person pays for what they ordered plus a proportional share of tip and tax. Splitting by couples is often the practical compromise."
     },
     {
       "q": "Is it rude not to tip?",
-      "a": "In the United States, yes - servers are frequently paid a reduced base wage on the assumption that tips make up the difference. In Japan, offering a tip can cause genuine offence. In most of Europe and Australia it is appreciated but entirely optional."
+      "a": "In the United States, yes - servers are frequently paid a reduced base wage on the assumption that tips make up the difference. In Japan, offering a tip can cause genuine offense. In most of Europe and Australia it is appreciated but entirely optional."
     },
     {
       "q": "What should I do about an awkward remainder when splitting?",

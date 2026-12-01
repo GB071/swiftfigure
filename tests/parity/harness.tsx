@@ -121,7 +121,9 @@ export function expectParity(opts: { legacy: string; Component: ComponentType; o
   for (const c of opts.cases) {
     const old = legacyDriver(opts.legacy);
     run(old, c.steps, "legacy");
-    const want = opts.outputs.map((o) => old.text(o));
+    // The old pages wrote negative money as "$-50"; the new site writes "-$50"
+    // (Intl formatting, 2026-11-30). Only the sign position differs.
+    const want = opts.outputs.map((o) => old.text(o).replace(/\$-(?=\d)/g, "-$"));
     old.window.close();
 
     const neu = reactDriver(opts.Component);

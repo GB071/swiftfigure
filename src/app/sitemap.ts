@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 // Priority by category, with a few high-value pages promoted individually.
 const CATEGORY_PRIORITY: Record<string, number> = {
   financial: 0.85, health: 0.8, math: 0.75, business: 0.75, developer: 0.7, security: 0.7,
-  text: 0.7, seo: 0.7, time: 0.65, generators: 0.65, productivity: 0.6,
+  text: 0.7, seo: 0.7, time: 0.65, generators: 0.65, image: 0.7, productivity: 0.6,
 };
 const PAGE_PRIORITY: Record<string, number> = {
   "financial/loan-calculator": 0.95,

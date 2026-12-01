@@ -37,7 +37,7 @@ const content: ToolContent = {
       ],
     },
     {
-      callout: "<strong>This is a planning estimate, not advice.</strong> Returns are not guaranteed, inflation varies, and lifespans are uncertain. Tax rules and pension rules differ by country and change over time; none are modelled here. For decisions with large consequences, speak to a qualified, regulated financial adviser.",
+      callout: "<strong>This is a planning estimate, not advice.</strong> Returns are not guaranteed, inflation varies, and lifespans are uncertain. Tax rules and pension rules differ by country and change over time; none are modeled here. For decisions with large consequences, speak to a qualified, regulated financial adviser.",
       warn: true,
     },
     { h2: "How to use the calculator", id: "how-to-use" },
@@ -226,12 +226,14 @@ const content: ToolContent = {
     },
   ],
   related: [
+    "financial/401k-calculator",
+    "financial/inflation-calculator",
     "financial/investment-calculator",
     "financial/cd-calculator",
     "business/salary-calculator",
     "financial/loan-calculator",
     "financial/mortgage-calculator",
-    "math/percentage-calculator",
+    "math/percentage-calculator"
   ],
 };
 

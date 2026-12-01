@@ -13,7 +13,7 @@ const content: ToolContent = {
   "howto": [
     {
       "name": "List the pros",
-      "text": "Add each argument in favour."
+      "text": "Add each argument in favor."
     },
     {
       "name": "List the cons",
@@ -63,7 +63,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>The most useful signal is your reaction to the answer.</strong> If the totals favour one option and you find yourself looking for reasons to re-score, you already have a preference. That is worth knowing, and it is arguably the most valuable output of the exercise - more so than the arithmetic."
+      "callout": "<strong>The most useful signal is your reaction to the answer.</strong> If the totals favor one option and you find yourself looking for reasons to re-score, you already have a preference. That is worth knowing, and it is arguably the most valuable output of the exercise - more so than the arithmetic."
     },
     {
       "h2": "A worked example",
@@ -132,7 +132,7 @@ const content: ToolContent = {
     {
       "ul": [
         "<strong>Motivated scoring.</strong> It is very easy to adjust weights until the total matches your existing preference.",
-        "<strong>Ignoring uncertainty.</strong> A pro that might not materialise is not equal to one that is guaranteed.",
+        "<strong>Ignoring uncertainty.</strong> A pro that might not materialize is not equal to one that is guaranteed.",
         "<strong>Missing options.</strong> A two-column list frames the decision as binary when a third option may exist.",
         "<strong>False precision.</strong> A 21-to-19 result is a tie, not a victory.",
         "<strong>Deal-breakers averaged away.</strong> Some cons are disqualifying regardless of what sits opposite them.",
@@ -171,7 +171,7 @@ const content: ToolContent = {
             "Cutting through immediate emotion"
           ],
           [
-            "Regret minimisation",
+            "Regret minimization",
             "Which would I regret not doing at 80?",
             "Life-changing choices"
           ],
@@ -218,7 +218,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why do pros and cons lists sometimes give the wrong answer?",
-      "a": "Usually because of motivated scoring, ignoring uncertainty about whether a point will materialise, framing the decision as binary when other options exist, or averaging away a genuine deal-breaker. The method is only as honest as the scoring."
+      "a": "Usually because of motivated scoring, ignoring uncertainty about whether a point will materialize, framing the decision as binary when other options exist, or averaging away a genuine deal-breaker. The method is only as honest as the scoring."
     },
     {
       "q": "What should I use for more than two options?",

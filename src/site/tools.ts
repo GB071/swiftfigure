@@ -44,7 +44,7 @@ export const TOOLS: Tool[] = [
     "category": "financial",
     "name": "Mortgage Calculator",
     "short": "Mortgage",
-    "desc": "Monthly mortgage payment and amortization schedule",
+    "desc": "Full monthly payment with tax, insurance, PMI and overpayments",
     "icon": "House",
     "color": "blue"
   },
@@ -875,5 +875,113 @@ export const TOOLS: Tool[] = [
     "desc": "Simple to-do list saved in your browser",
     "icon": "ListTodo",
     "color": "blue"
+  },
+  {
+    "id": "financial/paycheck-calculator",
+    "category": "financial",
+    "name": "Paycheck Calculator",
+    "short": "Paycheck",
+    "desc": "US take-home pay after federal tax and FICA",
+    "icon": "Wallet",
+    "color": "blue"
+  },
+  {
+    "id": "financial/uk-take-home-pay-calculator",
+    "category": "financial",
+    "name": "UK Take-Home Pay Calculator",
+    "short": "UK Take-Home Pay",
+    "desc": "UK salary after Income Tax and National Insurance",
+    "icon": "Coins",
+    "color": "purple"
+  },
+  {
+    "id": "financial/401k-calculator",
+    "category": "financial",
+    "name": "401(k) Calculator",
+    "short": "401(k)",
+    "desc": "401(k) balance at retirement with employer match",
+    "icon": "PiggyBank",
+    "color": "orange"
+  },
+  {
+    "id": "financial/credit-card-payoff-calculator",
+    "category": "financial",
+    "name": "Credit Card Payoff Calculator",
+    "short": "Credit Card Payoff",
+    "desc": "How long to clear a card balance and the interest paid",
+    "icon": "CreditCard",
+    "color": "pink"
+  },
+  {
+    "id": "financial/inflation-calculator",
+    "category": "financial",
+    "name": "Inflation Calculator",
+    "short": "Inflation",
+    "desc": "What money will be worth, or cost, after inflation",
+    "icon": "ShoppingCart",
+    "color": "orange"
+  },
+  {
+    "id": "financial/savings-goal-calculator",
+    "category": "financial",
+    "name": "Savings Goal Calculator",
+    "short": "Savings Goal",
+    "desc": "Monthly saving needed to reach a target by a date",
+    "icon": "Target",
+    "color": "blue"
+  },
+  {
+    "id": "financial/stamp-duty-calculator",
+    "category": "financial",
+    "name": "Stamp Duty Calculator",
+    "short": "Stamp Duty",
+    "desc": "UK Stamp Duty Land Tax on a property purchase",
+    "icon": "Stamp",
+    "color": "purple"
+  },
+  {
+    "id": "business/vat-calculator",
+    "category": "business",
+    "name": "VAT Calculator",
+    "short": "VAT",
+    "desc": "Add or remove VAT at UK rates or any rate",
+    "icon": "Receipt",
+    "color": "blue"
+  },
+  {
+    "id": "image/compress-image",
+    "category": "image",
+    "name": "Image Compressor",
+    "short": "Compress Image",
+    "desc": "Shrink JPG, PNG and WebP file size in your browser",
+    "icon": "Shrink",
+    "color": "blue"
+  },
+  {
+    "id": "image/resize-image",
+    "category": "image",
+    "name": "Image Resizer",
+    "short": "Resize Image",
+    "desc": "Resize images by pixels or percentage",
+    "icon": "Scaling",
+    "color": "purple"
+  },
+  {
+    "id": "image/convert-image",
+    "category": "image",
+    "name": "Image Converter",
+    "short": "Convert Image",
+    "desc": "Convert between JPG, PNG and WebP",
+    "icon": "FileImage",
+    "color": "orange"
+  },
+  {
+    "id": "image/pdf-to-jpg",
+    "category": "image",
+    "name": "PDF to JPG Converter",
+    "short": "PDF to JPG",
+    "desc": "Turn PDF pages into JPG or PNG images",
+    "icon": "Images",
+    "color": "pink"
   }
 ];

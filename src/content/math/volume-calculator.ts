@@ -7,8 +7,8 @@ const content: ToolContent = {
   "title": "Volume Calculator - Cube, Sphere, Cylinder &amp; Cone",
   "ogTitle": "Volume Calculator - Cube, Sphere, Cylinder",
   "description": "Free volume calculator for cubes, boxes, spheres, cylinders, cones and pyramids, with every formula explained and unit conversions.",
-  "keywords": "volume calculator, volume of a cylinder, volume of a sphere, cubic metres, tank volume calculator, capacity calculator",
-  "features": "Multiple 3D shapes, instant results, litre and cubic unit conversions",
+  "keywords": "volume calculator, volume of a cylinder, volume of a sphere, cubic meters, cubic metres, tank volume calculator, capacity calculator",
+  "features": "Multiple 3D shapes, instant results, liter and cubic unit conversions",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
@@ -40,7 +40,7 @@ const content: ToolContent = {
         "Volume is in cubic units - always cube whichever length unit you used.",
         "Prisms and cylinders: volume = base area × height.",
         "Cones and pyramids are exactly one third of the equivalent prism.",
-        "1 m³ = 1,000 litres, and 1 litre = 1,000 cm³.",
+        "1 m³ = 1,000 liters, and 1 liter = 1,000 cm³.",
         "Doubling every dimension multiplies volume by eight."
       ]
     },
@@ -105,8 +105,8 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "<strong>Box</strong> 2 m × 3 m × 1.5 m: V = <strong>9 m³</strong> = 9,000 litres",
-        "<strong>Cylinder</strong> radius 0.5 m, height 2 m: V = π × 0.25 × 2 ≈ <strong>1.571 m³</strong> ≈ 1,571 litres",
+        "<strong>Box</strong> 2 m × 3 m × 1.5 m: V = <strong>9 m³</strong> = 9,000 liters",
+        "<strong>Cylinder</strong> radius 0.5 m, height 2 m: V = π × 0.25 × 2 ≈ <strong>1.571 m³</strong> ≈ 1,571 liters",
         "<strong>Sphere</strong> radius 3 m: V = (4/3) × π × 27 ≈ <strong>113.10 m³</strong>",
         "<strong>Cone</strong> radius 2 m, height 6 m: V = (1/3) × π × 4 × 6 ≈ <strong>25.13 m³</strong>"
       ]
@@ -122,8 +122,8 @@ const content: ToolContent = {
       "table": {
         "head": [
           "Unit",
-          "In cubic metres",
-          "In litres",
+          "In cubic meters",
+          "In liters",
           "Note"
         ],
         "num": [
@@ -135,10 +135,10 @@ const content: ToolContent = {
             "1 cm³",
             "0.000001",
             "0.001",
-            "Also called 1 millilitre"
+            "Also called 1 milliliter"
           ],
           [
-            "1 litre",
+            "1 liter",
             "0.001",
             "1",
             "1,000 cm³, or a 10 cm cube"
@@ -147,7 +147,7 @@ const content: ToolContent = {
             "1 m³",
             "1",
             "1,000",
-            "Also called a kilolitre"
+            "Also called a kiloliter"
           ],
           [
             "1 ft³",
@@ -168,11 +168,11 @@ const content: ToolContent = {
             "About 20% larger than a US gallon"
           ]
         ],
-        "note": "Cubic conversions are the length factor cubed. From metres to centimetres the factor is 100³ = 1,000,000, not 100."
+        "note": "Cubic conversions are the length factor cubed. From meters to centimeters the factor is 100³ = 1,000,000, not 100."
       }
     },
     {
-      "callout": "<strong>US and UK gallons are not the same.</strong> A UK imperial gallon is about 4.546 litres while a US gallon is about 3.785 - roughly 20% smaller. Recipes, fuel economy figures and tank capacities all suffer from this, so always check which gallon is meant.",
+      "callout": "<strong>US and UK gallons are not the same.</strong> A UK imperial gallon is about 4.546 liters while a US gallon is about 3.785 - roughly 20% smaller. Recipes, fuel economy figures and tank capacities all suffer from this, so always check which gallon is meant.",
       "warn": true
     },
     {
@@ -224,8 +224,8 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "<strong>Water tanks and pools</strong> - capacity in litres from physical dimensions.",
-        "<strong>Concrete and aggregate</strong> - ordered in cubic metres or cubic yards.",
+        "<strong>Water tanks and pools</strong> - capacity in liters from physical dimensions.",
+        "<strong>Concrete and aggregate</strong> - ordered in cubic meters or cubic yards.",
         "<strong>Shipping and freight,</strong> where volumetric weight often decides the price rather than actual weight.",
         "<strong>Aquariums,</strong> where volume determines stocking levels and heater sizing.",
         "<strong>HVAC sizing,</strong> which depends on room volume rather than floor area.",
@@ -239,15 +239,15 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "How do I calculate the volume of a cylinder?",
-      "a": "Multiply pi by the radius squared, then by the height: V = πr²h. A cylinder with a 0.5 metre radius and 2 metre height holds π × 0.25 × 2, about 1.571 cubic metres or 1,571 litres."
+      "a": "Multiply pi by the radius squared, then by the height: V = πr²h. A cylinder with a 0.5 meter radius and 2 meter height holds π × 0.25 × 2, about 1.571 cubic meters or 1,571 liters."
     },
     {
       "q": "What is the volume formula for a sphere?",
-      "a": "V = (4/3) × π × r³. A sphere of radius 3 metres has a volume of (4/3) × π × 27, about 113.10 cubic metres. Note the radius is cubed, so volume grows very quickly with size."
+      "a": "V = (4/3) × π × r³. A sphere of radius 3 meters has a volume of (4/3) × π × 27, about 113.10 cubic meters. Note the radius is cubed, so volume grows very quickly with size."
     },
     {
-      "q": "How many litres are in a cubic metre?",
-      "a": "Exactly 1,000. A cubic metre is also called a kilolitre. Working the other way, one litre is 1,000 cubic centimetres, which is a cube 10 cm on each side."
+      "q": "How many liters are in a cubic meter?",
+      "a": "Exactly 1,000. A cubic meter is also called a kiloliter. Working the other way, one liter is 1,000 cubic centimeters, which is a cube 10 cm on each side."
     },
     {
       "q": "Why is a cone one third of a cylinder?",
@@ -255,15 +255,15 @@ const content: ToolContent = {
     },
     {
       "q": "How do I work out the capacity of a water tank?",
-      "a": "Calculate the internal volume using the formula for its shape, then convert to litres by multiplying cubic metres by 1,000. For a rectangular tank, that is length times width times depth, all in metres. Use internal dimensions, not external ones."
+      "a": "Calculate the internal volume using the formula for its shape, then convert to liters by multiplying cubic meters by 1,000. For a rectangular tank, that is length times width times depth, all in meters. Use internal dimensions, not external ones."
     },
     {
-      "q": "How do I convert cubic metres to cubic feet?",
+      "q": "How do I convert cubic meters to cubic feet?",
       "a": "Multiply by 35.3147, which is 3.28084 cubed. Cubic conversion factors are the length factor cubed, which is why they look so much larger than the linear equivalents."
     },
     {
       "q": "Is a US gallon the same as a UK gallon?",
-      "a": "No. A US gallon is about 3.785 litres and a UK imperial gallon is about 4.546 litres, roughly 20 percent larger. This affects fuel economy figures, recipes and tank capacities, so always confirm which is meant."
+      "a": "No. A US gallon is about 3.785 liters and a UK imperial gallon is about 4.546 liters, roughly 20 percent larger. This affects fuel economy figures, recipes and tank capacities, so always confirm which is meant."
     },
     {
       "q": "Why does volume increase so fast when I scale a shape up?",

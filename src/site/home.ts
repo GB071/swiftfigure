@@ -13,17 +13,25 @@ export const HOME_SECTIONS: HomeSection[] = [
       "financial/cd-calculator",
       "financial/savings-calculator",
       "financial/mortgage-calculator",
+      "financial/paycheck-calculator",
+      "financial/uk-take-home-pay-calculator",
       "financial/car-loan-calculator",
       "financial/personal-loan-calculator",
       "financial/mutual-fund-calculator",
       "financial/compound-interest-calculator",
       "financial/retirement-calculator",
+      "financial/401k-calculator",
+      "financial/credit-card-payoff-calculator",
+      "financial/savings-goal-calculator",
+      "financial/inflation-calculator",
+      "financial/stamp-duty-calculator",
       "business/profit-margin",
       "business/roi-calculator",
-      "business/tip-calculator",
       "business/salary-calculator",
       "business/freelance-rate",
-      "business/discount-calculator"
+      "business/discount-calculator",
+      "business/vat-calculator",
+      "business/tip-calculator"
     ]
   },
   {
@@ -64,14 +72,14 @@ export const HOME_SECTIONS: HomeSection[] = [
       "developer/csv-to-json",
       "developer/url-encode-decode",
       "developer/regex-tester",
-      "developer/hex-rgb",
-      "developer/color-picker",
       "developer/xml-formatter",
       "developer/css-minifier",
       "developer/js-minifier",
       "developer/image-base64",
       "developer/meta-tag-generator",
-      "developer/html-formatter"
+      "developer/html-formatter",
+      "developer/color-picker",
+      "developer/hex-rgb"
     ]
   },
   {
@@ -97,21 +105,21 @@ export const HOME_SECTIONS: HomeSection[] = [
     "subtitle": "Math, conversions, health, everyday calculators",
     "tools": [
       "math/percentage-calculator",
-      "math/scientific-calculator",
       "health/bmi-calculator",
       "health/bmr-calculator",
       "health/calorie-calculator",
       "health/body-fat-calculator",
       "health/ideal-weight-calculator",
       "health/pregnancy-due-date-calculator",
-      "math/length-converter",
-      "math/weight-converter",
-      "math/temperature-converter",
       "math/speed-distance-time",
       "math/area-calculator",
       "math/volume-calculator",
-      "math/random-number",
-      "health/water-intake"
+      "health/water-intake",
+      "math/temperature-converter",
+      "math/length-converter",
+      "math/weight-converter",
+      "math/scientific-calculator",
+      "math/random-number"
     ]
   },
   {
@@ -122,12 +130,12 @@ export const HOME_SECTIONS: HomeSection[] = [
     "tools": [
       "math/age-calculator",
       "math/date-calculator",
-      "time/timezone-converter",
       "time/unix-timestamp",
-      "time/world-clock",
-      "time/countdown-timer",
       "time/business-days",
-      "time/time-duration-calculator"
+      "time/time-duration-calculator",
+      "time/timezone-converter",
+      "time/world-clock",
+      "time/countdown-timer"
     ]
   },
   {
@@ -155,10 +163,22 @@ export const HOME_SECTIONS: HomeSection[] = [
     "subtitle": "QR codes, names, content ideas",
     "tools": [
       "generators/qr-code",
-      "generators/decision-maker",
       "generators/random-name",
       "generators/business-name",
-      "generators/quote-generator"
+      "generators/quote-generator",
+      "generators/decision-maker"
+    ]
+  },
+  {
+    "id": "image",
+    "pill": "Image & PDF",
+    "title": "Image & PDF Tools",
+    "subtitle": "Compress, resize and convert, in your browser",
+    "tools": [
+      "image/compress-image",
+      "image/resize-image",
+      "image/convert-image",
+      "image/pdf-to-jpg"
     ]
   },
   {

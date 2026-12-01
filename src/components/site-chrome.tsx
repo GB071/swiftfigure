@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/site/config";
-import { Menu, Search, Star } from "lucide-react";
+import { ChevronDown, Menu, Search, Star } from "lucide-react";
 import { AppTopBar, openSearch } from "./app-shell";
 
 /** Brand logo: 2x PNG with a 3x source for the sharpest screens. */
@@ -30,14 +30,106 @@ function Logo({ priority }: { priority?: boolean }) {
  * page). It is selected while that homepage section is on screen, and on
  * pages that belong to it (e.g. Text on the word counter).
  */
-const NAV: { anchor: string; label: string; sections: string[] }[] = [
+type NavItem = { anchor: string; label: string; sections: string[] };
+const NAV: NavItem[] = [
   { anchor: "finance", label: "Finance", sections: ["financial", "business"] },
+  { anchor: "calculators", label: "Calculators", sections: ["health", "math"] },
   { anchor: "text", label: "Text", sections: ["text"] },
   { anchor: "dev", label: "Dev", sections: ["developer"] },
+  { anchor: "image", label: "Image", sections: ["image"] },
   { anchor: "security", label: "Security", sections: ["security"] },
-  { anchor: "calculators", label: "More", sections: ["categories", "health", "math", "seo", "time", "generators", "productivity"] },
 ];
-const HOME_ANCHORS = NAV.map((n) => n.anchor);
+/** The remaining categories, under "More". Same behavior: jump to the homepage section. */
+const MORE: NavItem[] = [
+  { anchor: "seo", label: "SEO & Marketing", sections: ["seo"] },
+  { anchor: "time", label: "Time & Date", sections: ["time"] },
+  { anchor: "generators", label: "Generators", sections: ["generators"] },
+  { anchor: "productivity", label: "Productivity", sections: ["productivity"] },
+];
+const HOME_ANCHORS = [...NAV, ...MORE].map((n) => n.anchor);
+
+/** "More" dropdown: opens on click (and hover with a mouse), closes on outside click, Escape or a choice. */
+function MoreMenu({ active, items, onHome, homeSection, section, onPick }: {
+  active: boolean;
+  items: NavItem[];
+  onHome: boolean;
+  homeSection: string | null;
+  section: string;
+  onPick: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  // A mouse opens the menu on hover; the click that usually follows must not close it again.
+  const hoverOpened = useRef(false);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+  const pick = () => {
+    setOpen(false);
+    onPick();
+  };
+  return (
+    <div className={"nav-more" + (open ? " open" : "")} ref={ref} onMouseLeave={() => {
+      hoverOpened.current = false;
+      setOpen(false);
+    }}>
+      <button
+        type="button"
+        className={"nav-more-btn" + (active ? " active" : "")}
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => {
+          if (hoverOpened.current) hoverOpened.current = false;
+          else setOpen((o) => !o);
+        }}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse" && !open) {
+            hoverOpened.current = true;
+            setOpen(true);
+          }
+        }}
+      >
+        More <ChevronDown size={15} aria-hidden="true" />
+      </button>
+      <div className="nav-more-menu">
+        {items.map(({ anchor, label, sections }) => {
+          const on = onHome ? homeSection === anchor : sections.includes(section);
+          return (
+            <Link
+              key={anchor}
+              href={onHome ? `#${anchor}` : `/#${anchor}`}
+              className={on ? "active" : undefined}
+              aria-current={on ? "location" : undefined}
+              onClick={pick}
+            >
+              {label}
+            </Link>
+          );
+        })}
+        <Link
+          href="/categories"
+          className={"nav-more-all" + (section === "categories" ? " active" : "")}
+          aria-current={section === "categories" ? "page" : undefined}
+          onClick={pick}
+        >
+          All categories
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 /**
  * Homepage only: which menu section is on screen. The last homepage section
@@ -102,6 +194,14 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <MoreMenu
+            items={MORE}
+            active={onHome ? MORE.some((m) => m.anchor === homeSection) : section === "categories" || MORE.some((m) => m.sections.includes(section))}
+            onHome={onHome}
+            homeSection={homeSection}
+            section={section}
+            onPick={() => setOpen(false)}
+          />
           <Link
             href="/saved"
             className={"nav-saved" + (section === "saved" ? " active" : "")}

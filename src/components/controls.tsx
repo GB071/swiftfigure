@@ -5,8 +5,7 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
-import { CURRENCIES, useCurrency, type CurrencyCode } from "@/lib/currency";
-import { fmtMoney } from "@/lib/format";
+import { CURRENCIES, useCurrency, useFormat, type CurrencyCode } from "@/lib/currency";
 
 /* ---------------------------------------------------------------- Select */
 
@@ -171,9 +170,9 @@ export function CurrencySymbol() {
   return <>{useCurrency().symbol}</>;
 }
 
-/** Formatted money in the visitor's currency. */
+/** Formatted money in the visitor's currency and number format. */
 export function Money({ value, decimals = 0 }: { value: number; decimals?: number }) {
-  const text = fmtMoney(value, useCurrency().symbol, decimals);
+  const text = useFormat().money(value, decimals);
   // Keyed by the text, so a changed figure remounts and plays .value-anim.
   return (
     <span key={text} className="value-anim">

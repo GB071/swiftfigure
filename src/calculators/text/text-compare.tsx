@@ -3,7 +3,7 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { Notice } from "@/components/notice";
 import { collapseUnchanged, compareTexts, COMPARE_DEFAULTS, type CompareOptions, type DisplayRow, type WordPart } from "@/formulas/diff";
-import { fmtNum } from "@/lib/format";
+import { useFormat } from "@/lib/currency";
 
 const LEFT = "Dear team,\nThe meeting is on Monday at 10am.\nPlease bring the quarterly report.\nThanks,\nSam";
 const RIGHT = "Dear team,\nThe meeting is on Tuesday at 10am.\nPlease bring the quarterly report and your laptop.\nLunch will be provided.\nThanks,\nSam";
@@ -59,6 +59,7 @@ function Parts({ parts }: { parts: WordPart[] }) {
 }
 
 function Row({ row }: { row: DisplayRow }) {
+  const { num: fmtNum } = useFormat();
   if (row.type === "skip") {
     return (
       <div className="diff-skip" style={{ padding: "4px 10px", background: "var(--surface-1)", color: "var(--text-muted)", textAlign: "center", fontFamily: "inherit" }}>
@@ -84,6 +85,7 @@ function Row({ row }: { row: DisplayRow }) {
 }
 
 export default function Calculator() {
+  const { num: fmtNum } = useFormat();
   const [left, setLeft] = useState(LEFT);
   const [right, setRight] = useState(RIGHT);
   const [opts, setOpts] = useState<CompareOptions>(COMPARE_DEFAULTS);

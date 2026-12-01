@@ -13,7 +13,7 @@ const content: ToolContent = {
   "howto": [
     {
       "name": "Enter your details",
-      "text": "Select gender and enter age, height in centimetres and weight in kilograms."
+      "text": "Select gender and enter age, height in centimeters and weight in kilograms."
     },
     {
       "name": "Choose your activity level",
@@ -237,7 +237,7 @@ const content: ToolContent = {
     },
     {
       "q": "Are all calories equal?",
-      "a": "For weight change, calories are what count. For health, satiety and body composition the source matters a great deal - protein preserves muscle and keeps you fuller, and whole foods with fibre are far more filling per calorie than refined ones. Both statements are true at the same time."
+      "a": "For weight change, calories are what count. For health, satiety and body composition the source matters a great deal - protein preserves muscle and keeps you fuller, and whole foods with fiber are far more filling per calorie than refined ones. Both statements are true at the same time."
     }
   ],
   "related": [

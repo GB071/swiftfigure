@@ -211,7 +211,7 @@ const content: ToolContent = {
             "European Central Time"
           ]
         ],
-        "note": "Abbreviations are not standardised and are genuinely ambiguous. Use IANA zone names such as America/Chicago, or an explicit UTC offset."
+        "note": "Abbreviations are not standardized and are genuinely ambiguous. Use IANA zone names such as America/Chicago, or an explicit UTC offset."
       }
     },
     {

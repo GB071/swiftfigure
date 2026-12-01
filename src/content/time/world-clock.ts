@@ -192,7 +192,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>When there is no good hour, rotate the bad one.</strong> Teams spanning three regions cannot find a time that suits everyone, and always choosing the hour that suits headquarters quietly penalises the same people every week. Rotating which region takes the awkward slot is fairer, and recording the meeting for anyone who cannot attend is better still."
+      "callout": "<strong>When there is no good hour, rotate the bad one.</strong> Teams spanning three regions cannot find a time that suits everyone, and always choosing the hour that suits headquarters quietly penalizes the same people every week. Rotating which region takes the awkward slot is fairer, and recording the meeting for anyone who cannot attend is better still."
     },
     {
       "h2": "Practical notes",
@@ -238,7 +238,7 @@ const content: ToolContent = {
     },
     {
       "q": "Is the time accurate?",
-      "a": "It is as accurate as your device clock, which is normally synchronised automatically with a network time server. If a clock looks wrong, the device time or time zone setting is almost always the cause."
+      "a": "It is as accurate as your device clock, which is normally synchronized automatically with a network time server. If a clock looks wrong, the device time or time zone setting is almost always the cause."
     },
     {
       "q": "What is UTC and how does it relate to GMT?",

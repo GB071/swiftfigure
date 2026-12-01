@@ -127,6 +127,15 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - **Headless Chrome `--window-size` is not a phone**: it ignores the viewport
   meta and has a ~500px minimum. Use `tools/dev/screens.mjs` (real emulation).
 
+- **Production builds use webpack** (`npm run build` = `next build --webpack`).
+  Turbopack's production build hangs silently at "Creating an optimized
+  production build" on the WebAssembly encoders used by the image tools.
+  Also: never name a component prop `process`; it shadows Node's global and
+  breaks prerendering.
+- **pdf.js files are static copies** in `public/pdfjs/<version>/` (worker,
+  fonts, cMaps). Re-run `node tools/dev/copy-pdfjs-assets.mjs` after
+  upgrading `pdfjs-dist`.
+
 - **`clean-chars.js` must not run over `tools/*.js`.** Those files contain
   replacement tables and regex character classes made of the characters being
   replaced; sweeping them once silently changed behaviour. The script skips
@@ -142,7 +151,7 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - **Category pages follow the homepage order** (`src/site/home.ts`), not
   alphabetical; reorder there.
 
-## Current state (2026-11-30)
+## Current state (2026-12-01)
 
 - Next.js 16 static export on `main`, the only branch (`nextjs-migration`
   merged and deleted 2026-11-30): every tool from the old site ported with parity tests against
@@ -152,7 +161,20 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - Renamed for US/UK: Investment (was SIP), Loan (EMI), Mortgage (Home Loan),
   CD (FD), Savings (RD). All 10 finance articles rewritten for US/UK/EU with
   script-generated figures (`tools/figures/`). No Indian references on the site.
-- Default currency guessed from the browser region; no rupee option.
+- Default currency guessed from the browser region; no rupee option. Numbers
+  display in the browser locale (`1.234 €` in de-DE): components use
+  `useFormat()` / `<Money>` from `src/lib/currency.tsx`, never `fmtNum`.
+  Article text and figure scripts keep `fmtNum` (fixed US format).
+- Tax tools (paycheck, 401k, UK take-home, stamp duty) hold dated official
+  rates with source URLs in `src/formulas/`; refresh them every tax year
+  (US January, UK 6 April). All articles are in US spelling.
+- Image & PDF category (`/image`) runs entirely in the browser with WASM
+  encoders; its benchmark is `tools/dev/image-bench.mts`, with private
+  reference samples in the gitignored `.bench/`. Results must match
+  TinyPNG/iLovePDF quality or the tool is not kept.
+- Before adding a tool, check whether Google answers it in the results page
+  (unit converters, timer, coin flip, color picker...). If it does, skip it.
+  Such existing tools sit last in their homepage section.
 - Old-page bugs found during the port are fixed (see
   [docs/migration-notes.md](docs/migration-notes.md)). No alert/confirm/prompt:
   in-page notices only (`src/components/notice.tsx`), enforced by a test.

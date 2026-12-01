@@ -70,7 +70,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>The classic countdown failure.</strong> A product launch advertised as \"midnight\" counts down to midnight in each viewer's own zone, so people in different countries see it end at completely different moments. Anchoring to a single absolute instant, and labelling the zone, is the only reliable approach. The <a href=\"/time/timezone-converter\">time zone converter</a> helps work out what that instant is locally for each audience."
+      "callout": "<strong>The classic countdown failure.</strong> A product launch advertised as \"midnight\" counts down to midnight in each viewer's own zone, so people in different countries see it end at completely different moments. Anchoring to a single absolute instant, and labeling the zone, is the only reliable approach. The <a href=\"/time/timezone-converter\">time zone converter</a> helps work out what that instant is locally for each audience."
     },
     {
       "h2": "Common uses",
@@ -91,14 +91,14 @@ const content: ToolContent = {
       "id": "psychology"
     },
     {
-      "p": "Countdowns work because deadlines change behaviour. Scarcity and time pressure demonstrably increase conversion, which is why they are used so heavily in e-commerce."
+      "p": "Countdowns work because deadlines change behavior. Scarcity and time pressure demonstrably increase conversion, which is why they are used so heavily in e-commerce."
     },
     {
       "callout": "<strong>A fake countdown is a dark pattern, and increasingly an illegal one.</strong> A timer that resets on refresh, or restarts for every visitor, misrepresents a deadline that does not exist. Consumer protection regulators in the EU, UK and US have taken enforcement action over exactly this. If the deadline is real, a countdown is legitimate and effective. If it is not, do not fabricate one.",
       "warn": true
     },
     {
-      "h2": "Browser behaviour worth knowing",
+      "h2": "Browser behavior worth knowing",
       "id": "technical"
     },
     {
@@ -106,7 +106,7 @@ const content: ToolContent = {
         "<strong>Background tabs are throttled.</strong> Browsers slow timers in inactive tabs to save battery, so the display may not update every second - but the elapsed time is recalculated from the clock, so it stays correct.",
         "<strong>Sleeping the device pauses updates,</strong> and the countdown corrects itself on wake.",
         "<strong>The page must stay open.</strong> Closing the tab ends the countdown; it is not a scheduled reminder.",
-        "<strong>Accuracy depends on the device clock,</strong> which is usually synchronised automatically but can drift if it is not."
+        "<strong>Accuracy depends on the device clock,</strong> which is usually synchronized automatically but can drift if it is not."
       ]
     },
     {
@@ -132,7 +132,7 @@ const content: ToolContent = {
     },
     {
       "q": "What happens during a daylight saving change?",
-      "a": "If the transition falls between now and the target, the countdown may appear to gain or lose an hour, because the number of actual hours between the two moments changes. This is correct behaviour, though it can look surprising."
+      "a": "If the transition falls between now and the target, the countdown may appear to gain or lose an hour, because the number of actual hours between the two moments changes. This is correct behavior, though it can look surprising."
     },
     {
       "q": "Can I count down to a past date?",
@@ -144,7 +144,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why is my countdown showing the wrong time?",
-      "a": "Almost always because the device clock is wrong or set to the wrong time zone. The page can only calculate from what the operating system reports. Enabling automatic time synchronisation resolves it."
+      "a": "Almost always because the device clock is wrong or set to the wrong time zone. The page can only calculate from what the operating system reports. Enabling automatic time synchronization resolves it."
     }
   ],
   "related": [

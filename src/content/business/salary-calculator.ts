@@ -228,6 +228,8 @@ const content: ToolContent = {
     }
   ],
   "related": [
+    "financial/paycheck-calculator",
+    "financial/uk-take-home-pay-calculator",
     "business/freelance-rate",
     "business/roi-calculator",
     "business/profit-margin",

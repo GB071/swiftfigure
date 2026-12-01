@@ -284,7 +284,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why does Kelvin not use a degree symbol?",
-      "a": "Because it is an absolute scale rather than a relative one. The correct form is 300 K, not 300 °K. This was formalised when the kelvin was defined as an SI base unit."
+      "a": "Because it is an absolute scale rather than a relative one. The correct form is 300 K, not 300 °K. This was formalized when the kelvin was defined as an SI base unit."
     },
     {
       "q": "What is absolute zero?",
@@ -296,7 +296,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why does water boil below 100°C at altitude?",
-      "a": "Because boiling occurs when vapour pressure equals atmospheric pressure, and atmospheric pressure falls with altitude. At around 2,000 metres water boils near 93°C, which is why high-altitude cooking takes longer and recipes need adjusting."
+      "a": "Because boiling occurs when vapor pressure equals atmospheric pressure, and atmospheric pressure falls with altitude. At around 2,000 meters water boils near 93°C, which is why high-altitude cooking takes longer and recipes need adjusting."
     }
   ],
   "related": [

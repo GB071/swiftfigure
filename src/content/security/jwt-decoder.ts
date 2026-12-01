@@ -185,7 +185,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>The \"alg: none\" attack.</strong> Early JWT libraries honoured a header claiming no signature was used, letting an attacker strip the signature and forge any claims they liked. A related attack switches RS256 to HS256 so the public key is used as an HMAC secret. Always validate against an expected algorithm on the server rather than trusting the header.",
+      "callout": "<strong>The \"alg: none\" attack.</strong> Early JWT libraries honored a header claiming no signature was used, letting an attacker strip the signature and forge any claims they liked. A related attack switches RS256 to HS256 so the public key is used as an HMAC secret. Always validate against an expected algorithm on the server rather than trusting the header.",
       "warn": true
     },
     {
@@ -245,7 +245,7 @@ const content: ToolContent = {
     },
     {
       "q": "What is the \"alg: none\" vulnerability?",
-      "a": "Early JWT libraries honoured a header claiming no signature was used, allowing attackers to strip the signature and forge any claims. A related attack switches RS256 to HS256 so the public key is misused as an HMAC secret. Always validate against an explicitly expected algorithm server-side."
+      "a": "Early JWT libraries honored a header claiming no signature was used, allowing attackers to strip the signature and forge any claims. A related attack switches RS256 to HS256 so the public key is misused as an HMAC secret. Always validate against an explicitly expected algorithm server-side."
     },
     {
       "q": "Where should I store a JWT in a browser?",

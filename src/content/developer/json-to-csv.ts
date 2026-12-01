@@ -119,7 +119,7 @@ const content: ToolContent = {
           [
             "Take one row per array item",
             "Repeats parent data on each row",
-            "Denormalises; row counts multiply"
+            "Denormalizes; row counts multiply"
           ],
           [
             "Drop nested fields",

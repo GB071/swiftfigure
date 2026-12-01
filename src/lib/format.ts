@@ -29,3 +29,61 @@ export function fmtCompact(n: number, symbol: string): string {
 export function num(v: string | number): number {
   return +v || 0;
 }
+
+// ------------------------------------------------------------------ Locale
+// Display formatting in the visitor's browser locale (decided 2026-11-30):
+// grouping, decimal mark and where the currency symbol goes follow the
+// locale; the symbol itself is the one from the currency picker. Pages are
+// pre-rendered with "en-US", which gives the same text as fmtNum/fmtMoney
+// for positive numbers. Article figures and figure scripts keep using
+// fmtNum/fmtMoney, since articles are written for a US/UK/EU reader.
+
+export const DEFAULT_LOCALE = "en-US";
+
+const numFormats = new Map<string, Intl.NumberFormat>();
+
+function numberFormat(locale: string, decimals: number, currency?: string): Intl.NumberFormat {
+  const key = `${locale}|${decimals}|${currency ?? ""}`;
+  let f = numFormats.get(key);
+  if (!f) {
+    const opts: Intl.NumberFormatOptions = { minimumFractionDigits: decimals, maximumFractionDigits: decimals };
+    if (currency) Object.assign(opts, { style: "currency", currency, currencyDisplay: "symbol" });
+    try {
+      f = new Intl.NumberFormat(locale, opts);
+    } catch {
+      f = new Intl.NumberFormat(DEFAULT_LOCALE, opts);
+    }
+    numFormats.set(key, f);
+  }
+  return f;
+}
+
+/**
+ * Round the way fmtNum does (toFixed on the absolute value), so both give the
+ * same digits; Intl alone rounds some halves differently. Also turns a value
+ * that rounds to zero into +0, so nothing displays as "-0".
+ */
+function roundLikeToFixed(n: number, decimals: number): number {
+  const r = +Math.abs(n).toFixed(decimals);
+  return r === 0 ? 0 : n < 0 ? -r : r;
+}
+
+/** Grouped number in `locale`: fmtNumIn(1234.5, 2, "de-DE") === "1.234,50". */
+export function fmtNumIn(n: number, decimals = 0, locale = DEFAULT_LOCALE): string {
+  if (!isFinite(n)) return "0";
+  return numberFormat(locale, decimals).format(roundLikeToFixed(n, decimals));
+}
+
+/**
+ * Money in `locale`, with our own `symbol` in the place the locale puts the
+ * currency: fmtMoneyIn(1234, "€", "EUR", 0, "de-DE") === "1.234 €".
+ */
+export function fmtMoneyIn(n: number, symbol: string, code: string, decimals = 0, locale = DEFAULT_LOCALE): string {
+  if (!isFinite(n)) n = 0;
+  const parts = numberFormat(locale, decimals, code).formatToParts(roundLikeToFixed(n, decimals));
+  // The locale's own spacing for its symbol is kept ("€ 5" in Dutch, "$5" in
+  // US English); only the symbol text is swapped for ours.
+  let out = "";
+  for (const p of parts) out += p.type === "currency" ? symbol : p.value;
+  return out;
+}

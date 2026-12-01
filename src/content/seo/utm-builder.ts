@@ -174,7 +174,7 @@ const content: ToolContent = {
           ],
           [
             "affiliate",
-            "Affiliate programme links"
+            "Affiliate program links"
           ],
           [
             "display",
@@ -214,7 +214,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>Everything runs in your browser.</strong> Your content is analysed entirely on your own device - nothing is uploaded, logged or stored."
+      "callout": "<strong>Everything runs in your browser.</strong> Your content is analyzed entirely on your own device - nothing is uploaded, logged or stored."
     }
   ],
   "faq": [

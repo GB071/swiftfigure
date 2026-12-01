@@ -6,7 +6,7 @@ const content: ToolContent = {
   "intro": "Test your password's strength. Calculated entirely in your browser - your password is never sent anywhere.",
   "title": "Password Strength Checker - Entropy &amp; Crack Time",
   "ogTitle": "Password Strength Checker - Entropy &amp; Crack Time",
-  "description": "Free password strength checker. See entropy in bits, estimated crack time and specific weaknesses - analysed entirely in your browser.",
+  "description": "Free password strength checker. See entropy in bits, estimated crack time and specific weaknesses - analyzed entirely in your browser.",
   "keywords": "password strength checker, password entropy, crack time estimate, how strong is my password, password tester",
   "features": "Entropy calculation, crack time estimates, weakness detection, browser-only analysis",
   "appCategory": "SecurityApplication",

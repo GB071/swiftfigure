@@ -186,7 +186,7 @@ const content: ToolContent = {
             "Smaller still; slower to encode"
           ]
         ],
-        "note": "Optimise the image before encoding. Base64 preserves whatever you give it, so encoding an unoptimised 500 KB PNG produces 665 KB of text."
+        "note": "Optimize the image before encoding. Base64 preserves whatever you give it, so encoding an unoptimized 500 KB PNG produces 665 KB of text."
       }
     },
     {
@@ -228,6 +228,8 @@ const content: ToolContent = {
     }
   ],
   "related": [
+    "image/compress-image",
+    "image/convert-image",
     "security/base64",
     "developer/css-minifier",
     "developer/color-picker",

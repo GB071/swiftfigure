@@ -39,7 +39,7 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "A certificate of deposit (CD) is a deal with a bank: you hand over a lump sum for a fixed term, and the bank pays a fixed rate of interest on it. In the UK the same product is usually called a fixed-rate bond or fixed-term savings account; across much of Europe it is a term deposit. The names differ, the maths does not."
+      "lead": "A certificate of deposit (CD) is a deal with a bank: you hand over a lump sum for a fixed term, and the bank pays a fixed rate of interest on it. In the UK the same product is usually called a fixed-rate bond or fixed-term savings account; across much of Europe it is a term deposit. The names differ, the math does not."
     },
     {
       "p": "Because the rate is fixed for the whole term, you know the maturity value on the day you open the account. That certainty is the reason to use one. A CD will rarely beat inflation by much, and over long periods it will usually trail a stock market fund, but it pays back exactly what it promised on the date it promised."

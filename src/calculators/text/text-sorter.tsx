@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { CopyButton } from "@/components/controls";
 import { SORT_DEFAULTS, sortLines, type SortMode, type SortOptions } from "@/formulas/text-lines";
-import { fmtNum } from "@/lib/format";
+import { useFormat } from "@/lib/currency";
 
 const SAMPLE = "item 10\nBanana\nitem 2\napple\nCherry\nitem 1";
 
@@ -26,6 +26,7 @@ const FLAGS: [Flag, string][] = [
 ];
 
 export default function Calculator() {
+  const { num: fmtNum } = useFormat();
   const [text, setText] = useState(SAMPLE);
   const [mode, setMode] = useState<SortMode>("az");
   const [opts, setOpts] = useState<SortOptions>(SORT_DEFAULTS);

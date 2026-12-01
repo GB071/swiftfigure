@@ -166,7 +166,7 @@ const content: ToolContent = {
       "ul": [
         "<strong>Official forms</strong> that require age in years, months and days at a specific date.",
         "<strong>Eligibility checks</strong> - school admission cut-offs, retirement dates, insurance age bands, visa rules.",
-        "<strong>Medical and developmental contexts,</strong> where paediatric dosing and milestones are age-specific.",
+        "<strong>Medical and developmental contexts,</strong> where pediatric dosing and milestones are age-specific.",
         "<strong>Legal thresholds</strong> that turn on an exact date rather than a birthday year.",
         "<strong>Work anniversaries and service length</strong> for leave entitlement or long-service awards.",
         "<strong>Curiosity</strong> - how many days you have been alive is a surprisingly compelling number."

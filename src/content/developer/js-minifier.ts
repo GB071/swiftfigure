@@ -104,7 +104,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>This tool does the safe transformations only.</strong> Removing whitespace and comments cannot change behaviour. Renaming variables and eliminating dead code require understanding scope, and a naive implementation will break code that uses <code>eval</code>, <code>with</code>, or reflection on function names. For production builds, use a real minifier in your pipeline."
+      "callout": "<strong>This tool does the safe transformations only.</strong> Removing whitespace and comments cannot change behavior. Renaming variables and eliminating dead code require understanding scope, and a naive implementation will break code that uses <code>eval</code>, <code>with</code>, or reflection on function names. For production builds, use a real minifier in your pipeline."
     },
     {
       "h2": "Why JavaScript size matters more than other assets",
@@ -178,7 +178,7 @@ const content: ToolContent = {
         "<strong>Lazy-load anything below the fold</strong> or behind an interaction.",
         "<strong>Prefer modern syntax</strong> and avoid shipping transpiled code with polyfills to browsers that do not need them.",
         "<strong>Minify and compress</strong> as the last step, not the first.",
-        "<strong>Measure with a bundle analyser</strong> - the largest contributors are frequently not the ones you expect."
+        "<strong>Measure with a bundle analyzer</strong> - the largest contributors are frequently not the ones you expect."
       ]
     },
     {
@@ -207,7 +207,7 @@ const content: ToolContent = {
     },
     {
       "q": "Does this tool rename variables?",
-      "a": "No. It performs the safe transformations - whitespace and comment removal - which cannot change behaviour. Renaming requires full scope analysis and can break code using eval or reflection. Use Terser or esbuild in your build pipeline for production."
+      "a": "No. It performs the safe transformations - whitespace and comment removal - which cannot change behavior. Renaming requires full scope analysis and can break code using eval or reflection. Use Terser or esbuild in your build pipeline for production."
     },
     {
       "q": "Does minification change how my code behaves?",
@@ -227,7 +227,7 @@ const content: ToolContent = {
     },
     {
       "q": "What reduces bundle size more than minification?",
-      "a": "Auditing dependencies and code splitting. A single convenience library can outweigh all your own code, and shipping every route's JavaScript to every visitor is far more costly than any amount of whitespace. Use a bundle analyser - the biggest contributors are rarely the expected ones."
+      "a": "Auditing dependencies and code splitting. A single convenience library can outweigh all your own code, and shipping every route's JavaScript to every visitor is far more costly than any amount of whitespace. Use a bundle analyzer - the biggest contributors are rarely the expected ones."
     },
     {
       "q": "Can I recover the original code from minified JavaScript?",

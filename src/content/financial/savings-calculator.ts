@@ -55,7 +55,7 @@ const content: ToolContent = {
     },
     {
       "steps": [
-        "<strong>Enter the monthly deposit.</strong> This amount stays the same every month. Choose your currency with the selector; the maths is identical for dollars, pounds and euros.",
+        "<strong>Enter the monthly deposit.</strong> This amount stays the same every month. Choose your currency with the selector; the math is identical for dollars, pounds and euros.",
         "<strong>Enter the annual interest rate</strong> on the account, as a percentage.",
         "<strong>Set the time period</strong> in whole years, from 1 to 10.",
         "<strong>Read the results.</strong> The panel shows the total deposited, the interest earned and the final balance, rounded to whole currency units."
@@ -250,6 +250,8 @@ const content: ToolContent = {
     }
   ],
   "related": [
+    "financial/savings-goal-calculator",
+    "financial/inflation-calculator",
     "financial/cd-calculator",
     "financial/investment-calculator",
     "financial/compound-interest-calculator",

@@ -42,7 +42,7 @@ const content: ToolContent = {
       "p": "It works for any fixed-rate car loan with equal monthly payments: a bank or credit union auto loan, dealer financing, or a hire purchase agreement in the UK that is repaid in equal installments. It does not model a balloon payment at the end, so it is not suitable for a PCP deal or a balloon loan where a large final payment is left outstanding."
     },
     {
-      "p": "Currency makes no difference to the maths. Switch the symbol to pounds or euros with the currency picker; a 25,000 pound or euro loan on the same terms gives the same numbers."
+      "p": "Currency makes no difference to the math. Switch the symbol to pounds or euros with the currency picker; a 25,000 pound or euro loan on the same terms gives the same numbers."
     },
     {
       "takeaways": [

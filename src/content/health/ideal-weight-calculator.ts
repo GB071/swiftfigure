@@ -17,7 +17,7 @@ const content: ToolContent = {
     },
     {
       "name": "Enter your height",
-      "text": "Type your height in centimetres."
+      "text": "Type your height in centimeters."
     },
     {
       "name": "Compare the results",
@@ -34,7 +34,7 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "Ideal body weight (IBW) formulas produce a single target weight from your height and sex. They were not created for fitness or aesthetics - most originated in clinical medicine, principally for calculating drug dosages and ventilator settings where a standardised weight is needed."
+      "lead": "Ideal body weight (IBW) formulas produce a single target weight from your height and sex. They were not created for fitness or aesthetics - most originated in clinical medicine, principally for calculating drug dosages and ventilator settings where a standardized weight is needed."
     },
     {
       "p": "That origin explains their main limitation. A formula that takes only height and sex cannot know your frame size, muscle mass or age. Four different formulas applied to the same person routinely disagree by several kilograms, which is itself a useful signal: there is no single correct weight for a given height."
@@ -207,7 +207,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>Do not treat any of these numbers as a target to hit.</strong> They exist to standardise clinical calculations, not to define what your body should weigh. If you want a meaningful goal, work from <a href=\"/health/body-fat-calculator\">body fat percentage</a> and waist measurement instead - both describe composition, which is what actually relates to health."
+      "callout": "<strong>Do not treat any of these numbers as a target to hit.</strong> They exist to standardize clinical calculations, not to define what your body should weigh. If you want a meaningful goal, work from <a href=\"/health/body-fat-calculator\">body fat percentage</a> and waist measurement instead - both describe composition, which is what actually relates to health."
     },
     {
       "h2": "A more useful way to set a weight goal",
@@ -218,7 +218,7 @@ const content: ToolContent = {
         "<strong>Find your healthy BMI range</strong> for your height - that is the band you are aiming to be inside, not a point.",
         "<strong>Check your waist-to-height ratio.</strong> Below 0.5 is the usual target and captures abdominal fat directly.",
         "<strong>Estimate body fat percentage</strong> to see how much of your weight is actually fat.",
-        "<strong>Set a behavioural goal, not a scale goal</strong> - training consistency and protein intake are things you control; the number on the scale is a lagging indicator.",
+        "<strong>Set a behavioral goal, not a scale goal</strong> - training consistency and protein intake are things you control; the number on the scale is a lagging indicator.",
         "<strong>Reassess every couple of months,</strong> judging by the trend rather than any single measurement."
       ]
     },

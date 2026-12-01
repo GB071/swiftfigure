@@ -91,7 +91,7 @@ const content: ToolContent = {
       "formula": "%BF = 495 / [1.29579 - 0.35004 × log<sub>10</sub>(waist + hip - neck) + 0.22100 × log<sub>10</sub>(height)] - 450"
     },
     {
-      "p": "All measurements are in centimetres. Fat mass is then body fat percentage multiplied by weight, and lean mass is whatever remains. The female formula includes hip circumference because women store proportionally more fat around the hips and thighs, which the male formula would otherwise miss entirely."
+      "p": "All measurements are in centimeters. Fat mass is then body fat percentage multiplied by weight, and lean mass is whatever remains. The female formula includes hip circumference because women store proportionally more fat around the hips and thighs, which the male formula would otherwise miss entirely."
     },
     {
       "h2": "Body fat categories",

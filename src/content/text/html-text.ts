@@ -38,7 +38,7 @@ const content: ToolContent = {
         "Block-level elements become line breaks; inline elements do not.",
         "Script and style contents are removed entirely, not converted to text.",
         "Wrapping text in HTML escapes the reserved characters so they display correctly.",
-        "Stripping tags is not the same as sanitising untrusted input."
+        "Stripping tags is not the same as sanitizing untrusted input."
       ]
     },
     {
@@ -167,11 +167,11 @@ const content: ToolContent = {
       ]
     },
     {
-      "h2": "Stripping tags is not sanitising",
+      "h2": "Stripping tags is not sanitizing",
       "id": "security"
     },
     {
-      "callout": "<strong>Do not rely on tag stripping as an XSS defence.</strong> Removing tags from untrusted input is not the same as sanitising it. Attackers have many ways to smuggle executable content past naive strippers - malformed tags, unusual encodings, event handlers in surviving attributes. For user-generated content, use an established sanitising library with an allow-list of permitted elements and attributes, and escape on output.",
+      "callout": "<strong>Do not rely on tag stripping as an XSS defense.</strong> Removing tags from untrusted input is not the same as sanitizing it. Attackers have many ways to smuggle executable content past naive strippers - malformed tags, unusual encodings, event handlers in surviving attributes. For user-generated content, use an established sanitizing library with an allow-list of permitted elements and attributes, and escape on output.",
       "warn": true
     },
     {
@@ -200,7 +200,7 @@ const content: ToolContent = {
     },
     {
       "q": "Is stripping HTML tags enough to make user input safe?",
-      "a": "No. Tag stripping is not sanitisation. Attackers can smuggle executable content past naive strippers using malformed tags, unusual encodings or surviving event handlers. Use an established sanitising library with an allow-list, and escape on output."
+      "a": "No. Tag stripping is not sanitization. Attackers can smuggle executable content past naive strippers using malformed tags, unusual encodings or surviving event handlers. Use an established sanitizing library with an allow-list, and escape on output."
     },
     {
       "q": "How do I convert plain text into HTML?",

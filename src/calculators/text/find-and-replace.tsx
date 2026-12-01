@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CopyButton } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { FIND_DEFAULTS, findReplace, findSegments, type FindOptions } from "@/formulas/text-lines";
-import { fmtNum } from "@/lib/format";
+import { useFormat } from "@/lib/currency";
 
 const SAMPLE = "The cat sat on the mat.\nCats are curious; the cat next door is called Tom.";
 
@@ -19,6 +19,7 @@ const FLAGS: [Flag, string][] = [
 const FIELD = { textAlign: "left", padding: 14, fontFamily: "ui-monospace, monospace" } as const;
 
 export default function Calculator() {
+  const { num: fmtNum } = useFormat();
   const [text, setText] = useState(SAMPLE);
   const [find, setFind] = useState("cat");
   const [rep, setRep] = useState("dog");

@@ -1,0 +1,264 @@
+// US paycheck maths for the 2026 tax year: federal income tax (standard
+// deduction and the seven brackets), Social Security, Medicare and the
+// Additional Medicare Tax, plus a flat state/local estimate. Shared by the
+// paycheck calculator and tools/figures/paycheck-calculator.mts.
+//
+// Sources, all for tax year 2026 (checked 2026-11-30):
+// - Brackets (Tables 1-3, section 4.01) and standard deductions (section 4.14):
+//   Rev. Proc. 2025-32, https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+//   (the One Big Beautiful Bill Act made the TCJA rate structure permanent and
+//   set these standard deductions; the revenue procedure reflects it).
+// - Social Security wage base $184,500 and the 6.2% employee rate:
+//   https://www.ssa.gov/oact/COLA/cbb.html
+// - Medicare 1.45% and the 0.9% Additional Medicare Tax withheld on wages over
+//   $200,000 regardless of filing status: https://www.irs.gov/taxtopics/tc560
+//   and Publication 15, https://www.irs.gov/pub/irs-pdf/p15.pdf
+// - 401(k)/403(b) elective deferral limits: see src/formulas/retirement-401k.ts.
+
+import { deferralLimit, type CatchUpAge } from "./retirement-401k.ts";
+
+export const TAX_YEAR = 2026;
+
+export type FilingStatus = "single" | "mfj" | "hoh";
+
+export const FILING_STATUS_LABELS: Record<FilingStatus, string> = {
+  single: "Single",
+  mfj: "Married filing jointly",
+  hoh: "Head of household",
+};
+
+/** Standard deduction by filing status, tax year 2026 (Rev. Proc. 2025-32 s. 4.14). */
+export const STANDARD_DEDUCTION: Record<FilingStatus, number> = {
+  single: 16100,
+  mfj: 32200,
+  hoh: 24150,
+};
+
+/** One bracket: `rate` applies to taxable income above `from` up to the next bracket's `from`. */
+export type Bracket = { from: number; rate: number };
+
+/** Federal income tax brackets, tax year 2026 (Rev. Proc. 2025-32 s. 4.01). */
+export const BRACKETS: Record<FilingStatus, Bracket[]> = {
+  single: [
+    { from: 0, rate: 0.1 },
+    { from: 12400, rate: 0.12 },
+    { from: 50400, rate: 0.22 },
+    { from: 105700, rate: 0.24 },
+    { from: 201775, rate: 0.32 },
+    { from: 256225, rate: 0.35 },
+    { from: 640600, rate: 0.37 },
+  ],
+  mfj: [
+    { from: 0, rate: 0.1 },
+    { from: 24800, rate: 0.12 },
+    { from: 100800, rate: 0.22 },
+    { from: 211400, rate: 0.24 },
+    { from: 403550, rate: 0.32 },
+    { from: 512450, rate: 0.35 },
+    { from: 768700, rate: 0.37 },
+  ],
+  hoh: [
+    { from: 0, rate: 0.1 },
+    { from: 17700, rate: 0.12 },
+    { from: 67450, rate: 0.22 },
+    { from: 105700, rate: 0.24 },
+    { from: 201750, rate: 0.32 },
+    { from: 256200, rate: 0.35 },
+    { from: 640600, rate: 0.37 },
+  ],
+};
+
+export const SOCIAL_SECURITY_RATE = 0.062;
+/** 2026 contribution and benefit base (ssa.gov). */
+export const SOCIAL_SECURITY_WAGE_BASE = 184500;
+export const MEDICARE_RATE = 0.0145;
+export const ADDITIONAL_MEDICARE_RATE = 0.009;
+/** Employers withhold the Additional Medicare Tax on wages above this, whatever the filing status. */
+export const ADDITIONAL_MEDICARE_THRESHOLD = 200000;
+
+export type PayFrequency = "weekly" | "biweekly" | "semimonthly" | "monthly" | "annual";
+
+export const PERIODS_PER_YEAR: Record<PayFrequency, number> = {
+  weekly: 52,
+  biweekly: 26,
+  semimonthly: 24,
+  monthly: 12,
+  annual: 1,
+};
+
+export const FREQUENCY_LABELS: Record<PayFrequency, string> = {
+  weekly: "Weekly (52 a year)",
+  biweekly: "Every two weeks (26 a year)",
+  semimonthly: "Twice a month (24 a year)",
+  monthly: "Monthly (12 a year)",
+  annual: "Annually (1 a year)",
+};
+
+/** Federal income tax on a year's taxable income (after the standard deduction). */
+export function federalIncomeTax(taxable: number, status: FilingStatus): number {
+  const b = BRACKETS[status];
+  let tax = 0;
+  for (let i = 0; i < b.length; i++) {
+    const top = i + 1 < b.length ? b[i + 1].from : Infinity;
+    if (taxable <= b[i].from) break;
+    tax += (Math.min(taxable, top) - b[i].from) * b[i].rate;
+  }
+  return tax;
+}
+
+/** Rate on the next dollar of taxable income. */
+export function bracketRate(taxable: number, status: FilingStatus): number {
+  const b = BRACKETS[status];
+  let rate = b[0].rate;
+  for (const br of b) if (taxable >= br.from) rate = br.rate;
+  return rate;
+}
+
+/** Social Security on a year's FICA wages: 6.2% up to the wage base. */
+export function socialSecurityTax(ficaWages: number): number {
+  return Math.min(Math.max(ficaWages, 0), SOCIAL_SECURITY_WAGE_BASE) * SOCIAL_SECURITY_RATE;
+}
+
+/** Medicare on a year's FICA wages, split into the 1.45% and the 0.9% Additional Medicare Tax. */
+export function medicareTax(ficaWages: number): { base: number; additional: number } {
+  const w = Math.max(ficaWages, 0);
+  return {
+    base: w * MEDICARE_RATE,
+    additional: Math.max(0, w - ADDITIONAL_MEDICARE_THRESHOLD) * ADDITIONAL_MEDICARE_RATE,
+  };
+}
+
+export type PaycheckInput = {
+  /** Annual gross pay. */
+  annualGross: number;
+  frequency: PayFrequency;
+  status: FilingStatus;
+  /** 401(k)/403(b) elective deferral, % of gross pay. */
+  retirementPct: number;
+  /** Age band for the deferral limit; defaults to under 50. */
+  catchUp?: CatchUpAge;
+  /** Section 125 deductions (health, dental, vision premiums, HSA/FSA) per pay period. */
+  otherPreTaxPerPeriod: number;
+  /** Flat combined state and local income tax rate, %. An estimate only. */
+  stateRatePct: number;
+};
+
+export type Amounts = {
+  gross: number;
+  retirement: number;
+  otherPreTax: number;
+  federal: number;
+  socialSecurity: number;
+  medicare: number;
+  /** Additional Medicare Tax part of `medicare`. */
+  additionalMedicare: number;
+  state: number;
+  net: number;
+};
+
+export type PaycheckResult = {
+  periods: number;
+  annual: Amounts;
+  perPeriod: Amounts;
+  /** Deferral asked for before the limit was applied. */
+  retirementRequested: number;
+  /** The annual elective deferral limit used. */
+  retirementLimit: number;
+  /** True when the deferral was cut back to the limit. */
+  retirementCapped: boolean;
+  /** Wages subject to federal and state income tax (gross minus all pre-tax deductions). */
+  incomeTaxWages: number;
+  /** Wages subject to Social Security and Medicare (gross minus Section 125 deductions only). */
+  ficaWages: number;
+  standardDeduction: number;
+  taxableIncome: number;
+  /** Federal, FICA and state tax as % of gross. */
+  effectiveRatePct: number;
+  /** Federal income tax as % of gross. */
+  effectiveFederalPct: number;
+  /** Federal bracket rate on the next dollar, %. 0 while income is under the standard deduction. */
+  marginalFederalPct: number;
+  /** Federal + FICA + state on the next dollar of gross pay (ignoring any 401(k) % change), %. */
+  marginalCombinedPct: number;
+};
+
+/** Why these inputs cannot be used, or null. */
+export function paycheckProblem(i: PaycheckInput): string | null {
+  if (!Number.isFinite(i.annualGross) || i.annualGross < 0) return "Enter a salary or hourly pay of zero or more.";
+  if (!Number.isFinite(i.retirementPct) || i.retirementPct < 0 || i.retirementPct > 100)
+    return "The 401(k) contribution must be between 0% and 100% of pay.";
+  if (!Number.isFinite(i.otherPreTaxPerPeriod) || i.otherPreTaxPerPeriod < 0) return "Other pre-tax deductions must be zero or more.";
+  if (!Number.isFinite(i.stateRatePct) || i.stateRatePct < 0 || i.stateRatePct > 20)
+    return "Enter a state and local tax rate between 0% and 20%.";
+  return null;
+}
+
+/**
+ * A year's pay worked out on annual figures and then spread evenly over the
+ * pay periods. This estimates the year's tax, not an employer's exact
+ * withholding, which follows the W-4 and Publication 15-T.
+ */
+export function paycheck(i: PaycheckInput): PaycheckResult {
+  const periods = PERIODS_PER_YEAR[i.frequency];
+  const gross = Math.max(i.annualGross, 0);
+  // Section 125 deductions cannot exceed pay.
+  const otherPreTax = Math.min(Math.max(i.otherPreTaxPerPeriod, 0) * periods, gross);
+  const retirementLimit = deferralLimit(i.catchUp ?? "under50");
+  const retirementRequested = (gross * i.retirementPct) / 100;
+  const retirement = Math.min(retirementRequested, retirementLimit, gross - otherPreTax);
+  const retirementCapped = retirement < retirementRequested - 1e-9;
+
+  const ficaWages = gross - otherPreTax;
+  const incomeTaxWages = ficaWages - retirement;
+  const standardDeduction = STANDARD_DEDUCTION[i.status];
+  const taxableIncome = Math.max(0, incomeTaxWages - standardDeduction);
+
+  const federal = federalIncomeTax(taxableIncome, i.status);
+  const socialSecurity = socialSecurityTax(ficaWages);
+  const med = medicareTax(ficaWages);
+  const medicare = med.base + med.additional;
+  const state = (incomeTaxWages * i.stateRatePct) / 100;
+  const net = gross - retirement - otherPreTax - federal - socialSecurity - medicare - state;
+
+  const annual: Amounts = {
+    gross,
+    retirement,
+    otherPreTax,
+    federal,
+    socialSecurity,
+    medicare,
+    additionalMedicare: med.additional,
+    state,
+    net,
+  };
+  const perPeriod = Object.fromEntries(Object.entries(annual).map(([k, v]) => [k, v / periods])) as Amounts;
+
+  const taxes = federal + socialSecurity + medicare + state;
+  const marginalFederalPct = incomeTaxWages < standardDeduction ? 0 : bracketRate(taxableIncome, i.status) * 100;
+  const marginalFicaPct =
+    (ficaWages < SOCIAL_SECURITY_WAGE_BASE ? SOCIAL_SECURITY_RATE * 100 : 0) +
+    MEDICARE_RATE * 100 +
+    (ficaWages >= ADDITIONAL_MEDICARE_THRESHOLD ? ADDITIONAL_MEDICARE_RATE * 100 : 0);
+
+  return {
+    periods,
+    annual,
+    perPeriod,
+    retirementRequested,
+    retirementLimit,
+    retirementCapped,
+    incomeTaxWages,
+    ficaWages,
+    standardDeduction,
+    taxableIncome,
+    effectiveRatePct: gross ? (taxes / gross) * 100 : 0,
+    effectiveFederalPct: gross ? (federal / gross) * 100 : 0,
+    marginalFederalPct,
+    marginalCombinedPct: marginalFederalPct + marginalFicaPct + i.stateRatePct,
+  };
+}
+
+/** Annual gross pay from an hourly rate: rate x hours a week x 52 weeks. */
+export function annualFromHourly(rate: number, hoursPerWeek: number): number {
+  return rate * hoursPerWeek * 52;
+}

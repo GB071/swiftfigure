@@ -42,7 +42,7 @@ const content: ToolContent = {
     {
       steps: [
         "<strong>Pick a mode.</strong> Monthly is for regular contributions from your pay. Lump sum is for a single amount, such as a bonus, an inheritance or savings you are moving into investments.",
-        "<strong>Enter the amount.</strong> Use the currency picker if you want pounds, euros or another currency; the maths is the same in any currency.",
+        "<strong>Enter the amount.</strong> Use the currency picker if you want pounds, euros or another currency; the math is the same in any currency.",
         "<strong>Enter an expected annual return.</strong> This is the average yearly growth you want to assume. Try a cautious figure and a more hopeful one to see the range.",
         "<strong>Set the time period</strong> in years, up to 50 on the slider.",
         "<strong>Optionally add a yearly increase</strong> in monthly mode. A 3% increase means a $500 contribution becomes $515 in the second year, and so on.",
@@ -52,7 +52,7 @@ const content: ToolContent = {
       callout: "<strong>Returns are not guaranteed.</strong> Every figure on this page uses a fixed, illustrative rate of return. Investments that can grow can also fall in value, and you may get back less than you put in. Use the calculator to compare scenarios, not to predict an outcome.",
       warn: true,
     },
-    { h2: "How the maths works", id: "formula" },
+    { h2: "How the math works", id: "formula" },
     {
       p: "In monthly mode, each contribution is made at the start of the month and grows at one twelfth of the annual rate per month until the end of the period. The first contribution compounds for the whole term; the last one compounds for a single month. The future value is the sum of all of them:",
     },
@@ -179,7 +179,7 @@ const content: ToolContent = {
       ul: [
         "<strong>Volatility.</strong> Real returns arrive unevenly. The same average return can produce different results depending on the order of good and bad years, especially near the end.",
         "<strong>Fees.</strong> Fund charges and platform fees come out of returns. To approximate them, lower the return you enter by the total annual fee.",
-        "<strong>Tax.</strong> Depending on the account and where you live, growth may be taxed each year, on withdrawal, or not at all. Tax rules change and are not modelled here.",
+        "<strong>Tax.</strong> Depending on the account and where you live, growth may be taxed each year, on withdrawal, or not at all. Tax rules change and are not modeled here.",
         "<strong>Inflation.</strong> The result is in future money. To think in today's money, subtract an assumed inflation rate from the return you enter.",
       ],
     },
@@ -214,7 +214,7 @@ const content: ToolContent = {
     },
     {
       q: "Does it account for fees and tax?",
-      a: "No. Fund charges, platform fees and tax all reduce what you keep. You can approximate fees by lowering the return by the total annual fee. Tax depends on the account type and the country, and is not modelled.",
+      a: "No. Fund charges, platform fees and tax all reduce what you keep. You can approximate fees by lowering the return by the total annual fee. Tax depends on the account type and the country, and is not modeled.",
     },
     {
       q: "Can I use this for a 401(k), IRA, ISA or pension?",
@@ -226,11 +226,12 @@ const content: ToolContent = {
     },
   ],
   related: [
+    "financial/401k-calculator",
     "financial/mutual-fund-calculator",
     "financial/retirement-calculator",
     "financial/cd-calculator",
     "financial/savings-calculator",
-    "financial/compound-interest-calculator",
+    "financial/compound-interest-calculator"
   ],
 };
 

@@ -43,7 +43,7 @@ const content: ToolContent = {
     },
     {
       "takeaways": [
-        "Per cent literally means \"per hundred\", so 25% is just the fraction 25/100.",
+        "Percent literally means \"per hundred\", so 25% is just the fraction 25/100.",
         "To find a percentage of a number, multiply by the percentage and divide by 100.",
         "Percentage change always uses the ORIGINAL value as the denominator.",
         "A 50% rise followed by a 50% fall does not return you to where you started.",
@@ -250,7 +250,7 @@ const content: ToolContent = {
     {
       "ul": [
         "An increase of <strong>2 percentage points</strong> (6 - 4)",
-        "An increase of <strong>50 per cent</strong> ((6 - 4) ÷ 4 × 100)"
+        "An increase of <strong>50 percent</strong> ((6 - 4) ÷ 4 × 100)"
       ]
     },
     {
@@ -340,7 +340,7 @@ const content: ToolContent = {
       "a": "If a rate moves from 4 percent to 6 percent, that is a rise of 2 percentage points but a rise of 50 percent. Percentage points measure the arithmetic gap between two percentages; percentages measure the relative change. News reports frequently mix them up."
     },
     {
-      "q": "Why is a 50 percent loss not cancelled by a 50 percent gain?",
+      "q": "Why is a 50 percent loss not canceled by a 50 percent gain?",
       "a": "Because each percentage applies to a different base. A 50 percent loss on 100 leaves 50, and a 50 percent gain on 50 only brings you back to 75. To recover from a 50 percent loss you need a 100 percent gain."
     },
     {

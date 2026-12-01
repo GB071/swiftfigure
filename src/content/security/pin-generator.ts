@@ -20,7 +20,7 @@ const content: ToolContent = {
       "text": "A secure random PIN is produced instantly."
     },
     {
-      "name": "Memorise it",
+      "name": "Memorize it",
       "text": "Commit it to memory rather than writing it down with the card."
     }
   ],
@@ -33,7 +33,7 @@ const content: ToolContent = {
       "lead": "A four-digit PIN has only 10,000 possible values, which is not many. That small space is tolerable because systems limit you to three attempts - but it becomes dangerous the moment your PIN is one of the handful that everyone chooses."
     },
     {
-      "p": "Analysis of leaked PIN datasets has consistently found that a small number of PINs account for a startlingly large share of all PINs in use. Roughly one in ten people uses 1234. The top twenty PINs cover a substantial fraction of the total. An attacker with three guesses and a list of common PINs has far better odds than the 3-in-10,000 that the maths suggests."
+      "p": "Analysis of leaked PIN datasets has consistently found that a small number of PINs account for a startlingly large share of all PINs in use. Roughly one in ten people uses 1234. The top twenty PINs cover a substantial fraction of the total. An attacker with three guesses and a list of common PINs has far better odds than the 3-in-10,000 that the math suggests."
     },
     {
       "takeaways": [
@@ -220,7 +220,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can I write my PIN down?",
-      "a": "Not with the card, and not anywhere in the same wallet or bag. Most bank terms treat that as negligence and it can void your fraud protection, leaving you liable. A password manager is a reasonable place to record it if you genuinely cannot memorise it."
+      "a": "Not with the card, and not anywhere in the same wallet or bag. Most bank terms treat that as negligence and it can void your fraud protection, leaving you liable. A password manager is a reasonable place to record it if you genuinely cannot memorize it."
     },
     {
       "q": "Should I use the same PIN for all my cards?",

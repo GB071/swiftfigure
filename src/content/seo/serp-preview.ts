@@ -17,7 +17,7 @@ const content: ToolContent = {
     },
     {
       "name": "Switch between desktop and mobile",
-      "text": "Each has different width and truncation behaviour."
+      "text": "Each has different width and truncation behavior."
     },
     {
       "name": "Adjust until it reads well",
@@ -129,7 +129,7 @@ const content: ToolContent = {
             "~120 before the fold"
           ]
         ],
-        "note": "The majority of searches now happen on mobile, so if you have to optimise for one, optimise for mobile - while staying inside the desktop title limit, which is the tighter constraint."
+        "note": "The majority of searches now happen on mobile, so if you have to optimize for one, optimize for mobile - while staying inside the desktop title limit, which is the tighter constraint."
       }
     },
     {
@@ -178,12 +178,12 @@ const content: ToolContent = {
         "<strong>Whether Google will use your title and description at all</strong> - it frequently rewrites both.",
         "<strong>Query-specific bolding,</strong> which varies with what each person searched for.",
         "<strong>Your actual position,</strong> which depends on everything other than the snippet.",
-        "<strong>Personalised and localised variations</strong> in the results page.",
+        "<strong>Personalized and localized variations</strong> in the results page.",
         "<strong>Ads and other features</strong> above your result, which affect how far down you appear."
       ]
     },
     {
-      "callout": "<strong>Everything runs in your browser.</strong> Your content is analysed entirely on your own device - nothing is uploaded, logged or stored."
+      "callout": "<strong>Everything runs in your browser.</strong> Your content is analyzed entirely on your own device - nothing is uploaded, logged or stored."
     }
   ],
   "faq": [
@@ -200,7 +200,7 @@ const content: ToolContent = {
       "a": "Roughly 50 to 60 for the title and 150 to 160 for the description on desktop. Both limits are actually pixel widths - around 580 and 920 pixels - so wide characters reduce the effective character count."
     },
     {
-      "q": "Should I optimise for mobile or desktop?",
+      "q": "Should I optimize for mobile or desktop?",
       "a": "Mobile, since that is where most searches now happen, while staying within the desktop title limit because it is the tighter constraint. Mobile shows more title text by wrapping to two lines but cuts the description sooner."
     },
     {

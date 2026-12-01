@@ -216,12 +216,14 @@ const content: ToolContent = {
     },
   ],
   related: [
+    "financial/401k-calculator",
+    "financial/savings-goal-calculator",
     "financial/cd-calculator",
     "financial/investment-calculator",
     "financial/savings-calculator",
     "financial/loan-calculator",
     "financial/mutual-fund-calculator",
-    "financial/retirement-calculator",
+    "financial/retirement-calculator"
   ],
 };
 

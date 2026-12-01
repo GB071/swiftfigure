@@ -6,14 +6,14 @@ const content: ToolContent = {
   "intro": "Apply proper title-case rules - first and last words always capitalized, articles and short prepositions lowercase.",
   "title": "Title Case Converter - APA, MLA, Chicago &amp; AP",
   "ogTitle": "Title Case Converter - APA, MLA, Chicago, AP",
-  "description": "Free title case converter following APA, MLA, Chicago and AP style rules. Capitalise headlines correctly, with the differences explained.",
+  "description": "Free title case converter following APA, MLA, Chicago and AP style rules. Capitalize headlines correctly, with the differences explained.",
   "keywords": "title case converter, APA title case, MLA capitalization, Chicago style title, AP style headline, headline capitalization",
   "features": "APA, MLA, Chicago and AP style rules, instant conversion",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
       "name": "Paste your title",
-      "text": "Enter the headline or title you want to capitalise."
+      "text": "Enter the headline or title you want to capitalize."
     },
     {
       "name": "Choose a style guide",
@@ -21,7 +21,7 @@ const content: ToolContent = {
     },
     {
       "name": "Copy the result",
-      "text": "The correctly capitalised title appears immediately."
+      "text": "The correctly capitalized title appears immediately."
     }
   ],
   "body": [
@@ -30,17 +30,17 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "Title case seems simple - capitalise the important words - until you have to decide what counts as important. Is \"with\" capitalised? What about \"is\"? Does a four-letter preposition behave differently from a three-letter one? The answer depends entirely on which style guide you follow, and the major guides genuinely disagree."
+      "lead": "Title case seems simple - capitalize the important words - until you have to decide what counts as important. Is \"with\" capitalized? What about \"is\"? Does a four-letter preposition behave differently from a three-letter one? The answer depends entirely on which style guide you follow, and the major guides genuinely disagree."
     },
     {
-      "p": "This converter implements the rules for the four most widely used guides, so you can produce a correctly capitalised title without memorising any of them."
+      "p": "This converter implements the rules for the four most widely used guides, so you can produce a correctly capitalized title without memorizing any of them."
     },
     {
       "takeaways": [
-        "All major guides capitalise the first and last word regardless of what it is.",
-        "All guides capitalise nouns, pronouns, verbs, adjectives and adverbs.",
-        "They differ on prepositions: APA and Chicago use length, AP capitalises those of four letters or more.",
-        "\"Is\", \"Are\", \"Be\" and \"Was\" are verbs and are always capitalised, however short.",
+        "All major guides capitalize the first and last word regardless of what it is.",
+        "All guides capitalize nouns, pronouns, verbs, adjectives and adverbs.",
+        "They differ on prepositions: APA and Chicago use length, AP capitalizes those of four letters or more.",
+        "\"Is\", \"Are\", \"Be\" and \"Was\" are verbs and are always capitalized, however short.",
         "Subtitles after a colon start with a capital in every guide."
       ]
     },
@@ -122,7 +122,7 @@ const content: ToolContent = {
             "Both parts"
           ]
         ],
-        "note": "The practical upshot: APA and AP capitalise longer prepositions, while MLA and Chicago leave prepositions lowercase regardless of length."
+        "note": "The practical upshot: APA and AP capitalize longer prepositions, while MLA and Chicago leave prepositions lowercase regardless of length."
       }
     },
     {
@@ -156,7 +156,7 @@ const content: ToolContent = {
             "A Study of the Effects Between Groups and Their Outcomes"
           ]
         ],
-        "note": "The only difference is \"Between\" - a seven-letter preposition, capitalised by APA and AP because it exceeds four letters, left lowercase by MLA and Chicago because it is a preposition."
+        "note": "The only difference is \"Between\" - a seven-letter preposition, capitalized by APA and AP because it exceeds four letters, left lowercase by MLA and Chicago because it is a preposition."
       }
     },
     {
@@ -172,10 +172,10 @@ const content: ToolContent = {
       ]
     },
     {
-      "p": "Every one of these is capitalised anyway if it is the first or last word of the title. \"The Sun Also Rises\" keeps its capital T; \"What Are You Waiting For\" keeps its capital F."
+      "p": "Every one of these is capitalized anyway if it is the first or last word of the title. \"The Sun Also Rises\" keeps its capital T; \"What Are You Waiting For\" keeps its capital F."
     },
     {
-      "callout": "<strong>The most common title case error.</strong> Lowercasing \"is\", \"are\", \"be\" and \"was\" because they are short. They are verbs, and every style guide capitalises verbs regardless of length. \"What Is Title Case\" is correct; \"What is Title Case\" is not.",
+      "callout": "<strong>The most common title case error.</strong> Lowercasing \"is\", \"are\", \"be\" and \"was\" because they are short. They are verbs, and every style guide capitalizes verbs regardless of length. \"What Is Title Case\" is correct; \"What is Title Case\" is not.",
       "warn": true
     },
     {
@@ -227,35 +227,35 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "What is title case?",
-      "a": "A capitalisation style for titles and headlines in which the significant words are capitalised while articles, short prepositions and coordinating conjunctions remain lowercase. The first and last words are always capitalised regardless of what they are."
+      "a": "A capitalization style for titles and headlines in which the significant words are capitalized while articles, short prepositions and coordinating conjunctions remain lowercase. The first and last words are always capitalized regardless of what they are."
     },
     {
-      "q": "Which words are not capitalised in title case?",
-      "a": "Articles (a, an, the), coordinating conjunctions (and, but, or, nor, for, so, yet), short prepositions (at, by, in, of, on, to, up) and the \"to\" in an infinitive. All of these are still capitalised if they fall first or last in the title."
+      "q": "Which words are not capitalized in title case?",
+      "a": "Articles (a, an, the), coordinating conjunctions (and, but, or, nor, for, so, yet), short prepositions (at, by, in, of, on, to, up) and the \"to\" in an infinitive. All of these are still capitalized if they fall first or last in the title."
     },
     {
-      "q": "Should \"is\" be capitalised in a title?",
-      "a": "Yes, always. \"Is\" is a verb, and every major style guide capitalises verbs regardless of length. Lowercasing it because it is short is the single most common title case error. \"What Is Title Case\" is correct."
+      "q": "Should \"is\" be capitalized in a title?",
+      "a": "Yes, always. \"Is\" is a verb, and every major style guide capitalizes verbs regardless of length. Lowercasing it because it is short is the single most common title case error. \"What Is Title Case\" is correct."
     },
     {
       "q": "What is the difference between APA and MLA title case?",
-      "a": "Chiefly how they treat longer prepositions. APA capitalises prepositions of four or more letters, so it produces \"Between\". MLA leaves prepositions lowercase regardless of length, producing \"between\". Both lowercase short prepositions and articles."
+      "a": "Chiefly how they treat longer prepositions. APA capitalizes prepositions of four or more letters, so it produces \"Between\". MLA leaves prepositions lowercase regardless of length, producing \"between\". Both lowercase short prepositions and articles."
     },
     {
       "q": "How does AP style differ for headlines?",
-      "a": "AP capitalises prepositions of four letters or more, matching APA on that point, and is the standard in journalism and press releases. Some publications also apply their own house variations on top of AP."
+      "a": "AP capitalizes prepositions of four letters or more, matching APA on that point, and is the standard in journalism and press releases. Some publications also apply their own house variations on top of AP."
     },
     {
       "q": "Should I use title case or sentence case for web content?",
       "a": "Either, as long as you are consistent. Sentence case has become the dominant convention in technology and product writing because it reads faster and feels less formal. Title case remains standard in journalism and academic publishing."
     },
     {
-      "q": "How is a hyphenated word capitalised in a title?",
-      "a": "Most guides capitalise both parts, giving \"Well-Known\" and \"Self-Esteem\". Chicago has more nuanced rules that leave the second part lowercase in certain compounds, so check the specific guidance if you are writing to Chicago style."
+      "q": "How is a hyphenated word capitalized in a title?",
+      "a": "Most guides capitalize both parts, giving \"Well-Known\" and \"Self-Esteem\". Chicago has more nuanced rules that leave the second part lowercase in certain compounds, so check the specific guidance if you are writing to Chicago style."
     },
     {
       "q": "What happens to the word after a colon?",
-      "a": "It is capitalised in every major style guide, because a subtitle is treated as beginning a new title. \"A Study of Outcomes: Evidence From Three Schools\" is correct."
+      "a": "It is capitalized in every major style guide, because a subtitle is treated as beginning a new title. \"A Study of Outcomes: Evidence From Three Schools\" is correct."
     }
   ],
   "related": [

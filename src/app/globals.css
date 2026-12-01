@@ -3252,3 +3252,35 @@ main section[data-section] { scroll-margin-top: 72px; }
   .saved-page .category-tools * + .privacy-settings > .list-heading:first-child { margin-top: 36px; }
 }
 .privacy-settings + .settings-help { margin-top: 14px; }
+
+/* Header "More" dropdown (2026-12-01): the categories without their own menu item. */
+.nav-more { position: relative; }
+.nav-more-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--text-muted); font-weight: 500; font-size: 15px;
+  padding: 12px 16px; border-radius: var(--radius-sm); width: 100%;
+  transition: all var(--t-fast);
+}
+.nav-more-btn:hover, .nav-more.open .nav-more-btn { color: var(--text); background: var(--surface-1); }
+.nav-more-btn.active { color: var(--text); background: var(--surface-1); font-weight: 600; }
+.nav-more-btn svg { transition: transform var(--t-fast); }
+.nav-more.open .nav-more-btn svg { transform: rotate(180deg); }
+/* Slide-down panel (narrow screens): the items show inline, indented. */
+.nav-more-menu { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; }
+.nav-more-all { border-top: 1px solid var(--border); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+@media (min-width: 768px) {
+  .nav-more-btn { padding: 8px 12px; font-size: 14.5px; width: auto; }
+  .nav-more-menu {
+    position: absolute; top: 100%; right: 0; z-index: 60;
+    min-width: 210px; padding: 6px; margin-top: 6px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow-md);
+    opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity var(--t-fast), transform var(--t-fast);
+  }
+  /* Invisible bridge so the pointer can cross the gap without closing it. */
+  .nav-more-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+  .nav-more.open .nav-more-menu { opacity: 1; transform: none; pointer-events: auto; }
+  .nav .nav-more-menu a { display: block; width: 100%; padding: 9px 12px; }
+  .nav-more-all { margin-top: 4px; }
+}

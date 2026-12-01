@@ -30,7 +30,7 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "A hashtag turns a word into a clickable, searchable label. Its function is categorisation - telling a platform what your post is about so it can be surfaced to people interested in that topic."
+      "lead": "A hashtag turns a word into a clickable, searchable label. Its function is categorization - telling a platform what your post is about so it can be surfaced to people interested in that topic."
     },
     {
       "p": "How much hashtags actually help varies enormously by platform. On Instagram and TikTok they remain a genuine discovery mechanism. On Facebook and LinkedIn their effect is marginal. On X they are useful mainly for joining an existing conversation."
@@ -41,7 +41,7 @@ const content: ToolContent = {
         "Optimal count varies by platform, from 1-2 on X to 8-15 on Instagram.",
         "Mix broad, niche and branded tags rather than using one tier only.",
         "Hashtags cannot contain spaces or punctuation.",
-        "Capitalising each word improves screen reader pronunciation."
+        "Capitalizing each word improves screen reader pronunciation."
       ]
     },
     {
@@ -82,7 +82,7 @@ const content: ToolContent = {
             "-"
           ]
         ],
-        "note": "Although matching ignores case, capitalising each word - #SocialMediaMarketing rather than #socialmediamarketing - is much easier to read and, importantly, lets screen readers pronounce it correctly."
+        "note": "Although matching ignores case, capitalizing each word - #SocialMediaMarketing rather than #socialmediamarketing - is much easier to read and, importantly, lets screen readers pronounce it correctly."
       }
     },
     {
@@ -222,7 +222,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>Everything runs in your browser.</strong> Your content is analysed entirely on your own device - nothing is uploaded, logged or stored."
+      "callout": "<strong>Everything runs in your browser.</strong> Your content is analyzed entirely on your own device - nothing is uploaded, logged or stored."
     }
   ],
   "faq": [
@@ -235,8 +235,8 @@ const content: ToolContent = {
       "a": "On Instagram and TikTok they remain a genuine discovery mechanism. On Facebook and LinkedIn their effect is marginal, and on X they are most useful for joining an existing conversation rather than for reach."
     },
     {
-      "q": "Should I capitalise hashtags?",
-      "a": "Yes, capitalise each word. Matching ignores case, but #SocialMediaMarketing is far easier to read than #socialmediamarketing and, more importantly, lets screen readers detect word boundaries and pronounce it correctly."
+      "q": "Should I capitalize hashtags?",
+      "a": "Yes, capitalize each word. Matching ignores case, but #SocialMediaMarketing is far easier to read than #socialmediamarketing and, more importantly, lets screen readers detect word boundaries and pronounce it correctly."
     },
     {
       "q": "Can hashtags contain spaces or punctuation?",

@@ -155,7 +155,7 @@ const content: ToolContent = {
           ],
           [
             "52 / 17",
-            "Popularised by a productivity study of high performers"
+            "Popularized by a productivity study of high performers"
           ]
         ],
         "note": "There is nothing sacred about 25 minutes. Cirillo chose it because it suited him. The right interval is the longest one you can sustain without your attention degrading."
@@ -171,7 +171,7 @@ const content: ToolContent = {
     {
       "ul": [
         "<strong>Skipping breaks</strong> because you are in flow. Occasionally justified; habitually it defeats the method entirely.",
-        "<strong>Spending the break on a screen.</strong> Scrolling is not recovery. Stand up and look at something more than six metres away.",
+        "<strong>Spending the break on a screen.</strong> Scrolling is not recovery. Stand up and look at something more than six meters away.",
         "<strong>Starting without deciding what you will do.</strong> A pomodoro spent working out what to work on is a wasted pomodoro.",
         "<strong>Multitasking within a block,</strong> which discards the entire benefit.",
         "<strong>Treating the count as a target.</strong> The number of pomodoros is a measurement, not a score."

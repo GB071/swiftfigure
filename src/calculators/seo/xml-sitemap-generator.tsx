@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormat } from "@/lib/currency";
 import { useState, useSyncExternalStore } from "react";
 import { Select, type Option } from "@/components/controls";
 import { DateInput } from "@/components/date-input";
@@ -18,10 +19,10 @@ const FREQ: Option[] = [{ value: "", label: "Leave out" }, ...CHANGEFREQS.map((f
 const PRIO: Option[] = [{ value: "", label: "Leave out" }, ...PRIORITIES.map((p) => ({ value: p, label: p }))];
 
 const noop = () => () => {};
-const fmt = (n: number) => n.toLocaleString("en-US");
 const size = (b: number) => (b < 1024 ? b + " B" : b < 1048576 ? (b / 1024).toFixed(1) + " KB" : (b / 1048576).toFixed(2) + " MB");
 
 export default function Calculator() {
+  const { num: fmt } = useFormat();
   const [text, setText] = useState(SAMPLE);
   const [lastmod, setLastmod] = useState<LastmodMode>("today");
   const [date, setDate] = useState("");

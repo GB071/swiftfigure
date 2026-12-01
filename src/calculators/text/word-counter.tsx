@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { wordStats } from "@/formulas/text";
-import { fmtNum } from "@/lib/format";
+import { useFormat } from "@/lib/currency";
 
 export default function Calculator() {
+  const { num: fmtNum } = useFormat();
   const [text, setText] = useState("");
   const s = wordStats(text);
 

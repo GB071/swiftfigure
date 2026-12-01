@@ -99,7 +99,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>Google rewrites titles more often than most people realise.</strong> Studies have found it changes the displayed title for a substantial share of results, typically when the title is stuffed with keywords, identical across many pages, or a poor match for the query. A clear, specific, human title is the most reliable way to have your own version shown."
+      "callout": "<strong>Google rewrites titles more often than most people realize.</strong> Studies have found it changes the displayed title for a substantial share of results, typically when the title is stuffed with keywords, identical across many pages, or a poor match for the query. A clear, specific, human title is the most reliable way to have your own version shown."
     },
     {
       "h2": "Title patterns that work",
@@ -188,7 +188,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>Everything runs in your browser.</strong> Your content is analysed entirely on your own device - nothing is uploaded, logged or stored."
+      "callout": "<strong>Everything runs in your browser.</strong> Your content is analyzed entirely on your own device - nothing is uploaded, logged or stored."
     }
   ],
   "faq": [

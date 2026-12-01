@@ -348,7 +348,7 @@ const content: ToolContent = {
     },
     {
       "q": "What is the difference between an ounce and a fluid ounce?",
-      "a": "An ounce measures weight and equals about 28.35 grams. A fluid ounce measures volume and equals about 29.57 millilitres in the US system. They are entirely different quantities that unfortunately share a name."
+      "a": "An ounce measures weight and equals about 28.35 grams. A fluid ounce measures volume and equals about 29.57 milliliters in the US system. They are entirely different quantities that unfortunately share a name."
     },
     {
       "q": "What is a troy ounce?",

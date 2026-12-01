@@ -58,3 +58,6 @@ next-env.d.ts
 
 # Temporary parity-test fixture
 /tests/legacy-site/financial/.home-loan-schedule.tmp.html
+
+# Local image benchmark samples (not committed)
+/.bench/

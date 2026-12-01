@@ -127,7 +127,7 @@ const content: ToolContent = {
           [
             "?",
             "Zero or one",
-            "colou?r matches color and colour"
+            "colou?r matches color and color"
           ],
           [
             "{n}",
@@ -153,7 +153,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>Greedy versus lazy, the classic example.</strong> Against <code>&lt;a&gt;&lt;b&gt;</code>, the pattern <code>&lt;.*&gt;</code> matches the whole string, because <code>*</code> takes as much as it can and then backtracks only enough to let the final <code>&gt;</code> match. The lazy version <code>&lt;.*?&gt;</code> matches just <code>&lt;a&gt;</code>. This single behaviour accounts for a large share of confusing regex results."
+      "callout": "<strong>Greedy versus lazy, the classic example.</strong> Against <code>&lt;a&gt;&lt;b&gt;</code>, the pattern <code>&lt;.*&gt;</code> matches the whole string, because <code>*</code> takes as much as it can and then backtracks only enough to let the final <code>&gt;</code> match. The lazy version <code>&lt;.*?&gt;</code> matches just <code>&lt;a&gt;</code>. This single behavior accounts for a large share of confusing regex results."
     },
     {
       "h2": "Groups and references",

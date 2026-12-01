@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CopyButton } from "@/components/controls";
 import { DEDUPE_DEFAULTS, removeDuplicateLines, type DedupeOptions } from "@/formulas/text-lines";
-import { fmtNum } from "@/lib/format";
+import { useFormat } from "@/lib/currency";
 
 const SAMPLE = "apple\nbanana\nApple\ncherry\nbanana\n  cherry\ndate";
 
@@ -16,6 +16,7 @@ const FLAGS: [Flag, string][] = [
 ];
 
 export default function Calculator() {
+  const { num: fmtNum } = useFormat();
   const [text, setText] = useState(SAMPLE);
   const [opts, setOpts] = useState<DedupeOptions>(DEDUPE_DEFAULTS);
   const r = removeDuplicateLines(text, opts);

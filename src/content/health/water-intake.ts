@@ -6,9 +6,9 @@ const content: ToolContent = {
   "intro": "Estimate daily water needs based on body weight, activity and climate.",
   "title": "Water Intake Calculator - Daily Hydration Needs",
   "ogTitle": "Water Intake Calculator - Daily Hydration Needs",
-  "description": "Free daily water intake calculator based on weight, activity, climate and pregnancy. See how many litres, cups and glasses you need each day.",
+  "description": "Free daily water intake calculator based on weight, activity, climate and pregnancy. See how many liters, cups and glasses you need each day.",
   "keywords": "water intake calculator, daily water intake, how much water should I drink, hydration calculator, water per day by weight",
-  "features": "Weight-based baseline, activity, climate and pregnancy adjustments, litres, ounces, cups and hourly pacing",
+  "features": "Weight-based baseline, activity, climate and pregnancy adjustments, liters, ounces, cups and hourly pacing",
   "appCategory": "HealthApplication",
   "howto": [
     {
@@ -29,7 +29,7 @@ const content: ToolContent = {
     },
     {
       "name": "Read your target",
-      "text": "The result shows litres per day along with cups, glasses and an hourly pace."
+      "text": "The result shows liters per day along with cups, glasses and an hourly pace."
     }
   ],
   "body": [
@@ -41,7 +41,7 @@ const content: ToolContent = {
       "lead": "There is no single correct answer, which is why the familiar \"eight glasses a day\" advice has survived despite having no real evidence behind it. Fluid requirements scale with body size, how much you sweat, the climate you are in, and your physiological state."
     },
     {
-      "p": "This calculator starts from a weight-based baseline - around 33 ml per kilogram of body weight - and adds allowances for exercise, heat and pregnancy or breastfeeding. That produces a personalised target rather than a one-size-fits-all number."
+      "p": "This calculator starts from a weight-based baseline - around 33 ml per kilogram of body weight - and adds allowances for exercise, heat and pregnancy or breastfeeding. That produces a personalized target rather than a one-size-fits-all number."
     },
     {
       "p": "One important clarification: this is total <em>fluid</em>, and roughly 20% of most people's intake comes from food. Fruit, vegetables, soup, milk, tea and coffee all count towards it."
@@ -52,7 +52,7 @@ const content: ToolContent = {
         "Exercise, heat, altitude, pregnancy and breastfeeding all raise requirements.",
         "Roughly 20% of daily fluid typically comes from food.",
         "Tea and coffee do count - the diuretic effect of moderate caffeine is modest.",
-        "Urine colour is a more practical guide than any calculated target."
+        "Urine color is a more practical guide than any calculated target."
       ]
     },
     {
@@ -90,9 +90,9 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "Baseline = 70 × 0.033 = <strong>2.31 litres a day</strong>",
-        "Add an hour of exercise: 2.31 + 0.7 = <strong>3.01 litres</strong>",
-        "Add a hot climate as well: 3.01 + 0.6 = <strong>3.61 litres</strong>"
+        "Baseline = 70 × 0.033 = <strong>2.31 liters a day</strong>",
+        "Add an hour of exercise: 2.31 + 0.7 = <strong>3.01 liters</strong>",
+        "Add a hot climate as well: 3.01 + 0.6 = <strong>3.61 liters</strong>"
       ]
     },
     {
@@ -157,22 +157,22 @@ const content: ToolContent = {
       }
     },
     {
-      "h2": "The best real-world check: urine colour",
+      "h2": "The best real-world check: urine color",
       "id": "urine"
     },
     {
-      "p": "No calculator can see how much you are actually losing. Urine colour is free, immediate and genuinely informative:"
+      "p": "No calculator can see how much you are actually losing. Urine color is free, immediate and genuinely informative:"
     },
     {
       "table": {
         "head": [
-          "Colour",
+          "Color",
           "What it suggests",
           "Action"
         ],
         "rows": [
           [
-            "Clear / colourless",
+            "Clear / colorless",
             "Possibly drinking more than needed",
             "Ease off slightly"
           ],
@@ -197,7 +197,7 @@ const content: ToolContent = {
             "Drink promptly and keep drinking"
           ]
         ],
-        "note": "Some vitamin supplements, notably B vitamins, turn urine bright yellow regardless of hydration. Certain medications and foods can also affect colour."
+        "note": "Some vitamin supplements, notably B vitamins, turn urine bright yellow regardless of hydration. Certain medications and foods can also affect color."
       }
     },
     {
@@ -225,9 +225,9 @@ const content: ToolContent = {
       "ul": [
         "You are exercising, especially for longer than an hour or in heat.",
         "You are in a hot, humid or high-altitude environment.",
-        "You have a fever, vomiting or diarrhoea.",
+        "You have a fever, vomiting or diarrhea.",
         "You are pregnant or breastfeeding.",
-        "You are on a high-protein or high-fibre diet."
+        "You are on a high-protein or high-fiber diet."
       ]
     },
     {
@@ -251,11 +251,11 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "How much water should I drink a day?",
-      "a": "A reasonable baseline is about 33 ml per kilogram of body weight, so roughly 2.3 litres for a 70 kg adult. Add around 0.7 litres for an hour of exercise and up to 0.6 litres for hot conditions. Pregnancy and breastfeeding raise the requirement further."
+      "a": "A reasonable baseline is about 33 ml per kilogram of body weight, so roughly 2.3 liters for a 70 kg adult. Add around 0.7 liters for an hour of exercise and up to 0.6 liters for hot conditions. Pregnancy and breastfeeding raise the requirement further."
     },
     {
       "q": "Is eight glasses a day correct?",
-      "a": "It is a rough approximation that happens to land near the right figure for an average-sized sedentary adult, but it has no strong evidence behind it. Requirements scale with body size, activity and climate, so a 50 kg office worker and a 90 kg labourer in the heat need very different amounts."
+      "a": "It is a rough approximation that happens to land near the right figure for an average-sized sedentary adult, but it has no strong evidence behind it. Requirements scale with body size, activity and climate, so a 50 kg office worker and a 90 kg laborer in the heat need very different amounts."
     },
     {
       "q": "Does tea or coffee count towards water intake?",
@@ -263,7 +263,7 @@ const content: ToolContent = {
     },
     {
       "q": "How do I know if I am drinking enough?",
-      "a": "Urine colour is the most practical check. Pale straw to light yellow suggests good hydration; dark yellow or amber means you should drink. Note that B vitamin supplements can turn urine bright yellow regardless of hydration status."
+      "a": "Urine color is the most practical check. Pale straw to light yellow suggests good hydration; dark yellow or amber means you should drink. Note that B vitamin supplements can turn urine bright yellow regardless of hydration status."
     },
     {
       "q": "Can I drink too much water?",
@@ -271,7 +271,7 @@ const content: ToolContent = {
     },
     {
       "q": "How much water do I need while pregnant?",
-      "a": "Pregnancy typically adds around 0.3 litres a day to baseline requirements, and breastfeeding adds substantially more - around 0.7 litres. Both figures are built into this calculator, but your midwife or doctor can advise on your specific situation."
+      "a": "Pregnancy typically adds around 0.3 liters a day to baseline requirements, and breastfeeding adds substantially more - around 0.7 liters. Both figures are built into this calculator, but your midwife or doctor can advise on your specific situation."
     },
     {
       "q": "Does food count towards hydration?",
@@ -279,7 +279,7 @@ const content: ToolContent = {
     },
     {
       "q": "Should I drink more when exercising?",
-      "a": "Yes. Add roughly 0.35 litres per 30 minutes of exercise, and more in heat. For sessions longer than about an hour, or in hot conditions, replacing electrolytes as well as water becomes important, which is where sports drinks have a genuine use."
+      "a": "Yes. Add roughly 0.35 liters per 30 minutes of exercise, and more in heat. For sessions longer than about an hour, or in hot conditions, replacing electrolytes as well as water becomes important, which is where sports drinks have a genuine use."
     }
   ],
   "related": [

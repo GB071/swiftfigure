@@ -13,7 +13,7 @@ const content: ToolContent = {
   "howto": [
     {
       "name": "Choose your unit system",
-      "text": "Switch between metric centimetres and kilograms or imperial feet, inches and pounds."
+      "text": "Switch between metric centimeters and kilograms or imperial feet, inches and pounds."
     },
     {
       "name": "Enter your height",
@@ -54,8 +54,8 @@ const content: ToolContent = {
     },
     {
       "steps": [
-        "<strong>Pick your unit system.</strong> Metric uses centimetres and kilograms; imperial uses feet, inches and pounds.",
-        "<strong>Enter your height</strong> as accurately as you can - a two-centimetre error changes BMI noticeably.",
+        "<strong>Pick your unit system.</strong> Metric uses centimeters and kilograms; imperial uses feet, inches and pounds.",
+        "<strong>Enter your height</strong> as accurately as you can - a two-centimeter error changes BMI noticeably.",
         "<strong>Enter your weight.</strong> For consistency, weigh yourself at the same time of day, ideally in the morning.",
         "<strong>Read the gauge and the category,</strong> then look at the healthy weight range shown for your height."
       ]
@@ -240,7 +240,7 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "How is BMI calculated?",
-      "a": "In metric units, BMI is weight in kilograms divided by height in metres squared. In imperial units it is 703 multiplied by weight in pounds divided by height in inches squared. Both give the same result - someone 175 cm tall weighing 70 kg has a BMI of about 22.9."
+      "a": "In metric units, BMI is weight in kilograms divided by height in meters squared. In imperial units it is 703 multiplied by weight in pounds divided by height in inches squared. Both give the same result - someone 175 cm tall weighing 70 kg has a BMI of about 22.9."
     },
     {
       "q": "What is a healthy BMI?",
@@ -256,7 +256,7 @@ const content: ToolContent = {
     },
     {
       "q": "Does BMI work for children?",
-      "a": "Not with adult categories. Children and teenagers are assessed on age- and sex-specific percentile charts, because healthy body composition changes substantially through growth. A paediatrician or the relevant national growth chart is the right reference."
+      "a": "Not with adult categories. Children and teenagers are assessed on age- and sex-specific percentile charts, because healthy body composition changes substantially through growth. A pediatrician or the relevant national growth chart is the right reference."
     },
     {
       "q": "Is BMI different for men and women?",

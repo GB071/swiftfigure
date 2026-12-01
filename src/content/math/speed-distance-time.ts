@@ -36,15 +36,15 @@ const content: ToolContent = {
       "formula": "Speed = Distance ÷ Time<br><br>Distance = Speed × Time<br><br>Time = Distance ÷ Speed"
     },
     {
-      "p": "The only real difficulty is unit consistency. If speed is in kilometres per hour, distance must be in kilometres and time in hours. Mixing minutes into an hours-based calculation is the most common source of wrong answers."
+      "p": "The only real difficulty is unit consistency. If speed is in kilometers per hour, distance must be in kilometers and time in hours. Mixing minutes into an hours-based calculation is the most common source of wrong answers."
     },
     {
       "takeaways": [
         "One relationship, three rearrangements - know two values to get the third.",
-        "Units must be consistent: km/h with km and hours, m/s with metres and seconds.",
+        "Units must be consistent: km/h with km and hours, m/s with meters and seconds.",
         "To convert km/h to m/s, divide by 3.6.",
         "Average speed over a journey is total distance ÷ total time, not the average of the speeds.",
-        "Pace is the inverse of speed - minutes per kilometre rather than kilometres per hour."
+        "Pace is the inverse of speed - minutes per kilometer rather than kilometers per hour."
       ]
     },
     {
@@ -133,7 +133,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>The divide-by-3.6 trick.</strong> To convert km/h to m/s, divide by 3.6. It works because there are 3,600 seconds in an hour and 1,000 metres in a kilometre, and 3,600 ÷ 1,000 = 3.6. So 108 km/h is exactly 30 m/s."
+      "callout": "<strong>The divide-by-3.6 trick.</strong> To convert km/h to m/s, divide by 3.6. It works because there are 3,600 seconds in an hour and 1,000 meters in a kilometer, and 3,600 ÷ 1,000 = 3.6. So 108 km/h is exactly 30 m/s."
     },
     {
       "h2": "Why average speed is not the average of speeds",
@@ -158,7 +158,7 @@ const content: ToolContent = {
       "id": "pace"
     },
     {
-      "p": "Runners think in pace - minutes per kilometre or mile - which is simply the inverse of speed."
+      "p": "Runners think in pace - minutes per kilometer or mile - which is simply the inverse of speed."
     },
     {
       "formula": "Pace (min/km) = 60 ÷ Speed (km/h)<br><br>Speed (km/h) = 60 ÷ Pace (min/km)"
@@ -237,11 +237,11 @@ const content: ToolContent = {
     },
     {
       "q": "How do I convert km/h to m/s?",
-      "a": "Divide by 3.6. So 90 km/h is 25 m/s. The factor comes from there being 3,600 seconds in an hour and 1,000 metres in a kilometre. To go the other way, multiply m/s by 3.6."
+      "a": "Divide by 3.6. So 90 km/h is 25 m/s. The factor comes from there being 3,600 seconds in an hour and 1,000 meters in a kilometer. To go the other way, multiply m/s by 3.6."
     },
     {
       "q": "How do I calculate average speed?",
-      "a": "Divide the total distance by the total time. Do not average the individual speeds - that gives the wrong answer, because slower legs take longer and therefore count for more. Travelling 60 km at 60 km/h then 60 km at 120 km/h averages 80 km/h, not 90."
+      "a": "Divide the total distance by the total time. Do not average the individual speeds - that gives the wrong answer, because slower legs take longer and therefore count for more. Traveling 60 km at 60 km/h then 60 km at 120 km/h averages 80 km/h, not 90."
     },
     {
       "q": "How do I convert minutes to hours for these calculations?",
@@ -249,7 +249,7 @@ const content: ToolContent = {
     },
     {
       "q": "What is pace and how does it relate to speed?",
-      "a": "Pace is the inverse of speed, expressed as time per unit distance rather than distance per unit time. Convert between them with 60 divided by the other value: a pace of 5 minutes per kilometre is a speed of 12 km/h."
+      "a": "Pace is the inverse of speed, expressed as time per unit distance rather than distance per unit time. Convert between them with 60 divided by the other value: a pace of 5 minutes per kilometer is a speed of 12 km/h."
     },
     {
       "q": "What is a knot?",
@@ -261,7 +261,7 @@ const content: ToolContent = {
     },
     {
       "q": "How do I calculate marathon finish time from pace?",
-      "a": "Multiply your pace in minutes per kilometre by 42.195. At 5 minutes per kilometre that is about 3 hours 31 minutes. The pace table above lists common finish times for standard race distances."
+      "a": "Multiply your pace in minutes per kilometer by 42.195. At 5 minutes per kilometer that is about 3 hours 31 minutes. The pace table above lists common finish times for standard race distances."
     }
   ],
   "related": [

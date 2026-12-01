@@ -197,7 +197,7 @@ const content: ToolContent = {
           [
             "Restaurants (food)",
             "60-70%",
-            "But labour and rent consume most of it"
+            "But labor and rent consume most of it"
           ],
           [
             "Manufacturing",
@@ -340,6 +340,7 @@ const content: ToolContent = {
     }
   ],
   "related": [
+    "business/vat-calculator",
     "business/roi-calculator",
     "math/percentage-calculator",
     "business/freelance-rate",

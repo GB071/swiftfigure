@@ -30,15 +30,15 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "Changing the capitalisation of text by hand is tedious and error-prone, particularly for anything longer than a line. This converter applies seven common case styles instantly, including the naming conventions used in programming."
+      "lead": "Changing the capitalization of text by hand is tedious and error-prone, particularly for anything longer than a line. This converter applies seven common case styles instantly, including the naming conventions used in programming."
     },
     {
       "takeaways": [
-        "Sentence case capitalises only the first letter; Title Case capitalises most words.",
-        "camelCase and PascalCase differ only in whether the first letter is capitalised.",
+        "Sentence case capitalizes only the first letter; Title Case capitalizes most words.",
+        "camelCase and PascalCase differ only in whether the first letter is capitalized.",
         "snake_case uses underscores, kebab-case uses hyphens.",
         "URL slugs conventionally use kebab-case in lowercase.",
-        "Converting to uppercase and back does not restore the original capitalisation."
+        "Converting to uppercase and back does not restore the original capitalization."
       ]
     },
     {
@@ -110,8 +110,8 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "<strong>Sentence case</strong> capitalises only the first word and any proper nouns: \"How to write a better headline in 2026\".",
-        "<strong>Title Case</strong> capitalises most words but not short articles, conjunctions and prepositions: \"How to Write a Better Headline in 2026\"."
+        "<strong>Sentence case</strong> capitalizes only the first word and any proper nouns: \"How to write a better headline in 2026\".",
+        "<strong>Title Case</strong> capitalizes most words but not short articles, conjunctions and prepositions: \"How to Write a Better Headline in 2026\"."
       ]
     },
     {
@@ -207,11 +207,11 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "What is the difference between Title Case and Sentence case?",
-      "a": "Sentence case capitalises only the first word and proper nouns, like an ordinary sentence. Title Case capitalises most words but usually leaves short articles, conjunctions and prepositions lowercase. Sentence case dominates digital publishing; Title Case remains standard for book titles and academic references."
+      "a": "Sentence case capitalizes only the first word and proper nouns, like an ordinary sentence. Title Case capitalizes most words but usually leaves short articles, conjunctions and prepositions lowercase. Sentence case dominates digital publishing; Title Case remains standard for book titles and academic references."
     },
     {
       "q": "What is camelCase?",
-      "a": "A naming convention where words are joined with no spaces and each word after the first starts with a capital, as in theQuickBrownFox. It is the standard for variables in JavaScript, Java and C#. PascalCase is identical except the first letter is also capitalised."
+      "a": "A naming convention where words are joined with no spaces and each word after the first starts with a capital, as in theQuickBrownFox. It is the standard for variables in JavaScript, Java and C#. PascalCase is identical except the first letter is also capitalized."
     },
     {
       "q": "What is the difference between snake_case and kebab-case?",
@@ -227,7 +227,7 @@ const content: ToolContent = {
     },
     {
       "q": "How are acronyms handled in Title Case?",
-      "a": "Imperfectly. A simple algorithm cannot tell that \"NASA\" should stay fully capitalised while \"nasa\" as an ordinary word should not, so acronyms sometimes come out as \"Nasa\". Check any text containing acronyms or brand names after converting."
+      "a": "Imperfectly. A simple algorithm cannot tell that \"NASA\" should stay fully capitalized while \"nasa\" as an ordinary word should not, so acronyms sometimes come out as \"Nasa\". Check any text containing acronyms or brand names after converting."
     },
     {
       "q": "Does case conversion work for non-English text?",

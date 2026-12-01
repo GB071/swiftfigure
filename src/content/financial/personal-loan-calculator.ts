@@ -255,6 +255,7 @@ const content: ToolContent = {
     }
   ],
   "related": [
+    "financial/credit-card-payoff-calculator",
     "financial/loan-calculator",
     "financial/mortgage-calculator",
     "financial/car-loan-calculator",

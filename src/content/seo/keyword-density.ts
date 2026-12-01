@@ -6,14 +6,14 @@ const content: ToolContent = {
   "intro": "Find the most-used words and phrases in your content. Aim for 1-2% on primary keyword.",
   "title": "Keyword Density Checker - Words, 2-Grams &amp; 3-Grams",
   "ogTitle": "Keyword Density Checker",
-  "description": "Free keyword density checker. Analyse the most frequent words and phrases in your content, with honest guidance on what density actually means.",
+  "description": "Free keyword density checker. Analyze the most frequent words and phrases in your content, with honest guidance on what density actually means.",
   "keywords": "keyword density checker, keyword frequency, content analysis, n-gram analysis, SEO content checker",
   "features": "Single word frequency, two and three word phrases, density percentages",
   "appCategory": "BusinessApplication",
   "howto": [
     {
       "name": "Paste your content",
-      "text": "Drop in the article or page copy you want to analyse."
+      "text": "Drop in the article or page copy you want to analyze."
     },
     {
       "name": "Review the frequencies",
@@ -36,7 +36,7 @@ const content: ToolContent = {
       "formula": "Density % = (keyword occurrences ÷ total words) × 100"
     },
     {
-      "p": "It is worth being direct about this: keyword density is not a ranking factor and has not been a useful optimisation target for well over a decade. Search engines moved to semantic understanding long ago and can recognise that a page about mortgages is about mortgages without counting how many times the word appears."
+      "p": "It is worth being direct about this: keyword density is not a ranking factor and has not been a useful optimization target for well over a decade. Search engines moved to semantic understanding long ago and can recognize that a page about mortgages is about mortgages without counting how many times the word appears."
     },
     {
       "takeaways": [
@@ -67,7 +67,7 @@ const content: ToolContent = {
           ],
           [
             "2000-2010",
-            "Links and anchor text dominate; stuffing penalised"
+            "Links and anchor text dominate; stuffing penalized"
           ],
           [
             "2011-2013",
@@ -95,7 +95,7 @@ const content: ToolContent = {
         "<strong>Checking topical coverage.</strong> If an article about retirement planning never mentions inflation, the n-gram list makes that gap visible.",
         "<strong>Auditing inherited content</strong> for legacy keyword stuffing that now looks spammy.",
         "<strong>Comparing against competitors</strong> to see which concepts they cover that you do not.",
-        "<strong>Finding phrases worth turning into headings,</strong> based on what the content actually emphasises."
+        "<strong>Finding phrases worth turning into headings,</strong> based on what the content actually emphasizes."
       ]
     },
     {
@@ -137,7 +137,7 @@ const content: ToolContent = {
       "id": "stuffing"
     },
     {
-      "callout": "<strong>Keyword stuffing is an explicit spam policy violation.</strong> Repeating terms unnaturally, adding blocks of unrelated keywords, or hiding text in the same colour as the background can all result in ranking suppression or manual action. The rule of thumb is simple: if reading it aloud makes you wince, it is too much.",
+      "callout": "<strong>Keyword stuffing is an explicit spam policy violation.</strong> Repeating terms unnaturally, adding blocks of unrelated keywords, or hiding text in the same color as the background can all result in ranking suppression or manual action. The rule of thumb is simple: if reading it aloud makes you wince, it is too much.",
       "warn": true
     },
     {
@@ -150,7 +150,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "h2": "What to optimise instead",
+      "h2": "What to optimize instead",
       "id": "better"
     },
     {
@@ -164,7 +164,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>Everything runs in your browser.</strong> Your content is analysed entirely on your own device - nothing is uploaded, logged or stored."
+      "callout": "<strong>Everything runs in your browser.</strong> Your content is analyzed entirely on your own device - nothing is uploaded, logged or stored."
     }
   ],
   "faq": [
@@ -178,7 +178,7 @@ const content: ToolContent = {
     },
     {
       "q": "Does keyword density affect rankings?",
-      "a": "No. It has not been a meaningful ranking factor since search engines moved to semantic understanding. A modern engine recognises that \"home loan\" and \"mortgage\" mean the same thing, which makes counting one exact string largely pointless."
+      "a": "No. It has not been a meaningful ranking factor since search engines moved to semantic understanding. A modern engine recognizes that \"home loan\" and \"mortgage\" mean the same thing, which makes counting one exact string largely pointless."
     },
     {
       "q": "So why use a keyword density tool at all?",
@@ -193,11 +193,11 @@ const content: ToolContent = {
       "a": "Sequences of consecutive words. A 1-gram is a single word, a 2-gram a two-word phrase, a 3-gram a three-word phrase. Two and three-word phrases are more informative than single words, because they show how concepts are actually expressed."
     },
     {
-      "q": "How do I know if I am over-optimising?",
+      "q": "How do I know if I am over-optimizing?",
       "a": "Read the content aloud. If the repetition sounds awkward or you find yourself avoiding a natural pronoun in order to repeat a phrase, it is too much. Writing that reads well to a person is the standard worth aiming for."
     },
     {
-      "q": "What should I optimise instead of density?",
+      "q": "What should I optimize instead of density?",
       "a": "Topical completeness, search intent match, clear structure with useful headings, and genuine quality that earns links. Covering the questions a reader actually has matters far more than the frequency of any single term."
     }
   ],

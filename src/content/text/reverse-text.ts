@@ -133,7 +133,7 @@ const content: ToolContent = {
       "id": "palindromes"
     },
     {
-      "p": "A palindrome reads the same forwards and backwards. To test one properly, strip punctuation, spaces and capitalisation first, then compare against the reversal."
+      "p": "A palindrome reads the same forwards and backwards. To test one properly, strip punctuation, spaces and capitalization first, then compare against the reversal."
     },
     {
       "ul": [
@@ -174,7 +174,7 @@ const content: ToolContent = {
     },
     {
       "q": "How do I check if something is a palindrome?",
-      "a": "Strip out punctuation, spaces and capitalisation, then compare the cleaned text with its reversal. \"A man, a plan, a canal: Panama\" becomes \"amanaplanacanalpanama\", which reads identically in both directions."
+      "a": "Strip out punctuation, spaces and capitalization, then compare the cleaned text with its reversal. \"A man, a plan, a canal: Panama\" becomes \"amanaplanacanalpanama\", which reads identically in both directions."
     },
     {
       "q": "Is reversed text a form of encryption?",

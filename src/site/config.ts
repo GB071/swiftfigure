@@ -28,6 +28,7 @@ export const CATEGORIES: Record<
   seo: { label: "SEO", breadcrumb: "SEO Tools", rail: "More SEO Tools", home: "seo", title: "SEO Tools", description: "Free SEO tools for meta titles and descriptions, SERP and Open Graph previews, keyword density, robots.txt, XML sitemaps, schema markup and UTM links.", tagline: "Titles, previews, sitemaps and structured data for better search results.", icon: "Search" },
   time: { label: "Time", breadcrumb: "Time Tools", rail: "More Time Tools", home: "time", title: "Time and Date Tools", description: "Free time and date tools: time zone converter, world clock, Unix timestamps, business days, time duration and countdown timer. Accurate in every time zone.", tagline: "Time zones, durations, timestamps and working days.", icon: "Clock3" },
   generators: { label: "Generators", breadcrumb: "Generators", rail: "More Generators", home: "generators", title: "Generators", description: "Free generators for QR codes, business names, random names, quotes and quick decisions. Make what you need in a click, right in your browser.", tagline: "QR codes, names, quotes and quick decisions.", icon: "QrCode" },
+  image: { label: "Image & PDF", breadcrumb: "Image and PDF Tools", rail: "More Image and PDF Tools", home: "image", title: "Image and PDF Tools", description: "Free image and PDF tools: compress, resize and convert JPG, PNG and WebP, and turn PDF pages into images. Files are processed in your browser, never uploaded.", tagline: "Compress, resize and convert, without uploading your files.", icon: "Image" },
   productivity: { label: "Productivity", breadcrumb: "Productivity Tools", rail: "More Productivity Tools", home: "productivity", title: "Productivity Tools", description: "Free productivity tools: a Pomodoro focus timer, a simple to-do list and a pros and cons list. Your lists stay saved on your own device.", tagline: "Focus, plan and decide.", icon: "ListChecks" },
 };
 
@@ -37,7 +38,7 @@ export const POPULAR = [
   "financial/loan-calculator",
   "financial/mortgage-calculator",
   "financial/compound-interest-calculator",
-  "time/timezone-converter",
+  "financial/paycheck-calculator",
   "math/percentage-calculator",
   "math/age-calculator",
   "health/bmi-calculator",

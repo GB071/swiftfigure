@@ -168,7 +168,7 @@ const content: ToolContent = {
       "id": "passphrases"
     },
     {
-      "p": "A passphrase is several random words strung together - the approach popularised by the XKCD \"correct horse battery staple\" comic. The critical word is <em>random</em>: words picked by a person are not random, because human word choice is highly predictable."
+      "p": "A passphrase is several random words strung together - the approach popularized by the XKCD \"correct horse battery staple\" comic. The critical word is <em>random</em>: words picked by a person are not random, because human word choice is highly predictable."
     },
     {
       "ul": [
@@ -189,7 +189,7 @@ const content: ToolContent = {
       "ol": [
         "<strong>Use a different password everywhere.</strong> This is the single most important rule. One breach then compromises one account rather than all of them.",
         "<strong>Use a password manager.</strong> It is the only practical way to have unique strong passwords for hundreds of accounts.",
-        "<strong>Make the master password a long passphrase</strong> - six random words, memorised, written nowhere.",
+        "<strong>Make the master password a long passphrase</strong> - six random words, memorized, written nowhere.",
         "<strong>Enable two-factor authentication,</strong> preferably with an authenticator app or a hardware key rather than SMS.",
         "<strong>Change a password only when there is a reason</strong> - a breach, a suspicion, a shared device. Routine expiry just produces predictable variations.",
         "<strong>Never enter passwords on a link from an email.</strong> Navigate to the site yourself."

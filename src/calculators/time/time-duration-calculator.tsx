@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormat } from "@/lib/currency";
 import { useState, type ReactNode } from "react";
 import { ModeTabs, Select } from "@/components/controls";
 import { Notice } from "@/components/notice";
@@ -22,7 +23,6 @@ type Row = { h: string; m: string };
 const GRID = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 } as const;
 const TOGGLE = { display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 14 } as const;
 const MAX_ROWS = 20;
-const fmtInt = (n: number) => n.toLocaleString("en-US");
 
 function TimeField({ id, label, value, onChange }: { id: string; label: ReactNode; value: string; onChange: (v: string) => void }) {
   return (
@@ -80,6 +80,7 @@ const OPS = [
 ];
 
 export default function Calculator() {
+  const { num: fmtInt } = useFormat();
   const [mode, setMode] = useState<Mode>("between");
 
   // Duration between two times.

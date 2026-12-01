@@ -51,7 +51,7 @@ const content: ToolContent = {
         "<strong>UI mockups and design reviews,</strong> where \"Lorem Ipsum\" in a name field looks obviously fake.",
         "<strong>Demo environments</strong> shown to prospective customers.",
         "<strong>Character names</strong> for fiction, games and tabletop campaigns.",
-        "<strong>Anonymising a dataset</strong> by replacing real names consistently.",
+        "<strong>Anonymizing a dataset</strong> by replacing real names consistently.",
         "<strong>QA test cases</strong> for validation, sorting and display."
       ]
     },
@@ -98,7 +98,7 @@ const content: ToolContent = {
             "In much of East Asia the family name does"
           ],
           [
-            "Names have consistent capitalisation",
+            "Names have consistent capitalization",
             "van der Berg, de la Cruz, McDonald"
           ],
           [
@@ -154,7 +154,7 @@ const content: ToolContent = {
           [
             "Lowercase particle",
             "Ludwig van Beethoven",
-            "Capitalisation and sorting"
+            "Capitalization and sorting"
           ],
           [
             "Very short name",
@@ -175,7 +175,7 @@ const content: ToolContent = {
         "<strong>Do not restrict to letters only.</strong> Apostrophes, hyphens and spaces are all legitimate.",
         "<strong>Allow generous length</strong> - 100 characters or more per field.",
         "<strong>Accept Unicode</strong> and store as UTF-8 throughout.",
-        "<strong>Do not auto-capitalise.</strong> It mangles van der Berg and McDonald.",
+        "<strong>Do not auto-capitalize.</strong> It mangles van der Berg and McDonald.",
         "<strong>Consider one field</strong> rather than separate given and family fields, unless you genuinely need them apart.",
         "<strong>Ask for a preferred display name</strong> separately from a legal name where the distinction matters."
       ]
@@ -187,7 +187,7 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "What are random names useful for?",
-      "a": "Populating test databases, filling UI mockups, building demo environments, naming fictional characters and anonymising datasets. Realistic names reveal layout and encoding bugs that placeholder strings like \"Test User 1\" hide entirely."
+      "a": "Populating test databases, filling UI mockups, building demo environments, naming fictional characters and anonymizing datasets. Realistic names reveal layout and encoding bugs that placeholder strings like \"Test User 1\" hide entirely."
     },
     {
       "q": "Are these real people?",
@@ -207,7 +207,7 @@ const content: ToolContent = {
     },
     {
       "q": "How should I validate names in a form?",
-      "a": "As little as possible. Do not require both given and family names, do not restrict to letters, allow at least 100 characters, accept Unicode, and never auto-capitalise. Almost every restrictive name validation rule excludes somebody legitimate."
+      "a": "As little as possible. Do not require both given and family names, do not restrict to letters, allow at least 100 characters, accept Unicode, and never auto-capitalize. Almost every restrictive name validation rule excludes somebody legitimate."
     },
     {
       "q": "Should I use separate first and last name fields?",

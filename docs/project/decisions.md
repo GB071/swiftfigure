@@ -7,6 +7,13 @@ not reopen settled questions.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-01 | Production build uses webpack (`next build --webpack`); dev stays on Turbopack | Turbopack's production build hangs on the WebAssembly encoder packages (@jsquash); webpack builds them and the static export works |
+| 2026-12-01 | Image compressor: mozjpeg / libwebp / image-q + oxipng in the browser, Auto quality by SSIM search (q50-90, threshold 0.9875 = TinyPNG's measured score on the owner's sample), never returns a bigger file. Owner's sample: 89,927 to 51,104 bytes (-43%) vs TinyPNG 56,578 (-37%) | Owner: results must match TinyPNG/iLovePDF or the tools go. Photos not yet compared against TinyPNG |
+| 2026-12-01 | No new calculators for now; Google-widget tools (unit converters, timer, coin flip, color picker...) moved last in their sections | Owner decision; effort goes to launch |
+| 2026-12-01 | Header menu: Finance, Calculators (health and math), Text, Dev, Image, Security, then a More dropdown (SEO, Time, Generators, Productivity, All categories). Every item jumps to its homepage section, as before | Owner: every category reachable from the header |
+| 2026-11-30 | Number format follows the browser locale: grouping, decimal mark and symbol position (`1,234` in en-US, `1.234 €` in de-DE) via `Intl.NumberFormat`; the symbol stays the one from the currency picker. Display only, no exchange-rate conversion. Pages pre-render in en-US and switch after hydration. Article text stays in fixed US format. Negative money now shows as `-$50` (was `$-50`) | Owner decision; formatters are `useFormat()` / `<Money>` in `src/lib/currency.tsx` |
+| 2026-11-30 | New "Image & PDF" category (`/image`): compress, resize, convert, PDF to JPG, all processed in the browser | High-volume searches that need no server |
+| 2026-11-30 | Other languages and the server-based SEO tools moved to Pending: not before launch | Owner decision; English launch first, and the SEO tools need the domain and a Pages Function |
 | 2026-11-30 | Privacy and consent: no cookie banner while the site sets no cookies and shows no ads (feature storage is strictly necessary). Privacy Policy rewritten, Cookie Policy and Privacy settings pages added, linked in the footer Company column. At ad launch: AdSense "Privacy & messaging" consent tool (free, Google-certified) for UK/EU/Swiss visitors plus its US state message; analytics preferably Cloudflare Web Analytics (cookieless) | A banner with nothing to consent to adds friction; Google requires a certified CMP for EEA/UK ads, and its own is free. Details in [privacy-compliance.md](privacy-compliance.md) |
 | 2026-11-30 | App-style UI below 1024px (phones, iPad portrait): top app bar with back/save/share and large-title behavior, bottom tab bar (Home, Categories, Search, Saved), full-screen search sheet, tools as list rows, floating live result bar on calculators, saved and recent tools in localStorage, category pages (/financial etc.) and /categories; iPad shows inputs and result side by side. Desktop and iPad landscape keep the website layout | Owner: mobile should feel like an app. Category pages also add crawlable hub pages |
 | 2026-11-30 | Tool page refresh: larger result figure and chart, legend colors matching the chart, 16px body at 1.65 line height and 760px text column, H1 30-36 / H2 24-28 / H3 19-21, TOC (active-section highlighting tried and removed 2026-11-30: the TOC sits above the article, so the highlight was only ever seen stale), sidebar icons and current-page highlight, zebra tables in rounded frames, formula and step cards, roomier FAQ with smooth open, in-article ad slot on long pages | ChatGPT detail-page review, owner-approved; ChatGPT's color #735BEB not used (logo palette kept) |
@@ -38,6 +45,13 @@ not reopen settled questions.
 
 | Question | Options | Notes |
 | --- | --- | --- |
+| Analytics | Cloudflare Web Analytics (cookieless, recommended) / GA4 (needs consent) | Decide before launch |
+
+## Pending
+
+Deferred on purpose (2026-11-30); revisit after launch.
+
+| Question | Options | Notes |
+| --- | --- | --- |
 | Server-based SEO tools (website status checker, redirect checker, live-URL meta tag analyzer) | Cloudflare Pages Function / Cloudflare Worker / skip | They must fetch other sites, which browsers block (CORS). A Pages Function on the free plan fits the budget; build after the domain is bought. Rate-limit it so it cannot be abused to hit third-party sites. Added 2026-11-30 |
-| Local currency in calculators | Symbol and number format by browser locale, with a manual picker | Display only, no exchange-rate conversion. Proposed 2026-11-30 |
 | Other languages | Separate translated URLs (`/de/...`) with hreflang, after the English launch | Not IP-switched content. Proposed 2026-11-30 |

@@ -205,7 +205,7 @@ const content: ToolContent = {
     },
     {
       "ol": [
-        "<strong>Never build JSON by string concatenation.</strong> Use your language's serialiser, which escapes correctly every time.",
+        "<strong>Never build JSON by string concatenation.</strong> Use your language's serializer, which escapes correctly every time.",
         "<strong>Validate at API boundaries,</strong> not deep inside business logic where the error context is lost.",
         "<strong>Wrap parsing in error handling</strong> and log the raw response when it fails - that is how you discover you were sent HTML.",
         "<strong>Check the content type and status code</strong> before parsing.",

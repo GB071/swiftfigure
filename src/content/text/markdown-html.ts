@@ -38,7 +38,7 @@ const content: ToolContent = {
     {
       "takeaways": [
         "Markdown converts to HTML; it is a shorthand, not a replacement.",
-        "The original spec was loose, so CommonMark was created to standardise it.",
+        "The original spec was loose, so CommonMark was created to standardize it.",
         "GitHub Flavored Markdown adds tables, strikethrough and task lists.",
         "Raw HTML is valid inside Markdown for anything the syntax cannot express.",
         "Different renderers produce different output for the same ambiguous source."
@@ -178,7 +178,7 @@ const content: ToolContent = {
     {
       "table": {
         "head": [
-          "Flavour",
+          "Flavor",
           "Basis",
           "Notable additions"
         ],
@@ -190,7 +190,7 @@ const content: ToolContent = {
           ],
           [
             "CommonMark",
-            "Standardised spec",
+            "Standardized spec",
             "Precise rules, no new syntax"
           ],
           [
@@ -212,7 +212,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>The classic ambiguity.</strong> Does `*a*b*` produce emphasised \"a\" followed by \"b*\", or something else? The original spec did not say, and implementations differed. CommonMark defines an answer for every such case, which is why it is the sensible base for any new tool."
+      "callout": "<strong>The classic ambiguity.</strong> Does `*a*b*` produce emphasized \"a\" followed by \"b*\", or something else? The original spec did not say, and implementations differed. CommonMark defines an answer for every such case, which is why it is the sensible base for any new tool."
     },
     {
       "h2": "Practical tips",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormat } from "@/lib/currency";
 import { useEffect, useState } from "react";
 import { DateInput } from "@/components/date-input";
 import { num } from "@/lib/format";
@@ -10,6 +11,7 @@ import { useLastValid } from "../health/fields";
 const H2 = { fontSize: 18, fontWeight: 700, marginBottom: 16 } as const;
 
 export default function Calculator() {
+  const { num: fmtNum } = useFormat();
   const [d1, setD1] = useState("");
   const [d2, setD2] = useState("");
   const [d3, setD3] = useState("");
@@ -87,7 +89,7 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Duration</div>
           <div className="value" id="dur">
-            {shownDiff === null ? "0 days" : shownDiff.toLocaleString() + " days"}
+            {shownDiff === null ? "0 days" : fmtNum(shownDiff) + " days"}
           </div>
         </div>
         <div className="result-breakdown">

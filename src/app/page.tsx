@@ -50,6 +50,7 @@ const SEE_ALL: Record<string, string> = {
   time: "/time",
   seo: "/seo",
   generators: "/generators",
+  image: "/image",
   productivity: "/productivity",
 };
 

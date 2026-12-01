@@ -41,7 +41,7 @@ const content: ToolContent = {
       "p": "It works for any standard amortizing loan: a personal loan, an auto loan, a student loan on a fixed repayment plan, a home improvement loan or a mortgage. All of them use the same arithmetic. The payment stays the same every month, and each payment covers the interest due that month plus a slice of the original balance, so the loan reaches exactly zero on the final payment."
     },
     {
-      "p": "The maths does not care about currency. A loan of 25,000 pounds or 25,000 euros at the same rate and term has the same payment in pounds or euros. Use the currency picker to change the symbol; the numbers do not change."
+      "p": "The math does not care about currency. A loan of 25,000 pounds or 25,000 euros at the same rate and term has the same payment in pounds or euros. Use the currency picker to change the symbol; the numbers do not change."
     },
     {
       "takeaways": [
@@ -271,6 +271,7 @@ const content: ToolContent = {
     }
   ],
   "related": [
+    "financial/credit-card-payoff-calculator",
     "financial/mortgage-calculator",
     "financial/car-loan-calculator",
     "financial/personal-loan-calculator",

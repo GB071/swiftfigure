@@ -208,7 +208,7 @@ const content: ToolContent = {
       "ul": [
         "<strong>Some Middle Eastern countries</strong> observe Friday-Saturday or Friday-only weekends.",
         "<strong>Retail and hospitality</strong> operate seven days, with rest days rotating.",
-        "<strong>Some organisations use a four-day week,</strong> compressing hours into fewer days.",
+        "<strong>Some organizations use a four-day week,</strong> compressing hours into fewer days.",
         "<strong>Shift patterns</strong> in manufacturing and healthcare may run continuously."
       ]
     },

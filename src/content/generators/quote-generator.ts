@@ -83,7 +83,7 @@ const content: ToolContent = {
             "Frequently used as generic labels for anonymous aphorisms"
           ]
         ],
-        "note": "There is a recognised pattern here - a witty or profound line drifts towards the most famous plausible speaker over time."
+        "note": "There is a recognized pattern here - a witty or profound line drifts towards the most famous plausible speaker over time."
       }
     },
     {

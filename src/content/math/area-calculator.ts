@@ -30,7 +30,7 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "Area is the amount of two-dimensional space a shape covers, always expressed in square units - square metres, square feet, square centimetres. Every area formula ultimately reduces to the same idea: how many unit squares would fit inside the shape."
+      "lead": "Area is the amount of two-dimensional space a shape covers, always expressed in square units - square meters, square feet, square centimeters. Every area formula ultimately reduces to the same idea: how many unit squares would fit inside the shape."
     },
     {
       "p": "That framing makes the formulas easier to remember. A rectangle is literally rows of squares, so it is length × width. A triangle is half a rectangle with the same base and height, so it is ½ × base × height. Most other formulas are variations on those two."
@@ -213,9 +213,9 @@ const content: ToolContent = {
       "ul": [
         "<strong>Flooring, tiling and carpet</strong> - always add 5-10% for cuts and wastage.",
         "<strong>Paint coverage</strong> - measure wall area, then subtract doors and windows.",
-        "<strong>Land and property</strong> - plots quoted in square feet, square metres, acres or hectares.",
-        "<strong>Gardening</strong> - fertiliser, turf and mulch are all sold by area coverage.",
-        "<strong>Construction estimating</strong> for materials and labour.",
+        "<strong>Land and property</strong> - plots quoted in square feet, square meters, acres or hectares.",
+        "<strong>Gardening</strong> - fertilizer, turf and mulch are all sold by area coverage.",
+        "<strong>Construction estimating</strong> for materials and labor.",
         "<strong>Solar panels,</strong> where usable roof area determines system size."
       ]
     }
@@ -223,7 +223,7 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "How do I calculate the area of a circle?",
-      "a": "Multiply pi by the radius squared: A = πr². For a circle with a 4 metre radius, the area is π × 16, about 50.27 square metres. Make sure you use the radius, which is half the diameter."
+      "a": "Multiply pi by the radius squared: A = πr². For a circle with a 4 meter radius, the area is π × 16, about 50.27 square meters. Make sure you use the radius, which is half the diameter."
     },
     {
       "q": "What is the area formula for a triangle?",
@@ -238,7 +238,7 @@ const content: ToolContent = {
       "a": "Split it into rectangles and triangles, work out each area and add them together. Alternatively, take the smallest rectangle that encloses the whole shape and subtract the parts that fall outside it. An L-shaped room is simply two rectangles."
     },
     {
-      "q": "How do I convert square metres to square feet?",
+      "q": "How do I convert square meters to square feet?",
       "a": "Multiply by 10.7639. The factor is the length conversion squared - 3.28084² - because area is a squared quantity. To go the other way, multiply square feet by 0.092903."
     },
     {
@@ -247,11 +247,11 @@ const content: ToolContent = {
     },
     {
       "q": "How much paint do I need for a room?",
-      "a": "Calculate the area of each wall as height times width, add them together, then subtract the area of doors and windows. Divide by the coverage figure on the tin, which is usually given in square metres per litre, and allow for two coats."
+      "a": "Calculate the area of each wall as height times width, add them together, then subtract the area of doors and windows. Divide by the coverage figure on the tin, which is usually given in square meters per liter, and allow for two coats."
     },
     {
       "q": "What is the difference between an acre and a hectare?",
-      "a": "A hectare is 10,000 square metres - a square 100 m on each side. An acre is 4,046.86 square metres, so a hectare is about 2.47 acres. Hectares are metric and used internationally; acres are traditional and still common in the US and UK."
+      "a": "A hectare is 10,000 square meters - a square 100 m on each side. An acre is 4,046.86 square meters, so a hectare is about 2.47 acres. Hectares are metric and used internationally; acres are traditional and still common in the US and UK."
     }
   ],
   "related": [

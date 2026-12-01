@@ -37,7 +37,7 @@ const content: ToolContent = {
     },
     {
       "takeaways": [
-        "Minification removes whitespace and comments without changing behaviour.",
+        "Minification removes whitespace and comments without changing behavior.",
         "Expect 20-40% size reduction before compression.",
         "Gzip and Brotli already compress whitespace well, so the incremental gain is modest.",
         "The bigger win is usually removing unused CSS, not compressing what you ship.",
@@ -77,7 +77,7 @@ const content: ToolContent = {
             "One line"
           ],
           [
-            "Shorten hex colours",
+            "Shorten hex colors",
             "#FFFFFF",
             "#FFF"
           ],
@@ -140,7 +140,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>The bigger opportunity is usually unused CSS.</strong> Most sites ship a great deal of CSS that no page actually uses, particularly when a large framework is included wholesale. Removing unused rules routinely cuts a stylesheet by 80-90%, which dwarfs anything minification achieves. Tools that analyse your actual markup and strip what is never matched are where the real savings are."
+      "callout": "<strong>The bigger opportunity is usually unused CSS.</strong> Most sites ship a great deal of CSS that no page actually uses, particularly when a large framework is included wholesale. Removing unused rules routinely cuts a stylesheet by 80-90%, which dwarfs anything minification achieves. Tools that analyze your actual markup and strip what is never matched are where the real savings are."
     },
     {
       "h2": "Why CSS size matters for performance",
@@ -174,7 +174,7 @@ const content: ToolContent = {
       "id": "workflow"
     },
     {
-      "callout": "<strong>Minified CSS is a build artefact, not source code.</strong> Never edit it by hand and never commit it as the only copy. Keep your readable stylesheet in version control and generate the minified version during the build, so diffs stay reviewable and the next developer is not confronted with a single 70-kilobyte line.",
+      "callout": "<strong>Minified CSS is a build artifact, not source code.</strong> Never edit it by hand and never commit it as the only copy. Keep your readable stylesheet in version control and generate the minified version during the build, so diffs stay reviewable and the next developer is not confronted with a single 70-kilobyte line.",
       "warn": true
     },
     {
@@ -199,7 +199,7 @@ const content: ToolContent = {
     },
     {
       "q": "Should I minify CSS by hand?",
-      "a": "No. Minification belongs in your build process, run automatically on every deployment. Keep the readable source in version control so diffs stay reviewable, and treat the minified file as a generated artefact."
+      "a": "No. Minification belongs in your build process, run automatically on every deployment. Keep the readable source in version control so diffs stay reviewable, and treat the minified file as a generated artifact."
     },
     {
       "q": "Can I recover the original CSS from a minified file?",

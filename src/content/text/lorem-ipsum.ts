@@ -123,7 +123,7 @@ const content: ToolContent = {
           [
             "Article body",
             "5-10 paragraphs",
-            "Enough to test scroll behaviour"
+            "Enough to test scroll behavior"
           ],
           [
             "Product description",

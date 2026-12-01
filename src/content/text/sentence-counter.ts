@@ -7,13 +7,13 @@ const content: ToolContent = {
   "title": "Sentence Counter - Sentences, Paragraphs &amp; Length",
   "ogTitle": "Sentence Counter - Sentences &amp; Readability",
   "description": "Free sentence counter. Count sentences and paragraphs, and see average sentence length - a key readability signal for clearer writing.",
-  "keywords": "sentence counter, count sentences, paragraph counter, average sentence length, readability checker, sentence length analyser",
+  "keywords": "sentence counter, count sentences, paragraph counter, average sentence length, readability checker, sentence length analyzer",
   "features": "Sentence and paragraph counts, average sentence length, readability guidance",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
       "name": "Paste your text",
-      "text": "Enter the text you want to analyse."
+      "text": "Enter the text you want to analyze."
     },
     {
       "name": "Read the statistics",
@@ -204,7 +204,7 @@ const content: ToolContent = {
       "formula": "Flesch Reading Ease = 206.835 - 1.015 × (words/sentence) - 84.6 × (syllables/word)<br><br>Flesch-Kincaid Grade = 0.39 × (words/sentence) + 11.8 × (syllables/word) - 15.59"
     },
     {
-      "p": "A Flesch Reading Ease score of 60-70 is considered plain English suitable for a general audience. Note that both formulas depend only on sentence length and word length - neither has any idea whether your writing actually makes sense, which is why they should inform your judgement rather than replace it."
+      "p": "A Flesch Reading Ease score of 60-70 is considered plain English suitable for a general audience. Note that both formulas depend only on sentence length and word length - neither has any idea whether your writing actually makes sense, which is why they should inform your judgment rather than replace it."
     },
     {
       "callout": "<strong>Everything happens in your browser.</strong> Your text is processed entirely on your own device using JavaScript. Nothing is uploaded, stored or logged, which means you can safely paste confidential drafts, client work or personal notes. Closing the tab discards everything."

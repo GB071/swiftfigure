@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/categories" },
 };
 
-const ORDER: CategoryId[] = ["financial", "business", "health", "math", "developer", "text", "seo", "security", "time", "generators", "productivity"];
+const ORDER: CategoryId[] = ["financial", "business", "health", "math", "developer", "text", "seo", "security", "time", "generators", "image", "productivity"];
 
 export default function Page() {
   return (

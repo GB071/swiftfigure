@@ -221,13 +221,14 @@ const content: ToolContent = {
     },
   ],
   related: [
+    "business/vat-calculator",
     "math/percentage-calculator",
     "business/profit-margin",
     "business/tip-calculator",
     "business/salary-calculator",
     "business/roi-calculator",
     "financial/loan-calculator",
-    "financial/savings-calculator",
+    "financial/savings-calculator"
   ],
 };
 

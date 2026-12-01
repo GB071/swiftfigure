@@ -169,7 +169,7 @@ const content: ToolContent = {
         "<strong>Collect addresses with explicit consent</strong> through a signup form that says what you will send.",
         "<strong>Use double opt-in.</strong> A confirmation email proves consent and filters out typos and bad actors.",
         "<strong>Keep records</strong> of when and how each subscriber consented.",
-        "<strong>Include an unsubscribe link</strong> in every message and honour it immediately.",
+        "<strong>Include an unsubscribe link</strong> in every message and honor it immediately.",
         "<strong>Clean your list regularly.</strong> Bounces and inactive addresses damage deliverability.",
         "<strong>Never buy a list.</strong> They are almost always scraped, they perform terribly, and they can get your sending domain blacklisted."
       ]
@@ -201,7 +201,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can I use this to build a marketing list?",
-      "a": "Not from scraped sources. Build lists through explicit opt-in with a clear description of what subscribers will receive, use double opt-in to prove consent, keep records, and honour unsubscribes immediately. Bought lists perform badly and risk blacklisting your domain."
+      "a": "Not from scraped sources. Build lists through explicit opt-in with a clear description of what subscribers will receive, use double opt-in to prove consent, keep records, and honor unsubscribes immediately. Bought lists perform badly and risk blacklisting your domain."
     },
     {
       "q": "Why are some addresses written as \"name (at) example.com\"?",

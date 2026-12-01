@@ -143,7 +143,7 @@ const content: ToolContent = {
             "Codes with a logo overlaid"
           ]
         ],
-        "note": "High error correction is what makes it possible to place a logo in the centre of a QR code - the covered modules fall within the recoverable margin."
+        "note": "High error correction is what makes it possible to place a logo in the center of a QR code - the covered modules fall within the recoverable margin."
       }
     },
     {
@@ -190,7 +190,7 @@ const content: ToolContent = {
     {
       "ol": [
         "<strong>Minimum 2 × 2 cm</strong> for close scanning; larger for anything read at a distance.",
-        "<strong>A useful rule:</strong> the code should be at least one tenth of the scanning distance. A code read from 2 metres should be at least 20 cm across.",
+        "<strong>A useful rule:</strong> the code should be at least one tenth of the scanning distance. A code read from 2 meters should be at least 20 cm across.",
         "<strong>Keep the quiet zone.</strong> A clear margin of at least four modules around the code is part of the specification, not decoration.",
         "<strong>Maintain contrast.</strong> Dark on light. Inverted codes fail on many scanners.",
         "<strong>Never stretch it.</strong> A QR code must stay square.",
@@ -245,7 +245,7 @@ const content: ToolContent = {
             "Usually a subscription"
           ]
         ],
-        "note": "A static code works forever with no dependency on anyone. A dynamic code stops working entirely if the provider shuts down or you stop paying - which has caught out organisations with codes already printed on physical products."
+        "note": "A static code works forever with no dependency on anyone. A dynamic code stops working entirely if the provider shuts down or you stop paying - which has caught out organizations with codes already printed on physical products."
       }
     },
     {
@@ -274,11 +274,11 @@ const content: ToolContent = {
     },
     {
       "q": "What is error correction in a QR code?",
-      "a": "Redundant data allowing the code to be read even when partly damaged or covered. Four levels exist, recovering roughly 7 to 30 percent. High correction is what allows a logo to be placed in the centre of a code."
+      "a": "Redundant data allowing the code to be read even when partly damaged or covered. Four levels exist, recovering roughly 7 to 30 percent. High correction is what allows a logo to be placed in the center of a code."
     },
     {
       "q": "How large should a printed QR code be?",
-      "a": "At least 2 by 2 centimetres for close scanning. A useful rule is that the code should be about one tenth of the intended scanning distance, so a poster read from 2 metres needs a code around 20 centimetres across."
+      "a": "At least 2 by 2 centimeters for close scanning. A useful rule is that the code should be about one tenth of the intended scanning distance, so a poster read from 2 meters needs a code around 20 centimeters across."
     },
     {
       "q": "Why is my QR code not scanning?",
@@ -290,7 +290,7 @@ const content: ToolContent = {
     },
     {
       "q": "How do WiFi QR codes work?",
-      "a": "They encode the network name, security type and password in a standard format. Both iOS and Android recognise it natively and offer to join the network, so guests connect without typing a password. No app is required."
+      "a": "They encode the network name, security type and password in a standard format. Both iOS and Android recognize it natively and offer to join the network, so guests connect without typing a password. No app is required."
     }
   ],
   "related": [

@@ -13,7 +13,7 @@ const content: ToolContent = {
   "howto": [
     {
       "name": "Enter your details",
-      "text": "Select gender and enter your age, height in centimetres and weight in kilograms."
+      "text": "Select gender and enter your age, height in centimeters and weight in kilograms."
     },
     {
       "name": "Choose your activity level",
@@ -44,7 +44,7 @@ const content: ToolContent = {
     },
     {
       "takeaways": [
-        "BMR is energy burnt at complete rest; TDEE is BMR multiplied by an activity factor.",
+        "BMR is energy burned at complete rest; TDEE is BMR multiplied by an activity factor.",
         "This calculator uses the Mifflin-St Jeor equation, currently the most accurate general-purpose formula.",
         "A deficit of about 500 calories a day corresponds to roughly 0.5 kg of weight loss a week.",
         "Most people overestimate their activity level - choosing one step lower is usually more accurate.",

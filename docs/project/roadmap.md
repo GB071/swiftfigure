@@ -9,7 +9,7 @@ Status as of 2026-11-30. Tick items off here as they are done.
 - [x] Project documentation and `CLAUDE.md`
 - [x] First commit of the imported static site, push to GitHub
 - [x] Choose framework and host (Next.js static export on Cloudflare Pages)
-- [ ] Decide the open questions in [decisions.md](decisions.md#open)
+- [ ] Decide the open questions in [decisions.md](decisions.md#open) (local currency/number format decided 2026-11-30; languages and server SEO tools moved to Pending)
 
 ## Phase 1 - Next.js migration
 
@@ -32,17 +32,20 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [x] India-only pages (GST, PPF, NPS, HRA, Income Tax India) deleted 2026-11-30
 - [x] Rename and reframe SIP, Mutual Fund, FD, RD, EMI for US/UK search terms (2026-11-30)
 - [x] Rewrite all 10 finance articles for US/UK/EU with script-generated figures (2026-11-30)
-- [ ] Convert spelling to US English in the non-finance articles (decided 2026-11-30; finance articles done)
-- [ ] New high-value pages, highest priority first:
-  - [ ] Mortgage calculator extras: property tax, insurance, PMI, overpayments (basic mortgage page exists)
-  - [ ] US paycheck / take-home pay
-  - [ ] UK take-home pay / income tax
-  - [ ] VAT calculator (UK/EU; can reuse GST logic)
-  - [ ] 401(k), credit card payoff, inflation, savings goal, UK stamp duty
-  - [ ] Browser-only image tools (compress, resize, convert) and PDF tools (PDF to JPG etc.)
-- [ ] Browser-only tools added 2026-11-30: discount, time duration, remove duplicate lines, text sorter, find and replace, text compare, HTML formatter, robots.txt generator, XML sitemap generator, schema markup generator, Open Graph preview
-- [ ] **Pending, need a small server** (browsers cannot read other websites because of CORS): website status checker, redirect checker, meta tag analyzer for a live URL. Plan: one Cloudflare Pages Function (free tier) after the domain is bought; the site stays a static export. See [decisions.md](decisions.md#open)
-- [ ] Every new page passes the numeric-accuracy rule
+- [x] Convert spelling to US English in all articles (2026-11-30; anchor ids `colour-blindness` and `flavours` kept so links do not break, British variants kept in some keyword lists)
+- [x] New high-value pages (2026-12-01). No more new calculators for now (owner, 2026-12-01)
+  - [x] Mortgage calculator extras: property tax, insurance, PMI, overpayments (2026-11-30)
+  - [x] US paycheck / take-home pay (2026 tax year)
+  - [x] UK take-home pay / income tax (2026/27)
+  - [x] VAT calculator (UK rates + custom; no EU list until every rate can be verified)
+  - [x] 401(k), credit card payoff, inflation, savings goal, UK stamp duty (SDLT, LBTT, LTT)
+  - [x] Browser-only image tools (compress, resize, convert) and PDF to JPG (2026-12-01; beats TinyPNG on the owner's sample)
+- [x] Browser-only tools added 2026-11-30: discount, time duration, remove duplicate lines, text sorter, find and replace, text compare, HTML formatter, robots.txt generator, XML sitemap generator, schema markup generator, Open Graph preview
+- [ ] **Pending (deferred 2026-11-30), need a small server** (browsers cannot read other websites because of CORS): website status checker, redirect checker, meta tag analyzer for a live URL. Plan: one Cloudflare Pages Function (free tier) after the domain is bought; the site stays a static export. See [decisions.md](decisions.md#open)
+- [x] Every new page passes the numeric-accuracy rule (figure scripts in tools/figures/, official rates cited in src/formulas/)
+
+- [x] Number format by browser locale (2026-11-30)
+- [ ] **Pending (deferred 2026-11-30):** other languages, separate translated URLs (`/de/...`) with hreflang, after the English launch
 
 ## Phase 3 - Launch
 

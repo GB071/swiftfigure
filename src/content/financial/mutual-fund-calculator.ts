@@ -25,7 +25,7 @@ const content: ToolContent = {
       lead: "This calculator estimates what money invested in a fund could grow to, assuming a steady annual return. Enter a monthly amount or a lump sum, a return assumption and a time period, and it splits the result into what you invested and what the returns added.",
     },
     {
-      p: "A mutual fund pools money from many investors and buys a portfolio of shares, bonds or both. You own units or shares of the fund, and their price moves with the value of what the fund holds. The same maths applies to index funds, exchange-traded funds (ETFs) and, in the UK, unit trusts and OEICs, so the calculator works for any of them.",
+      p: "A mutual fund pools money from many investors and buys a portfolio of shares, bonds or both. You own units or shares of the fund, and their price moves with the value of what the fund holds. The same math applies to index funds, exchange-traded funds (ETFs) and, in the UK, unit trusts and OEICs, so the calculator works for any of them.",
     },
     {
       p: "It assumes that any income the fund pays out is reinvested, which is how accumulation share classes work. If you take the income as cash instead, your balance will grow more slowly than the projection.",
@@ -47,7 +47,7 @@ const content: ToolContent = {
     {
       steps: [
         "<strong>Choose Monthly or Lump sum.</strong> Monthly suits regular investing from your pay; Lump sum suits a single amount you invest once.",
-        "<strong>Enter the amount</strong> in any currency. The currency picker only changes the symbol; the maths is identical.",
+        "<strong>Enter the amount</strong> in any currency. The currency picker only changes the symbol; the math is identical.",
         "<strong>Enter an expected annual return.</strong> Use a rate after fund charges if you want the result to reflect what you would actually keep.",
         "<strong>Set the time period</strong> from 1 to 40 years.",
         "<strong>Read the results.</strong> The panel shows the future value, the invested amount and the estimated returns.",
@@ -161,7 +161,7 @@ const content: ToolContent = {
       ul: [
         "<strong>Returns are uneven.</strong> A fund that averages a given rate over 20 years will have had good and bad years along the way, and the order matters when you are close to needing the money.",
         "<strong>Past performance is not a guide.</strong> A fund's history tells you what happened, not what will happen. Use it with caution as a return assumption.",
-        "<strong>Tax is not modelled.</strong> Depending on the country and account type, gains and income may be taxed yearly, when you sell, or not at all. Tax-advantaged accounts such as a 401(k), IRA, ISA or pension change the picture, and their rules change over time.",
+        "<strong>Tax is not modeled.</strong> Depending on the country and account type, gains and income may be taxed yearly, when you sell, or not at all. Tax-advantaged accounts such as a 401(k), IRA, ISA or pension change the picture, and their rules change over time.",
         "<strong>Inflation is not deducted.</strong> The result is in future money. Subtract an assumed inflation rate from the return to estimate the result in today's money.",
       ],
     },
@@ -188,7 +188,7 @@ const content: ToolContent = {
     },
     {
       q: "Does this work for index funds and ETFs?",
-      a: "Yes. The maths is the same for any investment that grows at a percentage rate: mutual funds, index funds, ETFs, unit trusts and OEICs. What differs between them is cost, structure and tax treatment, none of which the calculator models.",
+      a: "Yes. The math is the same for any investment that grows at a percentage rate: mutual funds, index funds, ETFs, unit trusts and OEICs. What differs between them is cost, structure and tax treatment, none of which the calculator models.",
     },
     {
       q: "Can I lose money in a mutual fund?",

@@ -30,7 +30,7 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "Meta tags sit in the head of an HTML document and describe the page to machines rather than to visitors. Search engines use them to build result snippets; social platforms use them to build link previews; browsers use some of them to control rendering behaviour."
+      "lead": "Meta tags sit in the head of an HTML document and describe the page to machines rather than to visitors. Search engines use them to build result snippets; social platforms use them to build link previews; browsers use some of them to control rendering behavior."
     },
     {
       "p": "They do not directly determine your ranking - content and links do that - but they heavily influence whether someone clicks your result once it appears, which is the part you actually control."
@@ -232,7 +232,7 @@ const content: ToolContent = {
             "1:1 preferred"
           ]
         ],
-        "note": "One 1200×630 image serves every platform adequately. Keep any text well inside the centre, since different platforms crop the edges differently."
+        "note": "One 1200×630 image serves every platform adequately. Keep any text well inside the center, since different platforms crop the edges differently."
       }
     },
     {
@@ -279,7 +279,7 @@ const content: ToolContent = {
     },
     {
       "q": "What size should my Open Graph image be?",
-      "a": "1200 by 630 pixels, a 1.91:1 ratio, which works well across Facebook, LinkedIn and Twitter. Keep any text well inside the centre, because different platforms crop the edges differently."
+      "a": "1200 by 630 pixels, a 1.91:1 ratio, which works well across Facebook, LinkedIn and Twitter. Keep any text well inside the center, because different platforms crop the edges differently."
     },
     {
       "q": "Do I need both Open Graph and Twitter Card tags?",

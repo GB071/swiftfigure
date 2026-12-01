@@ -134,11 +134,11 @@ const content: ToolContent = {
             "No"
           ]
         ],
-        "note": "That is 40 hours worked and 25 billed - a 62.5% utilisation rate, which is a healthy figure for an established freelancer. New freelancers are often below 50%."
+        "note": "That is 40 hours worked and 25 billed - a 62.5% utilization rate, which is a healthy figure for an established freelancer. New freelancers are often below 50%."
       }
     },
     {
-      "callout": "<strong>Every unbilled hour is paid for by a billed one.</strong> At 62.5% utilisation, each billable hour has to carry 0.6 hours of unbillable work. That is not overhead you can eliminate - it is the actual cost of running a business rather than having a job."
+      "callout": "<strong>Every unbilled hour is paid for by a billed one.</strong> At 62.5% utilization, each billable hour has to carry 0.6 hours of unbillable work. That is not overhead you can eliminate - it is the actual cost of running a business rather than having a job."
     },
     {
       "h2": "Expenses freelancers forget",
@@ -147,7 +147,7 @@ const content: ToolContent = {
     {
       "ul": [
         "<strong>Software subscriptions</strong> - design tools, hosting, cloud storage, project management.",
-        "<strong>Hardware,</strong> amortised over its replacement cycle rather than treated as a one-off.",
+        "<strong>Hardware,</strong> amortized over its replacement cycle rather than treated as a one-off.",
         "<strong>Professional indemnity and liability insurance.</strong>",
         "<strong>Accounting and legal fees,</strong> including tax filing.",
         "<strong>Workspace</strong> - a coworking desk, or a fair share of home costs.",
@@ -222,7 +222,7 @@ const content: ToolContent = {
           [
             "Hourly",
             "Simple, fair on scope changes",
-            "Penalises efficiency; caps your income",
+            "Penalizes efficiency; caps your income",
             "Open-ended or unclear work"
           ],
           [
@@ -281,7 +281,7 @@ const content: ToolContent = {
     },
     {
       "q": "How many hours a week can I actually bill?",
-      "a": "Most established freelancers bill 25 to 30 hours out of a 40-hour week, a utilisation rate of about 60 to 75 percent. New freelancers are frequently below 50 percent because sales and marketing consume more time. Sales, admin, invoicing and learning are all unbillable but unavoidable."
+      "a": "Most established freelancers bill 25 to 30 hours out of a 40-hour week, a utilization rate of about 60 to 75 percent. New freelancers are frequently below 50 percent because sales and marketing consume more time. Sales, admin, invoicing and learning are all unbillable but unavoidable."
     },
     {
       "q": "How many weeks a year should I plan to work?",
@@ -289,7 +289,7 @@ const content: ToolContent = {
     },
     {
       "q": "Should I charge hourly or a fixed project price?",
-      "a": "Hourly is safer for open-ended work but caps your income and penalises efficiency. Fixed pricing rewards speed and gives clients certainty, but requires tightly defined scope and a written change process. Most freelancers move towards fixed pricing as they gain experience."
+      "a": "Hourly is safer for open-ended work but caps your income and penalizes efficiency. Fixed pricing rewards speed and gives clients certainty, but requires tightly defined scope and a written change process. Most freelancers move towards fixed pricing as they gain experience."
     },
     {
       "q": "What is a day rate and how does it relate to hourly?",

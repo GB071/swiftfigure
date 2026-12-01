@@ -94,7 +94,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>Matched query terms appear in bold.</strong> If someone searches \"mortgage calculator with amortization\" and your description contains those words, they are emphasised in the snippet. This is a real and visible click-through advantage, and it is a good reason to include natural keyword phrasing rather than avoiding it."
+      "callout": "<strong>Matched query terms appear in bold.</strong> If someone searches \"mortgage calculator with amortization\" and your description contains those words, they are emphasized in the snippet. This is a real and visible click-through advantage, and it is a good reason to include natural keyword phrasing rather than avoiding it."
     },
     {
       "h2": "Why Google rewrites descriptions",
@@ -107,7 +107,7 @@ const content: ToolContent = {
       "table": {
         "head": [
           "Situation",
-          "Google's likely behaviour"
+          "Google's likely behavior"
         ],
         "rows": [
           [
@@ -165,7 +165,7 @@ const content: ToolContent = {
       "p": "A templated description that is effectively identical across a thousand pages is the worst of the three options."
     },
     {
-      "callout": "<strong>Everything runs in your browser.</strong> Your content is analysed entirely on your own device - nothing is uploaded, logged or stored."
+      "callout": "<strong>Everything runs in your browser.</strong> Your content is analyzed entirely on your own device - nothing is uploaded, logged or stored."
     }
   ],
   "faq": [

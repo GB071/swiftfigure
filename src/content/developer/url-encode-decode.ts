@@ -241,7 +241,7 @@ const content: ToolContent = {
         "<strong>Encode values, not separators.</strong> Build the URL structure first, then encode each value as you insert it.",
         "<strong>Use your platform's URL builder</strong> where one exists - URLSearchParams in JavaScript, or the equivalent in your language - rather than concatenating strings.",
         "<strong>Decode exactly once,</strong> and be wary of frameworks that decode automatically before your code sees the value.",
-        "<strong>Watch for encoded slashes.</strong> Some servers reject or normalise %2F in a path, which breaks values containing slashes."
+        "<strong>Watch for encoded slashes.</strong> Some servers reject or normalize %2F in a path, which breaks values containing slashes."
       ]
     },
     {

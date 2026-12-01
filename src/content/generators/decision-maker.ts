@@ -40,7 +40,7 @@ const content: ToolContent = {
         "Random choice suits genuinely equivalent options.",
         "Your reaction to the result reveals your actual preference.",
         "Decision fatigue is real - deliberating over small choices costs mental energy.",
-        "Never randomise decisions that are significant, irreversible or affect others.",
+        "Never randomize decisions that are significant, irreversible or affect others.",
         "For weighted decisions, use a structured method rather than chance."
       ]
     },
@@ -80,7 +80,7 @@ const content: ToolContent = {
             "Anything you cannot undo"
           ]
         ],
-        "note": "The dividing line is reversibility and stakes. If the choice is cheap to undo and the options are close, randomise. If it is neither, do the work."
+        "note": "The dividing line is reversibility and stakes. If the choice is cheap to undo and the options are close, randomize. If it is neither, do the work."
       }
     },
     {
@@ -98,7 +98,7 @@ const content: ToolContent = {
         "<strong>Automate small recurring decisions</strong> so they stop consuming attention.",
         "<strong>Make important decisions early,</strong> before the day has drained you.",
         "<strong>Set a time limit</strong> proportional to what is at stake.",
-        "<strong>Randomise genuine ties</strong> rather than continuing to deliberate.",
+        "<strong>Randomize genuine ties</strong> rather than continuing to deliberate.",
         "<strong>Reduce the option set</strong> before choosing - more options make choosing harder, not better."
       ]
     },
@@ -133,7 +133,7 @@ const content: ToolContent = {
             "Cutting through short-term emotion"
           ],
           [
-            "Regret minimisation",
+            "Regret minimization",
             "Which choice would I regret not taking?",
             "Life-changing decisions"
           ],
@@ -151,7 +151,7 @@ const content: ToolContent = {
       }
     },
     {
-      "p": "The reversibility test deserves particular attention. Decisions you can undo cheaply deserve speed; decisions you cannot deserve care. Most people invert this - agonising over reversible choices and rushing irreversible ones. The <a href=\"/productivity/pros-cons\">pros and cons tool</a> handles the weighted comparison case."
+      "p": "The reversibility test deserves particular attention. Decisions you can undo cheaply deserve speed; decisions you cannot deserve care. Most people invert this - agonizing over reversible choices and rushing irreversible ones. The <a href=\"/productivity/pros-cons\">pros and cons tool</a> handles the weighted comparison case."
     },
     {
       "h2": "Is this actually random?",

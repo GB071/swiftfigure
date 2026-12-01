@@ -6,7 +6,7 @@ export type GaugeRange = { from: number; to: number | null; label: string; color
 /** The page font (next/font gives it a generated family name). */
 const pageFont = () => (typeof document !== "undefined" ? getComputedStyle(document.body).fontFamily : "") || "system-ui, sans-serif";
 
-export const CHART_COLORS = { invested: "#5738F5", returns: "#00b386" } as const;
+export const CHART_COLORS = { invested: "#5738F5", returns: "#00b386", third: "#f59e0b" } as const;
 
 export function drawDonut(canvas: HTMLCanvasElement | null, segments: DonutSegment[], options?: { centerLabel?: string }) {
   if (!canvas || !canvas.parentElement) return;

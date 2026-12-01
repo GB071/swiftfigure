@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { charCount, meter } from "@/formulas/text";
-import { fmtNum } from "@/lib/format";
+import { useFormat } from "@/lib/currency";
 
 const METERS: [string, string, number][] = [
   ["tweet", "Tweet (280)", 280],
@@ -12,6 +12,7 @@ const METERS: [string, string, number][] = [
 ];
 
 export default function Calculator() {
+  const { num: fmtNum } = useFormat();
   const [text, setText] = useState("");
   const c = charCount(text);
 

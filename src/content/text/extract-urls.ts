@@ -172,7 +172,7 @@ const content: ToolContent = {
       "id": "tracking"
     },
     {
-      "p": "Extracted URLs frequently carry campaign parameters that are irrelevant to the destination. The common ones are worth recognising:"
+      "p": "Extracted URLs frequently carry campaign parameters that are irrelevant to the destination. The common ones are worth recognizing:"
     },
     {
       "table": {
