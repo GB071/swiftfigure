@@ -191,7 +191,7 @@ const content: ToolContent = {
         "<strong>Tax credits</strong> such as the Child Tax Credit, which reduce the tax on your return and, if you claim them on your W-4, your withholding.",
         "<strong>Itemized deductions</strong>: the standard deduction is always used.",
         "<strong>The new temporary deductions</strong> for tips, overtime pay, car loan interest and people aged 65 and over, introduced from the 2025 tax year. They are claimed on the tax return and are not included.",
-        "<strong>Individual state rules.</strong> State brackets, credits and local taxes vary widely; the flat rate is a rough estimate. Some states also have payroll taxes for disability or family leave.",
+        "<strong>Individual state rules.</strong> State brackets, credits and local taxes vary widely; the flat rate is a rough estimate. Some states also have payroll taxes for disability or family leave. Pennsylvania and New Jersey tax traditional 401(k) contributions, so for those states the estimate here is slightly low.",
         "<strong>A second job or a working spouse.</strong> Married filing jointly uses the full joint brackets for this one salary. If both spouses work, combined income may fall into higher brackets.",
         "<strong>Bonuses and other income</strong>, which employers often withhold at a flat supplemental rate rather than through your regular paycheck.",
       ],

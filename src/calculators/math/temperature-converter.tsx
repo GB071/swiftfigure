@@ -1,6 +1,6 @@
 "use client";
 
-import { convertTemperature } from "@/formulas/units";
+import { convertTemperature, temperatureProblem } from "@/formulas/units";
 import { Converter } from "./converter";
 
 const OPTIONS = [
@@ -11,5 +11,5 @@ const OPTIONS = [
 ];
 
 export default function Calculator() {
-  return <Converter options={OPTIONS} convert={convertTemperature} labelFor={false} initial={{ v1: "25", u1: "C", u2: "F" }} />;
+  return <Converter options={OPTIONS} convert={convertTemperature} labelFor={false} problem={temperatureProblem} initial={{ v1: "25", u1: "C", u2: "F" }} />;
 }

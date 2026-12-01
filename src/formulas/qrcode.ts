@@ -619,19 +619,29 @@ type Ctx = Pick<CanvasRenderingContext2D, "clearRect" | "fillRect" | "strokeRect
   lineWidth: number;
 };
 
-/** The library's canvas Drawing.draw, unchanged. */
-export function drawQR(ctx: Ctx, m: QRCodeModel, opt: { width: number; height: number; colorDark: string; colorLight: string }) {
+/** Quiet zone around the code, in modules (ISO/IEC 18004 requires at least 4). */
+export const QR_QUIET = 4;
+
+/**
+ * The library's canvas Drawing.draw, with a quiet zone: the image is filled
+ * with the light color and the modules are drawn inside a margin of
+ * `quiet` modules on every side, so a downloaded PNG scans on any backdrop.
+ */
+export function drawQR(ctx: Ctx, m: QRCodeModel, opt: { width: number; height: number; colorDark: string; colorLight: string; quiet?: number }) {
+  const quiet = opt.quiet ?? QR_QUIET;
   const nCount = m.getModuleCount();
-  const nWidth = opt.width / nCount;
-  const nHeight = opt.height / nCount;
+  const nWidth = opt.width / (nCount + 2 * quiet);
+  const nHeight = opt.height / (nCount + 2 * quiet);
   const nRoundedWidth = Math.round(nWidth);
   const nRoundedHeight = Math.round(nHeight);
   ctx.clearRect(0, 0, opt.width, opt.height);
+  ctx.fillStyle = opt.colorLight;
+  ctx.fillRect(0, 0, opt.width, opt.height);
   for (let row = 0; row < nCount; row++) {
     for (let col = 0; col < nCount; col++) {
       const bIsDark = m.isDark(row, col);
-      const nLeft = col * nWidth;
-      const nTop = row * nHeight;
+      const nLeft = (col + quiet) * nWidth;
+      const nTop = (row + quiet) * nHeight;
       ctx.strokeStyle = bIsDark ? opt.colorDark : opt.colorLight;
       ctx.lineWidth = 1;
       ctx.fillStyle = bIsDark ? opt.colorDark : opt.colorLight;
@@ -647,12 +657,19 @@ export function drawQR(ctx: Ctx, m: QRCodeModel, opt: { width: number; height: n
 export type QRType = "text" | "wifi" | "email" | "phone" | "sms";
 export type QRFields = { txt: string; wssid: string; wpass: string; wenc: string; email: string; phone: string; smsTo: string; smsBody: string };
 
-/** The old page's getData(): the string to encode for each tab. */
+/**
+ * Backslash-escape the characters the WIFI: format reserves (backslash ; , " :), as
+ * the ZXing barcode-contents spec that iOS and Android follow requires.
+ * https://github.com/zxing/zxing/wiki/Barcode-Contents#wi-fi-network-config-android-ios-11
+ */
+export const wifiEscape = (s: string) => s.replace(/([\\;,":])/g, "\\$1");
+
+/** The old page's getData(): the string to encode for each tab (Wi-Fi fields now escaped). */
 export function qrPayload(type: QRType, f: QRFields): string {
   if (type === "text") return f.txt;
   if (type === "wifi") {
     if (!f.wssid) return "";
-    return "WIFI:T:" + f.wenc + ";S:" + f.wssid + ";P:" + f.wpass + ";;";
+    return "WIFI:T:" + f.wenc + ";S:" + wifiEscape(f.wssid) + ";P:" + wifiEscape(f.wpass) + ";;";
   }
   if (type === "email") return f.email ? "mailto:" + f.email : "";
   if (type === "phone") return f.phone ? "tel:" + f.phone : "";

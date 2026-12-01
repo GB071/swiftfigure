@@ -23,7 +23,9 @@ export default function Calculator() {
             ariaLabel="Style"
             searchable={false}
             options={[
-              { value: "apa", label: "APA / Chicago" },
+              { value: "apa", label: "APA 7" },
+              { value: "chicago", label: "Chicago (18th ed.)" },
+              { value: "mla", label: "MLA 9" },
               { value: "ap", label: "AP" },
               { value: "all", label: "Capitalize All Words" },
             ]}

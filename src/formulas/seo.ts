@@ -9,13 +9,18 @@
 
 const HASHTAG_STOP = new Set(["a", "an", "the", "and", "or", "of", "to", "in", "on", "at", "by", "for", "with", "is", "are", "was", "were", "be", "have", "has", "had", "will", "can", "it", "this", "that", "you", "your", "we", "our", "from", "but", "not", "my"]);
 
-/** Most frequent words (3+ letters, no stop words) as hashtags. `max` is used as typed. */
+/**
+ * Most frequent words (3+ letters, no stop words) as hashtags. `max` is used
+ * as typed. Accented letters are letters, so a word such as "cafe" with an
+ * acute e stays whole (the old page used [a-z]+ and cut it to "caf").
+ */
 export function hashtags(text: string, style: string, max: number): string[] {
-  const tokens = (text.toLowerCase().match(/[a-z]+/g) || []).filter((w) => w.length >= 3 && !HASHTAG_STOP.has(w));
+  const tokens = (text.toLowerCase().match(/[\p{L}\p{M}]+/gu) || []).filter((w) => Array.from(w).length >= 3 && !HASHTAG_STOP.has(w));
   const freq = new Map<string, number>();
   tokens.forEach((w) => freq.set(w, (freq.get(w) || 0) + 1));
   const sorted = [...freq.keys()].sort((a, b) => freq.get(b)! - freq.get(a)!);
-  return sorted.slice(0, max).map((w) => (style === "camel" ? "#" + w[0].toUpperCase() + w.slice(1) : "#" + w));
+  const cap = (w: string) => Array.from(w)[0].toUpperCase() + Array.from(w).slice(1).join("");
+  return sorted.slice(0, max).map((w) => (style === "camel" ? "#" + cap(w) : "#" + w));
 }
 
 export const hashtagInfo = (n: number) => n + " hashtag" + (n === 1 ? "" : "s") + " generated";
@@ -26,10 +31,21 @@ const DENSITY_STOP = new Set(["a", "an", "the", "and", "or", "of", "to", "in", "
 
 export type DensityRow = { phrase: string; count: number; pct: string };
 
-function ngrams(toks: string[], n: number): Map<string, number> {
+/**
+ * Words for keyword density: runs of letters, marks and digits, with inner
+ * apostrophes kept ("don't"), in lower case. The old page used [a-z']+, which
+ * dropped digits and accented letters and kept surrounding quote marks.
+ */
+export function densityTokens(text: string): string[] {
+  return text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*/gu) || [];
+}
+
+function ngrams(toks: string[], n: number, ignoreStop: boolean): Map<string, number> {
   const m = new Map<string, number>();
   for (let i = 0; i <= toks.length - n; i++) {
-    const g = toks.slice(i, i + n).join(" ");
+    const gram = toks.slice(i, i + n);
+    if (ignoreStop && gram.some((w) => DENSITY_STOP.has(w))) continue;
+    const g = gram.join(" ");
     m.set(g, (m.get(g) || 0) + 1);
   }
   return m;
@@ -43,11 +59,19 @@ function top(map: Map<string, number>, total: number): DensityRow[] {
     .map((e) => ({ phrase: e[0], count: e[1], pct: ((e[1] / total) * 100).toFixed(2) }));
 }
 
-/** Top 15 one-, two- and three-word phrases that occur at least twice. */
+/**
+ * Top 15 one-, two- and three-word phrases that occur at least twice.
+ * Density = occurrences / total words x 100, where total words counts every
+ * word, stop words included, in both modes (as the article states). Phrases
+ * are read from the text as written: with stop words ignored, a phrase that
+ * contains a stop word is left out. (The old page removed the stop words
+ * first, which joined "mortgage and the calculator" into "mortgage
+ * calculator" and shrank the denominator.)
+ */
 export function keywordDensity(text: string, ignoreStop: boolean): [DensityRow[], DensityRow[], DensityRow[]] {
-  let toks: string[] = text.toLowerCase().match(/[a-z']+/g) || [];
-  if (ignoreStop) toks = toks.filter((w) => !DENSITY_STOP.has(w));
-  return [top(ngrams(toks, 1), toks.length), top(ngrams(toks, 2), toks.length), top(ngrams(toks, 3), toks.length)];
+  const toks = densityTokens(text);
+  const total = toks.length;
+  return [top(ngrams(toks, 1, ignoreStop), total), top(ngrams(toks, 2, ignoreStop), total), top(ngrams(toks, 3, ignoreStop), total)];
 }
 
 /* ---------------------------------------------------- Meta description */
@@ -113,14 +137,31 @@ export function serpPreview(title: string, url: string, desc: string, view: Serp
 
 export type UtmFields = { url: string; source: string; medium: string; campaign: string; term: string; content: string };
 
+/**
+ * The URL with UTM parameters added to its query. A #fragment stays at the
+ * end (RFC 3986: the query comes before the fragment; the old page appended
+ * after it, where analytics never sees the tags). A UTM parameter already in
+ * the URL is replaced when the form sets the same one, and a bare trailing
+ * "?" or "&" does not leave an empty parameter.
+ */
 export function buildUtmUrl(f: UtmFields): string {
   const u = f.url.trim();
   if (!u) return "";
   const params: string[] = [];
+  const setKeys = new Set<string>();
   (["source", "medium", "campaign", "term", "content"] as const).forEach((k) => {
     const v = f[k].trim();
-    if (v) params.push("utm_" + k + "=" + encodeURIComponent(v));
+    if (v) {
+      params.push("utm_" + k + "=" + encodeURIComponent(v));
+      setKeys.add("utm_" + k);
+    }
   });
-  const sep = u.indexOf("?") >= 0 ? "&" : "?";
-  return params.length ? u + sep + params.join("&") : u;
+  if (!params.length) return u;
+  const hashAt = u.indexOf("#");
+  const beforeHash = hashAt >= 0 ? u.slice(0, hashAt) : u;
+  const fragment = hashAt >= 0 ? u.slice(hashAt) : "";
+  const qAt = beforeHash.indexOf("?");
+  const path = qAt >= 0 ? beforeHash.slice(0, qAt) : beforeHash;
+  const kept = (qAt >= 0 ? beforeHash.slice(qAt + 1) : "").split("&").filter((p) => p && !setKeys.has(p.split("=")[0].toLowerCase()));
+  return path + "?" + [...kept, ...params].join("&") + fragment;
 }

@@ -66,7 +66,7 @@ const content: ToolContent = {
           [
             "Remove whitespace",
             "let x = 1;",
-            "let x=1",
+            "let x=1;",
             "Yes"
           ],
           [
@@ -104,7 +104,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>This tool does the safe transformations only.</strong> Removing whitespace and comments cannot change behavior. Renaming variables and eliminating dead code require understanding scope, and a naive implementation will break code that uses <code>eval</code>, <code>with</code>, or reflection on function names. For production builds, use a real minifier in your pipeline."
+      "callout": "<strong>This tool does the safe transformations only.</strong> Removing whitespace and comments cannot change behavior, provided the line breaks that end a statement stay: code written without semicolons relies on them, so a line break is kept wherever removing it could change meaning. Renaming variables and eliminating dead code require understanding scope, and a naive implementation will break code that uses <code>eval</code>, <code>with</code>, or reflection on function names. For production builds, use a real minifier in your pipeline."
     },
     {
       "h2": "Why JavaScript size matters more than other assets",

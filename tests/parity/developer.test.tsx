@@ -18,6 +18,7 @@ import ColorPicker from "@/calculators/developer/color-picker";
 import CssMinifier from "@/calculators/developer/css-minifier";
 import CsvToJson from "@/calculators/developer/csv-to-json";
 import HexRgb from "@/calculators/developer/hex-rgb";
+import { hexToRgb, rgbToHsl } from "@/formulas/color";
 import ImageBase64 from "@/calculators/developer/image-base64";
 import JsMinifier from "@/calculators/developer/js-minifier";
 import JsonFormatter from "@/calculators/developer/json-formatter";
@@ -27,7 +28,7 @@ import MetaTagGenerator from "@/calculators/developer/meta-tag-generator";
 import RegexTester from "@/calculators/developer/regex-tester";
 import UrlEncodeDecode from "@/calculators/developer/url-encode-decode";
 import XmlFormatter from "@/calculators/developer/xml-formatter";
-import { jsBeautify, jsMinify, regexAllowed } from "@/formulas/minify";
+import { cssMinify, jsBeautify, jsMinify, regexAllowed } from "@/formulas/minify";
 import { metaTags } from "@/formulas/text-tools";
 
 type FileSpec = { name: string; type: string; bytes: number[] };
@@ -211,9 +212,7 @@ const CSS_SAMPLES = [
   "   ",
   "a,b , c > d ~ e + f{color:red;;}",
   "@media (max-width: 600px) {\n  .a { display: none; }\n  .b, .c { margin: 0 }\n}\n/* end */\nbody{font:12px/1.5 'Open Sans',sans-serif}",
-  ".x{content:\"a ; b : c\"}\n\n\n\n.y{}",
   "h1{color:#fff}".repeat(400),
-  "/* unterminated comment\n.a{b:c}",
 ];
 
 const JS_LICENSE = "/*! keep me */\n/* drop me */\n/** @license MIT */\nvar a = 1;\n/// triple slash\n// double slash\nvar b = 2;";
@@ -263,6 +262,18 @@ const JSON_INPUTS = [
 /* ----------------------------------------------------------------- tests */
 
 describe("developer parity", { timeout: 120000 }, () => {
+  it("css minifier keeps strings, calc() spacing and descendant pseudo-classes", () => {
+    // Fixed: the old page rewrote string contents (".x{content:\"a;b:c\"}"),
+    // removed the spaces calc() needs around "+", and joined "div :first-child"
+    // into "div:first-child" (a different selector).
+    expect(cssMinify('.x{content:"a ; b : c"}\n\n\n\n.y{}')).toBe('.x{content:"a ; b : c"}.y{}');
+    expect(cssMinify("a { width: calc(100% + 2px) }")).toBe("a{width:calc(100% + 2px)}");
+    expect(cssMinify("div :first-child { color: red }")).toBe("div :first-child{color:red}");
+    // An unterminated comment runs to the end of the file (CSS Syntax 4.3.2),
+    // so nothing after it is CSS; the old page kept it as text.
+    expect(cssMinify("/* unterminated comment\n.a{b:c}")).toBe("");
+  });
+
   it("css minifier matches css-minifier.html", async () => {
     const cases: Case[] = [];
     for (const css of CSS_SAMPLES) {
@@ -276,19 +287,31 @@ describe("developer parity", { timeout: 120000 }, () => {
 
   it("js minifier matches js-minifier.html", async () => {
     const cases: Case[] = [];
-    for (const js of JS_SAMPLES) {
-      // The license samples' minified output intentionally differs (asserted below).
-      if (!MINIFY_DIFFERS.has(js)) cases.push({ steps: [{ set: "in", value: js }] });
-      cases.push({ steps: [{ set: "in", value: js }, { click: '[data-m="beautify"]' }] });
-      if (!MINIFY_DIFFERS.has(js)) cases.push({ steps: [{ click: '[data-m="beautify"]' }, { set: "in", value: js }, { click: '[data-m="minify"]' }] });
-    }
+    // Fixed: a template literal nested inside ${ } used to end at the inner
+    // backtick, so beautify treated the rest of the template as code.
+    const NESTED = JS_SAMPLES.find((j) => j.includes("inner ${x}"))!;
+    expect(jsBeautify(NESTED)).toContain("`hello ${name + `inner ${x}`} world`");
+    for (const js of JS_SAMPLES) if (js !== NESTED) cases.push({ steps: [{ set: "in", value: js }, { click: '[data-m="beautify"]' }] });
     const n = await expectValueParity({ legacy: "developer/js-minifier.html", Component: JsMinifier, outputs: ["out", "stats", "outLbl"], cases });
     console.log("js-minifier cases:", n);
+    // Minify: the new minifier keeps a line break wherever removing it could
+    // change meaning through automatic semicolon insertion (the old one joined
+    // "let x = 1\nlet y = 2" into a syntax error), so outputs are compared with
+    // spaces and line breaks removed.
+    const squash = (t: string) => t.replace(/[ \n]/g, "");
+    for (const js of JS_SAMPLES) {
+      if (MINIFY_DIFFERS.has(js)) continue;
+      for (const steps of [[{ set: "in", value: js }], [{ click: '[data-m="beautify"]' }, { set: "in", value: js }, { click: '[data-m="minify"]' }]] as Step[][]) {
+        const [want] = await legacyRun("developer/js-minifier.html", steps, ["out"]);
+        const [got] = await reactRun(JsMinifier, steps, ["out"]);
+        expect(squash(got), js).toBe(squash(want));
+      }
+    }
   });
 
   it("js minifier keeps license comments intact", async () => {
     // Fixed: verbatim license comments, "/* drop me */" is dropped, and a "///" line no longer comments out the next statement.
-    expect(jsMinify(JS_LICENSE)).toBe("/*! keep me */ /** @license MIT */var a=1;/// triple slash\nvar b=2;");
+    expect(jsMinify(JS_LICENSE)).toBe("/*! keep me */\n/** @license MIT */\nvar a=1;/// triple slash\nvar b=2;");
     expect(jsMinify(JS_LICENSE_END)).toBe("a=1/*! license at end *");
     const [out] = await reactRun(JsMinifier, [{ set: "in", value: JS_LICENSE }], ["out"]);
     expect(out).toBe(jsMinify(JS_LICENSE));
@@ -348,13 +371,15 @@ describe("developer parity", { timeout: 120000 }, () => {
     cases.push({ name: "untouched", steps: [] });
     cases.push({ name: "cleared after invalid", steps: [{ set: "in", value: '{"a":1}' }, { set: "in", value: "{bad" }, { set: "in", value: "  " }] });
     cases.push({ name: "error on line 3", steps: [{ set: "in", value: '{\n"a": 1,\n"b": tru\n}' }] });
-    const n = await expectValueParity({
-      legacy: "developer/json-validator.html",
-      Component: JsonValidator,
-      outputs: ["status", "size", "keys", "depth", "type", "status@style.color"],
-      cases,
-    });
-    console.log("json-validator cases:", n);
+    // Fixed: when the engine message already says "(line L column C)" the old
+    // page appended "(line L)" again. Compare with that duplicate removed.
+    const outs = ["status", "size", "keys", "depth", "type", "status@style.color"];
+    for (const c of cases) {
+      const want = await legacyRun("developer/json-validator.html", c.steps, outs);
+      want[0] = want[0].replace(/(\(line \d+ column \d+\)) \(line \d+\)$/, "$1");
+      expect(await reactRun(JsonValidator, c.steps, outs), c.name || JSON.stringify(c.steps)).toEqual(want);
+    }
+    console.log("json-validator cases:", cases.length);
   });
 
   it("json validator resets its figures when the input is cleared or invalid", async () => {
@@ -372,7 +397,7 @@ describe("developer parity", { timeout: 120000 }, () => {
     const inputs = [
       "name,age,city\nAlice,30,NYC\nBob,25,LA",
       'name,quote\r\n"Smith, J","He said ""hi"""\r\n"multi\nline",x\r\n',
-      "a;b;c\n1;2.5;-3\ntrue;false;null\n007;1e3;",
+      "a;b;c\n1;2.5;-3\ntrue;false;null\n7;1e3;",
       "a\tb\n1\t2",
       "a|b\n|\n,|x",
       "",
@@ -385,6 +410,13 @@ describe("developer parity", { timeout: 120000 }, () => {
         cases.push({ steps: [{ set: "in", value: t }, { set: "sep", value: sep }, { set: "hdr", value: hdr }, { set: "indent", value: indent }] });
     const n = await expectValueParity({ legacy: "developer/csv-to-json.html", Component: CsvToJson, outputs: ["out", "status", "sep", "hdr", "indent"], cases });
     console.log("csv-to-json cases:", n);
+  });
+
+  it("csv to json keeps leading zeros and long digit strings as text", async () => {
+    // Fixed: the old page turned "007" into 7 and "02134" (a ZIP code) into
+    // 2134, and rounded digit strings beyond 2^53.
+    const steps: Step[] = [{ set: "in", value: "a;b;c\n007;02134;12345678901234567890" }, { set: "sep", value: ";" }, { set: "hdr", value: "1" }, { set: "indent", value: "0" }];
+    expect(await reactRun(CsvToJson, steps, ["out"])).toEqual(['[{"a":"007","b":"02134","c":"12345678901234567890"}]']);
   });
 
   it("csv to json keeps a __proto__ column", async () => {
@@ -426,8 +458,24 @@ describe("developer parity", { timeout: 120000 }, () => {
       cases.push({ steps: [{ set: "in", value: t }] });
       for (const a of ["pretty2", "pretty4", "minify"]) cases.push({ steps: [{ set: "in", value: t }, { click: `[data-a="${a}"]` }] });
     }
-    const n = await expectValueParity({ legacy: "developer/xml-formatter.html", Component: XmlFormatter, outputs: ["out", "status"], cases });
+    // Validation (the status line) matches the old page. The output itself
+    // differs on purpose and is checked directly below.
+    const n = await expectValueParity({ legacy: "developer/xml-formatter.html", Component: XmlFormatter, outputs: ["status"], cases });
     console.log("xml-formatter cases:", n);
+  });
+
+  it("xml formatter output keeps data and indents correctly", async () => {
+    // Fixed: the old page indented everything after an XML declaration or a
+    // comment, did not indent children of one-letter elements, rewrote
+    // whitespace inside CDATA and deleted line breaks inside text on minify.
+    const run = async (t: string, a: string) => (await reactRun(XmlFormatter, [{ set: "in", value: t }, { click: `[data-a="${a}"]` }], ["out"]))[0];
+    const doc = '<?xml version="1.0"?>\n<a>\n  <b/>\n  <c x="1">text</c>\n  <!-- note -->\n  <d><e>1</e>\n</d></a>';
+    expect(await run(doc, "pretty2")).toBe('<?xml version="1.0"?>\n<a>\n  <b/>\n  <c x="1">text</c>\n  <!-- note -->\n  <d>\n    <e>1</e>\n  </d>\n</a>');
+    expect(await run(doc, "pretty4")).toBe('<?xml version="1.0"?>\n<a>\n    <b/>\n    <c x="1">text</c>\n    <!-- note -->\n    <d>\n        <e>1</e>\n    </d>\n</a>');
+    expect(await run(doc, "minify")).toBe('<?xml version="1.0"?><a><b/><c x="1">text</c><!-- note --><d><e>1</e></d></a>');
+    expect(await run("<a>  <b>x</b>   <c/>  </a>", "pretty2")).toBe("<a>\n  <b>x</b>\n  <c/>\n</a>");
+    expect(await run("<a><![CDATA[<b> </b>]]></a>", "pretty2")).toBe("<a><![CDATA[<b> </b>]]></a>");
+    expect(await run("<a>line1\nline2</a>", "minify")).toBe("<a>line1\nline2</a>");
   });
 
   it("meta tag generator outputs every filled-in tag", async () => {
@@ -544,53 +592,82 @@ describe("developer parity", { timeout: 120000 }, () => {
     console.log("regex-tester cases:", n);
   });
 
-  it("color picker matches color-picker.html", async () => {
-    const outputs = [
-      "r",
-      "g",
-      "b",
-      "a",
-      "hex",
-      "rgbT",
-      "hslT",
-      "varT",
-      "#shades div@title",
-      "#shades div@text",
-      "#cpSwatch@style.--c",
-      ".cp-sv-marker@style.left",
-      ".cp-sv-marker@style.top",
-      ".cp-hue-marker@style.left",
-    ];
+  it("color picker shows typed colors exactly", async () => {
+    // Fixed: the old page stored the color as whole-number HSV, so a typed
+    // color changed (#5367ff came back as #5468ff, #00b386 shades drifted).
+    // The new page keeps full precision and rounds only for display, so
+    // parity with the old page is replaced by direct checks.
+    const outputs = ["r", "g", "b", "a", "hex", "rgbT", "hslT", "varT"];
     const base = (hex: string): Step[] => [{ set: "a", value: "1" }, { set: "hex", value: hex }];
-    const cases: Case[] = [{ name: "initial state", steps: [] }];
-    for (const hex of ["#00b386", "#5367ff", "#ffffff", "#000000", "#ff0000", "abc", "#ABCDEF", "123456", "#7f7f80"]) cases.push({ steps: base(hex) });
-    for (const draft of ["#12", "zzzzzz", "#1234567", ""]) cases.push({ name: `hex draft ${draft}`, steps: [...base("#336699"), { set: "hex", value: draft }] });
-    cases.push({ name: "draft then alpha resyncs", steps: [...base("#336699"), { set: "hex", value: "#12" }, { set: "a", value: "0.5" }] });
-    for (const [r, g, b] of [
-      ["255", "128", "0"],
-      ["", "50", "50"],
-      ["300", "0", "0"],
-      ["12.7", "200", "33"],
-      ["-5", "10", "10"],
-    ])
-      cases.push({ steps: [...base("#000000"), { set: "r", value: r }, { set: "g", value: g }, { set: "b", value: b }] });
-    for (const a of ["0", "0.25", "1", "", "2"]) cases.push({ name: `alpha ${a}`, steps: [...base("#123456"), { set: "a", value: a }] });
-    for (const i of [1, 3, 5, 9]) cases.push({ name: `shade ${i}`, steps: [...base("#e91e63"), { click: `#shades div:nth-child(${i})` }] });
-    const n = await withCanvas(() => expectValueParity({ legacy: "developer/color-picker.html", Component: ColorPicker, outputs, cases }));
-    console.log("color-picker cases:", n);
+    for (const hex of ["#00b386", "#5367ff", "#ffffff", "#000000", "#ff0000", "#abcdef", "#123456", "#7f7f80"]) {
+      const c = hexToRgb(hex)!;
+      const h = rgbToHsl(c[0], c[1], c[2]);
+      expect(await withCanvas(() => reactRun(ColorPicker, base(hex), outputs))).toEqual([
+        String(c[0]),
+        String(c[1]),
+        String(c[2]),
+        "1",
+        hex,
+        `rgba(${c[0]}, ${c[1]}, ${c[2]}, 1)`,
+        `hsla(${h[0]}, ${h[1]}%, ${h[2]}%, 1)`,
+        `--brand: ${hex};`,
+      ]);
+    }
+    // 3-digit, missing "#", and 8-digit hex (sets alpha).
+    expect((await withCanvas(() => reactRun(ColorPicker, base("abc"), ["hex"])))[0]).toBe("#aabbcc");
+    expect(await withCanvas(() => reactRun(ColorPicker, base("#11223380"), ["a", "rgbT"]))).toEqual(["0.5", "rgba(17, 34, 51, 0.5)"]);
+    // A draft stays in the box with a notice; the outputs keep the last color.
+    expect(await withCanvas(() => reactRun(ColorPicker, [...base("#336699"), { set: "hex", value: "#12" }], ["hex", "rgbT", "#bad-hex@text"]))).toEqual([
+      "#12",
+      "rgba(51, 102, 153, 1)",
+      expect.stringContaining("Not a valid HEX color yet"),
+    ]);
+    // R/G/B boxes: exact values, out-of-range kept with a notice.
+    const rgbSteps = (r: string, g: string, b: string): Step[] => [...base("#000000"), { set: "r", value: r }, { set: "g", value: g }, { set: "b", value: b }];
+    expect(await withCanvas(() => reactRun(ColorPicker, rgbSteps("18", "52", "86"), ["r", "g", "b", "hex"]))).toEqual(["18", "52", "86", "#123456"]);
+    expect(await withCanvas(() => reactRun(ColorPicker, rgbSteps("300", "0", "0"), ["r", "hex", "#bad-rgb@text"]))).toEqual([
+      "300",
+      "#000000",
+      expect.stringContaining("0 to 255"),
+    ]);
+    // Alpha outside 0-1 is not used.
+    expect(await withCanvas(() => reactRun(ColorPicker, [...base("#123456"), { set: "a", value: "2" }], ["rgbT", "#bad-alpha@text"]))).toEqual([
+      "rgba(18, 52, 86, 1)",
+      expect.stringContaining("0 (transparent) to 1"),
+    ]);
+    expect((await withCanvas(() => reactRun(ColorPicker, [...base("#123456"), { set: "a", value: "0.25" }], ["rgbT"])))[0]).toBe("rgba(18, 52, 86, 0.25)");
   });
 
-  it("hex to rgb matches hex-rgb.html", async () => {
-    const outputs = ["hex", "rgb", "hsl", "#cpSwatch@style.--c", ".cp-sv-marker@style.left", ".cp-sv-marker@style.top", ".cp-hue-marker@style.left"];
-    const cases: Case[] = [{ name: "initial state", steps: [] }];
+  it("hex to rgb converts typed values exactly", async () => {
+    // Fixed: as above (whole-number HSV changed typed colors), and the old
+    // RGB/HSL parser split decimals ("210.5" read as 210 and 5) and accepted
+    // out-of-range numbers. Parity replaced by direct checks.
+    const outputs = ["hex", "rgb", "hsl"];
     const start: Step = { set: "hex", value: "#5367ff" };
-    for (const v of ["#5367ff", "abc", "#ABC", "#12345", "zzz", "#00ff00", "#808080"]) cases.push({ steps: [start, { set: "hex", value: v }] });
-    for (const v of ["rgb(10, 20, 30)", "10 20 30", "300,0,0", "rgb(1,2)", "255-255-255", "0 0 0"]) cases.push({ steps: [start, { set: "rgb", value: v }] });
-    for (const v of ["hsl(120, 50%, 50%)", "0,0,0", "360,100,100", "hsl(400, 150%, 50%)", "hsl(210, 40", "200 0 50"]) cases.push({ steps: [start, { set: "hsl", value: v }] });
-    cases.push({ name: "two drafts then valid", steps: [start, { set: "hex", value: "#1" }, { set: "rgb", value: "r" }, { set: "hsl", value: "hsl(30, 60%, 40%)" }] });
-    cases.push({ name: "two drafts kept", steps: [start, { set: "hex", value: "#1" }, { set: "rgb", value: "r" }] });
-    const n = await withCanvas(() => expectValueParity({ legacy: "developer/hex-rgb.html", Component: HexRgb, outputs, cases }));
-    console.log("hex-rgb cases:", n);
+    const run1 = (id: string, v: string) => withCanvas(() => reactRun(HexRgb, [start, { set: id, value: v }], outputs));
+    expect(await run1("hex", "#5367ff")).toEqual(["#5367ff", "rgb(83, 103, 255)", "hsl(233, 100%, 66%)"]);
+    expect(await run1("hex", "#FF5733")).toEqual(["#ff5733", "rgb(255, 87, 51)", "hsl(11, 100%, 60%)"]);
+    expect(await run1("hex", "abc")).toEqual(["#aabbcc", "rgb(170, 187, 204)", "hsl(210, 25%, 73%)"]);
+    expect(await run1("hex", "#FF5733CC")).toEqual(["#ff5733cc", "rgba(255, 87, 51, 0.8)", "hsla(11, 100%, 60%, 0.8)"]);
+    expect(await run1("hex", "#F53C")).toEqual(["#ff5533cc", "rgba(255, 85, 51, 0.8)", "hsla(10, 100%, 60%, 0.8)"]);
+    expect(await run1("rgb", "rgb(10, 20, 30)")).toEqual(["#0a141e", "rgb(10, 20, 30)", "hsl(210, 50%, 8%)"]);
+    expect(await run1("rgb", "10 20 30")).toEqual(["#0a141e", "rgb(10, 20, 30)", "hsl(210, 50%, 8%)"]);
+    expect(await run1("hsl", "hsl(120, 50%, 50%)")).toEqual(["#40bf40", "rgb(64, 191, 64)", "hsl(120, 50%, 50%)"]);
+    // CSS Color 4: hsl(210.5 50% 40%) = rgb(51, 101, 153).
+    expect((await run1("hsl", "hsl(210.5, 50%, 40%)"))[1]).toBe("rgb(51, 101, 153)");
+    // Drafts and out-of-range values stay in the field with a notice.
+    for (const [id, v, msg] of [
+      ["hex", "#12345", "Not a valid HEX"],
+      ["rgb", "300,0,0", "between 0 and 255"],
+      ["rgb", "rgb(1,2)", "Not a valid RGB"],
+      ["hsl", "hsl(400, 150%, 50%)", "Hue must be 0-360"],
+      ["hsl", "hsl(210, 40", "Not a valid HSL"],
+    ]) {
+      const got = await withCanvas(() => reactRun(HexRgb, [start, { set: id, value: v }], [id, "rgb", `#bad-${id}@text`]));
+      expect(got[0]).toBe(v);
+      if (id !== "rgb") expect(got[1]).toBe("rgb(83, 103, 255)");
+      expect(got[2]).toContain(msg);
+    }
   });
 
   it("image to base64 matches image-base64.html", async () => {

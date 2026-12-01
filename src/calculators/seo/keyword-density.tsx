@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { keywordDensity, type DensityRow } from "@/formulas/seo";
+import { densityTokens, keywordDensity, type DensityRow } from "@/formulas/seo";
+import { useFormat } from "@/lib/currency";
 
 function List({ id, rows }: { id: string; rows: DensityRow[] }) {
   return (
@@ -31,6 +32,8 @@ export default function Calculator() {
   const [text, setText] = useState("");
   const [ignoreStop, setIgnoreStop] = useState(true);
   const [w1, w2, w3] = keywordDensity(text, ignoreStop);
+  const total = densityTokens(text).length;
+  const { num: fmtNum } = useFormat();
 
   return (
     <>
@@ -41,6 +44,9 @@ export default function Calculator() {
       <label style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 8 }}>
         <input type="checkbox" id="stopwords" checked={ignoreStop} onChange={(e) => setIgnoreStop(e.target.checked)} /> Ignore stop words (the, and, of...)
       </label>
+      <p className="text-muted mt-2" id="total" style={{ fontSize: 13 }}>
+        {fmtNum(total)} {total === 1 ? "word" : "words"} in total. Density = occurrences / total words x 100 (stop words are counted in the total either way). Phrases listed occur at least twice.
+      </p>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginTop: 24 }}>
         <div>

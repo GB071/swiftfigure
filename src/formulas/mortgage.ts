@@ -137,6 +137,20 @@ export type MortgageResult = {
   yearly: AmortizationYear[];
 };
 
+/** Sum monthly repayments into years (the last year may be partial). */
+function yearlyFromMonths(months: Omit<MortgageMonth, "pmi">[]): AmortizationYear[] {
+  const yearly: AmortizationYear[] = [];
+  for (const m of months) {
+    const y = Math.ceil(m.month / 12);
+    let row = yearly[yearly.length - 1];
+    if (!row || row.year !== y) yearly.push((row = { year: y, principalPaid: 0, interestPaid: 0, balance: 0 }));
+    row.principalPaid += m.principal;
+    row.interestPaid += m.interest;
+    row.balance = m.balance;
+  }
+  return yearly;
+}
+
 export function mortgage(input: MortgageInput): MortgageResult {
   const { loan, ratePct, years, homePrice } = input;
   const extra = Math.max(0, input.extraMonthly || 0);
@@ -168,18 +182,12 @@ export function mortgage(input: MortgageInput): MortgageResult {
   const hoaMonthly = Math.max(0, input.hoaMonthly || 0);
   const others = taxMonthly + insuranceMonthly + hoaMonthly;
 
-  let yearly: AmortizationYear[];
-  if (extra > 0) {
-    yearly = [];
-    for (const m of actual) {
-      const y = Math.ceil(m.month / 12);
-      let row = yearly[yearly.length - 1];
-      if (!row || row.year !== y) yearly.push((row = { year: y, principalPaid: 0, interestPaid: 0, balance: 0 }));
-      row.principalPaid += m.principal;
-      row.interestPaid += m.interest;
-      row.balance = m.balance;
-    }
-  } else yearly = amortizationSchedule(loan, ratePct, years);
+  // Whole-year terms without overpayment keep the old page's yearly loop
+  // (the parity test compares it row by row). Otherwise the table is built
+  // from the monthly repayments, so a fractional term (e.g. 15.5 years) gets
+  // its partial final year and ends at a zero balance.
+  const yearly: AmortizationYear[] =
+    extra > 0 || !Number.isInteger(years) ? yearlyFromMonths(actual) : amortizationSchedule(loan, ratePct, years);
 
   return {
     payment: base.payment,

@@ -23,9 +23,9 @@ const NAME_PREFIXES = ["Get", "My", "The", "Go", "Try", "Best", "Smart", "Quick"
 const NAME_ADJ = ["Bright", "Bold", "Pure", "Swift", "Clear", "Prime", "Modern", "Sharp", "Apex", "Nova", "Lumen", "Vivid"];
 
 /**
- * 20 distinct name ideas. Pattern 3 capitalises the first letter of one
- * random suffix and appends the rest of a second, independent pick; that
- * mismatch is in the old page and kept.
+ * 20 distinct name ideas. (Pattern 3, keyword plus a capitalized suffix as a
+ * second word, used to splice two different suffixes into non-words such as
+ * "Nova Gtack" on the old page; fixed 2026-12-01.)
  */
 export function businessNames(keyword: string, industry: string): string[] {
   let kw = keyword.trim();
@@ -39,7 +39,10 @@ export function businessNames(keyword: string, industry: string): string[] {
     if (pattern === 0) n = cap + pick(sufs);
     else if (pattern === 1) n = pick(NAME_PREFIXES) + cap;
     else if (pattern === 2) n = pick(NAME_ADJ) + cap;
-    else if (pattern === 3) n = cap + " " + pick(sufs)[0].toUpperCase() + pick(sufs).slice(1);
+    else if (pattern === 3) {
+      const s = pick(sufs);
+      n = cap + " " + s[0].toUpperCase() + s.slice(1);
+    }
     else if (pattern === 4) n = cap.toLowerCase() + pick(sufs);
     else n = pick(NAME_ADJ) + cap + pick(["ly", "io", "hub", "co"]);
     ideas.add(n);
@@ -88,33 +91,89 @@ export function randomNames(gender: string, count: string, style: string): strin
 
 /* ------------------------------------------------------------------ Quotes */
 
+/**
+ * Quotations whose wording and attribution are documented in the original
+ * work or speech, or confirmed by Quote Investigator (QI). Rebuilt 2026-12-01:
+ * the old list had misattributed lines (e.g. "Be yourself; everyone else is
+ * already taken" is not Wilde's, "Success is not final..." is not
+ * Churchill's). Add a quote only with a source like the ones below.
+ * Line breaks in verse are shown as " / ".
+ */
 export const QUOTES: [string, string][] = [
+  // Stanford commencement address, 12 June 2005.
   ["The only way to do great work is to love what you do.", "Steve Jobs"],
-  ["In the middle of difficulty lies opportunity.", "Albert Einstein"],
-  ["Success is not final, failure is not fatal: it is the courage to continue that counts.", "Winston Churchill"],
-  ["Be the change you wish to see in the world.", "Mahatma Gandhi"],
+  // Said at a Xerox PARC meeting in 1971; QI, "We Cannot Predict the Future, But We Can Invent It" (2012).
   ["The best way to predict the future is to invent it.", "Alan Kay"],
-  ["Simplicity is the ultimate sophistication.", "Leonardo da Vinci"],
-  ["Whether you think you can or you think you can't, you're right.", "Henry Ford"],
-  ["The journey of a thousand miles begins with one step.", "Lao Tzu"],
-  ["Do what you can, with what you have, where you are.", "Theodore Roosevelt"],
-  ["Life is what happens when you're busy making other plans.", "John Lennon"],
-  ["I have not failed. I've just found 10,000 ways that won't work.", "Thomas Edison"],
-  ["It always seems impossible until it's done.", "Nelson Mandela"],
-  ["The only impossible journey is the one you never begin.", "Anthony Robbins"],
-  ["Do one thing every day that scares you.", "Eleanor Roosevelt"],
-  ["What we think, we become.", "Buddha"],
-  ["Stay hungry, stay foolish.", "Steve Jobs"],
-  ["Quality is not an act, it is a habit.", "Aristotle"],
-  ["Genius is one percent inspiration and ninety-nine percent perspiration.", "Thomas Edison"],
-  ["Everything you can imagine is real.", "Pablo Picasso"],
-  ["Don't cry because it's over, smile because it happened.", "Dr. Seuss"],
-  ["Be yourself; everyone else is already taken.", "Oscar Wilde"],
-  ["Action is the foundational key to all success.", "Pablo Picasso"],
-  ["Innovation distinguishes between a leader and a follower.", "Steve Jobs"],
-  ["If you want to lift yourself up, lift up someone else.", "Booker T. Washington"],
-  ["The future belongs to those who believe in the beauty of their dreams.", "Eleanor Roosevelt"],
+  // Spoken about 1903, printed in Harper's Monthly, September 1932; QI and Wikiquote (sourced).
+  ["Genius is one per cent inspiration, ninety-nine per cent perspiration.", "Thomas Edison"],
+  // Inaugural address, 20 January 1961.
+  ["Ask not what your country can do for you - ask what you can do for your country.", "John F. Kennedy"],
+  // First inaugural address, 4 March 1933.
+  ["The only thing we have to fear is fear itself.", "Franklin D. Roosevelt"],
+  // Strength to Love (1963), sermon "Loving Your Enemies".
+  ["Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.", "Martin Luther King Jr."],
+  // The Fellowship of the Ring (1954), Book I, ch. 10, verse "All that is gold does not glitter".
+  ["Not all those who wander are lost.", "J.R.R. Tolkien"],
+  // The Fellowship of the Ring (1954), Book I, ch. 2 (Gandalf).
+  ["All we have to decide is what to do with the time that is given us.", "J.R.R. Tolkien"],
+  // Interview by G. S. Viereck, The Saturday Evening Post, 26 October 1929; QI 2013/01/01.
+  ["Imagination is more important than knowledge.", "Albert Einstein"],
+  // Letter to his son Eduard, 5 February 1930, tr. in W. Isaacson, Einstein (2007), p. 367; QI 2015/06/28.
+  ["Life is like riding a bicycle. To keep your balance, you must keep moving.", "Albert Einstein"],
+  // Quoted by William Miller, "Death of a Genius", LIFE, 2 May 1955.
+  ["The important thing is not to stop questioning. Curiosity has its own reason for existing.", "Albert Einstein"],
+  // Hamlet, Act 1, Scene 3 (Polonius).
+  ["This above all: to thine own self be true.", "William Shakespeare"],
+  // Measure for Measure, Act 1, Scene 4 (Lucio).
+  ["Our doubts are traitors, / And make us lose the good we oft might win / By fearing to attempt.", "William Shakespeare"],
+  // Poem 254 (Johnson numbering), about 1861.
+  ['"Hope" is the thing with feathers / That perches in the soul.', "Emily Dickinson"],
+  // "The Road Not Taken", Mountain Interval (1916).
+  ["Two roads diverged in a wood, and I - / I took the one less traveled by, / And that has made all the difference.", "Robert Frost"],
+  // "Stopping by Woods on a Snowy Evening", New Hampshire (1923).
+  ["The woods are lovely, dark and deep, / But I have promises to keep, / And miles to go before I sleep.", "Robert Frost"],
+  // "Invictus" (1875).
+  ["I am the master of my fate, / I am the captain of my soul.", "William Ernest Henley"],
+  // Harry Potter and the Philosopher's Stone (1997), ch. 12 (Dumbledore).
+  ["It does not do to dwell on dreams and forget to live, remember that.", "J.K. Rowling"],
+  // Speech at the Lord Mayor's Luncheon, Mansion House, 10 November 1942.
+  ["Now this is not the end. It is not even the beginning of the end. But it is, perhaps, the end of the beginning.", "Winston Churchill"],
+  // Letter to Robert Hooke, 5 February 1675/6 (spelling modernized).
+  ["If I have seen further it is by standing on the shoulders of Giants.", "Isaac Newton"],
+  // Poor Richard's Almanack, 1737.
+  ["Well done is better than well said.", "Benjamin Franklin"],
+  // Poor Richard's Almanack, 1748.
+  ["Lost time is never found again.", "Benjamin Franklin"],
+  // Letter to his son, 10 March 1746 (Letters to His Son, 1774).
+  ["Whatever is worth doing at all, is worth doing well.", "Lord Chesterfield"],
+  // "Rita Hayworth and Shawshank Redemption", Different Seasons (1982), Andy's letter.
+  ["Remember that hope is a good thing, Red, maybe the best of things, and no good thing ever dies.", "Stephen King"],
+  // "Citizenship in a Republic", speech at the Sorbonne, Paris, 23 April 1910.
+  ["It is not the critic who counts; not the man who points out how the strong man stumbles, or where the doer of deeds could have done them better.", "Theodore Roosevelt"],
+  // "The Summer Day", House of Light (1990).
+  ["Tell me, what is it you plan to do / with your one wild and precious life?", "Mary Oliver"],
+  // Long Walk to Freedom (1994).
+  ["I learned that courage was not the absence of fear, but the triumph over it.", "Nelson Mandela"],
+  // The Open Door (1957); QI 2014/11/21 (Keller wrote it; often shortened).
+  ["Life is either a daring adventure, or nothing.", "Helen Keller"],
+  // Cosmos (1980), episode 12, "Encyclopaedia Galactica".
+  ["Extraordinary claims require extraordinary evidence.", "Carl Sagan"],
+  // Plato, Apology 38a (Jowett translation).
+  ["The unexamined life is not worth living.", "Socrates"],
+  // Discourse on the Method (1637), Part IV: "je pense, donc je suis".
+  ["I think, therefore I am.", "Rene Descartes"],
+  // A Room of One's Own (1929), ch. 1.
+  ["One cannot think well, love well, sleep well, if one has not dined well.", "Virginia Woolf"],
+  // "Still I Rise", And Still I Rise (1978).
+  ["You may trod me in the very dirt / But still, like dust, I'll rise.", "Maya Angelou"],
 ];
+
+/** A random quote other than `prev` (so "Next quote" never shows the same one twice in a row). */
+export function nextQuote(prev: [string, string] | null): [string, string] {
+  if (!prev) return pick(QUOTES);
+  const others = QUOTES.filter((q) => q[0] !== prev[0]);
+  return pick(others);
+}
 
 /** Copy text for a quote, as the old page built it. */
 export const quoteText = (q: [string, string]) => '"' + q[0] + '" - ' + q[1];

@@ -14,6 +14,7 @@ const CHARSETS = [
   { value: "num", label: "Numbers only" },
   { value: "alphanumsym", label: "Alphanumeric + symbols" },
   { value: "base58", label: "Base58 (no 0/O/I/l)" },
+  { value: "urlsafe", label: "URL-safe (A-Z, a-z, 0-9, - and _)" },
   { value: "custom", label: "Custom" },
 ];
 

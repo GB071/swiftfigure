@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { Donut } from "@/components/charts";
 import { Select } from "@/components/controls";
+import { Notice } from "@/components/notice";
+import { useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
-import { bmrMifflin, macros, targetCalories } from "@/formulas/health";
+import { allPositive, bmrMifflin, calorieFloor, macros, targetCalories } from "@/formulas/health";
 import { GenderSelect, NumberField } from "./fields";
 
 export default function Calculator() {
@@ -15,9 +17,17 @@ export default function Calculator() {
   const [activity, setActivity] = useState("1.375");
   const [goal, setGoal] = useState("-500");
 
+  const fmt = useFormat();
   const w = num(weight);
-  const cal = targetCalories(bmrMifflin(gender, w, num(height), num(age)), +activity || 1.2, +goal || 0);
+  const target = targetCalories(bmrMifflin(gender, w, num(height), num(age)), +activity || 1.2, +goal || 0, gender);
+  const cal = target.calories;
   const m = macros(cal);
+  // Every input is needed; an empty or zero one shows dashes (the old page
+  // still printed a target, often its 1000 kcal floor).
+  const ok = allPositive(w, num(height), num(age));
+  // A goal below the floor (1,200 kcal women, 1,500 men) shows the floor and says so.
+  const raised = ok && target.raised;
+  const show = (s: string) => (ok ? s : "-");
 
   return (
     <div className="calc-layout">
@@ -54,50 +64,55 @@ export default function Calculator() {
             options={[
               { value: "0", label: "Maintain weight" },
               { value: "-500", label: "Lose weight (0.5 kg/week)" },
-              { value: "-1000", label: "Aggressive loss (1 kg/week)" },
+              { value: "-1000", label: "Aggressive loss (up to 1 kg/week)" },
               { value: "500", label: "Gain weight" },
             ]}
           />
         </div>
+        {raised && (
+          <Notice tone="info" id="floor-notice">
+            Your target was raised to {fmt.num(calorieFloor(gender))} kcal a day, the minimum generally advised for {gender === "male" ? "men" : "women"} without medical supervision. If you want a lower target, talk to a doctor or registered dietitian first.
+          </Notice>
+        )}
       </div>
 
       <aside className="calc-result">
         <div className="result-summary">
           <div className="label">Target daily calories</div>
           <div className="value" id="cal">
-            {Math.round(cal) + " kcal"}
+            {show(Math.round(cal) + " kcal")}
           </div>
         </div>
         <Donut
           segments={[
-            { value: cal * 0.5, color: "#F59E0B" },
-            { value: cal * 0.25, color: "#5738F5" },
-            { value: cal * 0.25, color: "#10B981" },
+            { value: ok ? cal * 0.5 : 0, color: "#F59E0B" },
+            { value: ok ? cal * 0.25 : 0, color: "#5738F5" },
+            { value: ok ? cal * 0.25 : 0, color: "#10B981" },
           ]}
         />
         <div className="result-breakdown">
           <div className="result-row principal">
             <div className="key">Carbs (50%)</div>
             <div className="value" id="carbs">
-              {Math.round(m.carbs) + " g"}
+              {show(Math.round(m.carbs) + " g")}
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">Protein (25%)</div>
             <div className="value" id="prot">
-              {Math.round(m.protein) + " g"}
+              {show(Math.round(m.protein) + " g")}
             </div>
           </div>
           <div className="result-row tax">
             <div className="key">Fats (25%)</div>
             <div className="value" id="fat">
-              {Math.round(m.fat) + " g"}
+              {show(Math.round(m.fat) + " g")}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Water (estimate)</div>
             <div className="value" id="water">
-              {(w * 0.033).toFixed(1) + " L"}
+              {show((w * 0.033).toFixed(1) + " L")}
             </div>
           </div>
         </div>

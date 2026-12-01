@@ -1,4 +1,5 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
+// Figures: node tools/figures/calorie-calculator.mts (same formulas as the tool).
 import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
@@ -73,8 +74,12 @@ const content: ToolContent = {
       "where": [
         "BMR from the Mifflin-St Jeor equation",
         "Activity multiplier from 1.2 (sedentary) to 1.9 (extra active)",
-        "Goal adjustment: 0 to maintain, -500 or -1,000 to lose, +500 to gain"
+        "Goal adjustment: 0 to maintain, -500 or -1,000 to lose, +500 to gain",
+        "Minimum target: 1,200 calories a day for women and 1,500 for men"
       ]
+    },
+    {
+      "p": "If the goal would take the target below that minimum, the calculator shows the minimum instead and says so. These are the lowest daily intakes generally advised without medical supervision. Anyone who wants a lower target should talk to a doctor or registered dietitian first."
     },
     {
       "p": "The Mifflin-St Jeor equation itself is (10 × kg) + (6.25 × cm) - (5 × age), plus 5 for men or minus 161 for women. See the <a href=\"/health/bmr-calculator\">BMR calculator</a> for a full explanation of that step."
@@ -124,8 +129,8 @@ const content: ToolContent = {
           [
             "Aggressive loss",
             "-1,000",
-            "1,267",
-            "About 1 kg"
+            "1,500",
+            "About 0.7 kg"
           ],
           [
             "Gain weight",
@@ -134,7 +139,7 @@ const content: ToolContent = {
             "About 0.5 kg"
           ]
         ],
-        "note": "Note that the aggressive target of 1,267 sits below this person's BMR of 1,649 - which is exactly the situation to avoid sustaining for long."
+        "note": "For this man, 2,267 - 1,000 would be 1,267 calories, below both his BMR of 1,649 and the 1,500 minimum for men, so the calculator shows 1,500. That is a deficit of 767 calories a day, or about 0.7 kg a week."
       }
     },
     {
@@ -213,7 +218,7 @@ const content: ToolContent = {
     },
     {
       "q": "Is 1,200 calories a day safe?",
-      "a": "For many adults it is below their basal metabolic rate, which makes it hard to meet nutritional needs and risks muscle loss. Very low calorie intakes are sometimes used clinically but should be medically supervised rather than self-prescribed."
+      "a": "It is the lowest daily intake generally advised for women without medical supervision, and this calculator will not suggest less; for men the equivalent minimum is 1,500. For many adults even these figures are below their basal metabolic rate, which makes it hard to meet nutritional needs and risks muscle loss. Lower intakes are sometimes used clinically but should be supervised by a doctor or registered dietitian rather than self-prescribed."
     },
     {
       "q": "Why am I not losing weight in a calorie deficit?",

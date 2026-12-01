@@ -37,7 +37,7 @@ const content: ToolContent = {
         "Variation matters as much as the average - uniform sentences read monotonously.",
         "A sentence over 30 words usually contains two ideas that want separating.",
         "Paragraphs of three to five sentences suit print; two to three suit screens.",
-        "Sentence detection is imperfect because abbreviations and decimals use full stops too."
+        "Decimals, web addresses and common abbreviations such as Dr. and e.g. do not end a sentence; an abbreviation at the very end of a sentence can still hide the break."
       ]
     },
     {
@@ -45,7 +45,7 @@ const content: ToolContent = {
       "id": "method"
     },
     {
-      "p": "The text is split on sentence-ending punctuation - full stops, question marks and exclamation marks - followed by whitespace. It is a reliable heuristic rather than a perfect one, because the full stop is overloaded in English."
+      "p": "A sentence ends at a full stop, question mark or exclamation mark (or a run of them, such as ... or ?!) that is followed by a space, a line break or the end of the text, and a blank line between paragraphs also ends one, so a heading without a full stop counts as a sentence. A single line break inside a paragraph is read as a space, because pasted text is often wrapped mid-sentence. A full stop after a common abbreviation (Dr., Mr., Mrs., e.g., i.e., etc., fig., vs., U.S. and others) or after a single capital initial (J. K. Rowling) does not. It is a reliable heuristic rather than a perfect one, because the full stop is overloaded in English."
     },
     {
       "table": {
@@ -60,13 +60,13 @@ const content: ToolContent = {
         "rows": [
           [
             "Dr. Smith arrived.",
-            "2 sentences",
-            "No - \"Dr.\" is an abbreviation"
+            "1 sentence",
+            "Yes - \"Dr.\" is a known abbreviation"
           ],
           [
             "It cost 3.5 million.",
             "1 sentence",
-            "Yes - decimals are handled"
+            "Yes - a full stop inside a number is not followed by a space"
           ],
           [
             "Wait... what?",
@@ -80,11 +80,16 @@ const content: ToolContent = {
           ],
           [
             "See fig. 4 below.",
-            "2 sentences",
-            "No - another abbreviation"
+            "1 sentence",
+            "Yes - another known abbreviation"
+          ],
+          [
+            "I moved to the U.S. Then I left.",
+            "1 sentence",
+            "No - the abbreviation also ends the sentence"
           ]
         ],
-        "note": "Abbreviations are the main source of over-counting. If your text is full of titles and abbreviations, treat the sentence count as approximate."
+        "note": "Quotations with their own end mark and abbreviations that close a sentence are the remaining sources of error. Text full of unusual abbreviations can still over-count, so treat the figure as close rather than exact."
       }
     },
     {
@@ -217,11 +222,11 @@ const content: ToolContent = {
     },
     {
       "q": "How does this tool detect sentences?",
-      "a": "It splits on full stops, question marks and exclamation marks followed by whitespace. This is reliable for ordinary prose but over-counts text containing abbreviations such as \"Dr.\" or \"fig.\", since those full stops look identical to sentence endings."
+      "a": "It splits on full stops, question marks and exclamation marks followed by whitespace or the end of the text, and at blank lines between paragraphs. Full stops inside numbers and web addresses, after common abbreviations such as \"Dr.\" or \"fig.\", and after single initials are not treated as sentence ends."
     },
     {
       "q": "Why is my sentence count higher than expected?",
-      "a": "Almost always because of abbreviations. \"Dr. Smith arrived.\" looks like two sentences to any full-stop-based detector. Text with many titles, abbreviations or ellipses will over-count, so treat the figure as approximate."
+      "a": "Usually because of headings, ellipses or quotations. A heading or a line followed by a blank line counts as a sentence even without a full stop. \"Wait... what?\" counts as two, and so does a quoted exclamation inside a sentence such as He said \"Stop!\" and left. Uncommon abbreviations that are not on the tool's list also add a break."
     },
     {
       "q": "How long should a paragraph be?",

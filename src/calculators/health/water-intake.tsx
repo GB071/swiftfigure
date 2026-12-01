@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Select } from "@/components/controls";
 import { num } from "@/lib/format";
-import { waterLitres } from "@/formulas/health";
+import { allPositive, waterLitres } from "@/formulas/health";
 import { NumberField } from "./fields";
 
 export default function Calculator() {
@@ -14,6 +14,9 @@ export default function Calculator() {
 
   // The old page read the selects with a bare `+value` (no `|| 0`).
   const L = waterLitres(num(weight), +activity, +climate, +special);
+  // No weight: dashes (the old page showed only the additions).
+  const ok = allPositive(num(weight));
+  const show = (s: string) => (ok ? s : "-");
 
   return (
     <div className="calc-layout">
@@ -71,32 +74,32 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Daily water intake</div>
           <div className="value" id="result">
-            {L.toFixed(2) + " L"}
+            {show(L.toFixed(2) + " L")}
           </div>
         </div>
         <div className="result-breakdown">
           <div className="result-row principal">
-            <div className="key">In ounces</div>
+            <div className="key">In US fluid ounces</div>
             <div className="value" id="oz">
-              {(L * 33.814).toFixed(0) + " oz"}
+              {show((L * 33.814).toFixed(0) + " fl oz")}
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">In cups (250 mL)</div>
             <div className="value" id="cups">
-              {(L / 0.25).toFixed(1)}
+              {show((L / 0.25).toFixed(1))}
             </div>
           </div>
           <div className="result-row tax">
             <div className="key">In glasses (200 mL)</div>
             <div className="value" id="glasses">
-              {(L / 0.2).toFixed(1)}
+              {show((L / 0.2).toFixed(1))}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Per hour (16 awake)</div>
             <div className="value" id="hourly">
-              {((L * 1000) / 16).toFixed(0) + " mL"}
+              {show(((L * 1000) / 16).toFixed(0) + " mL")}
             </div>
           </div>
         </div>

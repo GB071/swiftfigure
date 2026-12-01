@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { flagString, runRegex, type RegexFlags } from "@/formulas/text-tools";
+import { flagString, MAX_MATCHES, runRegex, type RegexFlags } from "@/formulas/text-tools";
+import { Notice } from "@/components/notice";
 
 const SLASH = { fontFamily: "monospace", fontSize: 18, color: "var(--text-muted)" } as const;
 
@@ -75,6 +76,18 @@ export default function Calculator() {
           {result}
         </div>
       </div>
+
+      {r.kind === "matches" && r.capped && (
+        <div className="mt-2">
+          <Notice tone="warning" id="capped">
+            Showing the first {MAX_MATCHES.toLocaleString("en-US")} matches only. Narrow the pattern or the text to see the rest.
+          </Notice>
+        </div>
+      )}
+      <p className="text-muted mt-2" id="backtrackNote" style={{ fontSize: 13 }}>
+        Patterns with nested repeats such as (a+)+ or (.*)* can take exponentially long on text that almost matches, which can freeze this
+        tab. The regex runs in your browser, so if the page stops responding, close the tab and simplify the pattern.
+      </p>
 
       <div id="groups" className="mt-3">
         {r.kind === "matches" && r.groups && (

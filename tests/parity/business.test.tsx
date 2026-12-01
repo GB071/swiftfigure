@@ -63,15 +63,40 @@ describe("business parity", { timeout: 120_000 }, () => {
     const cases: Case[] = [];
     for (const cost of ["0", "1000", "10000", "2500.5"])
       for (const final of ["0", "800", "15000", "1000000"])
-        for (const years of ["0.1", "1", "3", "12.5"]) cases.push(setAll({ cost, final, years }));
+        for (const years of ["0.1", "1", "3", "12.5"])
+          // A total loss (positive cost, final 0) deliberately differs: CAGR -100%, not 0%. See below.
+          if (!(final === "0" && cost !== "0")) cases.push(setAll({ cost, final, years }));
     cases.push(
       setAll({ cost: "", final: "15000", years: "3" }, "empty cost"),
-      setAll({ cost: "10000", final: "", years: "3" }, "empty final"),
-      setAll({ cost: "10000", final: "15000", years: "" }, "empty years"),
-      setAll({ cost: "10000", final: "15000", years: "0" }, "zero years"),
       setAll({ cost: "-500", final: "1000", years: "2" }, "negative cost"),
     );
+    // Empty or zero years and a total loss (empty final value counts as 0)
+    // deliberately differ in the CAGR; see below. They still match the old page
+    // for ROI, gain and multiplier:
+    expectParity({
+      legacy: "business/roi-calculator.html",
+      Component: RoiCalculator,
+      outputs: ["roi", "gain", "mult"],
+      cases: [setAll({ cost: "10000", final: "15000", years: "" }, "empty years"), setAll({ cost: "10000", final: "15000", years: "0" }, "zero years"), setAll({ cost: "10000", final: "0", years: "3" }, "total loss"), setAll({ cost: "10000", final: "", years: "3" }, "empty final")],
+    });
     expectParity({ legacy: "business/roi-calculator.html", Component: RoiCalculator, outputs: ["roi", "gain", "cagr", "mult"], cases });
+  });
+
+  it("ROI: deliberate changes from the old page (2026-12-01 audit)", () => {
+    const read = (values: Record<string, string>) => {
+      const d = reactDriver(RoiCalculator);
+      for (const [id, v] of Object.entries(values)) d.set(id, v);
+      const notice = document.querySelector("#years-notice .notice-body")?.textContent ?? null;
+      const out = ["roi", "cagr", "mult"].map((id) => d.text(id));
+      cleanup();
+      return { notice, out };
+    };
+    // Total loss: the old page showed CAGR 0.00%; (0 / cost)^(1/n) - 1 = -100%.
+    expect(read({ cost: "10000", final: "0", years: "3" })).toEqual({ notice: null, out: ["-100.00%", "-100.00%", "0.00×"] });
+    // Empty, zero or negative years: the old page silently used 1 year (or gave a CAGR for negative years).
+    expect(read({ cost: "10000", final: "15000", years: "" })).toEqual({ notice: "Enter a holding period to see the annualized return.", out: ["50.00%", "-", "1.50×"] });
+    for (const y of ["0", "-1"])
+      expect(read({ cost: "10000", final: "15000", years: y }), y).toEqual({ notice: "The holding period must be more than 0 years.", out: ["50.00%", "-", "1.50×"] });
   });
 
   it("salary calculator matches salary-calculator.html", () => {

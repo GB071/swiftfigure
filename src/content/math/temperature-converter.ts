@@ -151,10 +151,10 @@ const content: ToolContent = {
             "The scales cross here"
           ],
           [
-            "-18",
+            "-17.78",
             "0",
-            "255.15",
-            "Zero Fahrenheit; typical freezer"
+            "255.37",
+            "Zero Fahrenheit; freezer setting, usually rounded to -18°C"
           ],
           [
             "0",
@@ -242,7 +242,7 @@ const content: ToolContent = {
       "ul": [
         "A Kelvin and a Celsius degree are the same size, so temperature <em>differences</em> are numerically identical in both.",
         "Kelvin is written without a degree symbol: 300 K.",
-        "Absolute zero is 0 K, -273.15°C or -459.67°F, and has never been reached.",
+        "Absolute zero is 0 K, -273.15°C or -459.67°F, and has never been reached. Nothing can be colder, so the converter shows a notice instead of a result for any lower value.",
         "The Rankine scale does the same job for Fahrenheit degrees, but is rarely encountered outside some US engineering fields."
       ]
     },
@@ -255,7 +255,7 @@ const content: ToolContent = {
         "<strong>Normal body temperature</strong> is about 37°C / 98.6°F, though healthy readings range roughly 36.1-37.2°C.",
         "<strong>Fever</strong> is generally taken as above 38°C / 100.4°F.",
         "<strong>Comfortable room temperature</strong> is around 20-22°C / 68-72°F.",
-        "<strong>Refrigerators</strong> should sit at or below 4°C / 40°F, freezers at -18°C / 0°F.",
+        "<strong>Refrigerators</strong> should sit at or below 4°C / 40°F, freezers at about -18°C / 0°F (0°F is exactly -17.78°C).",
         "<strong>Baking</strong> commonly runs 180-200°C / 350-400°F.",
         "<strong>Water boils at 100°C at sea level,</strong> but lower as altitude increases - around 93°C at 2,000 m."
       ]

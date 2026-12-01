@@ -3,7 +3,7 @@
 // their edge cases. Random sources are passed in so tests can drive them;
 // the components always pass crypto.getRandomValues-backed sources.
 
-import { countProblem } from "./generators";
+import { countProblem } from "./generators.ts";
 
 /* ---------------------------------------------------------------- Base64 */
 
@@ -185,13 +185,22 @@ export function decodeJwt(raw: string, now: number = Date.now()): JwtResult {
     res.head = JSON.stringify(ho, null, 2);
     res.pay = JSON.stringify(po, null, 2);
     res.sig = parts[2];
+    const isObj = (o: unknown) => !!o && typeof o === "object" && !Array.isArray(o);
+    if (!isObj(ho) || !isObj(po)) {
+      res.status = "Decoded, but the " + (!isObj(ho) ? "header" : "payload") + " is not a JSON object, so this is not a valid JWT";
+      res.ok = false;
+      return res;
+    }
     res.status = "Decoded successfully";
     res.ok = true;
     const info: JwtInfo[] = [];
-    if (po.exp) info.push({ label: "Expires", value: new Date(po.exp * 1000).toLocaleString(), expired: po.exp * 1000 < now });
-    if (po.iat) info.push({ label: "Issued", value: new Date(po.iat * 1000).toLocaleString() });
-    if (po.sub) info.push({ label: "Subject", value: "" + po.sub });
-    if (po.iss) info.push({ label: "Issuer", value: "" + po.iss });
+    // NumericDate claims (RFC 7519): seconds since 1970. 0 is a valid value.
+    const date = (v: unknown) => typeof v === "number" && isFinite(v);
+    if (date(po.exp)) info.push({ label: "Expires", value: new Date(po.exp * 1000).toLocaleString(), expired: po.exp * 1000 < now });
+    if (date(po.nbf)) info.push({ label: "Not before", value: new Date(po.nbf * 1000).toLocaleString() });
+    if (date(po.iat)) info.push({ label: "Issued", value: new Date(po.iat * 1000).toLocaleString() });
+    if (po.sub != null) info.push({ label: "Subject", value: "" + po.sub });
+    if (po.iss != null) info.push({ label: "Issuer", value: "" + po.iss });
     if (ho.alg) info.push({ label: "Algorithm", value: "" + ho.alg });
     res.info = info;
   } catch (e) {
@@ -234,43 +243,49 @@ export function passwordPool(o: PasswordOptions): string {
   return pool;
 }
 
+/** Why these options cannot make a password, or null when they can. */
+export function passwordProblem(o: PasswordOptions): string | null {
+  const pool = passwordPool(o);
+  if (!pool) return "Select at least one character type.";
+  if (o.similar && pool.length < o.length)
+    return `With "No repeated chars" the password can be at most ${pool.length} characters long, since only ${pool.length} different characters are selected. Lower the length or add character types.`;
+  return null;
+}
+
 /**
- * security/password-generator.html. With "no repeated chars" it tries up to
- * length*8 picks and, if that fails (pool smaller than the length), falls
- * back to a plain draw that may repeat. `null` means no character set.
+ * A password from the selected sets. With "no repeated chars" the characters
+ * are drawn without replacement (a partial Fisher-Yates shuffle of the
+ * pool), so the option always holds. Returns null when passwordProblem
+ * reports a problem.
  */
 export function generatePassword(o: PasswordOptions, rand: (n: number) => ArrayLike<number> = randomUint32s): { pw: string; poolSize: number } | null {
-  const pool = passwordPool(o);
-  if (!pool) return null;
+  if (passwordProblem(o)) return null;
+  const pool = passwordPool(o).split("");
   const L = o.length;
-  const used: Record<string, number> = {};
-  let pw = "",
-    tries = 0;
-  const rb = rand(L * 4);
-  let pi = 0;
-  while (pw.length < L && tries < L * 8) {
-    const idx = rb[pi++ % rb.length] % pool.length;
-    const c = pool[idx];
-    if (o.similar && used[c]) {
-      tries++;
-      continue;
+  const rb = rand(L);
+  let pw = "";
+  if (o.similar) {
+    for (let k = 0; k < L; k++) {
+      const j = k + (rb[k] % (pool.length - k));
+      [pool[k], pool[j]] = [pool[j], pool[k]];
+      pw += pool[k];
     }
-    pw += c;
-    used[c] = 1;
-    tries++;
-  }
-  if (pw.length < L) {
-    pw = "";
-    for (let i = 0; i < L; i++) pw += pool[rb[i % rb.length] % pool.length];
+  } else {
+    for (let k = 0; k < L; k++) pw += pool[rb[k] % pool.length];
   }
   return { pw, poolSize: pool.length };
 }
 
 export type Strength = { entropy: number; pct: number; label: string; color: string };
 
-/** Entropy label for a generated password (generator page thresholds). */
-export function generatedStrength(pw: string, poolSize: number): Strength {
-  const entropy = pw.length * Math.log2(poolSize || 1);
+/**
+ * Entropy label for a generated password (generator page thresholds).
+ * Entropy is length x log2(pool), or log2(pool! / (pool - length)!) when
+ * characters may not repeat (each pick has one fewer choice).
+ */
+export function generatedStrength(pw: string, poolSize: number, noRepeat = false): Strength {
+  let entropy = 0;
+  for (let k = 0; k < pw.length; k++) entropy += Math.log2(Math.max(1, noRepeat ? poolSize - k : poolSize));
   const pct = Math.min(100, (entropy / 128) * 100);
   let label: string, color: string;
   if (entropy < 28) [label, color] = ["Very weak", "var(--danger)"];
@@ -341,9 +356,15 @@ export function checkPassword(p: string): StrengthCheck {
 
 const WEAK_PINS = ["0000", "1111", "2222", "3333", "4444", "5555", "6666", "7777", "8888", "9999", "1234", "4321", "1212", "1004", "2000", "6969", "1313", "2001", "1010", "0001"];
 
+/**
+ * Common or patterned PINs: the most-used 4-digit PINs, one digit repeated
+ * (0000, 666666), a block repeated (1212, 123123, 12341234) and straight
+ * ascending or descending runs of any length (1234, 123456, 9876).
+ */
 export function isWeakPin(pin: string): boolean {
   if (WEAK_PINS.indexOf(pin) >= 0) return true;
-  if (/^(\d)\1+$/.test(pin)) return true;
+  if (/^(\d+)\1+$/.test(pin)) return true;
+  if ("01234567890".includes(pin) || "09876543210".includes(pin)) return true;
   return false;
 }
 
@@ -375,7 +396,18 @@ export const STRING_SETS: Record<string, string> = {
   num: "0123456789",
   alphanumsym: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=",
   base58: "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz",
+  urlsafe: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",
 };
+
+/**
+ * The characters of a set as the user sees them: emoji and accented letters
+ * built from several code points count as one character.
+ */
+export function poolChars(pool: string): string[] {
+  const Seg = (Intl as unknown as { Segmenter?: new (l?: string, o?: { granularity: string }) => { segment(s: string): Iterable<{ segment: string }> } }).Segmenter;
+  if (Seg) return Array.from(new Seg(undefined, { granularity: "grapheme" }).segment(pool), (x) => x.segment);
+  return Array.from(pool);
+}
 
 /** Most characters the random string tool makes at once (length x quantity). */
 export const MAX_STRING_CHARS = 10000;
@@ -399,11 +431,12 @@ export function stringProblem(len: string, count: string, pool: string): string 
  */
 export function generateStrings(L: number, N: number, pool: string, rand: (n: number) => ArrayLike<number> = randomUint32s): string {
   const rb = rand(L * N);
+  const chars = poolChars(pool);
   const out: string[] = [];
   let idx = 0;
   for (let n = 0; n < N; n++) {
     let s = "";
-    for (let i = 0; i < L; i++) s += pool[rb[idx++] % pool.length];
+    for (let i = 0; i < L; i++) s += chars[rb[idx++] % chars.length];
     out.push(s);
   }
   return out.join("\n");

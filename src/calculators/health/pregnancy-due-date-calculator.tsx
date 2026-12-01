@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Select } from "@/components/controls";
 import { DateInput } from "@/components/date-input";
 import { num } from "@/lib/format";
-import { pregnancy } from "@/formulas/health";
+import { cycleProblem, pregnancy } from "@/formulas/health";
 import { Notice } from "@/components/notice";
 import { fmtShortDate, shiftDay, todayValue } from "@/formulas/dates";
 import { NumberField, useLastValid } from "./fields";
@@ -27,8 +27,13 @@ export default function Calculator() {
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
-  const current = now === null ? null : pregnancy(method, date, num(cycle), now);
-  const r = useLastValid(current);
+  // A cycle length outside 20-45 days (LMP method only) shows a notice and no result.
+  const cycProblem = method === "lmp" ? cycleProblem(num(cycle)) : null;
+  const current = now === null || cycProblem ? null : pregnancy(method, date, num(cycle), now);
+  const kept = useLastValid(current);
+  const r = cycProblem ? null : kept;
+  // Week, trimester and days left only make sense between the dating start and about 44 weeks.
+  const progress = r !== null && r.status === "ok";
 
   return (
     <div className="calc-layout">
@@ -53,12 +58,27 @@ export default function Calculator() {
           </label>
           <DateInput id="date" value={date} onChange={setDate} ariaLabel="Date" />
         </div>
-        {ready && !current && (
+        {ready && !current && !cycProblem && (
           <Notice tone="warning" id="date-notice">
             {method === "lmp" ? "Pick the first day of your last period to see your due date." : "Pick your conception date to see your due date."}
           </Notice>
         )}
         <NumberField id="cycle" label="Cycle length (LMP only)" value={cycle} onChange={setCycle} min={20} max={45} suffix="days" />
+        {cycProblem && (
+          <Notice tone="warning" id="cycle-notice">
+            {cycProblem}
+          </Notice>
+        )}
+        {r && r.status === "future" && (
+          <Notice tone="warning" id="range-notice">
+            {method === "lmp" ? "That date is in the future. Enter the first day of your last period." : "That conception date is in the future, so there is no current week to show yet."}
+          </Notice>
+        )}
+        {r && r.status === "past" && (
+          <Notice tone="warning" id="range-notice">
+            That date is more than 44 weeks ago, so it cannot be a current pregnancy. Check the date.
+          </Notice>
+        )}
       </div>
 
       <aside className="calc-result">
@@ -78,19 +98,19 @@ export default function Calculator() {
           <div className="result-row interest">
             <div className="key">Current week</div>
             <div className="value" id="week">
-              {r ? r.weeks + " wk " + r.dayOfWeek + " d" : "-"}
+              {progress ? r.weeks + " wk " + r.dayOfWeek + " d" : "-"}
             </div>
           </div>
           <div className="result-row tax">
             <div className="key">Trimester</div>
             <div className="value" id="tri">
-              {r ? r.trimester : "-"}
+              {progress ? r.trimester : "-"}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Days remaining</div>
             <div className="value" id="left">
-              {r ? r.daysLeft + " days" : "-"}
+              {progress ? r.daysLeft + " days" : "-"}
             </div>
           </div>
         </div>

@@ -827,7 +827,7 @@ export const TOOLS: Tool[] = [
     "category": "generators",
     "name": "QR Code Generator",
     "short": "QR Code",
-    "desc": "QR codes for links, text, Wi-Fi and contacts",
+    "desc": "QR codes for links, text, Wi-Fi, email and SMS",
     "icon": "QrCode",
     "color": "blue"
   },
@@ -836,7 +836,7 @@ export const TOOLS: Tool[] = [
     "category": "generators",
     "name": "Random Quote Generator",
     "short": "Quote Generator",
-    "desc": "Random inspiring quotes to share",
+    "desc": "Random inspiring quotes with checked sources",
     "icon": "Quote",
     "color": "pink"
   },

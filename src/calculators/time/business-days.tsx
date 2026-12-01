@@ -43,7 +43,11 @@ export default function Calculator() {
       setAddProblem("Pick a start date to see the resulting date.");
       return;
     }
-    const k = +n || 0;
+    const k = n.trim() === "" ? 0 : +n;
+    if (!Number.isInteger(k)) {
+      setAddProblem("Enter a whole number of business days, such as 10 or -5.");
+      return;
+    }
     if (Math.abs(k) > BIZ_ADD_MAX) {
       setAddProblem("Enter up to " + BIZ_ADD_MAX.toLocaleString("en-US") + " business days, forward or back.");
       return;
@@ -111,6 +115,9 @@ export default function Calculator() {
             />
           </div>
         </div>
+        <p className="text-muted" id="count-rule" style={{ fontSize: 13, margin: "4px 0 0" }}>
+          Both dates are counted: Monday to Friday of the same week is 5 business days.
+        </p>
         {countProblem && (
           <Notice tone="warning" id="count-notice">
             {countProblem}
@@ -179,6 +186,9 @@ export default function Calculator() {
             </div>
           </div>
         </div>
+        <p className="text-muted" id="add-rule" style={{ fontSize: 13, margin: "4px 0 0" }}>
+          The start date is not counted: 1 business day after a Friday is the next Monday. Use a negative number to count back.
+        </p>
         {addProblem && (
           <Notice tone="warning" id="add-notice">
             {addProblem}

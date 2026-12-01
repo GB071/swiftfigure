@@ -122,7 +122,7 @@ const content: ToolContent = {
             "Separates userinfo from host"
           ]
         ],
-        "note": "Unreserved characters - A-Z, a-z, 0-9, hyphen, underscore, full stop and tilde - never need encoding."
+        "note": "Unreserved characters - A-Z, a-z, 0-9, hyphen, underscore, full stop and tilde - never need encoding. The percent-encoded forms above are what each character becomes when it must be escaped. Note that this tool, like JavaScript's encodeURIComponent, leaves ! ' ( ) and * unencoded, because they are rarely a problem in practice; encode them by hand if a strict RFC 3986 consumer needs it."
       }
     },
     {

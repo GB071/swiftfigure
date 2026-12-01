@@ -3,8 +3,9 @@
 import { useState, type ReactNode } from "react";
 import { Donut } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, Money } from "@/components/controls";
+import { Notice } from "@/components/notice";
 import { num } from "@/lib/format";
-import { tipSplit } from "@/formulas/business";
+import { splitPeople, tipSplit } from "@/formulas/business";
 
 /** A plain number input (no slider), as on the static page. */
 function Field({
@@ -59,7 +60,10 @@ export default function Calculator() {
   const [preset, setPreset] = useState("15");
 
   const b = num(bill);
-  const { tip, total, each } = tipSplit(b, num(tipPct), num(people) || 1);
+  // Fewer than 1 person (or empty) counts as 1; a typed value below 1 says so.
+  const n = splitPeople(num(people));
+  const clamped = people.trim() !== "" && num(people) < 1;
+  const { tip, total, each } = tipSplit(b, num(tipPct), n);
 
   return (
     <div className="calc-layout">
@@ -85,6 +89,11 @@ export default function Calculator() {
           </div>
         </Field>
         <Field id="people" label="Split between" value={people} onChange={setPeople} min={1} max={100} suffix="people" />
+        {clamped && (
+          <Notice tone="info" id="people-notice">
+            Split between at least 1 person. Showing the total for 1 person.
+          </Notice>
+        )}
       </div>
 
       <aside className="calc-result">

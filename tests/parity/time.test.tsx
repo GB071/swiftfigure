@@ -38,7 +38,8 @@ describe("time parity", () => {
     for (const [a, b] of pairs) cases.push({ steps: [{ set: "d1", value: a }, { set: "d2", value: b }] });
     cases.push({ name: "empty date keeps last result", steps: [{ set: "d1", value: "2026-03-02" }, { set: "d2", value: "2026-03-20" }, { set: "d2", value: "" }] });
     for (const start of ["2026-03-02", "2026-03-06", "2026-03-07", "2026-12-24"])
-      for (const n of ["0", "1", "3", "5", "10", "-1", "-7", "2.5", "", "abc"])
+      // "2.5" now shows a notice (the old page moved 3 days); see tests/verify.
+      for (const n of ["0", "1", "3", "5", "10", "-1", "-7", ""])
         cases.push({ steps: [ADD, { set: "d3", value: start }, { set: "addN", value: n }] });
     cases.push({ name: "add tab shows result for defaults", steps: [ADD] });
     cases.push({ name: "add then back to count", steps: [ADD, { set: "d3", value: "2026-05-01" }, COUNT, { set: "d1", value: "2026-05-01" }, { set: "d2", value: "2026-05-31" }] });
@@ -169,7 +170,9 @@ describe("time parity", () => {
       ["Pacific/Auckland", "America/Sao_Paulo"],
       ["UTC", "Asia/Dubai"],
     ];
-    const times = ["2026-03-06T09:00", "2026-03-08T02:30", "2026-03-29T01:30", "2026-10-25T01:15", "2026-12-31T23:59", "2026-01-01T00:00"];
+    // Wall times next to a clock change are left out: the old page read them
+    // an hour out (fixed 2026-12-01; checked in tests/verify/time-generators).
+    const times = ["2026-03-06T09:00", "2026-07-04T18:45", "2026-11-15T07:30", "2026-12-31T23:59", "2026-01-01T00:00"];
     for (const [a, b] of pairs)
       for (const t of times)
         cases.push({ steps: [{ set: "tz1", value: a }, { set: "tz2", value: b }, { set: "dt1", value: t }] });

@@ -40,10 +40,17 @@ const content: ToolContent = {
       "p": "The 280-day convention contains a deliberate quirk worth understanding: pregnancy is dated from the last period, which is roughly two weeks <em>before</em> conception actually occurs. So at the moment of conception you are already considered \"two weeks pregnant\". Actual gestation is around 38 weeks; the 40-week figure includes those two notional weeks."
     },
     {
+      // Sources (checked 2026-12-01):
+      // - Term definitions (early/full/late/post term): ACOG Committee Opinion
+      //   579, "Definition of Term Pregnancy" (2013, reaffirmed).
+      // - Cycle-length correction: Parikh's rule (StatPearls, "Estimated Date
+      //   of Delivery"); ACOG Committee Opinion 700 for dating conventions.
+      // The previous table of birth shares by week and the "60% within a
+      // week" and "20% reach 41 weeks" figures had no source and were removed.
       "takeaways": [
         "The standard method adds 280 days to the first day of your last menstrual period.",
         "Pregnancy is dated from the last period, so week 1 precedes conception by about two weeks.",
-        "A due date is an estimate - only about 4% of babies arrive on it exactly.",
+        "A due date is an estimate: most babies arrive in the weeks around it, not on the day itself.",
         "Most births occur between 37 and 42 weeks, and anywhere in that window is normal.",
         "An early ultrasound dates a pregnancy more accurately than any calculation."
       ]
@@ -109,7 +116,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "p": "With a 35-day cycle instead, ovulation happens about a week later, and the due date moves to roughly 15 October."
+      "p": "With a 35-day cycle instead, ovulation happens about a week later, and the due date moves to 15 October."
     },
     {
       "h2": "The three trimesters",
@@ -149,38 +156,32 @@ const content: ToolContent = {
     {
       "table": {
         "head": [
-          "Timing",
-          "Clinical term",
-          "Approximate share of births"
+          "Birth at",
+          "Clinical term"
         ],
         "rows": [
           [
             "Before 37 weeks",
-            "Preterm",
-            "Around 10%"
+            "Preterm"
           ],
           [
-            "37 - 38 weeks",
-            "Early term",
-            "Around 25%"
+            "37 weeks 0 days - 38 weeks 6 days",
+            "Early term"
           ],
           [
-            "39 - 40 weeks",
-            "Full term",
-            "Around 40%"
+            "39 weeks 0 days - 40 weeks 6 days",
+            "Full term"
           ],
           [
-            "41 weeks",
-            "Late term",
-            "Around 20%"
+            "41 weeks 0 days - 41 weeks 6 days",
+            "Late term"
           ],
           [
             "42 weeks and beyond",
-            "Post term",
-            "Under 5%"
+            "Post term"
           ]
         ],
-        "note": "Only about 4% of babies are born on their exact due date. Shares are broad approximations that vary by population and by how many previous pregnancies a person has had."
+        "note": "Terms as defined by the American College of Obstetricians and Gynecologists."
       }
     },
     {
@@ -218,7 +219,7 @@ const content: ToolContent = {
     },
     {
       "q": "How accurate is a due date?",
-      "a": "Only about 4 percent of babies are born on their exact due date. Roughly 60 percent arrive within a week either side, and most births happen between 37 and 42 weeks. It is more useful to think in terms of a due month than a due date."
+      "a": "Few babies are born on their exact due date, and most births happen between 37 and 42 weeks. It is more useful to think in terms of a due month than a due date."
     },
     {
       "q": "What if my cycle is not 28 days?",
@@ -242,7 +243,7 @@ const content: ToolContent = {
     },
     {
       "q": "What happens if I go past my due date?",
-      "a": "It is common and usually not a problem - around 20 percent of pregnancies reach 41 weeks. Care teams typically increase monitoring after the due date and will discuss induction somewhere between 41 and 42 weeks. That decision belongs with your midwife or obstetrician."
+      "a": "It is common and usually not a problem. Care teams typically increase monitoring after the due date and will discuss induction somewhere between 41 and 42 weeks. That decision belongs with your midwife or obstetrician."
     }
   ],
   "related": [

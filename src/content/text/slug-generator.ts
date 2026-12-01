@@ -6,7 +6,7 @@ const content: ToolContent = {
   "intro": "Turn any title into a clean URL slug. Removes special characters, lowercases everything, and joins with a separator.",
   "title": "Slug Generator - SEO-Friendly URL Slugs",
   "ogTitle": "Slug Generator - SEO-Friendly URL Slugs",
-  "description": "Free URL slug generator. Turn any title into a clean, lowercase, SEO-friendly slug with hyphens, accents removed and stop words optional.",
+  "description": "Free URL slug generator. Turn any title into a clean, lowercase, SEO-friendly slug with hyphens, and accents and letters like the German ß spelled out.",
   "keywords": "slug generator, URL slug, SEO friendly URL, permalink generator, title to slug, url slugify",
   "features": "Lowercase hyphenated output, accent removal, custom separator",
   "appCategory": "UtilitiesApplication",
@@ -51,7 +51,7 @@ const content: ToolContent = {
     {
       "ol": [
         "<strong>Converts to lowercase,</strong> because some servers treat URLs as case-sensitive.",
-        "<strong>Transliterates accented characters</strong> - \"café\" becomes \"cafe\", \"Zürich\" becomes \"zurich\".",
+        "<strong>Transliterates accented characters</strong> - \"café\" becomes \"cafe\", \"Zürich\" becomes \"zurich\", and letters without a plain base letter are spelled out: \"Straße\" becomes \"strasse\", \"smørrebrød\" becomes \"smorrebrod\". Other scripts, such as Cyrillic or Chinese, are dropped, so write those slugs by hand.",
         "<strong>Replaces spaces with hyphens.</strong>",
         "<strong>Strips punctuation and special characters</strong> that would need percent-encoding.",
         "<strong>Collapses repeated separators</strong> so you never get a double hyphen.",
@@ -146,7 +146,7 @@ const content: ToolContent = {
       "id": "stop-words"
     },
     {
-      "p": "Stop words are common words such as \"the\", \"a\", \"and\", \"of\" and \"in\" that carry little search meaning. Removing them shortens slugs, which is usually good - but not always."
+      "p": "Stop words are common words such as \"the\", \"a\", \"and\", \"of\" and \"in\" that carry little search meaning. Removing them shortens slugs, which is usually good - but not always. The generator keeps every word, so delete stop words by hand where it helps."
     },
     {
       "ul": [

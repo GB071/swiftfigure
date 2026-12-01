@@ -88,7 +88,8 @@ describe("productivity parity", () => {
       { steps: [...pro("A"), ...pro("B"), ...con("C"), w("pro", 0, "9"), w("con", 0, "2")] },
       { name: "weight clamps", steps: [...pro("A"), ...con("B"), w("pro", 0, "15"), w("con", 0, "0")] },
       { name: "weight junk", steps: [...pro("A"), w("pro", 0, ""), w("pro", 0, "-4")] },
-      { name: "weight decimals", steps: [...pro("A"), ...con("B"), w("pro", 0, "2.5")] },
+      // "weight decimals" (2.5) is left out: weights are now whole numbers 1-10
+      // and the field shows the counted value (tests/verify/time-generators).
       { name: "remove", steps: [...pro("A"), ...pro("B"), ...con("C"), rm("pro", 0)] },
       { name: "remove all", steps: [...pro("A"), ...con("B"), w("con", 0, "8"), rm("pro", 0), rm("con", 0)] },
       { name: "remove resets typed weights", steps: [...pro("A"), ...pro("B"), w("pro", 0, "15"), rm("pro", 1)] },

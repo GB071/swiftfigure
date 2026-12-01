@@ -3,17 +3,17 @@ import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "QR Code Generator",
-  "intro": "Create QR codes for URLs, text, WiFi credentials and contact cards. Download as PNG.",
-  "title": "QR Code Generator - URLs, WiFi, vCards, Free",
-  "ogTitle": "QR Code Generator - URLs, WiFi, vCards",
-  "description": "Free QR code generator for links, text, WiFi credentials and contact cards. Download as PNG, unlimited and with no tracking or expiry.",
-  "keywords": "QR code generator, free QR code, WiFi QR code, vCard QR code, QR code maker, create QR code",
-  "features": "URL, text, WiFi and vCard formats, PNG download, no expiry or tracking",
+  "intro": "Create QR codes for URLs, text, WiFi networks, email addresses, phone numbers and SMS messages. Download as PNG.",
+  "title": "QR Code Generator - URLs, WiFi, Email, SMS, Free",
+  "ogTitle": "QR Code Generator - URLs, WiFi, Email, SMS",
+  "description": "Free QR code generator for links, text, WiFi networks, email, phone numbers and SMS. Download as PNG, unlimited and with no tracking or expiry.",
+  "keywords": "QR code generator, free QR code, WiFi QR code, URL QR code, SMS QR code, QR code maker, create QR code",
+  "features": "Text/URL, WiFi, email, phone and SMS formats, PNG download with quiet zone, no expiry or tracking",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
       "name": "Choose the content type",
-      "text": "A link, plain text, WiFi credentials or a contact card."
+      "text": "Text or a link, WiFi credentials, an email address, a phone number or an SMS."
     },
     {
       "name": "Enter the details",
@@ -96,7 +96,8 @@ const content: ToolContent = {
             "geo:51.5074,-0.1278",
             "Opens a map"
           ]
-        ]
+        ],
+        "note": "This generator has forms for text and links, WiFi, email, phone and SMS (it writes SMS codes as SMSTO:number:message, which phones also accept). There is no contact or location form: to make one of those, paste the vCard or geo: text into the Text/URL box."
       }
     },
     {
@@ -177,7 +178,7 @@ const content: ToolContent = {
             "1,817"
           ]
         ],
-        "note": "These are theoretical maximums at the lowest error correction. In practice, keep the payload short - more data means a denser grid, which is harder to scan."
+        "note": "These are the standard's maximums at the lowest error correction (L). This generator encodes everything as UTF-8 bytes, so its limit is the byte row: 2,953 bytes at L and 2,331 at the default M. Plain English letters take 1 byte each, accented letters 2, Chinese or Japanese characters 3 and emoji 4. In practice, keep the payload short - more data means a denser grid, which is harder to scan."
       }
     },
     {
@@ -270,7 +271,7 @@ const content: ToolContent = {
     },
     {
       "q": "How much data can a QR code hold?",
-      "a": "Up to about 4,296 alphanumeric characters or 7,089 digits at maximum capacity. In practice you should keep the payload much shorter, because more data means a denser pattern that is harder to scan."
+      "a": "The QR standard allows up to 7,089 digits or 4,296 alphanumeric characters using its numeric and alphanumeric modes. This generator encodes text as UTF-8 bytes, which works for any language, so its limit is 2,953 bytes at Low error correction and 2,331 at the default Medium: about 2,331 plain English characters, 1,165 accented letters or 777 Chinese or Japanese characters at Medium. Keep the payload much shorter in practice, because more data means a denser pattern that is harder to scan."
     },
     {
       "q": "What is error correction in a QR code?",
@@ -290,7 +291,7 @@ const content: ToolContent = {
     },
     {
       "q": "How do WiFi QR codes work?",
-      "a": "They encode the network name, security type and password in a standard format. Both iOS and Android recognize it natively and offer to join the network, so guests connect without typing a password. No app is required."
+      "a": "They encode the network name, security type and password in a standard format. Both iOS and Android recognize it natively and offer to join the network, so guests connect without typing a password. No app is required. Characters the format reserves (backslash, semicolon, comma, colon and double quote) are escaped automatically, so passwords containing them still work."
     }
   ],
   "related": [

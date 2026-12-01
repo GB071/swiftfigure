@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { Gauge } from "@/components/charts";
+import { Notice } from "@/components/notice";
 import { num } from "@/lib/format";
-import { bmiMetric, bodyFatCategory, navyBodyFat } from "@/formulas/health";
+import { allPositive, bmiMetric, bodyFatCategory, bodyFatProblem, navyBodyFat } from "@/formulas/health";
 import { GenderSelect, NumberField } from "./fields";
 
 const MALE_RANGES = [
@@ -34,6 +35,11 @@ export default function Calculator() {
   const bf = navyBodyFat(gender, h, num(neck), num(waist), num(hip));
   const fm = (w * bf) / 100;
   const lm = w - fm;
+  // Impossible or out-of-range measurements show a notice and dashes (the
+  // old page clamped them to "0.0% Essential"). Fat and lean mass and BMI
+  // also need a weight.
+  const problem = bodyFatProblem(gender, h, num(neck), num(waist), num(hip));
+  const hasWeight = !problem && allPositive(w);
 
   return (
     <div className="calc-layout">
@@ -52,36 +58,41 @@ export default function Calculator() {
           </div>
         </div>
         <NumberField id="weight" label="Weight (kg)" value={weight} onChange={setWeight} min={30} max={250} suffix="kg" />
+        {problem && (
+          <Notice tone="warning" id="problem">
+            {problem}
+          </Notice>
+        )}
       </div>
 
       <aside className="calc-result">
         <div className="result-summary">
           <div className="label">Body fat percentage</div>
           <div className="value" id="bf">
-            {bf.toFixed(1) + "%"}
+            {problem ? "-" : bf.toFixed(1) + "%"}
           </div>
           <div className="label mt-1" id="cat">
-            {bodyFatCategory(gender, bf)}
+            {problem ? "-" : bodyFatCategory(gender, bf)}
           </div>
         </div>
-        <Gauge value={bf} ranges={gender === "male" ? MALE_RANGES : FEMALE_RANGES} valueLabel={bf.toFixed(1) + "%"} />
+        <Gauge value={problem ? 0 : bf} ranges={gender === "male" ? MALE_RANGES : FEMALE_RANGES} valueLabel={problem ? "-" : bf.toFixed(1) + "%"} />
         <div className="result-breakdown">
           <div className="result-row principal">
             <div className="key">Fat mass</div>
             <div className="value" id="fm">
-              {fm.toFixed(1) + " kg"}
+              {hasWeight ? fm.toFixed(1) + " kg" : "-"}
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">Lean mass</div>
             <div className="value" id="lm">
-              {lm.toFixed(1) + " kg"}
+              {hasWeight ? lm.toFixed(1) + " kg" : "-"}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">BMI</div>
             <div className="value" id="bmi">
-              {bmiMetric(w, h).toFixed(1)}
+              {allPositive(w, h) ? bmiMetric(w, h).toFixed(1) : "-"}
             </div>
           </div>
         </div>

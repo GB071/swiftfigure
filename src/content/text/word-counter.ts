@@ -115,7 +115,7 @@ const content: ToolContent = {
         "rows": [
           [
             "100",
-            "~26 seconds",
+            "~27 seconds",
             "~43 seconds",
             "A short paragraph"
           ],

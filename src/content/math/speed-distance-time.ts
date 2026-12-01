@@ -185,7 +185,7 @@ const content: ToolContent = {
             "12.0",
             "25:00",
             "50:00",
-            "3:30:58"
+            "3:30:59"
           ],
           [
             "6:00",
@@ -209,7 +209,7 @@ const content: ToolContent = {
             "5:37:34"
           ]
         ],
-        "note": "A marathon is 42.195 km. Times assume the pace is held exactly for the whole distance."
+        "note": "A marathon is 42.195 km. Times assume the pace is held exactly for the whole distance and are rounded to the nearest second."
       }
     },
     {

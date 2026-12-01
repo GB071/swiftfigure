@@ -4,20 +4,20 @@ import type { ToolContent } from "@/site/types";
 const content: ToolContent = {
   "h1": "Markdown to HTML Converter",
   "intro": "Convert Markdown to HTML, with a live preview of the result.",
-  "title": "Markdown to HTML Converter - Both Directions",
-  "ogTitle": "Markdown to HTML Converter - Both Directions",
-  "description": "Free Markdown to HTML converter with live preview. Convert Markdown to clean HTML or turn HTML back into Markdown, in your browser.",
-  "keywords": "markdown to html, html to markdown, markdown converter, md to html, markdown preview, markdown editor",
-  "features": "Two-way conversion with live preview, common Markdown syntax support",
+  "title": "Markdown to HTML Converter with Live Preview",
+  "ogTitle": "Markdown to HTML Converter with Live Preview",
+  "description": "Free Markdown to HTML converter with a live preview. Turn headings, lists, links, images and code into clean, safe HTML, entirely in your browser.",
+  "keywords": "markdown to html, markdown converter, md to html, markdown preview, markdown editor",
+  "features": "Markdown to HTML with a sandboxed live preview, common Markdown syntax support",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
-      "name": "Paste your content",
-      "text": "Enter Markdown to convert, or HTML to convert back."
+      "name": "Paste your Markdown",
+      "text": "Enter or paste the Markdown you want to convert."
     },
     {
-      "name": "Choose a direction",
-      "text": "Markdown to HTML, or HTML to Markdown."
+      "name": "Choose a view",
+      "text": "See the HTML code, or switch to the live preview of the rendered result."
     },
     {
       "name": "Copy or preview",
@@ -40,7 +40,7 @@ const content: ToolContent = {
         "Markdown converts to HTML; it is a shorthand, not a replacement.",
         "The original spec was loose, so CommonMark was created to standardize it.",
         "GitHub Flavored Markdown adds tables, strikethrough and task lists.",
-        "Raw HTML is valid inside Markdown for anything the syntax cannot express.",
+        "Raw HTML is valid in most Markdown renderers; this converter shows it as text, for safety.",
         "Different renderers produce different output for the same ambiguous source."
       ]
     },
@@ -165,7 +165,7 @@ const content: ToolContent = {
             "Text[^1] with [^1]: the note below"
           ]
         ],
-        "note": "These are extensions, not part of the original Markdown or of CommonMark. Support varies by renderer, so check before relying on them outside GitHub."
+        "note": "These are extensions, not part of the original Markdown or of CommonMark. Support varies by renderer, so check before relying on them outside GitHub. This converter handles the elements in the first table only (and turns every single line break inside a paragraph into a &lt;br&gt;); the extras above stay as plain text."
       }
     },
     {
@@ -225,7 +225,7 @@ const content: ToolContent = {
         "<strong>Indent nested lists by two or four spaces</strong> and stay consistent - inconsistent indentation is the most common list bug.",
         "<strong>Use fenced code blocks with a language tag</strong> rather than four-space indentation; they are clearer and enable highlighting.",
         "<strong>Escape literal asterisks and underscores</strong> with a backslash when you mean the character rather than emphasis.",
-        "<strong>Raw HTML is allowed</strong> for anything Markdown cannot express, though some renderers strip it for security."
+        "<strong>Raw HTML is allowed</strong> by most renderers for anything Markdown cannot express, though some strip it for security. This converter escapes it, so tags you type appear as text."
       ]
     },
     {
@@ -243,7 +243,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can I convert HTML back to Markdown?",
-      "a": "Yes, though the conversion is imperfect by nature. HTML can express things Markdown cannot - arbitrary attributes, nested inline styles, custom elements - so complex markup either becomes raw HTML inside the Markdown or loses detail."
+      "a": "Not with this tool, which converts in one direction only. HTML to Markdown is imperfect by nature anyway: HTML can express things Markdown cannot - arbitrary attributes, nested inline styles, custom elements - so complex markup either stays as raw HTML or loses detail. To get plain text out of HTML, use the HTML to text converter."
     },
     {
       "q": "What is CommonMark?",
@@ -259,7 +259,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can I use HTML inside Markdown?",
-      "a": "Yes. Raw HTML is valid inside Markdown and is the usual escape hatch for anything the syntax cannot express. Be aware that some renderers strip HTML for security reasons, particularly when processing untrusted user content."
+      "a": "In most renderers, yes: raw HTML is the usual escape hatch for anything the syntax cannot express. Some renderers strip it for security, particularly for untrusted user content, and this converter is one of them: it escapes raw HTML so it shows as text, refuses javascript: and data: links, and draws the preview in a sandboxed frame where no script can run. That way Markdown pasted from an unknown source cannot run code in your browser."
     },
     {
       "q": "How do I force a line break in Markdown?",

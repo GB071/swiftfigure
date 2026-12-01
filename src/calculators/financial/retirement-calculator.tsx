@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Donut } from "@/components/charts";
 import { CurrencyPicker, Money, SliderField } from "@/components/controls";
+import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { num } from "@/lib/format";
 import { retirementPlan } from "@/formulas/savings";
@@ -62,6 +63,15 @@ export default function Calculator() {
     preReturnPct: num(prerate),
     postReturnPct: num(postrate),
   });
+  // The plan needs years to save and years in retirement. Without them the
+  // formula gives $0 a month (or $0 needed), which would be misleading.
+  const problem =
+    +rage <= +age
+      ? "Retirement age must be later than your current age."
+      : +life <= +rage
+        ? "Life expectancy must be later than your retirement age."
+        : null;
+  const dash = <>-</>;
 
   return (
     <div className="calc-layout">
@@ -97,44 +107,49 @@ export default function Calculator() {
         <NumberField id="infl" label="Inflation rate" value={infl} onChange={setInfl} min={0} max={15} step={0.1} suffix="%" />
         <NumberField id="prerate" label="Pre-retirement return" value={prerate} onChange={setPrerate} min={1} max={20} step={0.1} suffix="%" />
         <NumberField id="postrate" label="Post-retirement return" value={postrate} onChange={setPostrate} min={1} max={15} step={0.1} suffix="%" />
+        {problem && (
+          <Notice tone="warning" id="problem">
+            {problem}
+          </Notice>
+        )}
       </div>
 
       <aside className="calc-result">
         <div className="result-summary">
           <div className="label">Savings needed at retirement</div>
           <div className="value" id="corpus">
-            <Money value={Math.round(plan.needed)} />
+            {problem ? dash : <Money value={Math.round(plan.needed)} />}
           </div>
         </div>
         <Donut
           segments={[
-            { value: plan.ownMoney, color: CHART_COLORS.invested },
-            { value: Math.max(plan.needed - plan.ownMoney, 0), color: CHART_COLORS.returns },
+            { value: problem ? 0 : plan.ownMoney, color: CHART_COLORS.invested },
+            { value: problem ? 0 : Math.max(plan.needed - plan.ownMoney, 0), color: CHART_COLORS.returns },
           ]}
         />
         <div className="result-breakdown">
           <div className="result-row principal">
             <div className="key">Monthly expenses at retirement</div>
             <div className="value" id="futureExp">
-              <Money value={Math.round(plan.futureExpense)} />
+              {problem ? dash : <Money value={Math.round(plan.futureExpense)} />}
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">Years in retirement</div>
             <div className="value" id="retYears">
-              {String(plan.yearsInRetirement)}
+              {problem ? "-" : String(plan.yearsInRetirement)}
             </div>
           </div>
           <div className="result-row tax">
             <div className="key">Years to retire</div>
             <div className="value" id="toRet">
-              {String(plan.yearsToRetire)}
+              {problem ? "-" : String(plan.yearsToRetire)}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Monthly investment required</div>
             <div className="value" id="sip">
-              <Money value={Math.round(plan.monthly)} />
+              {problem ? dash : <Money value={Math.round(plan.monthly)} />}
             </div>
           </div>
         </div>

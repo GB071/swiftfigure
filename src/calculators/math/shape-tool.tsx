@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { num } from "@/lib/format";
+import { Notice } from "@/components/notice";
 import type { Shape } from "@/formulas/geometry";
 
 export function ShapeTool({ shapes, labels, initial, title }: { shapes: Record<string, Shape>; labels: [string, string][]; initial: string; title: string }) {
@@ -14,6 +15,8 @@ export function ShapeTool({ shapes, labels, initial, title }: { shapes: Record<s
   const s = shapes[current];
   const v: Record<string, number> = {};
   for (const [id] of s.fields) v[id] = num(vals[id] ?? "1");
+  // A length or area cannot be negative; show a notice rather than a result.
+  const negative = s.fields.filter(([id]) => v[id] < 0).map(([, label]) => label);
 
   return (
     <>
@@ -52,13 +55,18 @@ export function ShapeTool({ shapes, labels, initial, title }: { shapes: Record<s
           </div>
         ))}
       </div>
+      {negative.length > 0 && (
+        <Notice tone="warning" id="shape-notice">
+          {negative.join(" and ") + " cannot be negative. Enter 0 or more."}
+        </Notice>
+      )}
       <aside className="calc-result mt-3">
         <div className="result-summary">
           <div className="label" id="formulaLbl">
             {title + " = " + s.formula}
           </div>
           <div className="value" id="result">
-            {s.calc(v).toFixed(4)}
+            {negative.length ? "-" : s.calc(v).toFixed(4)}
           </div>
         </div>
       </aside>

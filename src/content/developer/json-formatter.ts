@@ -41,7 +41,7 @@ const content: ToolContent = {
         "JSON supports six value types: string, number, boolean, null, object and array.",
         "Keys must be double-quoted strings - single quotes are invalid.",
         "Trailing commas and comments are not allowed in standard JSON.",
-        "Formatting changes only whitespace; the data is identical."
+        "Formatting changes only whitespace; the data is identical, except integers beyond 2^53 (such as long IDs), which JavaScript rounds - the tool warns when that happens."
       ]
     },
     {

@@ -62,27 +62,48 @@ export type AgeResult = {
   daysToNext: number;
 };
 
+/**
+ * UTC midnight of `day` in year `y`, month `month` (0-based; overflow moves
+ * into later years), with the day CLAMPED to that month's last day:
+ * 31 -> 28/29 February, 31 -> 30 April. Years 0-99 are kept as is.
+ */
+function clampedDay(y: number, month: number, day: number): Date {
+  const yy = y + Math.floor(month / 12);
+  const mm = ((month % 12) + 12) % 12;
+  const t = new Date(0);
+  t.setUTCFullYear(yy, mm + 1, 0); // last day of the month
+  if (day < t.getUTCDate()) t.setUTCDate(day);
+  return t;
+}
+
 /** Age on `refValue` for a birth date `dobValue`; null if either is invalid or ref < dob. */
 export function ageBetween(dobValue: string, refValue: string): AgeResult | null {
   const d = parseDay(dobValue);
   const r = parseDay(refValue);
   if (!d || !r) return null;
   if (r < d) return null;
-  let y = r.getUTCFullYear() - d.getUTCFullYear();
-  let m = r.getUTCMonth() - d.getUTCMonth();
-  let dd = r.getUTCDate() - d.getUTCDate();
-  if (dd < 0) {
-    m--;
-    dd += new Date(Date.UTC(r.getUTCFullYear(), r.getUTCMonth(), 0)).getUTCDate();
-  }
-  if (m < 0) {
-    y--;
-    m += 12;
-  }
+  // Whole months = the number of monthly anniversaries on or before the
+  // reference day; days = days since the last one. An anniversary on a day the
+  // month does not have is CLAMPED to that month's last day (owner's decision,
+  // 2026-12-01): born 31 January, the first month completes on 28 February
+  // (29 in a leap year), so 1 March 2023 is 1 month 1 day. A 29 February
+  // birthday falls on 28 February in common years. The anniversaries are
+  // distinct, increasing dates, so each day either adds a day or completes a
+  // month; the result never goes negative or backwards. Fixed 2026-12-01: the
+  // old borrow (days of the month before the reference day) gave negative
+  // days, e.g. 31 Jan -> 1 Mar was "1 mo -2 d".
+  const anniversary = (k: number) => clampedDay(d.getUTCFullYear(), d.getUTCMonth() + k, d.getUTCDate());
+  let k = (r.getUTCFullYear() - d.getUTCFullYear()) * 12 + (r.getUTCMonth() - d.getUTCMonth());
+  while (k > 0 && anniversary(k) > r) k--;
+  const y = Math.floor(k / 12);
+  const m = k % 12;
+  const dd = Math.round((r.getTime() - anniversary(k).getTime()) / DAY);
   const totalDays = Math.round((r.getTime() - d.getTime()) / DAY);
-  // A 29 February birthday falls on 1 March in other years (Date rollover).
-  const nxt = new Date(Date.UTC(r.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
-  if (nxt <= r) nxt.setUTCFullYear(nxt.getUTCFullYear() + 1);
+  // Next birthday: the yearly anniversary after the reference day, with the
+  // same clamp (29 February -> 28 February in common years, 29 February again
+  // in the next leap year).
+  let nxt = clampedDay(r.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  if (nxt <= r) nxt = clampedDay(r.getUTCFullYear() + 1, d.getUTCMonth(), d.getUTCDate());
   return {
     years: y,
     months: m,

@@ -64,7 +64,7 @@ export default function Calculator() {
                   {i.expired !== undefined && (
                     <>
                       {" "}
-                      ({i.expired ? <span style={{ color: "var(--danger)" }}>expired</span> : "valid"})
+                      ({i.expired ? <span style={{ color: "var(--danger)" }}>expired</span> : "not expired"})
                     </>
                   )}
                 </li>

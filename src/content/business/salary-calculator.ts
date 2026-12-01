@@ -182,7 +182,7 @@ const content: ToolContent = {
     {
       "ol": [
         "<strong>Convert both to an hourly rate</strong> using the real hours each job expects, not the contractual ones.",
-        "<strong>Count paid leave</strong> - 30 days of holiday is worth roughly 12% more than 15 days at the same salary.",
+        "<strong>Count paid leave</strong> - 30 days of holiday instead of 15 means three fewer working weeks a year for the same salary.",
         "<strong>Value the benefits</strong> that would otherwise cost you money: health insurance, pension matching, transport, meals.",
         "<strong>Separate guaranteed from variable pay.</strong> A bonus that depends on company performance is not salary.",
         "<strong>Adjust for cost of living</strong> if the roles are in different cities.",

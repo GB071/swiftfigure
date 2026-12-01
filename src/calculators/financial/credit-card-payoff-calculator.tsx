@@ -11,6 +11,7 @@ import {
   cardProblem,
   monthlyInterest,
   payoffFixed,
+  payoffInMonths,
   payoffMinimum,
   requiredPayment,
   yearlySummary,
@@ -47,7 +48,8 @@ export default function Calculator() {
   if (!problem && mode === "months" && (N < 1 || N > 600)) problem = "Choose a payoff time from 1 to 600 months.";
 
   const pay = problem ? 0 : mode === "payment" ? num(payment) : requiredPayment(B, APR, N);
-  const plan = problem ? null : payoffFixed(B, APR, pay);
+  // Pay-off-by mode uses the exact closed-form schedule for N equal payments.
+  const plan = problem ? null : mode === "payment" ? payoffFixed(B, APR, pay) : payoffInMonths(B, APR, N);
   const firstInterest = problem ? 0 : monthlyInterest(B, APR);
   const minimum = problem ? null : payoffMinimum(B, APR, num(minPct), num(minFloor));
   const ok = plan?.paysOff ? plan : null;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { wordStats } from "@/formulas/text";
+import { READING_WPM, SPEAKING_WPM, wordStats } from "@/formulas/text";
 import { useFormat } from "@/lib/currency";
 
 export default function Calculator() {
@@ -25,7 +25,11 @@ export default function Calculator() {
         <div className="tool-stat"><div className="num" id="sents">{s.sentences}</div><div className="lbl">Sentences</div></div>
         <div className="tool-stat"><div className="num" id="paras">{s.paragraphs}</div><div className="lbl">Paragraphs</div></div>
         <div className="tool-stat"><div className="num" id="read">{s.readingTime}</div><div className="lbl">Reading time</div></div>
+        <div className="tool-stat"><div className="num" id="speak">{s.speakingTime}</div><div className="lbl">Speaking time</div></div>
       </div>
+      <p className="text-muted mt-2" id="speeds" style={{ fontSize: 13 }}>
+        Reading time assumes {READING_WPM} words a minute (silent reading); speaking time assumes {SPEAKING_WPM} words a minute.
+      </p>
     </>
   );
 }

@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { CurrencyPicker, CurrencySymbol, Money } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { num } from "@/lib/format";
-import { freelanceRate, taxRateProblem } from "@/formulas/business";
+import { freelanceRate, taxRateProblem, workTimeProblem } from "@/formulas/business";
 
 /** A plain number input (no slider), as on the static page. */
 function Field({
@@ -57,7 +57,9 @@ export default function Calculator() {
   const r = freelanceRate(num(target), num(expenses), num(taxPct), num(weeks) || 1, num(hours) || 1);
   // An unusable tax rate shows a notice and dashes instead of money figures.
   const problem = taxRateProblem(num(taxPct));
-  const money = (v: number, decimals?: number) => (problem ? "-" : <Money value={v} decimals={decimals} />);
+  // Negative weeks or hours would give a negative rate: notice and dashes.
+  const timeProblem = workTimeProblem(num(weeks), num(hours));
+  const money = (v: number, decimals?: number) => (problem || timeProblem ? "-" : <Money value={v} decimals={decimals} />);
 
   return (
     <div className="calc-layout">
@@ -73,6 +75,11 @@ export default function Calculator() {
         )}
         <Field id="weeks" label="Working weeks/year" value={weeks} onChange={setWeeks} min={1} max={52} suffix="wks" />
         <Field id="hours" label="Billable hours/week" value={hours} onChange={setHours} min={1} max={60} suffix="hrs" />
+        {timeProblem && (
+          <Notice tone="warning" id="time-problem">
+            {timeProblem}
+          </Notice>
+        )}
       </div>
 
       <aside className="calc-result">
@@ -80,7 +87,7 @@ export default function Calculator() {
           <div className="label">Hourly rate to charge</div>
           <div className="value" id="rate">
             {money(r.rate, 2)}
-            {problem ? "" : "/h"}
+            {problem || timeProblem ? "" : "/h"}
           </div>
         </div>
         <div className="result-breakdown">
@@ -93,7 +100,7 @@ export default function Calculator() {
           <div className="result-row interest">
             <div className="key">Total billable hours</div>
             <div className="value" id="bh">
-              {r.billableHours + " hrs"}
+              {timeProblem ? "-" : r.billableHours + " hrs"}
             </div>
           </div>
           <div className="result-row tax">

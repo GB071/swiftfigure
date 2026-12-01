@@ -4,6 +4,7 @@ import { useState } from "react";
 import { formatJson, type JsonMode } from "@/formulas/data-convert";
 import { CopyBtn } from "./copy-btn";
 import { StatusIcon } from "@/components/status-icon";
+import { Notice } from "@/components/notice";
 
 const ACTIONS: [JsonMode, string][] = [
   ["pretty2", "Pretty (2 spaces)"],
@@ -17,7 +18,7 @@ export default function Calculator() {
   const [input, setInput] = useState('{"name":"SwiftFigure","free":true,"features":["fast","free","private"]}');
   // Typing re-formats with 2 spaces; the buttons apply their own format.
   const [mode, setMode] = useState<JsonMode>("pretty2");
-  const { out, status } = formatJson(input, mode);
+  const { out, status, warning } = formatJson(input, mode);
 
   return (
     <>
@@ -57,6 +58,11 @@ export default function Calculator() {
         <StatusIcon ok={status?.ok} />
         {status?.text ?? ""}
       </div>
+      {warning && (
+        <Notice tone="warning" id="precision">
+          {warning}
+        </Notice>
+      )}
     </>
   );
 }

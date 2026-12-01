@@ -1,33 +1,39 @@
 // Investment growth maths, shared by the investment calculator and any script
 // that generates article figures.
 
+/** Number of monthly contributions in a term: round(years x 12), never negative. */
+export function contributionMonths(years: number): number {
+  return Math.max(0, Math.round(years * 12));
+}
+
 /**
  * Future value of a monthly contribution paid at the start of each month,
  * compounded monthly, with an optional yearly percentage increase to the
- * contribution ("step-up").
+ * contribution ("step-up") applied after every 12 contributions. A
+ * fractional term is rounded to whole months; for whole years this is the
+ * old page's loop exactly.
  */
 export function monthlyContributionFV(monthly: number, annualRatePct: number, years: number, stepUpPct = 0): number {
   const r = annualRatePct / 12 / 100;
   const step = 1 + stepUpPct / 100;
+  const n = contributionMonths(years);
   let fv = 0;
   let inst = monthly;
-  for (let yr = 0; yr < years; yr++) {
-    for (let m = 0; m < 12; m++) {
-      const monthsLeft = (years - yr) * 12 - m;
-      fv += inst * (r === 0 ? 1 : Math.pow(1 + r, monthsLeft));
-    }
-    inst *= step;
+  for (let k = 0; k < n; k++) {
+    if (k > 0 && k % 12 === 0) inst *= step;
+    fv += inst * (r === 0 ? 1 : Math.pow(1 + r, n - k));
   }
   return fv;
 }
 
-/** Total paid in by the contributions above. */
+/** Total paid in by the contributions above: one per month actually made. */
 export function totalContributed(monthly: number, years: number, stepUpPct = 0): number {
   const step = 1 + stepUpPct / 100;
+  const n = contributionMonths(years);
   let total = 0;
   let inst = monthly;
-  for (let yr = 0; yr < years; yr++) {
-    total += inst * 12;
+  for (let k = 0; k < n; k += 12) {
+    total += inst * Math.min(12, n - k);
     inst *= step;
   }
   return total;

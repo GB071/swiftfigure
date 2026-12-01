@@ -8,7 +8,7 @@ const content: ToolContent = {
   "ogTitle": "Scientific Calculator Online",
   "description": "Free online scientific calculator with trigonometry, logarithms, powers, roots, factorials and constants. Works on desktop and mobile, no download.",
   "keywords": "scientific calculator, online calculator, trigonometry calculator, logarithm calculator, sin cos tan, square root calculator",
-  "features": "Trigonometric functions, logarithms, powers and roots, factorial, constants, keyboard input",
+  "features": "Trigonometric functions in degrees or radians, logarithms, powers and roots, factorial, remainder, constants, keyboard input",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
@@ -36,7 +36,7 @@ const content: ToolContent = {
       "takeaways": [
         "Supports trigonometry, logarithms, powers, roots, factorials and constants.",
         "Operator precedence follows the standard order of operations.",
-        "Trigonometric functions need the right angle mode - degrees or radians.",
+        "Trigonometric functions use degrees by default; switch to radians with the RAD button.",
         "log means base 10 and ln means base e; mixing them is a common error.",
         "Keyboard input works for digits and the basic operators."
       ]
@@ -68,9 +68,9 @@ const content: ToolContent = {
           ],
           [
             "Square",
-            "x²",
+            "x^y with y = 2",
             "x multiplied by itself",
-            "7² = 49"
+            "7^2 = 49"
           ],
           [
             "Sine",
@@ -91,6 +91,12 @@ const content: ToolContent = {
             "tan 45° = 1"
           ],
           [
+            "Inverse sine, cosine, tangent",
+            "sin⁻¹, cos⁻¹, tan⁻¹",
+            "The angle with that sine, cosine or tangent",
+            "sin⁻¹ 0.5 = 30°"
+          ],
+          [
             "Common log",
             "log",
             "Logarithm base 10",
@@ -107,6 +113,12 @@ const content: ToolContent = {
             "n!",
             "Product of all integers up to n",
             "5! = 120"
+          ],
+          [
+            "Remainder",
+            "mod",
+            "What is left after whole-number division",
+            "10 mod 3 = 1"
           ],
           [
             "Pi",
@@ -142,14 +154,14 @@ const content: ToolContent = {
       "p": "So 2 + 3 × 4 is 14, not 20, because multiplication is evaluated before addition. Use brackets whenever you want a different order: (2 + 3) × 4 = 20."
     },
     {
-      "callout": "<strong>When in doubt, add brackets.</strong> They cost nothing and remove all ambiguity. This matters most with negative numbers and exponents: -3² is -9, because the exponent binds tighter than the minus sign, whereas (-3)² is 9."
+      "callout": "<strong>When in doubt, add brackets.</strong> They cost nothing and remove all ambiguity. This matters most with negative numbers and exponents: on paper -3² is -9, because the exponent binds tighter than the minus sign, whereas (-3)² is 9. This calculator does not guess: typing -3^2 shows Error, so enter -(3^2) for -9 or (-3)^2 for 9."
     },
     {
       "h2": "Degrees and radians",
       "id": "angles"
     },
     {
-      "p": "Trigonometric functions can interpret an angle in either degrees or radians, and getting this wrong produces answers that are silently and completely wrong."
+      "p": "Trigonometric functions can interpret an angle in either degrees or radians, and getting this wrong produces answers that are silently and completely wrong. This calculator starts in degrees; the DEG and RAD buttons above the display switch the mode for sin, cos, tan and their inverses, which then return degrees or radians to match."
     },
     {
       "table": {
@@ -194,7 +206,7 @@ const content: ToolContent = {
             "π/2",
             "1",
             "0",
-            "undefined"
+            "undefined (shows Error)"
           ],
           [
             "180°",
@@ -204,11 +216,11 @@ const content: ToolContent = {
             "0"
           ]
         ],
-        "note": "To convert: radians = degrees × π / 180. Degrees = radians × 180 / π."
+        "note": "Values rounded to 3 decimals. To convert: radians = degrees × π / 180. Degrees = radians × 180 / π."
       }
     },
     {
-      "callout": "<strong>Check the angle mode first.</strong> sin(30) is 0.5 in degree mode but -0.988 in radian mode. Both are valid answers to different questions, and nothing warns you that you asked the wrong one. Verify with a known value such as sin 30° = 0.5 before trusting a result.",
+      "callout": "<strong>Check the angle mode first.</strong> sin(30) is 0.5 in degree mode but -0.988 in radian mode. Both are valid answers to different questions, and nothing warns you that you asked the wrong one. The highlighted DEG or RAD button shows the current mode; verify with a known value such as sin 30° = 0.5 before trusting a result.",
       "warn": true
     },
     {
@@ -280,16 +292,17 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "<strong>Division by zero</strong> is undefined and will not return a number.",
+        "<strong>Division by zero</strong> is undefined and shows Error.",
         "<strong>The square root of a negative number</strong> has no real value - it requires complex numbers.",
         "<strong>The logarithm of zero or a negative number</strong> is undefined in the real numbers.",
         "<strong>tan 90°</strong> is undefined, because cosine is zero there.",
         "<strong>Factorials of non-integers or negatives</strong> are not defined by the standard factorial function.",
-        "<strong>Very large factorials</strong> exceed the range of floating-point arithmetic - 171! overflows to infinity."
+        "<strong>Very large factorials</strong> exceed the range of floating-point arithmetic - 170! is the largest this calculator can show; 171! overflows.",
+        "<strong>A minus sign directly before a power</strong>, as in -3^2, is ambiguous and shows Error; add brackets."
       ]
     },
     {
-      "callout": "<strong>Floating-point arithmetic is not exact.</strong> Computers store numbers in binary, and some decimal fractions have no exact binary representation. This is why 0.1 + 0.2 can display as 0.30000000000000004 in some environments. The error is around 1 part in 10¹⁶ and never matters in practical use, but it is worth knowing it is a property of the arithmetic rather than a bug."
+      "callout": "<strong>Floating-point arithmetic is not exact.</strong> Computers store numbers in binary, and some decimal fractions have no exact binary representation. This is why 0.1 + 0.2 can display as 0.30000000000000004 in some environments. The error is around 1 part in 10¹⁶ and never matters in practical use, but it is worth knowing it is a property of the arithmetic rather than a bug. This calculator rounds results to 12 significant digits, so it shows 0.3, and a trigonometric result within a trillionth of zero, such as sin 180°, is shown as 0."
     }
   ],
   "faq": [
@@ -303,7 +316,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why does sin(30) give a different answer than I expect?",
-      "a": "Almost certainly because of the angle mode. In degree mode sin(30) is 0.5; in radian mode it is about -0.988. Check the mode before trusting a trigonometric result, and verify with a known value such as sin 30° = 0.5."
+      "a": "Almost certainly because of the angle mode. In degree mode sin(30) is 0.5; in radian mode it is about -0.988. This calculator starts in degrees; check which of DEG and RAD is highlighted before trusting a trigonometric result, and verify with a known value such as sin 30° = 0.5."
     },
     {
       "q": "How do I convert between degrees and radians?",
@@ -323,7 +336,11 @@ const content: ToolContent = {
     },
     {
       "q": "Can I use my keyboard instead of the buttons?",
-      "a": "Yes. Digits and the basic operators work directly from the keyboard, which is considerably faster for longer expressions than clicking buttons."
+      "a": "Yes. Digits, the decimal point, brackets and + - * / work directly from the keyboard, with Enter for equals and Backspace to delete; % types mod (remainder). Functions such as sin and log use the buttons."
+    },
+    {
+      "q": "Is there a percent key?",
+      "a": "No. The mod key (also % on the keyboard) gives the remainder after division, so 10 mod 3 = 1, as % does in most programming languages. For percentages, such as 15% of 200, use the percentage calculator."
     },
     {
       "q": "Why does 0.1 + 0.2 not give exactly 0.3?",

@@ -66,7 +66,7 @@ export default function Calculator() {
   const [mounted, setMounted] = useState(false);
   // The ticking logic mirrors the old script's variables, so a burst of
   // ticks between renders behaves exactly like the old page.
-  const st = useRef({ total: 25 * 60, remaining: 25 * 60, running: false, mode: "focus" as Mode, doneCount: 0, timer: 0 as unknown as ReturnType<typeof setInterval> });
+  const st = useRef({ total: 25 * 60, remaining: 25 * 60, running: false, mode: "focus" as Mode, doneCount: 0, timer: 0 as unknown as ReturnType<typeof setInterval>, endAt: 0 });
 
   useEffect(() => {
     const doneCount = parseInt(getItem(doneKey()) || "0", 10);
@@ -106,7 +106,9 @@ export default function Calculator() {
   const tick = () => {
     const s = st.current;
     if (!s.running) return;
-    s.remaining--;
+    // Measured from the clock, not counted per tick: browsers delay timers
+    // in background tabs, so counting ticks would run slow.
+    s.remaining = Math.max(0, Math.round((s.endAt - Date.now()) / 1000));
     if (s.remaining <= 0) {
       clearInterval(s.timer);
       s.running = false;
@@ -133,6 +135,7 @@ export default function Calculator() {
       clearInterval(s.timer);
     } else {
       s.running = true;
+      s.endAt = Date.now() + s.remaining * 1000;
       s.timer = setInterval(tick, 1000);
       if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
     }
@@ -199,7 +202,7 @@ export default function Calculator() {
             <div className="num" id="streak">
               {streak}
             </div>
-            <div className="lbl">Current streak</div>
+            <div className="lbl">Sessions completed (all time)</div>
           </div>
         </div>
       </div>

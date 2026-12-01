@@ -7,6 +7,14 @@
 // gave "Error". The factorial operand is now found by scanning back from
 // each "!" (a number, a constant such as Math.PI, or a bracketed group with
 // any function name in front), and invalid factorials get a clear message.
+//
+// Fixed 2026-12-01:
+// - angle mode: sin/cos/tan take, and their inverses return, degrees or
+//   radians (the page defaults to degrees). The expression sees a Math whose
+//   trig functions follow the mode, so the display text is unchanged;
+// - trig results within 1e-12 of 0 are 0 (sin 180 deg was 1.2e-16), and tan
+//   where cos is 0 (tan 90 deg) is undefined, shown as "Error";
+// - a leading zero no longer makes an octal literal ("010" was 8).
 
 const FACT_MAX = 170; // 171! exceeds the largest double.
 
@@ -53,11 +61,40 @@ export function rewriteFactorials(e: string): string {
   return out;
 }
 
+export type AngleMode = "deg" | "rad";
+
+const SNAP = 1e-12;
+const snap = (v: number) => (Math.abs(v) < SNAP ? 0 : v);
+
+/** A Math object whose trig functions use `mode` for angles. */
+function mathFor(mode: AngleMode): Math {
+  const m = Object.create(Math) as Math & Record<string, (x: number) => number>;
+  // Degrees are reduced modulo 360 first, so 180, 360 or 3600 deg hit the
+  // exact multiples of pi as closely as a double allows.
+  const rad = mode === "deg" ? (x: number) => ((x % 360) * Math.PI) / 180 : (x: number) => x;
+  const out = mode === "deg" ? (x: number) => (x * 180) / Math.PI : (x: number) => x;
+  m.sin = (x) => snap(Math.sin(rad(x)));
+  m.cos = (x) => snap(Math.cos(rad(x)));
+  m.tan = (x) => {
+    const c = snap(Math.cos(rad(x)));
+    return c === 0 ? NaN : snap(Math.sin(rad(x)) / c);
+  };
+  m.asin = (x) => out(Math.asin(x));
+  m.acos = (x) => out(Math.acos(x));
+  m.atan = (x) => out(Math.atan(x));
+  return m;
+}
+
+/** Drop leading zeros of integer literals ("010" -> "10", "00.5" -> "0.5") so none is read as octal. */
+export function stripLeadingZeros(e: string): string {
+  return e.replace(/(^|[^\w.])0+(?=\d)/g, "$1");
+}
+
 /** Result plus, for a rejected factorial, a message explaining why. */
-export function evaluate(e: string): { value: number | string; message?: string } {
+export function evaluate(e: string, mode: AngleMode = "rad"): { value: number | string; message?: string } {
   try {
-    const fn = new Function("fact", "return (" + rewriteFactorials(e) + ");");
-    const r = fn(fact);
+    const fn = new Function("fact", "Math", "return (" + rewriteFactorials(stripLeadingZeros(e)) + ");");
+    const r = fn(fact, mathFor(mode));
     if (typeof r === "number" && !isFinite(r)) return { value: "Error" };
     if (typeof r === "number") return { value: parseFloat(r.toPrecision(12)) };
     return { value: r };
@@ -67,6 +104,6 @@ export function evaluate(e: string): { value: number | string; message?: string 
 }
 
 /** Result as the page displays it: a number rounded to 12 significant digits, or "Error". */
-export function evalExpr(e: string): number | string {
-  return evaluate(e).value;
+export function evalExpr(e: string, mode: AngleMode = "rad"): number | string {
+  return evaluate(e, mode).value;
 }

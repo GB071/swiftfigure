@@ -8,6 +8,6 @@ console.log("== Input\n" + list + "\n\n== Output");
 console.log(r.xml);
 console.log("urls", r.urls.length, "dupes", r.duplicates, "invalid", JSON.stringify(r.invalid), "bytes", r.bytes);
 console.log("\n== Normalization");
-for (const u of ["https://Example.com", "https://example.com/caf00e9", "https://example.com/a b", "example.com/page", "ftp://example.com/x", "/about"]) console.log(JSON.stringify(u), "->", normalizeUrl(u));
+for (const u of ["https://Example.com", "https://example.com/café", "https://example.com/a b", "example.com/page", "ftp://example.com/x", "/about"]) console.log(JSON.stringify(u), "->", normalizeUrl(u));
 console.log("\n== With changefreq/priority");
 console.log(buildSitemap("https://www.example.com/", { lastmod: "none", date: "", changefreq: "weekly", priority: "0.8" }, "").xml);

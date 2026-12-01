@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/controls";
-import { QUOTES, pick, quoteText } from "@/formulas/generators";
+import { nextQuote, quoteText } from "@/formulas/generators";
 import { RefreshCw } from "lucide-react";
 
 export default function Calculator() {
@@ -11,7 +11,7 @@ export default function Calculator() {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- random first quote, client only
-    setQuote(pick(QUOTES));
+    setQuote(nextQuote(null));
   }, []);
 
   return (
@@ -39,7 +39,7 @@ export default function Calculator() {
         )}
       </div>
       <div style={{ textAlign: "center", marginTop: 20, display: "flex", justifyContent: "center", gap: 8 }}>
-        <button type="button" className="btn btn-primary" id="next" onClick={() => setQuote(pick(QUOTES))}>
+        <button type="button" className="btn btn-primary" id="next" onClick={() => setQuote((q) => nextQuote(q))}>
           <RefreshCw size={16} aria-hidden="true" /> Next quote
         </button>{" "}
         <CopyButton id="copy" className="btn btn-outline" getText={() => (quote ? quoteText(quote) : "")} />

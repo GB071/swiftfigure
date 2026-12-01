@@ -1,4 +1,5 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
+// Entropy and crack-time figures are output of tools/figures/password-strength.mts.
 import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
@@ -93,24 +94,24 @@ const content: ToolContent = {
             "95 bits"
           ],
           [
-            "All including symbols",
-            "94",
-            "6.55",
-            "105 bits"
+            "All four sets (this generator, 28 symbols)",
+            "90",
+            "6.49",
+            "104 bits"
           ]
         ],
         "note": "Anything above about 75 bits is beyond brute-force reach with current technology. Above 100 bits is comfortably future-proof."
       }
     },
     {
-      "callout": "<strong>Length beats complexity.</strong> A 20-character lowercase-only password has about 94 bits of entropy. A 10-character password using every symbol on the keyboard has about 66. The simpler, longer one is roughly 400 million times harder to crack - and considerably easier to type."
+      "callout": "<strong>Length beats complexity.</strong> A 20-character lowercase-only password has about 94 bits of entropy. A 10-character password using every symbol on the keyboard has about 66. The simpler, longer one is roughly 370 million times harder to crack - and considerably easier to type."
     },
     {
       "h2": "How long does cracking actually take?",
       "id": "cracking"
     },
     {
-      "p": "Assuming an offline attack against a properly hashed password at around 100 billion guesses per second:"
+      "p": "Average time for an offline attack at 10 billion guesses per second (the same assumption as our password strength checker), using this generator's 90-character set:"
     },
     {
       "table": {
@@ -127,33 +128,33 @@ const content: ToolContent = {
           ],
           [
             "Tr0ub4dor&3",
-            "~28 bits",
-            "Seconds"
+            "~28 bits (xkcd's estimate)",
+            "Under a second"
           ],
           [
-            "8 random chars, full set",
+            "8 random chars, all four sets",
             "~52 bits",
-            "Hours"
+            "About 2 days"
           ],
           [
-            "12 random chars, full set",
-            "~79 bits",
-            "Centuries"
+            "12 random chars, all four sets",
+            "~78 bits",
+            "About 450 thousand years"
           ],
           [
-            "16 random chars, full set",
-            "~105 bits",
-            "Longer than the universe has existed"
+            "16 random chars, all four sets",
+            "~104 bits",
+            "Trillions of years - longer than the universe has existed"
           ],
           [
             "4 random dictionary words",
             "~52 bits",
-            "Hours to days"
+            "About 2 days"
           ],
           [
             "6 random dictionary words",
             "~78 bits",
-            "Centuries"
+            "About 350 thousand years"
           ]
         ],
         "note": "These assume the attacker has stolen a password database and is attacking it offline. Against a live login form with rate limiting, even weak passwords take far longer - but you should assume the database will eventually leak."

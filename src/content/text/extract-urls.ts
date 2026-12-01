@@ -93,7 +93,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>Trailing punctuation is the classic extraction bug.</strong> In the sentence \"Visit https://example.com.\" the full stop is not part of the URL, but a naive pattern grabs it. Parentheses cause the same problem - a URL inside brackets often ends up with a stray closing bracket attached. Always eyeball the last character of extracted URLs."
+      "callout": "<strong>Trailing punctuation is the classic extraction bug.</strong> In the sentence \"Visit https://example.com.\" the full stop is not part of the URL, but a naive pattern grabs it. Parentheses cause the same problem - a URL inside brackets often ends up with a stray closing bracket attached. This tool drops sentence punctuation from the end of each link, and a closing bracket unless the link itself opened one (as in Wikipedia addresses such as /wiki/Foo_(bar)). A link that genuinely ends in a full stop is rare, but it would lose it, so check those by hand."
     },
     {
       "h2": "Anatomy of a URL",
@@ -241,7 +241,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why do some extracted URLs have a stray full stop or bracket?",
-      "a": "Because punctuation immediately after a URL is ambiguous - a pattern cannot always tell whether a trailing dot belongs to the URL or ends the sentence. The same applies to closing brackets. It is worth checking the last character of extracted links."
+      "a": "Punctuation immediately after a URL is ambiguous - a pattern cannot always tell whether a trailing dot belongs to the URL or ends the sentence. This tool removes trailing full stops, commas, colons, semicolons, quote marks and unmatched closing brackets, which is right for links written in prose. Other extractors may not, so check the last character of links from them."
     },
     {
       "q": "Will it find URLs without http or https?",

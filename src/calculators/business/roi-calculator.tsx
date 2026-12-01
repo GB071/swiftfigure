@@ -3,8 +3,9 @@
 import { useState, type ReactNode } from "react";
 import { Donut } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, Money } from "@/components/controls";
+import { Notice } from "@/components/notice";
 import { num } from "@/lib/format";
-import { roi } from "@/formulas/business";
+import { holdingPeriodProblem, roi } from "@/formulas/business";
 
 /** A plain number input (no slider), as on the static page. */
 function Field({
@@ -50,8 +51,10 @@ export default function Calculator() {
   const [years, setYears] = useState("3");
 
   const c = num(cost);
-  // An empty holding period counts as 1 year, as on the old page.
-  const r = roi(c, num(final), num(years) || 1);
+  // An empty, zero or negative holding period shows a notice and no CAGR.
+  // (The old page silently used 1 year for empty or 0.)
+  const yearsProblem = holdingPeriodProblem(years);
+  const r = roi(c, num(final), num(years));
 
   return (
     <div className="calc-layout">
@@ -60,6 +63,11 @@ export default function Calculator() {
         <Field id="cost" label="Initial investment" value={cost} onChange={setCost} money />
         <Field id="final" label="Final value" value={final} onChange={setFinal} money />
         <Field id="years" label="Holding period (years)" value={years} onChange={setYears} min={0.1} step={0.1} suffix="Yr" />
+        {yearsProblem && (
+          <Notice tone="warning" id="years-notice">
+            {yearsProblem}
+          </Notice>
+        )}
       </div>
 
       <aside className="calc-result">
@@ -85,7 +93,7 @@ export default function Calculator() {
           <div className="result-row interest">
             <div className="key">Annualized (CAGR)</div>
             <div className="value" id="cagr">
-              {r.cagr.toFixed(2) + "%"}
+              {yearsProblem ? "-" : r.cagr.toFixed(2) + "%"}
             </div>
           </div>
           <div className="result-row total">

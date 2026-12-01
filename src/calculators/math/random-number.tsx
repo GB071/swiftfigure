@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/controls";
 import { Notice } from "@/components/notice";
-import { randomIntegers } from "@/formulas/random";
+import { MAX_RANGE, randomIntegers } from "@/formulas/random";
 import { Dices } from "lucide-react";
 
 type Params = { min: string; max: string; count: string; unique: boolean };
@@ -17,6 +17,8 @@ function problemWith(q: Params): string | null {
   const max = +q.max;
   const count = +q.count;
   if (q.min.trim() === "" || q.max.trim() === "" || !Number.isInteger(min) || !Number.isInteger(max)) return "Enter whole numbers for the minimum and maximum.";
+  if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max) || Math.abs(max - min) + 1 > MAX_RANGE)
+    return `That range is too large to draw from exactly. Keep the minimum and maximum between -${n(MAX_RANGE)} and ${n(MAX_RANGE)}, and less than ${n(MAX_RANGE)} apart.`;
   if (!Number.isInteger(count) || count < 1) return "How many numbers? Enter a whole number of 1 or more.";
   if (count > MAX_COUNT) return `You can generate up to ${n(MAX_COUNT)} numbers at a time.`;
   const range = Math.abs(max - min) + 1;

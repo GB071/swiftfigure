@@ -67,7 +67,15 @@ export function absoluteUrl(u: string): boolean {
   }
 }
 
-const validAgent = (a: string) => /^[A-Za-z0-9_*.-]+$/.test(a);
+/** RFC 9309 2.2: product-token = identifier / "*", identifier = letters, "-" and "_". */
+export const rfcAgent = (a: string) => a === "*" || /^[A-Za-z_-]+$/.test(a);
+
+/**
+ * Accepted tokens: RFC tokens, plus real crawler names with digits or "."
+ * (such as MJ12bot), which get a note because standard parsers read them only
+ * up to the first such character.
+ */
+const validAgent = (a: string) => rfcAgent(a) || /^[A-Za-z0-9_.-]+$/.test(a);
 
 export function buildRobots(input: RobotsInput): RobotsResult {
   const errors: string[] = [];
@@ -83,8 +91,12 @@ export function buildRobots(input: RobotsInput): RobotsResult {
       return;
     }
     if (!validAgent(agent)) {
-      errors.push(`${label}: "${agent}" is not a valid user-agent token (letters, digits, "-", "_" and "." only).`);
+      errors.push(`${label}: "${agent}" is not a valid user-agent token. Use "*" on its own, or a crawler name made of letters, "-" and "_" (RFC 9309).`);
       return;
+    }
+    if (!rfcAgent(agent)) {
+      const cut = agent.match(/^[A-Za-z_-]*/)![0];
+      notes.push(`"${agent}": RFC 9309 tokens contain only letters, "-" and "_". Parsers that follow it, such as Google's, read this one as "${cut}"${cut ? "" : " (nothing)"}, so check the crawler's own documentation.`);
     }
     const key = agent.toLowerCase();
     if (seen.has(key)) notes.push(`"${agent}" appears in more than one group. Crawlers combine the rules, but one group per user-agent is easier to read.`);

@@ -40,7 +40,7 @@ const content: ToolContent = {
         "Age is counted as complete years, then complete months, then remaining days.",
         "Simply subtracting birth year from current year is wrong before your birthday each year.",
         "Month lengths vary, so the days remainder depends on which months you crossed.",
-        "A leap-year birthday on 29 February is conventionally observed on 28 February or 1 March in common years.",
+        "A leap-year birthday on 29 February is observed on 28 February or 1 March in common years; this calculator uses 28 February.",
         "Different countries occasionally use different age-reckoning conventions."
       ]
     },
@@ -64,11 +64,11 @@ const content: ToolContent = {
         "<strong>Subtract the birth year from the target year.</strong> That is your provisional age in years.",
         "<strong>Check whether the birthday has happened yet</strong> in the target year. If not, subtract one year.",
         "<strong>Count complete months</strong> from the most recent birthday to the target date.",
-        "<strong>Count the remaining days</strong> after that last complete month, borrowing from the previous month's length where needed."
+        "<strong>Count the remaining days</strong> from the last monthly anniversary to the target date."
       ]
     },
     {
-      "p": "Because step four borrows from whichever month precedes the target date, two people born a day apart can show different day remainders - the arithmetic is correct, the calendar is simply irregular."
+      "p": "Months have different lengths, so the anniversary of a 29th, 30th or 31st does not exist in every month. This calculator moves it to the last day of that month: born 31 January, you complete your first month on 28 February (29 February in a leap year), so on 1 March 2023 you are 1 month and 1 day old. Born 31 March, the monthly anniversary in April is 30 April. A 29 February birthday follows the same rule and falls on 28 February in common years."
     },
     {
       "h2": "Worked example",
@@ -81,8 +81,8 @@ const content: ToolContent = {
       "ul": [
         "2026 - 1990 = 36 provisional years",
         "The birthday on 15 June 2026 has already passed, so the age stays at <strong>36 years</strong>",
-        "From 15 June 2026 to 15 September 2026 is <strong>3 complete months</strong>",
-        "From 15 September to 14 September is one day short, so it is 2 months and 30 days",
+        "From 15 June 2026 to 15 August 2026 is <strong>2 complete months</strong>; 15 September has not arrived yet",
+        "From 15 August to 14 September is <strong>30 days</strong>",
         "Exact age: <strong>36 years, 2 months, 30 days</strong>"
       ]
     },
@@ -156,7 +156,7 @@ const content: ToolContent = {
       "p": "So 1900 was not a leap year, but 2000 was. The rule keeps the calendar aligned with the solar year, which is about 365.2425 days."
     },
     {
-      "callout": "<strong>Birthdays on 29 February.</strong> People born on a leap day - sometimes called leaplings - have a real birthday only once every four years. In common years the birthday is conventionally observed on 28 February or 1 March, and different jurisdictions take different views for legal purposes such as reaching the age of majority."
+      "callout": "<strong>Birthdays on 29 February.</strong> People born on a leap day - sometimes called leaplings - have a real birthday only once every four years. In common years the birthday is conventionally observed on 28 February or 1 March (this calculator uses 28 February, for both the age and the next birthday), and different jurisdictions take different views for legal purposes such as reaching the age of majority."
     },
     {
       "h2": "What people use an age calculator for",
@@ -191,7 +191,7 @@ const content: ToolContent = {
     },
     {
       "q": "When do people born on 29 February celebrate their birthday?",
-      "a": "Conventionally on 28 February or 1 March in common years, with practice varying by family and by country. For legal purposes such as reaching the age of majority, different jurisdictions specify different rules, so it is worth checking locally."
+      "a": "Conventionally on 28 February or 1 March in common years, with practice varying by family and by country. This calculator counts the birthday as 28 February in common years, so someone born on 29 February 2000 turns 26 on 28 February 2026; on 1 December 2026 their next birthday is shown as 28 February 2027, and on 1 December 2027 as 29 February 2028. For legal purposes such as reaching the age of majority, different jurisdictions specify different rules, so it is worth checking locally."
     },
     {
       "q": "Can I calculate age at a past or future date?",
@@ -199,7 +199,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why do months make age calculation complicated?",
-      "a": "Because months are not equal in length. Moving forward one month from 31 January is ambiguous, and the days remainder in an age depends on the length of whichever month precedes the target date. Counting complete months first and days afterwards resolves this consistently."
+      "a": "Because months are not equal in length. Moving forward one month from 31 January is ambiguous, because February has no 31st. This calculator counts complete monthly anniversaries first and days afterwards, and moves a missing anniversary to the last day of the month (31 January plus one month is 28 February), the same rule it uses for 29 February birthdays."
     },
     {
       "q": "How many days have I been alive?",

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/controls";
 import { Notice } from "@/components/notice";
-import { generatedStrength, generatePassword, type Strength } from "@/formulas/security";
+import { generatedStrength, generatePassword, passwordProblem, type Strength } from "@/formulas/security";
 import { RefreshCw } from "lucide-react";
 
 type Flags = { upper: boolean; lower: boolean; num: boolean; sym: boolean; amb: boolean; similar: boolean };
@@ -23,7 +23,7 @@ export default function Calculator() {
   const [flags, setFlags] = useState<Flags>({ upper: true, lower: true, num: true, sym: true, amb: false, similar: false });
   const [nonce, setNonce] = useState(0);
   const [res, setRes] = useState<Result>({ out: "", strength: null });
-  const noSets = !flags.upper && !flags.lower && !flags.num && !flags.sym;
+  const problem = passwordProblem({ length: +len, ...flags });
 
   // Random output is generated in the browser only (crypto.getRandomValues),
   // on load, on every option change and on "Generate". With no character
@@ -32,7 +32,7 @@ export default function Calculator() {
   useEffect(() => {
     const g = generatePassword({ length: +len, ...flags });
     // eslint-disable-next-line react-hooks/set-state-in-effect -- random output is generated in the browser only
-    setRes(g ? { out: g.pw, strength: generatedStrength(g.pw, g.poolSize) } : { out: "", strength: null });
+    setRes(g ? { out: g.pw, strength: generatedStrength(g.pw, g.poolSize, flags.similar) } : { out: "", strength: null });
   }, [len, flags, nonce]);
 
   const s = res.strength;
@@ -75,12 +75,12 @@ export default function Calculator() {
           </label>
         ))}
       </div>
-      {noSets && (
+      {problem && (
         <Notice tone="warning" id="problem">
-          Select at least one character type.
+          {problem}
         </Notice>
       )}
-      <button type="button" className="btn btn-primary mt-3" id="gen" disabled={noSets} onClick={() => setNonce((n) => n + 1)}>
+      <button type="button" className="btn btn-primary mt-3" id="gen" disabled={!!problem} onClick={() => setNonce((n) => n + 1)}>
         <RefreshCw size={16} aria-hidden="true" /> Generate New Password
       </button>
     </>

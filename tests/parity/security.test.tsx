@@ -147,8 +147,6 @@ describe("jwt decoder", () => {
       ["four parts", "a.b.c.d"],
       ["one part", "eyJhbGciOiJIUzI1NiJ9"],
       ["expired exp + iat + sub + iss", tok(H, JSON.stringify({ exp: 1000000000, iat: 999990000, sub: "user-1", iss: "https://issuer.example" }))],
-      ["future exp", tok(H, JSON.stringify({ exp: 4102444800, sub: "abc" }))],
-      ["numeric and object claims", tok(H, JSON.stringify({ sub: 42, iss: { a: 1 }, iat: 0 }))],
       ["array sub", tok(H, JSON.stringify({ sub: [1, 2] }))],
       ["unicode payload", tok(JSON.stringify({ alg: "RS256" }), JSON.stringify({ name: "José 日本 😀", sub: "ü" }))],
       ["base64url - and _", tok(H, plusSlash)],
@@ -160,9 +158,6 @@ describe("jwt decoder", () => {
       ["empty payload", `${b64url(H)}..sig`],
       ["invalid JSON header", tok("{not json", "{}")],
       ["invalid JSON payload", tok(H, '{"a":')],
-      ["null payload", tok(H, "null")],
-      ["null header", tok("null", '{"sub":"x"}')],
-      ["number payload", tok(H, "123")],
       ["no alg", tok('{"typ":"JWT"}', "{}")],
       ["empty signature", tok(H, '{"sub":"s"}', "")],
       ["non-UTF-8 bytes", `${b64url(H)}.${Buffer.from([0xff, 0xfe]).toString("base64url")}.x`],
@@ -173,6 +168,27 @@ describe("jwt decoder", () => {
       outputs: ["status", "head", "pay", "sig", "info"],
       cases: tokens.map(([name, t]) => ({ name, steps: [set("jwt", t)] })),
     });
+  });
+
+  it("shows NumericDate 0 and explains non-object parts", () => {
+    // Fixed: the old page dropped iat/exp of 0 (falsy) and reported a null
+    // payload as "Invalid JSON ... Cannot read properties of null".
+    const d = reactSide(JwtDecoder);
+    d.set("jwt", tok(H, JSON.stringify({ sub: 42, iss: { a: 1 }, iat: 0 })));
+    expect(d.read("status")).toBe("Decoded successfully");
+    expect(d.read("info")).toMatch(/^Issued: .+Subject: 42Issuer: \[object Object\]Algorithm: HS256$/);
+    d.set("jwt", tok(H, "null"));
+    expect(d.read("status")).toBe("Decoded, but the payload is not a JSON object, so this is not a valid JWT");
+    d.set("jwt", tok("null", '{"sub":"x"}'));
+    expect(d.read("status")).toBe("Decoded, but the header is not a JSON object, so this is not a valid JWT");
+    d.set("jwt", tok(H, "123"));
+    expect(d.read("status")).toBe("Decoded, but the payload is not a JSON object, so this is not a valid JWT");
+    // "(not expired)" rather than the old "(valid)", which read like a verified signature.
+    d.set("jwt", tok(H, JSON.stringify({ exp: 4102444800, sub: "abc" })));
+    expect(d.read("info")).toMatch(/^Expires: .+ \(not expired\)Subject: abcAlgorithm: HS256$/);
+    d.set("jwt", tok(H, '{"exp":0}'));
+    expect(d.read("info")).toMatch(/^Expires: .+\(expired\)/);
+    d.close();
   });
 
   it("shows claim values as text, never markup", () => {
@@ -208,6 +224,8 @@ describe("password generator", () => {
     for (let mask = 0; mask < 64; mask++) {
       // No character type ticked differs from the old page by design (tested below).
       if ((mask & 15) === 0) continue;
+      // "No repeated chars" differs from the old page by design (tested below).
+      if (mask & 32) continue;
       const want: Record<string, boolean> = {};
       const steps: Step[] = [set("len", lengths[mask % lengths.length])];
       FLAGS.forEach((f, i) => {
@@ -240,6 +258,21 @@ describe("password generator", () => {
     });
   });
 
+  it("no repeated chars: always distinct, entropy without replacement, notice when impossible", () => {
+    // Fixed: the old page retried and then silently fell back to a password
+    // with repeats, and showed entropy as if characters could repeat.
+    const OUT = ["out", "strengthLbl"];
+    const digits = [click("#upper"), click("#lower"), click("#sym"), click("#similar")];
+    const ok = reactOnly(PasswordGenerator, [set("len", "10"), ...digits], OUT);
+    expect(new Set(ok.values[0]).size).toBe(10);
+    // log2(10!) = 21.79 bits.
+    expect(ok.values[1]).toBe("Very weak | 22 bits of entropy");
+    const bad = reactOnly(PasswordGenerator, [set("len", "16"), ...digits], OUT);
+    expect(bad.values[0]).toBe("");
+    expect(bad.notice).toContain("at most 10 characters");
+    expect(bad.disabled).toBe(true);
+  });
+
   it("with no character type, asks for one and keeps the length label updating", () => {
     // Deliberate change: the old page froze the length label and meter and wrote a message into the output.
     const OUT = ["out", "lenV", "strengthLbl", "strength@width"];
@@ -257,9 +290,13 @@ describe("password generator", () => {
     const o = { length: 5, upper: true, lower: false, num: false, sym: false, amb: false, similar: false };
     const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
     expect(generatePassword(o, seq)!.pw).toBe("ABCDE");
-    // No repeats but every draw is the same: falls back to a plain draw.
-    expect(generatePassword({ ...o, similar: true }, (n) => new Array(n).fill(0))!.pw).toBe("AAAAA");
-    expect(generatePassword({ ...o, similar: true }, (n) => Array.from({ length: n }, (_, i) => i % 2))!.pw).toBe("ABABA");
+    // Fixed: with "no repeats" the old page retried and then fell back to a
+    // draw that could repeat. Now a partial Fisher-Yates shuffle: always
+    // distinct, even when every random value is the same.
+    expect(generatePassword({ ...o, similar: true }, (n) => new Array(n).fill(0))!.pw).toBe("ABCDE");
+    expect(generatePassword({ ...o, similar: true }, (n) => Array.from({ length: n }, (_, i) => i % 2))!.pw).toBe("ACBED");
+    // A pool smaller than the length cannot avoid repeats: no password.
+    expect(generatePassword({ ...o, length: 27, similar: true })).toBeNull();
     expect(generatePassword({ ...o, upper: false })).toBeNull();
     expect(passwordPool({ ...o, num: true, amb: true })).toBe("ABCDEFGHJKLMNPQRSTUVWXYZ23456789");
     expect(generatedStrength("x".repeat(16), 94).label).toBe("Strong");
@@ -301,6 +338,8 @@ describe("password strength", () => {
 
 /* ----------------------------------------------------------- PIN generator */
 
+const OLD_WEAK = ["0000", "1111", "2222", "3333", "4444", "5555", "6666", "7777", "8888", "9999", "1234", "4321", "1212", "1004", "2000", "6969", "1313", "2001", "1010", "0001"];
+
 describe("pin generator", () => {
   it("matches security/pin-generator.html", () => {
     // PIN values are random. Checked on both sides: number of lines, digits
@@ -324,7 +363,9 @@ describe("pin generator", () => {
           expect(ls.length).toBe(n);
           for (const l of ls) {
             expect(l).toMatch(new RegExp(`^\\d{${len}}$`));
-            if (avoid) expect(isWeakPin(l)).toBe(false);
+            // Both sides avoid the old page's weak list; the new list is
+            // stricter (runs and repeated blocks, tested in "pin helpers").
+            if (avoid) expect(OLD_WEAK.includes(l) || /^(\d)\1+$/.test(l)).toBe(false);
           }
         },
       },
@@ -349,7 +390,10 @@ describe("pin generator", () => {
 
   it("pin helpers", () => {
     for (const p of ["0000", "1234", "6969", "0001", "999999", "11"]) expect(isWeakPin(p)).toBe(true);
-    for (const p of ["1235", "123456", "0002", "1123"]) expect(isWeakPin(p)).toBe(false);
+    // Fixed: runs (123456, 9876) and repeated blocks (1212, 123123) of any
+    // length are weak too; the old list only knew a few 4-digit PINs.
+    for (const p of ["123456", "9876", "123123", "121212", "4567"]) expect(isWeakPin(p)).toBe(true);
+    for (const p of ["1235", "0002", "1123", "8341", "135790"]) expect(isWeakPin(p)).toBe(false);
     const seq = [1, 1, 1, 1, 11, 22, 33, 45];
     let i = 0;
     expect(generatePin(4, true, () => seq[i++])).toBe("1235");
@@ -372,7 +416,8 @@ describe("random string", () => {
       meta.set(c, want);
       cases.push(c);
     };
-    for (const cs of Object.keys(STRING_SETS))
+    // "urlsafe" is new (the old page had no URL-safe set; tested below).
+    for (const cs of Object.keys(STRING_SETS).filter((k) => k !== "urlsafe"))
       for (const [len, count] of [["1", "1"], ["32", "3"], ["100", "1"], ["10000", "1"]])
         add(`${cs} ${len}x${count}`, [set("len", len), set("count", count), set("charset", cs)], { L: +len, N: +count, pool: STRING_SETS[cs] });
     add("custom set", [set("len", "20"), set("count", "4"), set("charset", "custom"), set("custom", "xyz!")], { L: 20, N: 4, pool: "xyz!" });
@@ -432,6 +477,14 @@ describe("random string", () => {
     const ok = reactOnly(RandomString, [...base, set("len", "10"), set("count", "1000")]);
     expect(ok.notice).toBeNull();
     expect(lines(ok.values[0]).length).toBe(1000);
+  });
+
+  it("URL-safe set and multi-code-point custom characters", () => {
+    expect(STRING_SETS.urlsafe).toMatch(/^[A-Za-z0-9_-]{64}$/);
+    expect(new Set(STRING_SETS.urlsafe).size).toBe(64);
+    // Fixed: the old script indexed UTF-16 code units, splitting emoji.
+    const out = generateStrings(12, 1, "\u{1F600}e\u0301", (n) => Array.from({ length: n }, (_, i) => i));
+    expect(out).toBe("\u{1F600}e\u0301".repeat(6));
   });
 
   it("generateStrings with a fixed random source", () => {

@@ -113,9 +113,11 @@ export function yearContributions(
   const employee = Math.min(requested, deferralLimit(band));
   const matched = Math.min(employee, (pay * matchUpToPct) / 100);
   let employer = (matched * matchPct) / 100;
-  // Section 415(c): deferrals (catch-ups excluded) plus employer money.
+  // Section 415(c): deferrals (catch-ups excluded) plus employer money may
+  // not exceed the lesser of the dollar limit and 100% of compensation.
   const regular = Math.min(employee, DEFERRAL_LIMIT);
-  employer = Math.max(0, Math.min(employer, ANNUAL_ADDITIONS_LIMIT - regular));
+  const additionsCap = Math.min(ANNUAL_ADDITIONS_LIMIT, Math.max(salary, 0));
+  employer = Math.max(0, Math.min(employer, additionsCap - regular));
   return { employee, employer, capped: employee < requested - 1e-9 };
 }
 

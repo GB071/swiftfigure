@@ -44,7 +44,14 @@ describe("mortgage formula", () => {
       expect(r.payment).toBe(base.payment);
       expect(r.interest).toBe(base.interest);
       expect(r.total).toBe(base.total);
-      expect(r.yearly).toEqual(amortizationSchedule(P, rate, years));
+      if (Number.isInteger(years)) {
+        expect(r.yearly).toEqual(amortizationSchedule(P, rate, years));
+      } else {
+        // Fractional terms (fixed 2026-12-01): the table covers every payment,
+        // including a partial final year, and ends at a zero balance.
+        expect(r.yearly).toHaveLength(Math.ceil(years));
+        expect(Math.round(r.yearly[r.yearly.length - 1].balance)).toBe(0);
+      }
       expect(r.monthsSaved).toBe(0);
       expect(r.interestSaved).toBe(0);
     }

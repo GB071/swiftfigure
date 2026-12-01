@@ -1,4 +1,5 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
+// Figures: node tools/figures/water-intake.mts (same formula as the tool).
 import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
@@ -8,7 +9,7 @@ const content: ToolContent = {
   "ogTitle": "Water Intake Calculator - Daily Hydration Needs",
   "description": "Free daily water intake calculator based on weight, activity, climate and pregnancy. See how many liters, cups and glasses you need each day.",
   "keywords": "water intake calculator, daily water intake, how much water should I drink, hydration calculator, water per day by weight",
-  "features": "Weight-based baseline, activity, climate and pregnancy adjustments, liters, ounces, cups and hourly pacing",
+  "features": "Weight-based baseline, activity, climate and pregnancy adjustments, liters, US fluid ounces, cups and hourly pacing",
   "appCategory": "HealthApplication",
   "howto": [
     {
@@ -107,7 +108,7 @@ const content: ToolContent = {
         "head": [
           "Body weight",
           "Baseline fluid",
-          "Approx. cups (240 ml)",
+          "Approx. cups (250 ml)",
           "With 60 min exercise"
         ],
         "num": [
@@ -131,7 +132,7 @@ const content: ToolContent = {
           [
             "70 kg",
             "2.31 L",
-            "10",
+            "9",
             "3.01 L"
           ],
           [
@@ -149,7 +150,7 @@ const content: ToolContent = {
           [
             "100 kg",
             "3.30 L",
-            "14",
+            "13",
             "4.00 L"
           ]
         ],

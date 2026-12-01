@@ -137,7 +137,7 @@ const content: ToolContent = {
           [
             "Russia",
             "11",
-            "The most of any country"
+            "The most in a single connected territory"
           ],
           [
             "Australia",
@@ -164,23 +164,23 @@ const content: ToolContent = {
       "table": {
         "head": [
           "Regions involved",
-          "Overlap in normal hours",
+          "Overlap of 9am-5pm days",
           "Practical approach"
         ],
         "rows": [
           [
             "Europe + US East",
-            "3-4 hours",
-            "Early afternoon UK, morning US"
+            "3 hours from London, 2 from Paris or Berlin",
+            "Early afternoon in Europe, morning in New York"
           ],
           [
             "US West + Europe",
-            "1-2 hours",
-            "Early morning US, late afternoon Europe"
+            "None",
+            "One side starts early or stays late: 8am in Los Angeles is 4pm in London for most of the year"
           ],
           [
             "Europe + Australia",
-            "Almost none",
+            "None",
             "Early morning or late evening for one side"
           ],
           [

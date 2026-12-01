@@ -127,11 +127,57 @@ export const WORLD_CLOCK_ZONES = [
 
 export const WORLD_CLOCK_DEFAULT = ["UTC", "America/New_York", "Europe/London", "Europe/Paris", "Asia/Tokyo"];
 
-/** Offset of `tz` from UTC at `date`, in minutes (via locale strings, as the old page did). */
+const offsetFormats = new Map<string, Intl.DateTimeFormat>();
+
+/**
+ * Offset of `tz` from UTC at `date`, in minutes. Read from the zone's wall
+ * clock with Intl formatToParts, so it does not depend on the visitor's own
+ * zone. (The old page parsed locale strings back as local time, which went an
+ * hour wrong when the visitor's zone changed clocks between the two strings.)
+ */
 export function tzOffset(date: Date, tz: string): number {
-  const d = new Date(date.toLocaleString("en-US", { timeZone: tz }));
-  const u = new Date(date.toLocaleString("en-US", { timeZone: "UTC" }));
-  return (d.getTime() - u.getTime()) / 60000;
+  let f = offsetFormats.get(tz);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
+    });
+    offsetFormats.set(tz, f);
+  }
+  const p: Record<string, number> = {};
+  for (const part of f.formatToParts(date)) if (part.type !== "literal") p[part.type] = +part.value;
+  const wall = Date.UTC(p.year, p.month - 1, p.day, p.hour === 24 ? 0 : p.hour, p.minute, p.second);
+  const wholeSeconds = Math.floor(date.getTime() / 1000) * 1000;
+  return (wall - wholeSeconds) / 60000;
+}
+
+/** How a wall time maps to real time: once, never (skipped when clocks go forward) or twice (clocks go back). */
+export type WallKind = "ok" | "gap" | "ambiguous";
+
+/**
+ * The instant (ms) at which `tz` shows the wall time `wallMs` (that wall time
+ * written as if it were UTC). A time skipped when clocks go forward is read
+ * with the offset in force before the change, which moves it on by the gap
+ * (02:30 becomes 03:30), as calendars and JavaScript do. A time that happens
+ * twice when clocks go back is read as the first occurrence.
+ */
+export function zonedToUtc(wallMs: number, tz: string): { ms: number; kind: WallKind } {
+  const DAY = 86400000;
+  const before = tzOffset(new Date(wallMs - DAY), tz);
+  const after = tzOffset(new Date(wallMs + DAY), tz);
+  const fits = (off: number) => tzOffset(new Date(wallMs - off * 60000), tz) === off;
+  const candidates = Array.from(new Set([before, after]))
+    .filter(fits)
+    .map((off) => wallMs - off * 60000);
+  if (candidates.length === 0) return { ms: wallMs - before * 60000, kind: "gap" };
+  if (candidates.length === 1) return { ms: candidates[0], kind: "ok" };
+  return { ms: Math.min(...candidates), kind: "ambiguous" };
 }
 
 export function fmtZoned(d: Date, tz: string): string {
@@ -146,13 +192,17 @@ export function fmtZoned(d: Date, tz: string): string {
   });
 }
 
+/** Read "YYYY-MM-DDTHH:mm" as wall time in `fromTz`: the time in `toTz`, and whether the wall time was skipped or repeated. */
+export function convertZonedInfo(value: string, fromTz: string, toTz: string): { text: string; kind: WallKind } {
+  const parts = value.split(/[-T:]/);
+  const wall = Date.UTC(+parts[0], +parts[1] - 1, +parts[2], +parts[3], +parts[4]);
+  const r = zonedToUtc(wall, fromTz);
+  return { text: fmtZoned(new Date(r.ms), toTz), kind: r.kind };
+}
+
 /** Read "YYYY-MM-DDTHH:mm" as wall time in `fromTz` and format it in `toTz`. */
 export function convertZoned(value: string, fromTz: string, toTz: string): string {
-  const parts = value.split(/[-T:]/);
-  const asTz1 = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2], +parts[3], +parts[4]));
-  const off1 = tzOffset(asTz1, fromTz);
-  const actualUTC = new Date(asTz1.getTime() - off1 * 60000);
-  return fmtZoned(actualUTC, toTz);
+  return convertZonedInfo(value, fromTz, toTz).text;
 }
 
 /** Current wall time in `tz` as a date-time field value. */

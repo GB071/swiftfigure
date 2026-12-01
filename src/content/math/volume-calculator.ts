@@ -6,9 +6,9 @@ const content: ToolContent = {
   "intro": "Calculate volume of common 3D shapes.",
   "title": "Volume Calculator - Cube, Sphere, Cylinder &amp; Cone",
   "ogTitle": "Volume Calculator - Cube, Sphere, Cylinder",
-  "description": "Free volume calculator for cubes, boxes, spheres, cylinders, cones and pyramids, with every formula explained and unit conversions.",
+  "description": "Free volume calculator for cubes, boxes, spheres, cylinders, cones and pyramids, with every formula explained and a guide to liters and cubic units.",
   "keywords": "volume calculator, volume of a cylinder, volume of a sphere, cubic meters, cubic metres, tank volume calculator, capacity calculator",
-  "features": "Multiple 3D shapes, instant results, liter and cubic unit conversions",
+  "features": "Cube, box, sphere, cylinder, cone and pyramid, instant results, formula shown for each shape",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
@@ -82,9 +82,9 @@ const content: ToolContent = {
             "Radius and height"
           ],
           [
-            "Square pyramid",
-            "V = (1/3) × b² × h",
-            "Base side and height"
+            "Pyramid (any base)",
+            "V = (1/3) × base area × h",
+            "Base area and height (a square base of side b has area b²)"
           ],
           [
             "Triangular prism",
@@ -108,7 +108,8 @@ const content: ToolContent = {
         "<strong>Box</strong> 2 m × 3 m × 1.5 m: V = <strong>9 m³</strong> = 9,000 liters",
         "<strong>Cylinder</strong> radius 0.5 m, height 2 m: V = π × 0.25 × 2 ≈ <strong>1.571 m³</strong> ≈ 1,571 liters",
         "<strong>Sphere</strong> radius 3 m: V = (4/3) × π × 27 ≈ <strong>113.10 m³</strong>",
-        "<strong>Cone</strong> radius 2 m, height 6 m: V = (1/3) × π × 4 × 6 ≈ <strong>25.13 m³</strong>"
+        "<strong>Cone</strong> radius 2 m, height 6 m: V = (1/3) × π × 4 × 6 ≈ <strong>25.13 m³</strong>",
+        "<strong>Pyramid</strong> with a 4 m square base (base area 16 m²), height 6 m: V = (1/3) × 16 × 6 = <strong>32 m³</strong>. Enter the base area, not the side, in the calculator."
       ]
     },
     {
@@ -172,7 +173,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>US and UK gallons are not the same.</strong> A UK imperial gallon is about 4.546 liters while a US gallon is about 3.785 - roughly 20% smaller. Recipes, fuel economy figures and tank capacities all suffer from this, so always check which gallon is meant.",
+      "callout": "<strong>US and UK gallons are not the same.</strong> A UK imperial gallon is about 4.546 liters while a US gallon is about 3.785 - about 17% smaller (or, the other way round, the UK gallon is about 20% larger). Recipes, fuel economy figures and tank capacities all suffer from this, so always check which gallon is meant.",
       "warn": true
     },
     {

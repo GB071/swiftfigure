@@ -24,6 +24,9 @@ export default function Calculator() {
   const [tsOut, setTsOut] = useState({ s: "0", ms: "0" });
   const [tsProblem, setTsProblem] = useState(false);
   const [dtProblem, setDtProblem] = useState(false);
+  // Seconds selected but the value is 1e11 or more (past the year 5138):
+  // almost always a millisecond timestamp, so say so.
+  const looksLikeMs = unit === "s" && ts.trim() !== "" && Math.abs(+ts) >= 1e11 && !tsProblem;
 
   // A timestamp outside the range a date can hold (about 275,000 years
   // either side of 1970) clears the results and shows a notice. (The old
@@ -113,6 +116,11 @@ export default function Calculator() {
           {tsProblem && (
             <Notice tone="warning" id="ts-notice">
               That timestamp is outside the range a date can show. Check the unit: seconds or milliseconds.
+            </Notice>
+          )}
+          {looksLikeMs && (
+            <Notice tone="info" id="ts-ms-notice">
+              This looks like a timestamp in milliseconds (13 digits for today&apos;s dates). Choose Milliseconds to read it that way.
             </Notice>
           )}
           <div className="result-breakdown mt-3">

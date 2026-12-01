@@ -1,4 +1,6 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
+// Figures (bands, crack times, example entropies) are output of
+// tools/figures/password-strength.mts, which uses the checker's own functions.
 import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
@@ -29,7 +31,7 @@ const content: ToolContent = {
       "lead": "Password strength is measured in entropy - bits of unpredictability. A password with 60 bits of entropy has roughly 2⁶⁰ possible values, and an attacker has to work through them. Each additional bit doubles that work."
     },
     {
-      "p": "This checker calculates entropy from the character set and length, then estimates how long a well-resourced offline attack would take. It also flags specific structural weaknesses that raw entropy misses."
+      "p": "This checker calculates entropy from the character set and length, then estimates how long an offline attack would take on average at 10 billion guesses per second - roughly one high-end GPU against a fast hash such as SHA-256 - assuming the attacker finds the password after trying half of the possibilities. It also flags specific structural weaknesses that raw entropy misses."
     },
     {
       "callout": "<strong>Everything runs in your browser.</strong> This tool is implemented entirely in client-side JavaScript. Nothing you enter is transmitted to a server, logged or stored, which matters a great deal for anything security-related. You can verify this yourself by opening your browser's network tab and watching it stay empty while you work."
@@ -37,7 +39,7 @@ const content: ToolContent = {
     {
       "takeaways": [
         "Entropy = length × log₂(character set size).",
-        "Below 50 bits is weak; 75+ is strong; 100+ is future-proof.",
+        "Under 40 bits is weak; 60+ is strong; 100+ is very strong.",
         "Entropy assumes randomness - a dictionary word scores far worse than its length suggests.",
         "Crack time depends entirely on how the site stored your password.",
         "Uniqueness matters more than strength: a strong reused password is still dangerous."
@@ -52,48 +54,42 @@ const content: ToolContent = {
         "head": [
           "Entropy",
           "Rating",
-          "Offline crack time",
+          "Average offline crack time",
           "Suitable for"
         ],
         "rows": [
           [
             "Under 28 bits",
             "Very weak",
-            "Instant",
+            "Under a second",
             "Nothing"
           ],
           [
-            "28-35 bits",
+            "28-39 bits",
             "Weak",
-            "Seconds to minutes",
+            "Up to about a minute",
             "Nothing important"
           ],
           [
-            "36-59 bits",
-            "Moderate",
-            "Hours to months",
+            "40-59 bits",
+            "Fair",
+            "About a minute to 1.8 years",
             "Low-value throwaway accounts"
           ],
           [
-            "60-79 bits",
+            "60-99 bits",
             "Strong",
-            "Years to centuries",
-            "Most accounts"
-          ],
-          [
-            "80-99 bits",
-            "Very strong",
-            "Far beyond practical",
-            "Financial and email accounts"
+            "1.8 years to 2 trillion years",
+            "Most accounts; aim for 80+ on financial and email accounts"
           ],
           [
             "100+ bits",
-            "Excessive",
-            "Cryptographically infeasible",
+            "Very strong",
+            "Over 2 trillion years",
             "Master passwords, encryption keys"
           ]
         ],
-        "note": "Crack times assume an offline attack at around 100 billion guesses per second against a fast hash. Against properly configured Argon2 or bcrypt, the same attack is millions of times slower."
+        "note": "These are the checker's own bands and crack times: an offline attack at 10 billion guesses per second, finding the password after half of the possibilities on average. Against properly configured Argon2 or bcrypt, the same attack is millions of times slower."
       }
     },
     {
@@ -107,49 +103,49 @@ const content: ToolContent = {
       "table": {
         "head": [
           "Password",
-          "Calculated entropy",
+          "Entropy this checker shows",
           "Real-world strength",
           "Why"
         ],
         "rows": [
           [
             "Password1!",
-            "~59 bits",
+            "66 bits",
             "Essentially zero",
             "In every cracking wordlist"
           ],
           [
             "Summer2026",
-            "~52 bits",
+            "60 bits",
             "Very low",
             "Predictable season-year pattern"
           ],
           [
             "qwertyuiop",
-            "~47 bits",
+            "28 bits",
             "Zero",
             "Keyboard walk"
           ],
           [
             "MyNameIsJohn",
-            "~68 bits",
+            "68 bits",
             "Low",
             "Grammatical English phrase"
           ],
           [
             "aaaaaaaaaaaa",
-            "~56 bits",
+            "27 bits",
             "Zero",
             "Single repeated character"
           ],
           [
             "x7#kPz$9Lq@2",
-            "~79 bits",
-            "~79 bits",
+            "79 bits",
+            "79 bits",
             "Genuinely random"
           ]
         ],
-        "note": "Only the last row lives up to its calculated entropy. Any structure a human imposed is structure an attacker can exploit."
+        "note": "Only the last row lives up to its calculated entropy. The checker already discounts single-case passwords and runs of one character (which is why qwertyuiop shows 28 bits rather than the 47 its length suggests), but it cannot recognize words, dates or keyboard walks. Any structure a human imposed is structure an attacker can exploit."
       }
     },
     {
@@ -184,7 +180,7 @@ const content: ToolContent = {
         "head": [
           "Storage method",
           "Guesses per second",
-          "Time to crack a 60-bit password"
+          "Average time to crack a 60-bit password"
         ],
         "rows": [
           [
@@ -195,17 +191,17 @@ const content: ToolContent = {
           [
             "MD5",
             "~100 billion",
-            "Around 4 months"
+            "Around 67 days"
           ],
           [
             "SHA-256",
             "~10 billion",
-            "Around 3.7 years"
+            "Around 1.8 years"
           ],
           [
             "bcrypt (cost 12)",
             "~20 thousand",
-            "Around 1.8 million years"
+            "Around 914 thousand years"
           ],
           [
             "Argon2id (tuned)",
@@ -237,11 +233,11 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "How is password strength calculated?",
-      "a": "By entropy: length multiplied by the base-two logarithm of the character set size. A 12-character password using the full 94-character keyboard set gives about 79 bits. Each bit doubles the number of possibilities an attacker must work through."
+      "a": "By entropy: length multiplied by the base-two logarithm of the character set size. A 12-character password drawn from all 95 printable ASCII characters gives about 79 bits (12 x 6.57). Each bit doubles the number of possibilities an attacker must work through."
     },
     {
       "q": "What is a good entropy score?",
-      "a": "Above 60 bits is strong enough for most accounts, above 80 for financial and email accounts, and above 100 for master passwords and encryption keys. Below 50 bits should be treated as weak."
+      "a": "This checker rates under 28 bits very weak, 28-39 weak, 40-59 fair, 60-99 strong and 100 or more very strong. 60 bits is enough for most accounts; aim for 80 or more on financial and email accounts and 100 or more for master passwords and encryption keys."
     },
     {
       "q": "Is my password sent anywhere when I check it?",
@@ -253,7 +249,7 @@ const content: ToolContent = {
     },
     {
       "q": "How accurate are the crack time estimates?",
-      "a": "They are order-of-magnitude illustrations assuming an offline attack against a fast hash at around 100 billion guesses per second. Real times vary enormously depending on how the site stored the password - bcrypt or Argon2 makes the same attack millions of times slower."
+      "a": "They are order-of-magnitude illustrations assuming an offline attack against a fast hash at 10 billion guesses per second, with the password found after half of the possibilities on average. Real times vary enormously depending on how the site stored the password - bcrypt or Argon2 makes the same attack millions of times slower."
     },
     {
       "q": "Does adding a symbol at the end make a password strong?",

@@ -14,7 +14,7 @@ import Sdt from "@/calculators/math/speed-distance-time";
 import Temperature from "@/calculators/math/temperature-converter";
 import Volume from "@/calculators/math/volume-calculator";
 import Weight from "@/calculators/math/weight-converter";
-import { LENGTH_UNITS, WEIGHT_UNITS } from "@/formulas/units";
+import { belowAbsoluteZero, LENGTH_UNITS, WEIGHT_UNITS } from "@/formulas/units";
 
 const T = 120000;
 const click = (s: string): Step => ({ click: s });
@@ -35,7 +35,11 @@ describe("math parity", () => {
   it("percentage calculator", () => {
     const vals = ["0", "15", "-20", "33.333", "1000000", ""];
     const cases: Case[] = [];
-    for (const a of vals) for (const b of vals) cases.push({ steps: ["p1", "p2", "p3", "p4", "p5"].flatMap((p) => [set(p + "a", a), set(p + "b", b)]) });
+    // Zero divisors are left out: the old page showed "0" for "X is what % of 0"
+    // and "% change from 0", which is false. The new page shows "undefined" and
+    // a notice (fixed 2026-12-01; asserted in tests/verify/math-units.test.tsx).
+    const isZero = (v: string) => +v === 0;
+    for (const a of vals) for (const b of vals) if (!isZero(a) && !isZero(b)) cases.push({ steps: ["p1", "p2", "p3", "p4", "p5"].flatMap((p) => [set(p + "a", a), set(p + "b", b)]) });
     parity({ legacy: "math/percentage-calculator.html", Component: Percentage, outputs: ["p1r", "p2r", "p3r", "p4r", "p5r"], cases });
   }, T);
 
@@ -86,13 +90,33 @@ describe("math parity", () => {
     });
   }, T);
 
-  it("weight converter", () => {
-    parity({
-      legacy: "math/weight-converter.html",
-      Component: Weight,
-      outputs: CONVERTER_OUT,
-      cases: [{ name: "initial", steps: [] }, ...converterCases(Object.keys(WEIGHT_UNITS), ["1", "0", "14", "98765.4321", "-2", "0.00005", ""])],
-    });
+  it("weight converter (numbers within the old page's factor rounding)", () => {
+    // The old page used 6-significant-figure factors (lb 0.453592, oz
+    // 0.0283495, st 6.35029, short ton 907.185, long ton 1016.05) but showed 8
+    // digits, so its 7th-8th digits were wrong (1 short ton = 2000.0022 lb).
+    // The new page uses the exact 1959 factors (fixed 2026-12-01), so the
+    // numbers are compared within the old factors' error (at most 4e-6
+    // relative for a pair); the units must match exactly. Exact values are
+    // asserted in tests/verify/math-units.test.tsx.
+    const cases = [{ name: "initial", steps: [] as Step[] }, ...converterCases(Object.keys(WEIGHT_UNITS), ["1", "0", "14", "98765.4321", "-2", "0.00005", ""])];
+    for (const c of cases) {
+      const old = legacyDriver("math/weight-converter.html");
+      for (const st of c.steps) if ("set" in st) old.set(st.set, st.value);
+      else old.click(st.click);
+      const want = ["v1", "v2", "u1", "u2"].map((o) => old.text(o));
+      old.window.close();
+      const neu = reactDriver(Weight);
+      for (const st of c.steps) if ("set" in st) neu.set(st.set, st.value);
+      else neu.click(st.click);
+      const got = ["v1", "v2", "u1", "u2"].map((o) => neu.text(o));
+      cleanup();
+      const label = c.name || JSON.stringify(c.steps);
+      expect(got.slice(2), label).toEqual(want.slice(2));
+      for (const i of [0, 1]) {
+        expect(got[i] === "", label).toBe(want[i] === "");
+        expect(Math.abs(+got[i] - +want[i]), label).toBeLessThanOrEqual(Math.abs(+want[i]) * 5e-6 + 1e-12);
+      }
+    }
   }, T);
 
   it("temperature converter", () => {
@@ -100,7 +124,17 @@ describe("math parity", () => {
       legacy: "math/temperature-converter.html",
       Component: Temperature,
       outputs: CONVERTER_OUT,
-      cases: [{ name: "initial", steps: [] }, ...converterCases(["C", "F", "K", "R"], ["25", "0", "-40", "100", "-273.15", "451.5", ""])],
+      // Values below absolute zero in the typed unit are left out: the old page
+      // converted them (-40 K gave -313.15 C); the new page shows a notice
+      // (fixed 2026-12-01; asserted in tests/verify/math-units.test.tsx).
+      cases: [{ name: "initial", steps: [] }, ...converterCases(["C", "F", "K", "R"], ["25", "0", "-40", "100", "-273.15", "451.5", ""])].filter((c) =>
+        c.steps.every((st, i) => {
+          if (!("set" in st) || (st.set !== "v1" && st.set !== "v2")) return true;
+          const unitStep = [...c.steps.slice(0, i)].reverse().find((p) => "set" in p && p.set === (st.set === "v1" ? "u1" : "u2"));
+          const unit = unitStep && "set" in unitStep ? unitStep.value : st.set === "v1" ? "C" : "F";
+          return !belowAbsoluteZero(+st.value, unit);
+        }),
+      ),
     });
   }, T);
 
@@ -110,13 +144,17 @@ describe("math parity", () => {
       for (const d of ["100", "0", "42.195"])
         for (const t of ["2", "0", "0.75"])
           for (const s of ["0", "60", "13.4"])
-            cases.push({ steps: [click(`[data-c="${mode}"]`), set("distance", d), set("time", t), set("speed", s), set("dUnit", "km"), set("tUnit", "h"), set("sUnit", "kmh")] });
+            // Division by zero is left out: the old page showed 0.00 for a speed
+            // with no time and a time with no speed; the new page shows "-" and a
+            // notice (fixed 2026-12-01; asserted in tests/verify/math-units.test.tsx).
+            if (!(mode === "speed" && t === "0") && !(mode === "time" && s === "0"))
+              cases.push({ steps: [click(`[data-c="${mode}"]`), set("distance", d), set("time", t), set("speed", s), set("dUnit", "km"), set("tUnit", "h"), set("sUnit", "kmh")] });
     for (const mode of ["speed", "distance", "time"])
       for (const du of ["km", "mi", "m", "ft"])
         for (const tu of ["h", "min", "s"])
           for (const su of ["kmh", "mph", "ms"])
             cases.push({ steps: [click(`[data-c="${mode}"]`), set("distance", "26.2"), set("time", "3.5"), set("speed", "12"), set("dUnit", du), set("tUnit", tu), set("sUnit", su)] });
-    cases.push({ name: "empty inputs", steps: [click('[data-c="time"]'), set("distance", ""), set("time", ""), set("speed", ""), set("dUnit", "km"), set("tUnit", "h"), set("sUnit", "kmh")] });
+    cases.push({ name: "empty inputs", steps: [click('[data-c="distance"]'), set("distance", ""), set("time", ""), set("speed", ""), set("dUnit", "km"), set("tUnit", "h"), set("sUnit", "kmh")] });
     cases.push({ name: "initial", steps: [set("distance", "100"), set("time", "2"), set("speed", "0"), set("dUnit", "km"), set("tUnit", "h"), set("sUnit", "kmh")] });
     parity({ legacy: "math/speed-distance-time.html", Component: Sdt, outputs: ["rLbl", "rVal"], cases });
   }, T);
@@ -125,7 +163,11 @@ describe("math parity", () => {
     const btn = (i: string) => click(`.sci-btn[data-i="${i}"]`);
     const EQ = click('[data-act="eq"]');
     const keys = (s: string) => [...s].map((ch) => btn(ch));
-    const cases: Case[] = [
+    // The old page had radians only; the new page defaults to degrees
+    // (2026-12-01), so each case first picks RAD on the new side (the old side
+    // clicks the display, which does nothing).
+    const RAD: Step = { click: "#disp", react: '[data-mode="rad"]' };
+    const cases0: Case[] = [
       { name: "initial", steps: [] },
       { steps: [...keys("12+7*3"), EQ] },
       { steps: [...keys("2"), btn("**"), ...keys("10"), EQ] },
@@ -153,6 +195,7 @@ describe("math parity", () => {
       { name: "Error then digits", steps: [...keys("1/0"), EQ, ...keys("2")] },
       { name: "big number", steps: [...keys("99999999*99999999"), EQ] },
     ];
+    const cases = cases0.map((c) => ({ ...c, steps: [RAD, ...c.steps] }));
     parity({ legacy: "math/scientific-calculator.html", Component: Scientific, outputs: ["disp", "prev"], cases });
   }, T);
 
@@ -201,7 +244,24 @@ describe("math parity", () => {
     const cases: Case[] = [];
     const dobs = ["1990-01-01", "1985-06-15", "2000-02-29", "1999-12-31", "2024-03-31", "1970-07-04"];
     const refs = ["2026-11-30", "2026-03-01", "2025-02-28", "2024-12-31", "2026-06-15"];
-    for (const d of dobs) for (const r of refs) cases.push({ steps: [set("dob", d), set("ref", r)] });
+    // Left out (deliberate changes, 2026-12-01, asserted in
+    // tests/verify/math-units.test.tsx):
+    // - a birth day past the end of the month before the "as of" day, with the
+    //   "as of" day earlier in its month (31 Dec -> 1 Mar): the old page showed
+    //   negative days ("26 yr 2 mo -2 d"); the new page clamps the anniversary
+    //   to the month's last day (1 month 1 day). Likewise when the "as of" day
+    //   is the last day of a shorter month (31 Dec -> 30 Nov is now 11 months,
+    //   the old page said 10 months 30 days);
+    // - 29 February birthdays: the old page used 1 March in common years; the
+    //   new page clamps to 28 February (owner's decision).
+    const changed = (d: string, r: string) => {
+      const [, bm, bd] = d.split("-").map(Number);
+      const [ry, rm, rd] = r.split("-").map(Number);
+      const prevLen = new Date(Date.UTC(ry, rm - 1, 0)).getUTCDate();
+      const curLen = new Date(Date.UTC(ry, rm, 0)).getUTCDate();
+      return (bm === 2 && bd === 29) || (rd < bd && (bd > prevLen || rd === curLen));
+    };
+    for (const d of dobs) for (const r of refs) if (!changed(d, r)) cases.push({ steps: [set("dob", d), set("ref", r)] });
     cases.push({ name: "same day", steps: [set("dob", "2026-11-30"), set("ref", "2026-11-30")] });
     cases.push({ name: "ref before dob keeps last result", steps: [set("dob", "1990-05-05"), set("ref", "2020-01-01"), set("ref", "1980-01-01")] });
     cases.push({ name: "cleared dob keeps last result", steps: [set("dob", "1990-05-05"), set("ref", "2020-01-01"), set("dob", "")] });
@@ -222,9 +282,9 @@ describe("math parity", () => {
     const want = outAll("UTC");
     // 1990-01-01 to 2026-11-30: 36 years, 10 months, 29 days; 13,482 days.
     expect(want[0]).toEqual(["36 yr 10 mo 29 d", "442 months", "1926 weeks", "13,482 days", "1 Jan 2027 (32d)"]);
-    // A 29 February birthday counts as 1 March in non-leap years.
-    expect(want[1][0]).toBe("26 yr 0 mo 0 d");
-    expect(want[1][4]).toBe("1 Mar 2027 (365d)");
+    // A 29 February birthday counts as 28 February in common years (clamp).
+    expect(want[1][0]).toBe("26 yr 0 mo 1 d");
+    expect(want[1][4]).toBe("28 Feb 2027 (364d)");
     for (const tz of TZ_ZONES) expect(outAll(tz), tz).toEqual(want);
   }, T);
 

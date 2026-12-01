@@ -13,12 +13,13 @@ export function cdMaturity(principal: number, annualRatePct: number, years: numb
 
 /**
  * Regular monthly savings (the old RD page): each deposit is made at the
- * start of the month and compounds monthly. Months = years * 12; a
- * fractional month count simply stops the loop early.
+ * start of the month and compounds monthly. Months = round(years * 12), so
+ * the deposits counted are the deposits made (the old page counted 30.6
+ * deposits for 2.55 years but only made 30).
  */
 export function regularSavings(monthly: number, annualRatePct: number, years: number) {
   const annual = annualRatePct / 100;
-  const n = years * 12;
+  const n = Math.max(0, Math.round(years * 12));
   const i = annual / 12;
   let maturity = 0;
   for (let k = 1; k <= n; k++) maturity += monthly * Math.pow(1 + i, n - k + 1);
@@ -51,7 +52,8 @@ export function compoundInterest(mode: CompoundMode, principal: number, monthly:
 /** Mutual fund monthly investment (annuity due, monthly compounding). */
 export function mutualFundMonthly(monthly: number, annualRatePct: number, years: number) {
   const r = annualRatePct / 100 / 12;
-  const n = years * 12;
+  // Whole months, as in the savings and investment calculators.
+  const n = Math.max(0, Math.round(years * 12));
   const fv = r === 0 ? monthly * n : monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
   return { fv, invested: monthly * n };
 }

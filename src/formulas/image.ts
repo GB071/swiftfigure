@@ -113,15 +113,16 @@ export function sizeParts(bytes: number): SizeParts {
   const b = Math.max(0, bytes || 0);
   if (b < 1024) return { value: Math.round(b), unit: "bytes", decimals: 0 };
   const units = ["KB", "MB", "GB"] as const;
+  // Decimals follow the value as it will display, so 99.96 KB shows "100 KB", not "100.0 KB".
+  const decimalsFor = (v: number, u: number) => (units[u] === "GB" ? 2 : Number(v.toFixed(1)) < 100 ? 1 : 0);
   let v = b / 1024;
   let u = 0;
-  // Promote when the value would display as 1,024 or more in this unit.
-  while (u < units.length - 1 && v >= 1024 - 0.05) {
+  // Promote when the value would display as 1,024 or more in this unit (1023.6 KB shows "1.0 MB", not "1,024 KB").
+  while (u < units.length - 1 && Number(v.toFixed(decimalsFor(v, u))) >= 1024) {
     v /= 1024;
     u++;
   }
-  const decimals = units[u] === "GB" ? 2 : v < 100 ? 1 : 0;
-  return { value: v, unit: units[u], decimals };
+  return { value: v, unit: units[u], decimals: decimalsFor(v, u) };
 }
 
 /** Plain-text size, fixed US format (for figure scripts and tests): "1.5 MB". */

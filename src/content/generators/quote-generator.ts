@@ -3,21 +3,21 @@ import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "Random Quote Generator",
-  "intro": "Get an inspirational quote. Click for another.",
+  "intro": "Get an inspirational quote, each one checked against its original source. Click for another.",
   "title": "Random Quote Generator - Inspiration &amp; Wisdom",
   "ogTitle": "Random Quote Generator",
-  "description": "Free random quote generator with inspirational, motivational and famous quotes. Filter by category and copy any quote instantly.",
+  "description": "Free random quote generator with inspirational and famous quotes, each checked against its original source. Copy any quote with its author instantly.",
   "keywords": "random quote generator, inspirational quotes, motivational quotes, famous quotes, quote of the day",
-  "features": "Category filtering, instant copying, no repetition within a session",
+  "features": "Sourced quotations, one-click copying with attribution, never the same quote twice in a row",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
-      "name": "Choose a category",
-      "text": "Filter by theme if you want something specific."
+      "name": "Open the generator",
+      "text": "A random quote and its author appear."
     },
     {
-      "name": "Generate a quote",
-      "text": "A quote and its attribution appear."
+      "name": "Get another",
+      "text": "Click Next quote for a different one. The same quote never appears twice in a row."
     },
     {
       "name": "Copy it",
@@ -141,7 +141,7 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "Are these quotes verified?",
-      "a": "Attributions are drawn from commonly cited sources, but misattribution is widespread across every quotation collection. If you are publishing a quotation, verify it independently - Quote Investigator and Wikiquote both trace origins carefully."
+      "a": "Yes. Every quotation here was checked against the original book, speech, letter or poem, or against Quote Investigator's research, and popular lines that are misattributed (such as \"Be yourself; everyone else is already taken\", which Oscar Wilde never wrote) were left out. For anything you publish, citing the source work and date is still good practice."
     },
     {
       "q": "Why are so many quotes misattributed?",

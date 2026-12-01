@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Gauge } from "@/components/charts";
 import { Select } from "@/components/controls";
 import { num } from "@/lib/format";
-import { bmi as calcBmi, bmiCategory, bmiHealthyRange, bmiToImperial, bmiToMetric, heightMetres, type BmiUnit } from "@/formulas/health";
+import { allPositive, bmi as calcBmi, bmiCategory, bmiHealthyRange, bmiToImperial, bmiToMetric, heightMetres, type BmiUnit } from "@/formulas/health";
 
 const RANGES = [
   { from: 10, to: 18.5, label: "Under", color: "#93C5FD" },
@@ -41,6 +41,9 @@ export default function Calculator() {
 
   const hm = heightMetres(unit, num(cm), num(ft), num(inch));
   const b = calcBmi(unit, hm, num(weight));
+  // No height or weight: dashes rather than "0.0 / Underweight" (old page).
+  const ok = allPositive(hm, num(weight));
+  const hasHeight = allPositive(hm);
 
   return (
     <div className="calc-layout">
@@ -121,13 +124,13 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Your BMI</div>
           <div className="value" id="bmi">
-            {b.toFixed(1)}
+            {ok ? b.toFixed(1) : "-"}
           </div>
           <div className="label mt-1" id="cat">
-            {bmiCategory(b)}
+            {ok ? bmiCategory(b) : "-"}
           </div>
         </div>
-        <Gauge value={b} ranges={RANGES} valueLabel={b.toFixed(1)} />
+        <Gauge value={ok ? b : 0} ranges={RANGES} valueLabel={ok ? b.toFixed(1) : "-"} />
         <div className="result-breakdown">
           <div className="result-row">
             <div className="key">Underweight</div>
@@ -148,7 +151,7 @@ export default function Calculator() {
           <div className="result-row total">
             <div className="key">Healthy weight range</div>
             <div className="value" id="range">
-              {bmiHealthyRange(unit, hm)}
+              {hasHeight ? bmiHealthyRange(unit, hm) : "-"}
             </div>
           </div>
         </div>

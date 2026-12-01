@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Select } from "@/components/controls";
+import { Notice } from "@/components/notice";
 import { DateInput } from "@/components/date-input";
-import { CONVERTER_ZONES, clockHHMM, convertZoned, nowInZone, zoneCity } from "@/formulas/time";
+import { CONVERTER_ZONES, clockHHMM, convertZonedInfo, nowInZone, zoneCity, type WallKind } from "@/formulas/time";
 import { ArrowLeftRight } from "lucide-react";
 
 const OPTIONS = CONVERTER_ZONES.map((z) => ({ value: z, label: z }));
@@ -15,12 +16,16 @@ export default function Calculator() {
   const [dt1, setDt1] = useState("");
   // Kept, not derived: an empty date leaves the last result (old behaviour).
   const [dt2, setDt2] = useState("");
+  // Whether the entered wall time was skipped or repeated by a clock change.
+  const [kind, setKind] = useState<WallKind>("ok");
   // Clock time; null until mounted so pre-rendered markup has no clock.
   const [now, setNow] = useState<number | null>(null);
 
   const calc = (v: string, a: string, b: string) => {
     if (!v) return;
-    setDt2(convertZoned(v, a, b));
+    const r = convertZonedInfo(v, a, b);
+    setDt2(r.text);
+    setKind(r.kind);
   };
   const setToNow = (a: string, b: string) => {
     const s = nowInZone(new Date(), a);
@@ -96,6 +101,16 @@ export default function Calculator() {
           </div>
         </div>
       </div>
+      {kind === "gap" && (
+        <Notice tone="info" id="dst-notice">
+          That time does not exist in {tz1}: the clocks go forward past it. It is moved forward by the change, so 02:30 on a one-hour change is read as 03:30.
+        </Notice>
+      )}
+      {kind === "ambiguous" && (
+        <Notice tone="info" id="dst-notice">
+          That time happens twice in {tz1} because the clocks go back. The result uses the first occurrence (before the change).
+        </Notice>
+      )}
       <div style={{ textAlign: "center", marginTop: 14 }}>
         <button
           type="button"

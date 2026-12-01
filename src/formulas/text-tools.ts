@@ -6,22 +6,109 @@
 export type XmlMode = "pretty2" | "pretty4" | "minify";
 
 export function prettyXml(xml: string, indent: string): string {
-  let pad = "",
-    out = "";
-  const lines = xml.replace(/>\s*</g, ">\n<").split("\n");
-  lines.forEach((line) => {
-    line = line.trim();
-    if (!line) return;
-    if (/^<\/[^>]+>/.test(line)) pad = pad.slice(indent.length);
-    out += pad + line + "\n";
-    if (/^<[^\/][^>]*[^\/]>$/.test(line) && !/<\/[^>]+>$/.test(line)) pad += indent;
-  });
-  return out.trim();
+  const lines: string[] = [];
+  const walk = (nodes: XNode[], depth: number) => {
+    const pad = indent.repeat(depth);
+    for (const n of nodes) {
+      if (n.k === "leaf") {
+        if (n.tok.k === "text" && !n.tok.s.trim()) continue;
+        lines.push(pad + (n.tok.k === "text" ? n.tok.s.trim() : n.tok.s));
+      } else if (elementOnly(n)) {
+        lines.push(pad + n.open);
+        walk(n.kids, depth + 1);
+        lines.push(pad + n.close);
+      } else lines.push(pad + srcOf(n));
+    }
+  };
+  walk(xmlTree(xml), 0);
+  return lines.join("\n");
 }
 
 export function minifyXml(xml: string): string {
-  return xml.replace(/>\s+</g, "><").replace(/\n+/g, "").trim();
+  const walk = (nodes: XNode[]): string =>
+    nodes
+      .map((n) => {
+        if (n.k === "leaf") return n.tok.k === "text" ? n.tok.s.trim() : n.tok.s;
+        return elementOnly(n) ? n.open + walk(n.kids) + n.close : srcOf(n);
+      })
+      .join("");
+  return walk(xmlTree(xml));
 }
+
+/*
+ * The formatter works on tokens rather than a regex over the whole text, so
+ * it never changes data: CDATA sections, comments, attribute values and the
+ * text of any element that holds text are copied byte for byte. Whitespace
+ * is only re-laid-out between the children of elements that contain nothing
+ * but other elements (and comments or processing instructions).
+ */
+type XTok = { k: "open" | "close" | "self" | "text" | "cdata" | "comment" | "pi" | "doctype"; s: string };
+type XNode = { k: "leaf"; tok: XTok } | { k: "el"; open: string; close: string; kids: XNode[] };
+
+function xmlTokens(x: string): XTok[] {
+  const t: XTok[] = [];
+  const n = x.length;
+  let i = 0;
+  const take = (end: string, k: XTok["k"]) => {
+    const j = x.indexOf(end, i);
+    const e = j < 0 ? n : j + end.length;
+    t.push({ k, s: x.slice(i, e) });
+    i = e;
+  };
+  while (i < n) {
+    if (x[i] !== "<") {
+      const j = x.indexOf("<", i);
+      const e = j < 0 ? n : j;
+      t.push({ k: "text", s: x.slice(i, e) });
+      i = e;
+    } else if (x.startsWith("<![CDATA[", i)) take("]]>", "cdata");
+    else if (x.startsWith("<!--", i)) take("-->", "comment");
+    else if (x.startsWith("<?", i)) take("?>", "pi");
+    else {
+      // A tag or <!DOCTYPE ...>, skipping ">" inside quotes and a [...] subset.
+      let j = i + 1,
+        q = "",
+        br = 0;
+      for (; j < n; j++) {
+        const c = x[j];
+        if (q) {
+          if (c === q) q = "";
+        } else if (c === '"' || c === "'") q = c;
+        else if (c === "[") br++;
+        else if (c === "]") br--;
+        else if (c === ">" && br <= 0) break;
+      }
+      const s = x.slice(i, j + 1);
+      i = j + 1;
+      t.push({ k: s[1] === "!" ? "doctype" : s[1] === "/" ? "close" : /\/\s*>$/.test(s) ? "self" : "open", s });
+    }
+  }
+  return t;
+}
+
+function xmlTree(x: string): XNode[] {
+  const root: XNode & { k: "el" } = { k: "el", open: "", close: "", kids: [] };
+  const stack = [root];
+  for (const tok of xmlTokens(x)) {
+    const top = stack[stack.length - 1];
+    if (tok.k === "open") {
+      const el: XNode & { k: "el" } = { k: "el", open: tok.s, close: "", kids: [] };
+      top.kids.push(el);
+      stack.push(el);
+    } else if (tok.k === "close" && stack.length > 1) {
+      top.close = tok.s;
+      stack.pop();
+    } else top.kids.push({ k: "leaf", tok });
+  }
+  return root.kids;
+}
+
+const srcOf = (n: XNode): string => (n.k === "leaf" ? n.tok.s : n.open + n.kids.map(srcOf).join("") + n.close);
+
+/** Holds only elements/comments/PIs and whitespace, so whitespace can be re-laid-out. */
+const elementOnly = (n: XNode & { k: "el" }) =>
+  n.kids.some((c) => c.k === "el" || c.tok.k === "self" || c.tok.k === "comment" || c.tok.k === "pi") &&
+  n.kids.every((c) => c.k === "el" || (c.tok.k === "text" ? !c.tok.s.trim() : c.tok.k !== "cdata"));
 
 /** Uses the browser's DOMParser; pass it in so this stays testable. */
 export function validateXml(xml: string, Parser: typeof DOMParser): { ok: true } | { ok: false; msg: string } {
@@ -115,18 +202,32 @@ export type Segment = { text: string; hit: boolean };
 export type RegexResult =
   | { kind: "plain"; text: string; count: string }
   | { kind: "error"; message: string }
-  | { kind: "matches"; segments: Segment[]; count: string; groups: string[] | null };
+  | { kind: "matches"; segments: Segment[]; count: string; groups: string[] | null; capped: boolean };
+
+/** Most matches listed and highlighted; a pattern matching more stops here with a notice. */
+export const MAX_MATCHES = 10000;
 
 export function runRegex(p: string, t: string, flags: string): RegexResult {
   if (!p) return { kind: "plain", text: t, count: "" };
   try {
     const re = new RegExp(p, flags);
     const matches: RegExpExecArray[] = [];
+    let capped = false;
     let m: RegExpExecArray | null;
     if (re.global) {
       while ((m = re.exec(t)) !== null) {
+        if (matches.length === MAX_MATCHES) {
+          capped = true;
+          break;
+        }
         matches.push(m);
-        if (m.index === re.lastIndex) re.lastIndex++;
+        // After an empty match, step past it as String.prototype.matchAll
+        // does: one code point under the u flag (stepping one code unit
+        // into an emoji made the engine match the same spot forever).
+        if (m[0] === "") {
+          const cp = t.codePointAt(m.index) ?? 0;
+          re.lastIndex = m.index + (re.unicode && cp > 0xffff ? 2 : 1);
+        }
       }
     } else {
       m = re.exec(t);
@@ -141,13 +242,15 @@ export function runRegex(p: string, t: string, flags: string): RegexResult {
       last = mm.index + mm[0].length;
     });
     segments.push({ text: t.slice(last), hit: false });
-    const count = matches.length + " match" + (matches.length > 1 ? "es" : "");
+    const count = capped
+      ? "first " + MAX_MATCHES.toLocaleString("en-US") + " matches"
+      : matches.length + " match" + (matches.length > 1 ? "es" : "");
     let groups: string[] | null = null;
     if (matches[0].length > 1) {
       groups = [];
       for (let i = 1; i < matches[0].length; i++) groups.push(matches[0][i] || "");
     }
-    return { kind: "matches", segments, count, groups };
+    return { kind: "matches", segments, count, groups, capped };
   } catch (e) {
     return { kind: "error", message: (e as Error).message };
   }

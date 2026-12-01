@@ -1,19 +1,20 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
+// Figures: node tools/figures/ideal-weight-calculator.mts (same formulas as the tool).
 import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "Ideal Weight Calculator",
-  "intro": "Calculate your ideal body weight using four established formulas.",
+  "intro": "Calculate your ideal body weight with three established formulas and a BMI-based figure.",
   "title": "Ideal Weight Calculator - Devine, Robinson &amp; Miller",
-  "ogTitle": "Ideal Weight Calculator - Four Formulas Compared",
-  "description": "Free ideal body weight calculator comparing the Devine, Robinson, Miller and Hamwi formulas, plus your healthy BMI weight range by height.",
-  "keywords": "ideal weight calculator, ideal body weight, Devine formula, Robinson formula, Hamwi formula, healthy weight for height",
-  "features": "Four ideal-weight formulas side by side, healthy BMI range, metric output",
+  "ogTitle": "Ideal Weight Calculator - Formulas Compared",
+  "description": "Free ideal body weight calculator comparing the Devine, Robinson and Miller formulas and a BMI 22 weight, plus your healthy BMI weight range by height.",
+  "keywords": "ideal weight calculator, ideal body weight, Devine formula, Robinson formula, Miller formula, healthy weight for height",
+  "features": "Devine, Robinson, Miller and BMI 22 estimates side by side with their average, metric output",
   "appCategory": "HealthApplication",
   "howto": [
     {
       "name": "Select your gender",
-      "text": "All four formulas use different constants for men and women."
+      "text": "The Devine, Robinson and Miller formulas use different constants for men and women."
     },
     {
       "name": "Enter your height",
@@ -21,7 +22,7 @@ const content: ToolContent = {
     },
     {
       "name": "Compare the results",
-      "text": "The calculator shows the Devine, Robinson, Miller and Hamwi estimates side by side."
+      "text": "The calculator shows the Devine, Robinson, Miller and BMI 22 estimates side by side, with their average."
     },
     {
       "name": "Read the healthy range",
@@ -37,26 +38,26 @@ const content: ToolContent = {
       "lead": "Ideal body weight (IBW) formulas produce a single target weight from your height and sex. They were not created for fitness or aesthetics - most originated in clinical medicine, principally for calculating drug dosages and ventilator settings where a standardized weight is needed."
     },
     {
-      "p": "That origin explains their main limitation. A formula that takes only height and sex cannot know your frame size, muscle mass or age. Four different formulas applied to the same person routinely disagree by several kilograms, which is itself a useful signal: there is no single correct weight for a given height."
+      "p": "That origin explains their main limitation. A formula that takes only height and sex cannot know your frame size, muscle mass or age. Different formulas applied to the same person routinely disagree by several kilograms, which is itself a useful signal: there is no single correct weight for a given height."
     },
     {
-      "p": "This calculator shows all four common formulas together, precisely so you can see the spread rather than being handed one falsely precise number."
+      "p": "This calculator shows three common formulas and a BMI-based figure together, precisely so you can see the spread rather than being handed one falsely precise number."
     },
     {
       "takeaways": [
         "IBW formulas use only height and sex, so they cannot account for build or muscle.",
-        "Devine, Robinson, Miller and Hamwi typically disagree by 3-5 kg for the same person.",
+        "Devine, Robinson and Miller agree to within about 2 kg near 165-175 cm but drift apart for shorter and taller people - more than 8 kg at 195 cm.",
         "They were designed for clinical dosing, not for personal weight goals.",
         "A healthy BMI range is broader and more realistic than any single ideal figure.",
         "Body composition matters far more than hitting a specific number on the scale."
       ]
     },
     {
-      "h2": "The four formulas",
+      "h2": "The formulas",
       "id": "formulas"
     },
     {
-      "p": "All four share the same structure: a base weight at 152.4 cm (5 feet), plus a fixed amount for every inch above that."
+      "p": "The three classic formulas share the same structure: a base weight at 152.4 cm (5 feet), plus a fixed amount for every inch above that. Below 5 feet they are not defined, so the calculator holds them at the base weight. The fourth figure is simply the weight that gives a BMI of 22 at your height - the middle of the healthy range - and is the same for men and women."
     },
     {
       "table": {
@@ -86,10 +87,10 @@ const content: ToolContent = {
             "53.1 kg + 1.36 kg per inch over 5 ft"
           ],
           [
-            "Hamwi",
-            "1964",
-            "48 kg + 2.7 kg per inch over 5 ft",
-            "45.5 kg + 2.2 kg per inch over 5 ft"
+            "BMI 22",
+            "-",
+            "22 × height (m)²",
+            "22 × height (m)²"
           ]
         ],
         "note": "Devine remains the most widely used in clinical settings, largely because it came first and is embedded in dosing protocols - not because it is demonstrably the most accurate."
@@ -129,16 +130,21 @@ const content: ToolContent = {
             "68.7 kg"
           ],
           [
-            "Hamwi",
-            "48 + 2.7 × 8.9",
-            "72.0 kg"
+            "BMI 22",
+            "22 × 1.75²",
+            "67.4 kg"
+          ],
+          [
+            "Average of the four",
+            "",
+            "68.9 kg"
           ]
         ],
-        "note": "A spread of 3.3 kg between the highest and lowest estimate - for the same person, on the same day."
+        "note": "A spread of 3.1 kg between the highest and lowest estimate - for the same person, on the same day."
       }
     },
     {
-      "p": "For comparison, the healthy BMI range for 175 cm spans 56.7 kg to 76.3 kg. Every one of the four formulas sits comfortably inside that band, which tells you something important: the range is the meaningful answer, and the point estimates are arbitrary positions within it."
+      "p": "For comparison, the healthy BMI range for 175 cm spans 56.7 kg to 76.3 kg. Every one of the four estimates sits comfortably inside that band, which tells you something important: the range is the meaningful answer, and the point estimates are arbitrary positions within it."
     },
     {
       "h2": "Healthy weight range by height",
@@ -229,14 +235,14 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "How is ideal body weight calculated?",
-      "a": "Each formula starts from a base weight at 152.4 cm (five feet) and adds a fixed amount for every inch above that. The Devine formula for men, for example, is 50 kg plus 2.3 kg per inch over five feet. All four formulas here use only height and sex."
+      "a": "Each formula starts from a base weight at 152.4 cm (five feet) and adds a fixed amount for every inch above that. The Devine formula for men, for example, is 50 kg plus 2.3 kg per inch over five feet. Every figure here uses only height and sex."
     },
     {
       "q": "Which ideal weight formula is most accurate?",
-      "a": "None is demonstrably best. Devine is the most widely used clinically, largely because it came first and is embedded in drug dosing protocols. For the same 175 cm man the four formulas range from 68.7 to 72.0 kg, which shows the concept is approximate by nature."
+      "a": "None is demonstrably best. Devine is the most widely used clinically, largely because it came first and is embedded in drug dosing protocols. For the same 175 cm man the four estimates range from 67.4 to 70.5 kg, which shows the concept is approximate by nature."
     },
     {
-      "q": "Why do the four formulas give different answers?",
+      "q": "Why do the formulas give different answers?",
       "a": "They were developed at different times from different reference populations and for different purposes. The disagreement is genuinely informative: it demonstrates that there is no single correct weight for a given height, only a reasonable range."
     },
     {
@@ -249,7 +255,7 @@ const content: ToolContent = {
     },
     {
       "q": "Does ideal weight differ for men and women?",
-      "a": "Yes. Every formula uses lower base weights for women, reflecting average differences in build and body composition. The gap is typically around 3 to 5 kg at the same height."
+      "a": "Yes for the three classic formulas: each uses lower base weights for women, reflecting average differences in build and body composition. At 175 cm the gap is 3.5 to 4.8 kg. The BMI 22 figure is the same for both sexes."
     },
     {
       "q": "Do these formulas account for muscle?",

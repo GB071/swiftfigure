@@ -97,6 +97,10 @@ export default function Calculator() {
     extraMonthly: useExtra ? num(extra) : 0,
   });
   const downTooBig = homePrice > 0 && downValue > homePrice;
+  // No loan or no term: nothing to repay. Show dashes and a notice rather
+  // than a $0 payment or a negative interest figure.
+  const noLoan = !(P > 0) || !(years > 0);
+  const dash = <>-</>;
 
   let payoffDate = "";
   if (start && r.months > 0) {
@@ -208,6 +212,11 @@ export default function Calculator() {
         {downTooBig && (
           <Notice tone="warning" id="down-problem">
             The down payment is more than the home price, so there is no loan to repay.
+          </Notice>
+        )}
+        {noLoan && !downTooBig && (
+          <Notice tone="warning" id="problem">
+            Enter a loan amount and a loan term above zero.
           </Notice>
         )}
 
@@ -364,7 +373,7 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Monthly payment</div>
           <div className="value" id="monthly-total">
-            <Money value={Math.round(r.monthlyTotal)} />
+            {noLoan ? dash : <Money value={Math.round(r.monthlyTotal)} />}
           </div>
           {r.pmiMonths > 0 && r.pmiMonths < r.months && (
             <div className="form-hint" id="pmi-note">
@@ -374,15 +383,15 @@ export default function Calculator() {
         </div>
         <Donut
           segments={[
-            { value: P, color: CHART_COLORS.invested },
-            { value: Math.max(r.interest, 0), color: CHART_COLORS.returns },
+            { value: noLoan ? 0 : P, color: CHART_COLORS.invested },
+            { value: noLoan ? 0 : Math.max(r.interest, 0), color: CHART_COLORS.returns },
           ]}
         />
         <div className="result-breakdown" id="monthly-breakdown">
           <div className="result-row">
             <div className="key">Principal &amp; interest</div>
             <div className="value" id="emi">
-              <Money value={Math.round(r.payment)} />
+              {noLoan ? dash : <Money value={Math.round(r.payment)} />}
             </div>
           </div>
           {useCosts && (
@@ -442,13 +451,13 @@ export default function Calculator() {
           <div className="result-row interest">
             <div className="key">Total interest</div>
             <div className="value" id="interest">
-              <Money value={Math.round(r.interest)} />
+              {noLoan ? dash : <Money value={Math.round(r.interest)} />}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Total of loan payments</div>
             <div className="value" id="total">
-              <Money value={Math.round(r.total)} />
+              {noLoan ? dash : <Money value={Math.round(r.total)} />}
             </div>
           </div>
           <div className="result-row">

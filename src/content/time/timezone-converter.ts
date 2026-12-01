@@ -229,7 +229,7 @@ const content: ToolContent = {
     },
     {
       "q": "Does the converter handle daylight saving?",
-      "a": "Yes. It uses the IANA time zone database through your browser, so daylight saving transitions are applied correctly for both the source and target zones based on the actual date, rather than assuming a fixed offset."
+      "a": "Yes. It uses the IANA time zone database through your browser, so daylight saving transitions are applied correctly for both the source and target zones based on the actual date, rather than assuming a fixed offset. On the night the clocks change, a time that is skipped (such as 02:30 when New York springs forward) is moved forward by the change and read as 03:30, and a time that happens twice when the clocks go back is read as the first occurrence. The converter shows a note when either applies."
     },
     {
       "q": "Why does the difference between London and New York change?",

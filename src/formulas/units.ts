@@ -1,6 +1,8 @@
 // Unit conversions for the length, weight, temperature and speed/distance/time
-// tools. Exact ports of the static pages' factor tables and rounding
-// (results go through toPrecision(8) and parseFloat).
+// tools. Ported from the static pages' factor tables and rounding (results
+// go through toPrecision(8) and parseFloat). Fixed 2026-12-01: exact weight
+// factors, temperatures below absolute zero rejected, and speed/distance/time
+// rejects negative inputs and divisions by zero instead of showing 0.
 
 /** Metres per unit. */
 export const LENGTH_UNITS: Record<string, number> = {
@@ -15,17 +17,17 @@ export const LENGTH_UNITS: Record<string, number> = {
   "Nautical mile": 1852,
 };
 
-/** Kilograms per unit. */
+/** Kilograms per unit. Exact (1959 international pound = 0.45359237 kg; oz = lb/16, st = 14 lb, short ton = 2000 lb, long ton = 2240 lb). The old page used 6-figure approximations, which showed wrong 7th-8th digits (1 short ton = 2000.0022 lb). */
 export const WEIGHT_UNITS: Record<string, number> = {
   "Milligram (mg)": 0.000001,
   "Gram (g)": 0.001,
   "Kilogram (kg)": 1,
   "Metric ton": 1000,
-  "Ounce (oz)": 0.0283495,
-  "Pound (lb)": 0.453592,
-  "Stone (st)": 6.35029,
-  "Short ton (US)": 907.185,
-  "Long ton (UK)": 1016.05,
+  "Ounce (oz)": 0.028349523125,
+  "Pound (lb)": 0.45359237,
+  "Stone (st)": 6.35029318,
+  "Short ton (US)": 907.18474,
+  "Long ton (UK)": 1016.0469088,
 };
 
 /** Length: value -> metres -> target, as the length page does it. */
@@ -49,7 +51,25 @@ export function fromCelsius(c: number, u: string): number {
   return u === "C" ? c : u === "F" ? (c * 9) / 5 + 32 : u === "K" ? c + 273.15 : ((c + 273.15) * 9) / 5;
 }
 
+/** Absolute zero in Celsius (0 K). */
+export const ABSOLUTE_ZERO_C = -273.15;
+
+/** True when `v` in unit `u` is colder than absolute zero (allowing float noise). */
+export function belowAbsoluteZero(v: number, u: string): boolean {
+  return toCelsius(v, u) < ABSOLUTE_ZERO_C - 1e-9;
+}
+
+/** Notice for an impossible temperature, or null. */
+export function temperatureProblem(v: number, u: string): string | null {
+  if (!belowAbsoluteZero(v, u)) return null;
+  const limit = parseFloat(fromCelsius(ABSOLUTE_ZERO_C, u).toPrecision(8));
+  const unit = u === "K" ? " K" : u === "R" ? " °R" : " °" + u;
+  return `That is colder than absolute zero (${limit}${unit}), the lowest possible temperature. Enter ${limit}${unit} or more.`;
+}
+
+/** Converted temperature; NaN below absolute zero, which does not exist. */
 export function convertTemperature(v: number, from: string, to: string): number {
+  if (belowAbsoluteZero(v, from)) return NaN;
   return parseFloat(fromCelsius(toCelsius(v, from), to).toPrecision(8));
 }
 
@@ -61,6 +81,18 @@ export const TIME_F: Record<string, number> = { h: 3600, min: 60, s: 1 };
 export const SPEED_F: Record<string, number> = { kmh: 1 / 3.6, mph: 0.44704, ms: 1 };
 
 export type SdtMode = "speed" | "distance" | "time";
+
+/**
+ * Why the inputs used by `mode` give no answer, or null: a negative input, or
+ * a division by zero (no time for a speed, no speed for a time).
+ */
+export function sdtProblem(mode: SdtMode, distance: number, time: number, speed: number): string | null {
+  const used = mode === "speed" ? [distance, time] : mode === "distance" ? [speed, time] : [distance, speed];
+  if (used.some((v) => v < 0)) return "Distance, time and speed cannot be negative. Enter 0 or more.";
+  if (mode === "speed" && time === 0) return "Enter a time of more than 0 to work out a speed.";
+  if (mode === "time" && speed === 0) return "Enter a speed of more than 0 to work out a time. At zero speed the distance is never covered.";
+  return null;
+}
 
 /**
  * Result for the chosen mode in the chosen output unit, plus its label,
@@ -75,17 +107,18 @@ export function speedDistanceTime(
   speed: number,
   sUnit: string,
 ): { label: string; text: string; value: number } {
+  if (sdtProblem(mode, distance, time, speed)) return { label: mode === "speed" ? "Speed" : mode === "distance" ? "Distance" : "Time", value: NaN, text: "-" };
   const d = distance * DISTANCE_F[dUnit];
   const t = time * TIME_F[tUnit];
   const s = speed * SPEED_F[sUnit];
   if (mode === "speed") {
-    const value = (t ? d / t : 0) / SPEED_F[sUnit];
+    const value = d / t / SPEED_F[sUnit];
     return { label: "Speed", value, text: value.toFixed(2) + " " + sUnit.replace("kmh", "km/h").replace("mph", "mph").replace("ms", "m/s") };
   }
   if (mode === "distance") {
     const value = (s * t) / DISTANCE_F[dUnit];
     return { label: "Distance", value, text: value.toFixed(2) + " " + dUnit };
   }
-  const value = (s ? d / s : 0) / TIME_F[tUnit];
+  const value = d / s / TIME_F[tUnit];
   return { label: "Time", value, text: value.toFixed(2) + " " + tUnit };
 }

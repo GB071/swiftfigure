@@ -38,6 +38,8 @@ export function monthlyInterest(balance: number, aprPct: number): number {
 }
 
 const DONE = 1e-9;
+/** A balance under half a cent after a payment is paid off with it. */
+const SETTLE = 0.005;
 const NEVER: PayoffResult = { paysOff: false, months: Infinity, totalInterest: Infinity, totalPaid: Infinity, lastPayment: 0, rows: [] };
 
 function simulate(balance: number, aprPct: number, paymentFor: (owed: number) => number): PayoffResult {
@@ -50,10 +52,16 @@ function simulate(balance: number, aprPct: number, paymentFor: (owed: number) =>
   for (let m = 1; m <= MAX_MONTHS; m++) {
     const interest = bal * i;
     const owed = bal + interest;
-    const pay = Math.min(paymentFor(owed), owed);
+    let pay = Math.min(paymentFor(owed), owed);
     // A payment that only covers the interest (or less) never reduces the balance.
     if (pay <= interest || pay <= 0) return NEVER;
     bal = owed - pay;
+    // Settle a floating-point residue of under half a cent into this payment,
+    // so an exact amortizing payment cannot leave a phantom $0.00 payment.
+    if (bal < SETTLE) {
+      pay += bal;
+      bal = 0;
+    }
     totalInterest += interest;
     totalPaid += pay;
     lastPayment = pay;
@@ -80,6 +88,36 @@ export function payoffMinimum(balance: number, aprPct: number, minPct: number, f
 /** Fixed monthly payment that clears the balance in exactly `months` months. */
 export function requiredPayment(balance: number, aprPct: number, months: number): number {
   return amortizingLoan(balance, aprPct, months / 12).payment;
+}
+
+/**
+ * Schedule for paying off in exactly `months` equal payments (the "pay off
+ * by a date" mode). Balances use the closed form
+ * B_k = B (g^n - g^k) / (g^n - 1), g = 1 + APR/12, which stays exact where a
+ * month-by-month simulation of the same payment drifts: at a high APR over a
+ * long term the payment barely exceeds the interest and floating-point error
+ * grows by g each month (e.g. 99% APR over 300 months).
+ */
+export function payoffInMonths(balance: number, aprPct: number, months: number): PayoffResult {
+  const n = Math.round(months);
+  if (!(balance > 0) || !(n >= 1)) return NEVER;
+  const i = aprPct / 100 / 12;
+  const payment = requiredPayment(balance, aprPct, n);
+  const gn = Math.pow(1 + i, n);
+  const balAfter = (k: number) =>
+    k >= n ? 0 : i === 0 ? (balance * (n - k)) / n : (balance * (gn - Math.pow(1 + i, k))) / (gn - 1);
+  if (!Number.isFinite(payment) || !Number.isFinite(gn)) return NEVER;
+  const rows: PayoffMonth[] = [];
+  let prev = balance;
+  let totalInterest = 0;
+  for (let m = 1; m <= n; m++) {
+    const interest = prev * i;
+    const bal = balAfter(m);
+    totalInterest += interest;
+    rows.push({ month: m, payment, interest, balance: bal });
+    prev = bal;
+  }
+  return { paysOff: true, months: n, totalInterest, totalPaid: payment * n, lastPayment: payment, rows };
 }
 
 export type PayoffYear = { year: number; paid: number; interest: number; balance: number };

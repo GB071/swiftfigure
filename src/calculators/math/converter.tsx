@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { Select, type Option } from "@/components/controls";
 import { num } from "@/lib/format";
+import { Notice } from "@/components/notice";
 import { ArrowLeftRight } from "lucide-react";
 
 export function Converter({
@@ -14,20 +15,30 @@ export function Converter({
   convert,
   initial,
   labelFor = true,
+  problem,
 }: {
   options: Option[];
   convert: (v: number, from: string, to: string) => number;
   initial: { v1: string; u1: string; u2: string };
   /** The length page linked its labels to the inputs; the others did not. */
   labelFor?: boolean;
+  /** Why a typed value cannot be converted (e.g. below absolute zero), or null. */
+  problem?: (v: number, unit: string) => string | null;
 }) {
   const [v1, setV1] = useState(initial.v1);
   const [u1, setU1] = useState(initial.u1);
   const [u2, setU2] = useState(initial.u2);
   // The old page filled the right box on load.
   const [v2, setV2] = useState(() => String(convert(num(initial.v1), initial.u1, initial.u2)));
+  const [msg, setMsg] = useState<string | null>(null);
 
-  const fromLeft = (val: string, a: string, b: string) => setV2(String(convert(num(val), a, b)));
+  /** Convert `val` (unit a) into unit b; an invalid value clears the other box and shows a notice. */
+  const conv = (val: string, a: string, b: string, set: (v: string) => void) => {
+    const p = problem?.(num(val), a) ?? null;
+    setMsg(p);
+    set(p ? "" : String(convert(num(val), a, b)));
+  };
+  const fromLeft = (val: string, a: string, b: string) => conv(val, a, b, setV2);
 
   return (
     <div style={{ maxWidth: 680, margin: "0 auto" }}>
@@ -74,7 +85,7 @@ export function Converter({
                 step="any"
                 onChange={(e) => {
                   setV2(e.target.value);
-                  setV1(String(convert(num(e.target.value), u2, u1)));
+                  conv(e.target.value, u2, u1, setV1);
                 }}
               />
             </div>
@@ -104,6 +115,13 @@ export function Converter({
         >
           <ArrowLeftRight size={16} aria-hidden="true" /> Swap
         </button>
+        {msg && (
+          <div className="mt-2">
+            <Notice tone="warning" id="convert-notice">
+              {msg}
+            </Notice>
+          </div>
+        )}
       </div>
     </div>
   );

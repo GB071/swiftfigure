@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Select, type Option } from "@/components/controls";
 import { num } from "@/lib/format";
-import { speedDistanceTime, type SdtMode } from "@/formulas/units";
+import { Notice } from "@/components/notice";
+import { sdtProblem, speedDistanceTime, type SdtMode } from "@/formulas/units";
 
 const MODES: [SdtMode, string][] = [
   ["speed", "Find Speed"],
@@ -59,6 +60,7 @@ export default function Calculator() {
   const [sUnit, setSUnit] = useState("kmh");
 
   const r = speedDistanceTime(mode, num(distance), dUnit, num(time), tUnit, num(speed), sUnit);
+  const problem = sdtProblem(mode, num(distance), num(time), num(speed));
 
   return (
     <>
@@ -108,6 +110,7 @@ export default function Calculator() {
           label="Speed"
           value={speed}
           onChange={setSpeed}
+          min={0}
           unitId="sUnit"
           unit={sUnit}
           onUnit={setSUnit}
@@ -118,6 +121,11 @@ export default function Calculator() {
             { value: "ms", label: "m/s" },
           ]}
         />
+        {problem && (
+          <Notice tone="warning" id="sdt-notice">
+            {problem}
+          </Notice>
+        )}
       </div>
       <aside className="calc-result mt-3">
         <div className="result-summary">

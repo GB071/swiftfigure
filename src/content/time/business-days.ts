@@ -6,7 +6,7 @@ const content: ToolContent = {
   "intro": "Count business days between two dates, or add/subtract business days. Weekends are skipped.",
   "title": "Business Days Calculator - Working Days Between Dates",
   "ogTitle": "Business Days Calculator - Working Days",
-  "description": "Free business days calculator. Count working days between two dates or add working days to a date, skipping weekends and holidays.",
+  "description": "Free business days calculator. Count working days between two dates or add working days to a date, skipping Saturdays and Sundays.",
   "keywords": "business days calculator, working days between dates, add business days, weekday calculator, net working days",
   "features": "Count working days, add or subtract business days, weekend exclusion",
   "appCategory": "UtilitiesApplication",
@@ -33,7 +33,7 @@ const content: ToolContent = {
       "lead": "A great many real-world deadlines are expressed in working days rather than calendar days - payment terms, notice periods, delivery estimates, statutory response times. Counting them by hand is error-prone, because the answer depends on which day of the week you start."
     },
     {
-      "p": "Ten business days from a Monday is a fortnight later. Ten business days from a Friday is sixteen calendar days later. Neither is obvious without counting."
+      "p": "Ten business days from any weekday is exactly two weeks later, but shorter counts are less predictable: three business days from a Monday is Thursday, while three from a Wednesday is the following Monday."
     },
     {
       "takeaways": [
@@ -49,7 +49,7 @@ const content: ToolContent = {
       "id": "method"
     },
     {
-      "p": "Counting between two dates:"
+      "p": "Counting between two dates (this calculator counts both the start and the end date, so Monday to Friday of one week is 5):"
     },
     {
       "ol": [
@@ -59,7 +59,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "p": "Adding business days works the other way: step forward one day at a time, counting only weekdays, until the required number is reached."
+      "p": "Adding business days works the other way: step forward one day at a time, counting only weekdays, until the required number is reached. The start date itself is not counted, so 1 business day after a Friday is the following Monday."
     },
     {
       "table": {
@@ -246,7 +246,7 @@ const content: ToolContent = {
     },
     {
       "q": "Is the start date included in the count?",
-      "a": "Conventionally no - counting starts from the next business day. If your contract says \"within 5 business days of receipt\", day one is normally the first working day after receipt, but the wording should be checked."
+      "a": "It depends on the mode. When counting between two dates, both dates are included, so Monday to Friday of one week is 5 business days (the same as the NETWORKDAYS function in spreadsheets). When adding business days, the start date is not counted and day one is the next business day, which is how a deadline such as \"within 5 business days of receipt\" is normally read. Check the wording of your contract."
     },
     {
       "q": "What about countries with different weekends?",

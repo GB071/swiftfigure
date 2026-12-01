@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { num } from "@/lib/format";
+import { Notice } from "@/components/notice";
 import { decreaseBy, fmtPct, increaseBy, percentChange, percentOf, whatPercent } from "@/formulas/percentage";
 
 const H2_FIRST = { fontSize: 18, fontWeight: 700, marginBottom: 16 } as const;
@@ -16,6 +17,7 @@ function Row({
   suffixes,
   fn,
   after,
+  undefinedMsg,
 }: {
   title: string;
   first?: boolean;
@@ -25,9 +27,12 @@ function Row({
   suffixes: [ReactNode, ReactNode];
   fn: (x: number, y: number) => number;
   after?: string;
+  /** Shown when the result is undefined (a division by zero). */
+  undefinedMsg?: string;
 }) {
   const [a, setA] = useState(defaults[0]);
   const [b, setB] = useState(defaults[1]);
+  const result = fn(num(a), num(b));
   const field = (id: string, label: string, value: string, set: (v: string) => void, suffix: ReactNode) => (
     <div className="form-group" style={{ margin: 0 }}>
       <label className="form-label" htmlFor={id}>
@@ -48,11 +53,18 @@ function Row({
         <div style={{ fontWeight: 700, fontSize: 18, paddingBottom: 14 }}>
           {"= "}
           <span id={ids[2]} style={{ color: "var(--primary)" }}>
-            {fmtPct(fn(num(a), num(b)))}
+            {fmtPct(result)}
           </span>
-          {after}
+          {Number.isFinite(result) && after}
         </div>
       </div>
+      {!Number.isFinite(result) && undefinedMsg && (
+        <div style={{ marginTop: -12, marginBottom: 24 }}>
+          <Notice tone="warning" id={ids[2] + "-notice"}>
+            {undefinedMsg}
+          </Notice>
+        </div>
+      )}
     </>
   );
 }
@@ -61,8 +73,8 @@ export default function Calculator() {
   return (
     <div className="calc-form" style={{ maxWidth: 720, margin: "0 auto" }}>
       <Row first title="What is X% of Y?" ids={["p1a", "p1b", "p1r"]} labels={["Percentage", "Of"]} defaults={["15", "200"]} suffixes={["%", null]} fn={percentOf} />
-      <Row title="X is what % of Y?" ids={["p2a", "p2b", "p2r"]} labels={["Number", "Of total"]} defaults={["50", "200"]} suffixes={[null, null]} fn={whatPercent} after="%" />
-      <Row title="Percentage change (X to Y)" ids={["p3a", "p3b", "p3r"]} labels={["From", "To"]} defaults={["100", "150"]} suffixes={[null, null]} fn={percentChange} after="%" />
+      <Row title="X is what % of Y?" ids={["p2a", "p2b", "p2r"]} labels={["Number", "Of total"]} defaults={["50", "200"]} suffixes={[null, null]} fn={whatPercent} after="%" undefinedMsg="The total is 0, so there is no answer: nothing can be a percentage of zero." />
+      <Row title="Percentage change (X to Y)" ids={["p3a", "p3b", "p3r"]} labels={["From", "To"]} defaults={["100", "150"]} suffixes={[null, null]} fn={percentChange} after="%" undefinedMsg="The starting value is 0, so the percentage change is undefined. Any change from zero is infinitely large in percentage terms." />
       <Row title="Increase X by Y%" ids={["p4a", "p4b", "p4r"]} labels={["Value", "Increase by"]} defaults={["500", "20"]} suffixes={[null, "%"]} fn={increaseBy} />
       <Row title="Decrease X by Y%" ids={["p5a", "p5b", "p5r"]} labels={["Value", "Decrease by"]} defaults={["500", "20"]} suffixes={[null, "%"]} fn={decreaseBy} />
     </div>

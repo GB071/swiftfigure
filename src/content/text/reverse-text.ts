@@ -122,7 +122,7 @@ const content: ToolContent = {
             "👨‍👩‍👧"
           ]
         ],
-        "note": "The problem is that one visible character can be several code units. Reversing them individually splits emoji sequences and detaches combining accent marks from their base letters."
+        "note": "The problem is that one visible character can be several code units. Reversing them individually splits emoji sequences and detaches combining accent marks from their base letters. This tool reverses whole graphemes, so it gives the right-hand column."
       }
     },
     {
@@ -166,7 +166,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can I reverse the reversed text back?",
-      "a": "Yes. Reversal is its own inverse, so applying the same mode twice returns the original text exactly. The one exception is naive character reversal of text containing emoji or combining accents, which can be corrupted by the first pass."
+      "a": "Yes. Reversal is its own inverse, so applying the same mode twice returns the original text exactly. This tool reverses whole graphemes, so emoji and accented letters survive the round trip too; naive code-unit reversal elsewhere can corrupt them on the first pass."
     },
     {
       "q": "Why do emojis break when text is reversed?",
@@ -182,7 +182,7 @@ const content: ToolContent = {
     },
     {
       "q": "Does this work with non-English text?",
-      "a": "Yes for most scripts. Text with combining accent marks or complex emoji needs grapheme-aware handling to reverse correctly, which is exactly the case where naive implementations produce corrupted output."
+      "a": "Yes for most scripts. Text with combining accent marks or complex emoji needs grapheme-aware handling to reverse correctly, which this tool uses; naive implementations produce corrupted output in exactly that case. Right-to-left scripts such as Arabic and Hebrew are reversed character by character like any other text."
     },
     {
       "q": "Is my text sent to a server?",

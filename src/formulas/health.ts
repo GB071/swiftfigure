@@ -2,7 +2,7 @@
 // weight formulas, water intake. Exact ports of the static pages' scripts,
 // shared by the calculators and by any script that generates article figures.
 
-import { DAY, parseDay, today } from "./dates";
+import { DAY, parseDay, today } from "./dates.ts";
 
 export const LB_PER_KG = 0.453592; // kg per lb, as the static pages use it
 
@@ -21,7 +21,13 @@ export function bmi(unit: BmiUnit, hm: number, weight: number): number {
   return hm > 0 ? kg / (hm * hm) : 0;
 }
 
+/**
+ * WHO adult category. Classifies the value as displayed (one decimal), so a
+ * BMI shown as "25.0" is Overweight, matching the 25.0-29.9 row. (The old
+ * page classified the unrounded value: 24.97 showed "25.0" but "Normal".)
+ */
 export function bmiCategory(b: number): string {
+  b = Math.round(b * 10) / 10;
   if (b < 18.5) return "Underweight";
   if (b < 25) return "Normal weight";
   if (b < 30) return "Overweight";
@@ -50,6 +56,11 @@ export function bmiToMetric(ft: number, inch: number, lb: number): { cm: string;
 
 /* ------------------------------------------------------------ BMR / TDEE */
 
+/** True when every value is a finite number above zero (an empty field reads as 0). */
+export function allPositive(...values: number[]): boolean {
+  return values.every((v) => Number.isFinite(v) && v > 0);
+}
+
 export type Sex = "male" | "female";
 
 /** Mifflin-St Jeor BMR in kcal/day. Weight kg, height cm, age years. */
@@ -57,9 +68,23 @@ export function bmrMifflin(sex: string, weightKg: number, heightCm: number, age:
   return 10 * weightKg + 6.25 * heightCm - 5 * age + (sex === "male" ? 5 : -161);
 }
 
-/** Calorie calculator target: BMR x activity + goal, floored at 1000 kcal. */
-export function targetCalories(bmr: number, activity: number, goal: number): number {
-  return Math.max(1000, bmr * activity + goal);
+/**
+ * Lowest daily target the calorie calculator shows: 1,200 kcal for women and
+ * 1,500 kcal for men, the minimums generally advised without medical
+ * supervision (owner decision 2026-12-01; the old page used 1,000 for both).
+ */
+export function calorieFloor(sex: string): number {
+  return sex === "male" ? 1500 : 1200;
+}
+
+/**
+ * Calorie calculator target: BMR x activity + goal, raised to the floor for
+ * the given sex. `raised` is true when the floor was applied.
+ */
+export function targetCalories(bmr: number, activity: number, goal: number, sex: string): { calories: number; raised: boolean; unfloored: number } {
+  const unfloored = bmr * activity + goal;
+  const floor = calorieFloor(sex);
+  return unfloored < floor ? { calories: floor, raised: true, unfloored } : { calories: unfloored, raised: false, unfloored };
 }
 
 /** 50/25/25 macro split in grams (4 kcal/g carbs and protein, 9 kcal/g fat). */
@@ -74,6 +99,14 @@ export function macros(cal: number): { carbs: number; protein: number; fat: numb
  * clamped to 0..60. Hip is used for women only.
  */
 export function navyBodyFat(sex: string, heightCm: number, neck: number, waist: number, hip: number): number {
+  let bf = navyBodyFatRaw(sex, heightCm, neck, waist, hip);
+  if (!isFinite(bf) || bf < 0) bf = 0;
+  if (bf > 60) bf = 60;
+  return bf;
+}
+
+/** The unclamped US Navy estimate (nonsense for impossible measurements; see bodyFatProblem). */
+export function navyBodyFatRaw(sex: string, heightCm: number, neck: number, waist: number, hip: number): number {
   let bf: number;
   if (sex === "male") {
     const d = 1.0324 - 0.19077 * Math.log10(Math.max(1, waist - neck)) + 0.15456 * Math.log10(Math.max(1, heightCm));
@@ -82,9 +115,25 @@ export function navyBodyFat(sex: string, heightCm: number, neck: number, waist: 
     const d = 1.29579 - 0.35004 * Math.log10(Math.max(1, waist + hip - neck)) + 0.221 * Math.log10(Math.max(1, heightCm));
     bf = 495 / d - 450;
   }
-  if (!isFinite(bf) || bf < 0) bf = 0;
-  if (bf > 60) bf = 60;
   return bf;
+}
+
+/**
+ * Why these measurements cannot give a body fat figure, or null when they
+ * can. The formula takes log10(waist - neck) for men and
+ * log10(waist + hip - neck) for women, so those must be positive; a result
+ * outside 0-60% means the inputs are outside what the equation was fitted on.
+ */
+export function bodyFatProblem(sex: string, heightCm: number, neck: number, waist: number, hip: number): string | null {
+  const female = sex !== "male";
+  if (!allPositive(heightCm, neck, waist) || (female && !allPositive(hip))) {
+    return female ? "Enter your height, neck, waist and hip measurements." : "Enter your height, neck and waist measurements.";
+  }
+  if (!female && waist <= neck) return "Waist must be larger than neck. Check both measurements.";
+  if (female && waist + hip <= neck) return "Waist plus hip must be larger than neck. Check the measurements.";
+  const raw = navyBodyFatRaw(sex, heightCm, neck, waist, hip);
+  if (!isFinite(raw) || raw < 0 || raw > 60) return "These measurements are outside the range the US Navy formula covers. Check them.";
+  return null;
 }
 
 export function bodyFatCategory(sex: string, bf: number): string {
@@ -109,6 +158,14 @@ export function bmiMetric(weightKg: number, heightCm: number): number {
 
 /* ---------------------------------------------------------- Ideal weight */
 
+/** Height in cm at which the Devine, Robinson and Miller formulas start (5 ft). */
+export const FIVE_FEET_CM = 152.4;
+
+/**
+ * Devine (1974), Robinson (1983) and Miller (1983): a base weight at 5 ft
+ * plus a fixed amount per inch above it, and the weight at BMI 22. Below
+ * 5 ft the formulas are not defined; they are held at the base weight.
+ */
 export function idealWeights(sex: string, cm: number): { devine: number; robinson: number; miller: number; bmi22: number; average: number } {
   const inches = cm / 2.54;
   const over5 = Math.max(0, inches - 60);
@@ -141,6 +198,17 @@ export function waterLitres(weightKg: number, activity: number, climate: number,
  * ms, reduced to the visitor's local calendar day, so the week count and
  * days left are whole days and the same in every time zone. Returns null for
  * an invalid date.
+ *
+ * LMP method: Naegele's rule with the cycle-length correction (Parikh's
+ * rule): EDD = LMP + 280 + (cycle - 28) days. Conception is EDD - 266 days
+ * and gestational age is counted from EDD - 280 days, so the week,
+ * trimester and days left all agree with the adjusted due date. (The old
+ * page moved only the conception date and kept the due date at LMP + 280.)
+ * Conception method: EDD = conception + 266 days; LMP = conception - 14.
+ *
+ * `status` is "future" when the dating start is after today and "past" when
+ * gestation would be over about 44 weeks; the week, trimester and days left
+ * are only meaningful when it is "ok".
  */
 export function pregnancy(method: string, dateValue: string, cycleDays: number, now: number) {
   const inp = parseDay(dateValue);
@@ -149,18 +217,30 @@ export function pregnancy(method: string, dateValue: string, cycleDays: number, 
   if (method === "lmp") {
     lmp = inp;
     const cyc = cycleDays || 28;
-    conc = new Date(lmp.getTime() + (cyc - 14) * DAY);
-    due = new Date(lmp.getTime() + 280 * DAY);
+    due = new Date(lmp.getTime() + (280 + cyc - 28) * DAY);
+    conc = new Date(due.getTime() - 266 * DAY);
   } else {
     conc = inp;
     due = new Date(conc.getTime() + 266 * DAY);
     lmp = new Date(conc.getTime() - 14 * DAY);
   }
+  const start = due.getTime() - 280 * DAY;
   const t = today(new Date(now)).getTime();
-  const days = Math.floor((t - lmp.getTime()) / DAY);
+  const days = Math.floor((t - start) / DAY);
+  const status: "ok" | "future" | "past" = days < 0 ? "future" : days > MAX_GESTATION_DAYS ? "past" : "ok";
   const weeks = Math.max(0, Math.floor(days / 7));
   const dayOfWeek = Math.max(0, days % 7);
   const trimester = weeks < 13 ? "First" : weeks < 27 ? "Second" : "Third";
   const daysLeft = Math.max(0, Math.ceil((due.getTime() - t) / DAY));
-  return { lmp, due, conc, weeks, dayOfWeek, trimester, daysLeft };
+  return { lmp, due, conc, weeks, dayOfWeek, trimester, daysLeft, status };
+}
+
+/** Gestation in days above which no week or trimester is shown: about 44 weeks. */
+export const MAX_GESTATION_DAYS = 44 * 7;
+
+/** Why a cycle length cannot be used, or null (0 = empty field, which means 28). */
+export function cycleProblem(cycleDays: number): string | null {
+  if (cycleDays === 0) return null;
+  if (!(cycleDays >= 20 && cycleDays <= 45)) return "Cycle length must be between 20 and 45 days. With very irregular cycles, a dating scan is more reliable.";
+  return null;
 }

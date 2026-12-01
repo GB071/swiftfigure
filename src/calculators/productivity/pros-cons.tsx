@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type KeyboardEvent } from "react";
+import { Notice } from "@/components/notice";
 
 type Side = "pro" | "con";
 type Item = { text: string; weight: number | string; [k: string]: unknown };
@@ -11,6 +12,9 @@ const KEY = "proscons_v1";
 const DEFAULT_TITLE = "Should I take the new job?";
 
 const total = (list: Item[]) => list.reduce((a, x) => a + (+x.weight || 0), 0);
+
+/** The weight a typed value counts as: a whole number from 1 to 10. */
+const weightOf = (raw: string) => Math.max(1, Math.min(10, Math.round(+raw) || 1));
 
 /** Verdict text and colour. With no items the old page kept the previous colour. */
 function verdict(p: number, c: number, prevColor: string | undefined) {
@@ -38,6 +42,9 @@ export default function Calculator() {
   const [data, setData] = useState<Data>({ pro: [], con: [] });
   const [draft, setDraft] = useState<Record<Side, string>>({ pro: "", con: "" });
   const [color, setColor] = useState<string | undefined>(undefined);
+  // Shown while a typed weight is outside 1-10 or not whole; the field is
+  // corrected to the counted weight when it loses focus.
+  const [weightNote, setWeightNote] = useState<string | null>(null);
   // Bumped whenever the old page rebuilt the lists (add, remove, load), so
   // weight inputs reset to the stored values exactly when they did there.
   const [build, setBuild] = useState(0);
@@ -81,7 +88,9 @@ export default function Calculator() {
     save(title, next);
   };
   const reweigh = (t: Side, i: number, raw: string) => {
-    const next = { ...data, [t]: data[t].map((it, j) => (j === i ? { ...it, weight: Math.max(1, Math.min(10, +raw || 1)) } : it)) };
+    const w = weightOf(raw);
+    setWeightNote(String(w) === raw.trim() ? null : `Weights are whole numbers from 1 to 10, so this one counts as ${w}.`);
+    const next = { ...data, [t]: data[t].map((it, j) => (j === i ? { ...it, weight: w } : it)) };
     setData(next);
     save(title, next);
   };
@@ -126,6 +135,10 @@ export default function Calculator() {
               data-act="weight"
               aria-label="Weight"
               onChange={(e) => reweigh(t, i, e.target.value)}
+              onBlur={(e) => {
+                e.target.value = String(weightOf(e.target.value));
+                setWeightNote(null);
+              }}
               style={WEIGHT}
             />
             <button type="button" data-t={t} data-i={i} data-act="rm" aria-label="Remove" onClick={() => remove(t, i)} style={RM}>
@@ -162,6 +175,11 @@ export default function Calculator() {
         {column("con", "Cons", "var(--danger)", "newCon", "Add a con...")}
       </div>
 
+      {weightNote && (
+        <Notice tone="info" id="weight-notice">
+          {weightNote}
+        </Notice>
+      )}
       <aside className="calc-result mt-3">
         <div className="result-summary">
           <div className="label">Verdict</div>

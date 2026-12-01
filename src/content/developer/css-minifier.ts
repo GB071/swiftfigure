@@ -53,46 +53,54 @@ const content: ToolContent = {
         "head": [
           "Operation",
           "Before",
-          "After"
+          "After",
+          "This tool"
         ],
         "rows": [
           [
             "Strip comments",
             "/* header styles */",
-            "(removed)"
+            "(removed)",
+            "Yes"
           ],
           [
             "Remove whitespace",
             "color: red;",
-            "color:red"
+            "color:red;",
+            "Yes"
           ],
           [
             "Remove the last semicolon",
             "{color:red;}",
-            "{color:red}"
+            "{color:red}",
+            "Yes"
           ],
           [
             "Collapse line breaks",
             "Multiple lines",
-            "One line"
+            "One line",
+            "Yes"
           ],
           [
             "Shorten hex colors",
             "#FFFFFF",
-            "#FFF"
+            "#FFF",
+            "No"
           ],
           [
             "Trim zero units",
             "0px",
-            "0"
+            "0",
+            "No"
           ],
           [
             "Drop leading zeros",
             "0.5em",
-            ".5em"
+            ".5em",
+            "No"
           ]
         ],
-        "note": "More aggressive minifiers also merge duplicate selectors and reorder properties. This tool performs the safe transformations only."
+        "note": "More aggressive minifiers also rewrite values like the last three rows, merge duplicate selectors and reorder properties. This tool performs the safe transformations only: it never changes a value, keeps quoted strings exactly as written, keeps the spaces calc() needs around + and -, and keeps the space in selectors such as div :first-child."
       }
     },
     {

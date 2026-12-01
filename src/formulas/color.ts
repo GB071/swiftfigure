@@ -1,5 +1,7 @@
-// Colour conversions used by the color picker and HEX/RGB converter.
-// Ported verbatim from the static pages, including rounding.
+// Color conversions used by the color picker and HEX/RGB converter.
+// The pages keep the color at full precision (HSV from rgbToHsv is not
+// rounded) and round only for display, so a typed HEX or RGB value comes back
+// exactly as typed.
 
 export type Triple = [number, number, number];
 
@@ -46,23 +48,51 @@ export function rgbToHsv(r: number, g: number, b: number): Triple {
     }
     h *= 60;
   }
-  return [Math.round(h), Math.round(s * 100), Math.round(v * 100)];
+  // Unrounded on purpose: rounding to whole degrees/percent here changed
+  // typed colors (#FF5733 came back as #FF5833).
+  return [h, s * 100, v * 100];
 }
 
 export function rgbToHex(r: number, g: number, b: number): string {
   return "#" + [r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("");
 }
 
+/** #RGB or #RRGGBB (the "#" is optional, surrounding spaces ignored). */
 export function hexToRgb(h: string): Triple | null {
-  h = h.replace("#", "");
-  if (h.length === 3)
-    h = h
+  if (!/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(h.trim())) return null;
+  const c = hexToRgba(h)!;
+  return [c[0], c[1], c[2]];
+}
+
+export type Quad = [number, number, number, number];
+
+/**
+ * #RGB, #RGBA, #RRGGBB or #RRGGBBAA (CSS Color 4 hex notation). Alpha comes
+ * back as 0-1 (CC = 204/255 = 0.8). Null when it is not a hex color.
+ */
+export function hexToRgba(h: string): Quad | null {
+  const m = /^#?([0-9a-f]{3,8})$/i.exec(h.trim());
+  if (!m) return null;
+  let x = m[1];
+  if (x.length === 3 || x.length === 4)
+    x = x
       .split("")
       .map((c) => c + c)
       .join("");
-  if (!/^[0-9a-f]{6}$/i.test(h)) return null;
-  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  if (x.length !== 6 && x.length !== 8) return null;
+  const n = (i: number) => parseInt(x.slice(i, i + 2), 16);
+  return [n(0), n(2), n(4), x.length === 8 ? n(6) / 255 : 1];
 }
+
+/** 6-digit hex, or 8-digit when alpha is below 1. */
+export function rgbaToHex(r: number, g: number, b: number, a: number): string {
+  const base = rgbToHex(r, g, b);
+  if (!(a < 1)) return base;
+  return base + Math.max(0, Math.min(255, Math.round(a * 255))).toString(16).padStart(2, "0");
+}
+
+/** Alpha for display: at most 2 decimals, no trailing zeros (0.8, 0.5, 1). */
+export const fmtAlpha = (a: number) => String(Math.round(a * 100) / 100);
 
 export function rgbToHsl(r: number, g: number, b: number): Triple {
   r /= 255;

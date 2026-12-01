@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Notice } from "@/components/notice";
 import { num } from "@/lib/format";
-import { idealWeights } from "@/formulas/health";
+import { FIVE_FEET_CM, idealWeights } from "@/formulas/health";
 import { GenderSelect, NumberField } from "./fields";
 
 export default function Calculator() {
@@ -10,13 +11,20 @@ export default function Calculator() {
   const [height, setHeight] = useState("170");
 
   const r = idealWeights(gender, num(height));
-  const kg = (n: number) => n.toFixed(1) + " kg";
+  const h = num(height);
+  // No height: dashes (the old page showed the 5 ft base weights).
+  const kg = (n: number) => (h > 0 ? n.toFixed(1) + " kg" : "-");
 
   return (
     <div className="calc-layout">
       <div className="calc-form">
         <GenderSelect value={gender} onChange={setGender} />
         <NumberField id="height" label="Height (cm)" value={height} onChange={setHeight} min={100} max={250} suffix="cm" />
+        {h > 0 && h < FIVE_FEET_CM && (
+          <Notice tone="info" id="short-notice">
+            The Devine, Robinson and Miller formulas start at 5 ft (152.4 cm), so below that they show the 5 ft base weight. The BMI 22 figure still uses your height.
+          </Notice>
+        )}
       </div>
 
       <aside className="calc-result">

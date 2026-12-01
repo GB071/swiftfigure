@@ -7,7 +7,8 @@ import QrCode from "@/calculators/generators/qr-code";
 import QuoteGenerator from "@/calculators/generators/quote-generator";
 import RandomName from "@/calculators/generators/random-name";
 import jsQR from "jsqr";
-import { QRErrorCorrectLevel, QRTooLongError, makeQR, qrMatrix, type ECName } from "@/formulas/qrcode";
+import { QUOTES } from "@/formulas/generators";
+import { QRErrorCorrectLevel, QRTooLongError, QR_QUIET, makeQR, qrMatrix, type ECName } from "@/formulas/qrcode";
 
 // Random tools: Math.random and crypto.getRandomValues are seeded with the
 // same stream on both sides, so the output can be compared exactly. Events
@@ -22,7 +23,14 @@ describe("generators parity", () => {
       for (const ind of ["tech", "finance", "health", "creative", "generic"])
         for (const seed of [1, 99])
           cases.push({ steps: [{ set: "kw", value: kw }, { set: "industry", value: ind }, { reseed: seed }, { click: "gen" }] });
-    expectParityX({ legacy: "generators/business-name.html", Component: BusinessName, outputs, cases, options: { seed: 7 } });
+    // Pattern 3 of the old page spliced two different suffixes into one word
+    // ("Nova Gtack"); fixed 2026-12-01, so the old page is patched the same way.
+    const patchHtml = (html: string) => {
+      const bad = "else if(pattern===3)n=cap+' '+pick(sufs)[0].toUpperCase()+pick(sufs).slice(1);";
+      if (!html.includes(bad)) throw new Error("business-name.html: pattern 3 line not found");
+      return html.replace(bad, () => "else if(pattern===3){var s3=pick(sufs);n=cap+' '+s3[0].toUpperCase()+s3.slice(1);}");
+    };
+    expectParityX({ legacy: "generators/business-name.html", Component: BusinessName, outputs, cases, options: { seed: 7, patchHtml } });
   }, 120000);
 
   it("decision maker matches decision-maker.html", () => {
@@ -46,10 +54,21 @@ describe("generators parity", () => {
     }
   }, 120000);
 
-  it("quote generator matches quote-generator.html", () => {
-    const cases: Case[] = [{ name: "first quote", steps: [] }];
-    for (let seed = 1; seed <= 40; seed++) cases.push({ steps: [{ reseed: seed }, { click: "next" }] });
-    expectParityX({ legacy: "generators/quote-generator.html", Component: QuoteGenerator, outputs: ["quote"], cases, options: { seed: 11 } });
+  // The quote list was replaced on 2026-12-01 with sourced quotations (the
+  // old page's list had misattributions), so there is no old page to match.
+  // Behavior is checked directly: a listed quote shows, and "Next quote"
+  // never repeats the one on screen.
+  it("quote generator shows listed quotes and never repeats one twice in a row", () => {
+    const d = react(QuoteGenerator, { seed: 11 });
+    let prev = d.read("quote");
+    expect(QUOTES.some(([t, a]) => prev === `"${t}"- ${a}`)).toBe(true);
+    for (let i = 0; i < 200; i++) {
+      d.click("next");
+      const cur = d.read("quote");
+      expect(cur).not.toBe(prev);
+      prev = cur;
+    }
+    d.close();
   }, 120000);
 
   it("random name matches random-name.html", () => {
@@ -183,13 +202,17 @@ describe("qr code parity", () => {
           expect(canvas, label).not.toBeNull();
           expect(canvas!.width, label).toBe(opts.width);
           expect(canvas!.height, label).toBe(opts.height);
-          const rects = drawn.get(canvas!) || [];
+          // Since 2026-12-01 the image has a 4-module quiet zone (QR_QUIET):
+          // one light fill of the whole canvas, then the modules inset by 4.
+          const all = drawn.get(canvas!) || [];
           const n = m.length;
-          expect(rects.length, label).toBe(n * n);
+          expect(all.length, label).toBe(n * n + 1);
+          expect(all[0].style, label).toBe(opts.colorLight);
+          const rects = all.slice(1);
           const got = Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, col) => rects[r * n + col].style === opts.colorDark));
           expect(got, label).toEqual(m);
           for (const rc of rects) expect([opts.colorDark, opts.colorLight], label).toContain(rc.style);
-          expect(rects[n + 1].w, label).toBeCloseTo(opts.width / n);
+          expect(rects[n + 1].w, label).toBeCloseTo(opts.width / (n + 2 * QR_QUIET));
         } catch (e) {
           if ((e as Error).name === "AssertionError") throw e;
           encodeError = (e as Error).message;

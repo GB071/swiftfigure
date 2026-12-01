@@ -24,7 +24,7 @@ import SentenceCounter from "@/calculators/text/sentence-counter";
 import SlugGenerator from "@/calculators/text/slug-generator";
 import TitleCase from "@/calculators/text/title-case";
 import WordCounter from "@/calculators/text/word-counter";
-import { CASES, markdownToHtml, REVERSE_ACTIONS, slugify, titleCase } from "@/formulas/text";
+import { CASES, extractUrls, htmlToText, markdownToHtml, REVERSE_ACTIONS, sentenceStats, slugify, titleCase, wordStats } from "@/formulas/text";
 
 /** Render, apply steps, read outputs: for direct assertions where behavior intentionally differs from the old page. */
 function reactRead(Component: ComponentType, steps: Step[], outputs: string[]): string[] {
@@ -121,6 +121,9 @@ const TEXTS: Record<string, string> = {
   long: LONG,
 };
 
+/** Texts whose sentence count changed with the 2026-12-01 fix; checked by hand in the sentence and word counter tests. */
+const SENTENCE_FIXED = ["punctuation", "tabs", "urlsEmails"];
+
 const textCases = (input: string, extra: Step[] = []): Case[] =>
   Object.entries(TEXTS).map(([name, value]) => ({ name: `${name}`, steps: [{ set: input, value }, ...extra] }));
 
@@ -128,11 +131,27 @@ const textCases = (input: string, extra: Step[] = []): Case[] =>
 
 describe("text parity", () => {
   it("case converter", () => {
-    const modes = ["upper", "lower", "title", "sentence", "camel", "pascal", "snake", "kebab", "constant", "alternating"];
+    // Fixed 2026-12-01: title and sentence case were ASCII-only, and the
+    // programming cases kept punctuation ("theQuickBrownFox..." ended in "."),
+    // so those modes are compared only on texts where the old page was right.
+    const ascii = (n: string) => !["unicode", "combining", "camelish"].includes(n);
+    const plain = "helloWorld foo_bar baz-qux  another Word\nnext_line here";
+    const modes: [string, (name: string) => boolean][] = [
+      ["upper", () => true],
+      ["lower", () => true],
+      ["alternating", () => true],
+      ["title", ascii],
+      ["sentence", (n) => n !== "unicode"],
+      ...["camel", "pascal", "snake", "kebab", "constant"].map((m) => [m, (n: string) => n === "empty" || n === "whitespace" || n === "plain"] as [string, (n: string) => boolean]),
+    ];
     const cases: Case[] = [{ name: "initial output", steps: [] }];
-    for (const [name, value] of Object.entries(TEXTS))
-      for (const m of modes) cases.push({ name: `${name} ${m}`, steps: [{ set: "t", value }, { click: `[data-c="${m}"]` }] });
+    for (const [name, value] of [...Object.entries(TEXTS), ["plain", plain]])
+      for (const [m, use] of modes) if (use(name)) cases.push({ name: `${name} ${m}`, steps: [{ set: "t", value }, { click: `[data-c="${m}"]` }] });
     textParity({ legacy: "text/case-converter.html", Component: CaseConverter, outputs: ["out"], cases });
+    expect(CASES.camel(TEXTS.simple)).toBe("theQuickBrownFoxJumpsOverTheLazyDog");
+    expect(CASES.snake(TEXTS.camelish)).toBe("hello_world_foo_bar_baz_qux_xml_http_request_init_a");
+    expect(CASES.title("école über")).toBe("École Über");
+    expect(CASES.sentence("yes! über")).toBe("Yes! Über");
   });
 
   it("case converter updates live, keeping the chosen case", () => {
@@ -177,24 +196,35 @@ describe("text parity", () => {
   it("URL extractor", () => {
     const opts = ["dedupe", "sort", "strip", "domains"];
     const cases: Case[] = [{ name: "sample", steps: [{ set: "t", value: "Check out https://www.example.com and www.example.org for more.\nAlso: http://docs.example.com/page?q=1" }] }];
-    for (const name of ["empty", "whitespace", "simple", "unicode", "urlsEmails", "html", "long"])
+    // urlsEmails is checked directly below: the old page kept trailing "," and
+    // "." and the closing quote, and turned "HTTP://C.NET" into "HTTP:" in domain mode (fixed 2026-12-01).
+    for (const name of ["empty", "whitespace", "simple", "unicode", "html", "long"])
       for (let mask = 0; mask < 16; mask++) {
         const clicks = opts.filter((_, i) => mask & (1 << i)).map((o) => ({ click: o }));
         cases.push({ name: `${name} mask ${mask}`, steps: [{ set: "t", value: TEXTS[name] }, ...clicks] });
       }
     textParity({ legacy: "text/extract-urls.html", Component: ExtractUrls, outputs: ["out", "cnt"], cases });
+    const o = { dedupe: false, sort: false, strip: false, domains: false };
+    expect(extractUrls(TEXTS.urlsEmails, o)).toEqual(["https://a.com/path?q=1&r=2", "www.b.org/x", "HTTP://C.NET", "https://a.com/path?q=1&r=2", "https://quoted.io/x"]);
+    expect(extractUrls(TEXTS.urlsEmails, { ...o, dedupe: true, domains: true })).toEqual(["a.com", "b.org", "c.net", "quoted.io"]);
+    expect(extractUrls(TEXTS.urlsEmails, { ...o, dedupe: true, strip: true })).toEqual(["a.com/path?q=1&r=2", "b.org/x", "C.NET", "quoted.io/x"]);
   });
 
   it("HTML to text", () => {
     const outputs = ["out", "inL", "outL", '[data-m="strip"]@class', '[data-m="wrap"]@class'];
     const cases: Case[] = [
       { name: "sample", steps: [] },
-      ...textCases("in"),
+      // Fixed 2026-12-01: the old page kept <script> contents ("var x=1;") in the text; TEXTS.html is checked below.
+      ...textCases("in").filter((c) => c.name !== "html"),
       ...textCases("in", [{ click: '[data-m="wrap"]' }]).map((c) => ({ ...c, name: c.name + " wrap" })),
-      { name: "wrap then strip", steps: [{ set: "in", value: TEXTS.html }, { click: '[data-m="wrap"]' }, { click: '[data-m="strip"]' }] },
+      { name: "wrap then strip", steps: [{ set: "in", value: TEXTS.html.replace(/<script>.*<\/script>/, "") }, { click: '[data-m="wrap"]' }, { click: '[data-m="strip"]' }] },
       { name: "nested blocks", steps: [{ set: "in", value: "<table><tr><td>a</td><td>b</td></tr><tr><td>c</td></tr></table><h6>x</h6><div><div><p>deep</p></div></div>" }] },
     ];
     textParity({ legacy: "text/html-text.html", Component: HtmlText, outputs, cases });
+    const doc = document.implementation.createHTMLDocument("");
+    expect(htmlToText(TEXTS.html, doc)).toBe(htmlToText(TEXTS.html.replace(/<script>.*<\/script>/, ""), doc));
+    expect(htmlToText(TEXTS.html, doc)).not.toContain("var x");
+    expect(htmlToText("<style>p{}</style><noscript>n</noscript><template>t</template>ok", doc)).toBe("ok");
   });
 
   it("lorem ipsum (seeded random)", () => {
@@ -256,14 +286,25 @@ describe("text parity", () => {
       "line one\nline two\n\n\n\npara two\n   \n para three",
       "<img src=x onerror=alert(1)>\n\n**unclosed",
     ];
+    // Fixed 2026-12-01 (security): the old page passed raw HTML through and put
+    // the result into the live page; input is now HTML-escaped and link URLs
+    // are checked. So the old page is only the reference for Markdown without
+    // < > & and without "_" inside a link URL (the old page put <em> into the
+    // href). The other inputs are checked directly below.
+    const oldWasRight = (t: string) => !/[<>&]/.test(t) && !/\]\([^)]*_/.test(t);
     const cases: Case[] = [
       { name: "sample", steps: [] },
-      ...textCases("in"),
-      ...MD.map((value, i) => ({ name: `md ${i}`, steps: [{ set: "in", value }] })),
+      ...textCases("in").filter((c) => oldWasRight((c.steps[0] as { value: string }).value)),
+      ...MD.map((value, i) => ({ name: `md ${i}`, steps: [{ set: "in", value }] })).filter((c) => oldWasRight(c.steps[0].value)),
     ];
     textParity({ legacy: "text/markdown-html.html", Component: MarkdownHtml, outputs: ["out", "outL", "out@class", "preview@class"], cases });
+    expect(markdownToHtml(MD[2])).toBe("<blockquote>quote line</blockquote>\n<blockquote>another</blockquote>\n<p>Text with &lt;b&gt;raw html&lt;/b&gt; &amp; &lt;script&gt;x&lt;/script&gt;</p>");
+    expect(markdownToHtml(MD[4])).toBe('<p><img alt="alt text" src="img.png"> and <a href="https://x.com/a_b_c">link</a> [bad](</p>');
+    expect(markdownToHtml(MD[5])).toBe("<pre><code>plain &lt;code&gt; &amp; stuff</code></pre>\n<pre><code>def f():\n    return 1</code></pre>\n<hr>\n<p>after hr</p>");
+    expect(markdownToHtml(MD[7])).toBe("<p>&lt;img src=x onerror=alert(1)&gt;</p>\n<p>**unclosed</p>");
 
-    // Preview mode: rendered HTML and labels. The HTML box is checked below.
+    // Preview mode: labels and classes. The preview is now a sandboxed iframe
+    // (no allow-scripts) whose srcdoc holds the converted HTML.
     const pv: Case[] = [
       { name: "preview sample", steps: [{ click: '[data-m="preview"]' }] },
       ...MD.map((value, i) => ({ name: `preview md ${i}`, steps: [{ click: '[data-m="preview"]' }, { set: "in", value }] })),
@@ -273,13 +314,25 @@ describe("text parity", () => {
     textParity({
       legacy: "text/markdown-html.html",
       Component: MarkdownHtml,
-      outputs: ["outL", "out@class", "preview@class", "preview@innerHTML", '[data-m="preview"]@class', '[data-m="m2h"]@class'],
+      outputs: ["outL", "out@class", "preview@class", '[data-m="preview"]@class', '[data-m="m2h"]@class'],
       cases: pv,
     });
     // Fixed: in preview mode the old HTML box (and Copy) kept the last HTML-mode result; it now follows the input.
     for (const c of pv) {
       const last = [...c.steps].reverse().find((st) => "set" in st) as { value: string } | undefined;
-      expect(reactRead(MarkdownHtml, c.steps, ["out"]), c.name).toEqual([markdownToHtml(last ? last.value : SAMPLE_MD)]);
+      const html = markdownToHtml(last ? last.value : SAMPLE_MD);
+      expect(reactRead(MarkdownHtml, c.steps, ["out"]), c.name).toEqual([html]);
+      const { container, unmount } = render(<MarkdownHtml />);
+      for (const st of c.steps) {
+        const el = container.querySelector(sel("set" in st ? st.set : (st as { click: string }).click))!;
+        if ("set" in st) act(() => void fireEvent.change(el, { target: { value: st.value } }));
+        else act(() => void fireEvent.click(el));
+      }
+      const frame = container.querySelector("#preview")!;
+      expect(frame.tagName, c.name).toBe("IFRAME");
+      expect(frame.getAttribute("sandbox"), c.name).not.toMatch(/allow-scripts/);
+      expect(frame.getAttribute("srcdoc"), c.name).toContain("<body>" + html + "</body>");
+      unmount();
     }
     textParity({
       legacy: "text/markdown-html.html",
@@ -298,25 +351,45 @@ describe("text parity", () => {
   });
 
   it("reverse text", () => {
+    // Fixed 2026-12-01: char and flip split UTF-16 units, breaking emoji and
+    // detaching combining accents; they now reverse graphemes.
     const cases: Case[] = [{ name: "initial", steps: [] }];
     for (const [name, value] of Object.entries(TEXTS))
-      for (const a of ["char", "word", "line", "flip"]) cases.push({ name: `${name} ${a}`, steps: [{ set: "t", value }, { click: `[data-a="${a}"]` }] });
+      for (const a of ["char", "word", "line", "flip"])
+        if (!((a === "char" || a === "flip") && (name === "unicode" || name === "combining"))) cases.push({ name: `${name} ${a}`, steps: [{ set: "t", value }, { click: `[data-a="${a}"]` }] });
+    expect(REVERSE_ACTIONS.char("ab\u{1F600}\u{1F44D} café")).toBe("éfac \u{1F44D}\u{1F600}ba");
+    expect(REVERSE_ACTIONS.flip("\u{1F600}ab")).toBe("qɐ\u{1F600}");
     cases.push({ name: "flip all mapped", steps: [{ set: "t", value: "abcdefghijklmnopqrstuvwxyz.,?!\"'()[]{}<>&_ ABC 123" }, { click: '[data-a="flip"]' }] });
     textParity({ legacy: "text/reverse-text.html", Component: ReverseText, outputs: ["out"], cases });
   });
 
   it("sentence counter", () => {
     const cases = [
-      ...textCases("t"),
-      { name: "no terminal punctuation", steps: [{ set: "t", value: "one two three\nfour five" }] },
-      { name: "only punctuation", steps: [{ set: "t", value: "... !!! ???" }] },
+      ...textCases("t").filter((c) => !SENTENCE_FIXED.includes(c.name!) && c.name !== "paragraphs"),
     ];
+    // The old page dropped "one two three" (no end mark before the line break); it is now one 5-word sentence.
+    expect(sentenceStats("one two three\nfour five")).toMatchObject({ sentences: 1, words: 5, longest: 5, shortest: 5 });
     textParity({ legacy: "text/sentence-counter.html", Component: SentenceCounter, outputs: ["sents", "paras", "words", "avgW", "longest", "shortest"], cases });
+    // Fixed 2026-12-01: the old page ended a sentence at every "." (so "Dr." and
+    // "3.14" split it), dropped unpunctuated lines before a blank line, and
+    // counted "... !!! ???" as sentences. Hand counts:
+    // punctuation: "Wait..." | "what?!" | "Dr. Smith said "hi" (twice); e.g. 3.14 is pi..." | "Really?!?"
+    expect(sentenceStats(TEXTS.punctuation).sentences).toBe(4);
+    // tabs: "indented line with spaces" | "next line" (paragraphs without end marks)
+    expect(sentenceStats(TEXTS.tabs).sentences).toBe(2);
+    // urlsEmails: ends at "@nouser.com." and "again."; "https://a.com/path?q=1" has no space after "?".
+    expect(sentenceStats(TEXTS.urlsEmails).sentences).toBe(3);
+    expect(sentenceStats("... !!! ???").sentences).toBe(0);
+    // paragraphs: the old page dropped "Third after many breaks" (no end mark
+    // before a single line break), so its longest sentence was 4 words; the
+    // line break is now a space: "Third after many breaks with a soft break." = 8 words.
+    expect(sentenceStats(TEXTS.paragraphs)).toMatchObject({ sentences: 5, words: 18, avg: "3.6", longest: 8, shortest: 1 });
   });
 
   it("slug generator", () => {
     const inputs = [
-      ...Object.values(TEXTS).filter((t) => t !== LONG),
+      // Fixed 2026-12-01: "Strasse" with a sharp s gave "stra-e"; TEXTS.unicode is checked below.
+      ...Object.values(TEXTS).filter((t) => t !== LONG && t !== TEXTS.unicode),
       "The Ultimate Guide to Online Calculators!",
       "  --Already-a-slug--  ",
       "Cr\u00e8me Br\u00fbl\u00e9e & \u00c5ngstr\u00f6m",
@@ -335,6 +408,8 @@ describe("text parity", () => {
     expect(slugify("a.b.c..d", ".", false)).toBe("a.b.c.d");
     expect(slugify("Crème Brûlée & Ångström", ".", false)).toBe("creme.brulee.angstrom");
     expect(slugify("   ", ".", false)).toBe("");
+    expect(slugify(TEXTS.unicode, "-", false)).toBe("cafe-naive-resume-emoji-uber-strasse");
+    expect(slugify("Æsir Łódź Þór", "-", true)).toBe("AEsir-Lodz-THor");
     expect(reactRead(SlugGenerator, [{ set: "t", value: "Hello World" }, { set: "sep", value: "." }], ["out"])).toEqual(["hello.world"]);
   });
 
@@ -347,15 +422,23 @@ describe("text parity", () => {
       "  leading and trailing spaces   ",
       "of",
     ];
-    const cases: Case[] = [{ name: "initial", steps: [] }];
+    // Rewritten 2026-12-01 to follow each style guide (APA 7, Chicago 18, MLA 9,
+    // AP), with words after colons, hyphen parts, acronyms and leading quotes
+    // handled. The old page shared one word list between APA and Chicago, so it
+    // is no longer a reference. The style rules are tested in
+    // tests/verify/text-seo-image.test.tsx; here the page must equal the
+    // shared function for every input and style.
     for (const value of inputs)
-      for (const style of ["apa", "ap", "all"])
-        cases.push({ name: `${JSON.stringify(value).slice(0, 30)} ${style}`, steps: [{ set: "t", value }, { set: "style", value: style }] });
-    textParity({ legacy: "text/title-case.html", Component: TitleCase, outputs: ["out"], cases });
-    // Fixed: the old page looked words up in a plain object, so "constructor" etc. stayed lowercase as if small words.
+      for (const style of ["apa", "chicago", "mla", "ap", "all"])
+        expect(reactRead(TitleCase, [{ set: "t", value }, { set: "style", value: style }], ["out"]), `${JSON.stringify(value).slice(0, 30)} ${style}`).toEqual([titleCase(value, style)]);
+    expect(titleCase("a tale of two cities: as told via the internet vs the world", "apa")).toBe("A Tale of Two Cities: As Told via the Internet vs the World");
+    expect(titleCase("a tale of two cities: as told via the internet vs the world", "mla")).toBe("A Tale of Two Cities: As Told via the Internet vs the World");
+    expect(titleCase("of", "apa")).toBe("Of");
+    expect(titleCase("  leading and trailing spaces   ", "ap")).toBe("  Leading and Trailing Spaces   ");
+    // Fixed earlier: the old page looked words up in a plain object, so "constructor" etc. stayed lowercase as if small words.
     const tricky = "the constructor of tostring and valueof is the hasownproperty __proto__ of it";
-    expect(titleCase(tricky, "apa")).toBe("The Constructor of Tostring and Valueof Is the Hasownproperty __proto__ of It");
-    expect(titleCase(tricky, "ap")).toBe("The Constructor of Tostring and Valueof Is the Hasownproperty __proto__ of It");
+    expect(titleCase(tricky, "apa")).toBe("The Constructor of Tostring and Valueof Is the Hasownproperty __Proto__ of It");
+    expect(titleCase(tricky, "ap")).toBe("The Constructor of Tostring and Valueof Is the Hasownproperty __Proto__ of It");
   });
 
   it("word counter", () => {
@@ -364,6 +447,11 @@ describe("text parity", () => {
       // Reading-time boundaries at 225 words per minute.
       ...[1, 224, 225, 226, 450, 451].map((n) => ({ name: `${n} words`, steps: [{ set: "t", value: Array(n).fill("w").join(" ") }] })),
     ];
-    textParity({ legacy: "text/word-counter.html", Component: WordCounter, outputs: ["words", "chars", "charsns", "sents", "paras", "read"], cases });
+    // Sentences changed with the 2026-12-01 fix for three texts (checked in the sentence counter test); compare the rest.
+    textParity({ legacy: "text/word-counter.html", Component: WordCounter, outputs: ["words", "chars", "charsns", "paras", "read"], cases });
+    textParity({ legacy: "text/word-counter.html", Component: WordCounter, outputs: ["sents"], cases: cases.filter((c) => !SENTENCE_FIXED.includes(c.name!)) });
+    for (const n of SENTENCE_FIXED) expect(wordStats(TEXTS[n]).sentences, n).toBe(sentenceStats(TEXTS[n]).sentences);
+    // Speaking time (new, 140 words a minute): 140 words = 1 minute, 141 -> 2m, 70 -> 30s.
+    for (const [n, want] of [[140, "1m"], [141, "2m"], [70, "30s"], [0, "0s"]] as const) expect(reactRead(WordCounter, [{ set: "t", value: Array(n).fill("w").join(" ") }], ["speak"])).toEqual([want]);
   });
 });

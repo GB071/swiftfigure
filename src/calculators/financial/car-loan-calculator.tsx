@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Donut } from "@/components/charts";
 import { CurrencyPicker, Money, SliderField } from "@/components/controls";
+import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { num } from "@/lib/format";
 import { amortizingLoan } from "@/formulas/loan";
@@ -14,6 +15,10 @@ export default function Calculator() {
 
   const P = num(amount);
   const { payment, total, interest } = amortizingLoan(P, num(rate), num(term));
+  // No amount or no term: nothing to repay, so show dashes and a notice
+  // rather than a $0 payment or a negative interest figure.
+  const valid = P > 0 && num(term) > 0;
+  const dash = <>-</>;
 
   return (
     <div className="calc-layout">
@@ -51,19 +56,24 @@ export default function Calculator() {
           suffix="Yr"
           bounds={["1 Yr", "8 Yr"]}
         />
+        {!valid && (
+          <Notice tone="warning" id="problem">
+            Enter a loan amount and a loan term above zero.
+          </Notice>
+        )}
       </div>
 
       <aside className="calc-result">
         <div className="result-summary">
           <div className="label">Monthly payment</div>
           <div className="value" id="emi">
-            <Money value={Math.round(payment)} />
+            {valid ? <Money value={Math.round(payment)} /> : dash}
           </div>
         </div>
         <Donut
           segments={[
-            { value: P, color: CHART_COLORS.invested },
-            { value: Math.max(interest, 0), color: CHART_COLORS.returns },
+            { value: valid ? P : 0, color: CHART_COLORS.invested },
+            { value: valid ? Math.max(interest, 0) : 0, color: CHART_COLORS.returns },
           ]}
         />
         <div className="result-breakdown">
@@ -76,13 +86,13 @@ export default function Calculator() {
           <div className="result-row interest">
             <div className="key">Total interest</div>
             <div className="value" id="interest">
-              <Money value={Math.round(interest)} />
+              {valid ? <Money value={Math.round(interest)} /> : dash}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Total amount</div>
             <div className="value" id="total">
-              <Money value={Math.round(total)} />
+              {valid ? <Money value={Math.round(total)} /> : dash}
             </div>
           </div>
         </div>

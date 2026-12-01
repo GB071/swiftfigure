@@ -214,7 +214,8 @@ export function parseHours(line: string): Obj | null {
   }
   const hh = [+m[2], +m[4]],
     mm = [+m[3], +m[5]];
-  if (hh.some((h) => h > 24) || mm.some((x) => x > 59)) return null;
+  // 24:00 (midnight at the end of the day) is allowed; 24:30 is not a time.
+  if (hh.some((h, i) => h > 24 || (h === 24 && mm[i] > 0)) || mm.some((x) => x > 59)) return null;
   const t = (h: number, x: number) => String(h).padStart(2, "0") + ":" + String(x).padStart(2, "0");
   return { "@type": "OpeningHoursSpecification", dayOfWeek: days.length === 1 ? days[0] : days, opens: t(hh[0], mm[0]), closes: t(hh[1], mm[1]) };
 }

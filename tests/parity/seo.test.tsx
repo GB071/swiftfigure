@@ -28,7 +28,6 @@ describe("hashtag generator", () => {
       "the and of to in on at",
       "Running running RUNNING runs ran runner",
       "Travel travel food food food photography sunset beach beach beach beach",
-      "café naïve résumé 123 4you hello-world snake_case",
       "tie alpha tie beta tie gamma alpha beta gamma delta",
       "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty twentyone twentytwo twentythree twentyfour twentyfive twentysix twentyseven twentyeight twentynine thirty thirtyone",
     ];
@@ -38,6 +37,9 @@ describe("hashtag generator", () => {
         for (const count of ["20", "5", "1", "30"])
           cases.push({ name: `${JSON.stringify(t.slice(0, 30))} ${style} ${count}`, steps: [set("t", t), set("style", style), set("count", count)] });
     expectValueParity({ legacy: "seo/hashtag-generator.html", Component: HashtagGenerator, outputs: ["out", "info"], cases });
+    // Fixed 2026-12-01: the old page matched [a-z]+, so accented words were cut ("caf", "na", "ve", "sum"). "you" (from 4you) is a stop word.
+    expect(hashtags("café naïve résumé 123 4you hello-world snake_case", "lower", 20)).toEqual(["#café", "#naïve", "#résumé", "#hello", "#world", "#snake", "#case"]);
+    expect(hashtags("Ünïcode ünïcode", "camel", 5)).toEqual(["#Ünïcode"]);
   });
 
   it("invalid max count shows a notice instead of odd output", () => {
@@ -74,13 +76,24 @@ describe("keyword density", () => {
       Array.from({ length: 40 }, (_, i) => `term${String.fromCharCode(97 + (i % 26))} term${String.fromCharCode(97 + (i % 26))}`).join(" "),
       "café café naïve naïve 2024 2024",
     ];
+    // Fixed 2026-12-01: with stop words ignored, the old page removed them
+    // before building phrases (joining words across them) and divided by the
+    // shortened word count; its tokens also kept quote marks and dropped
+    // digits and accents. The old page is the reference only for "stop words
+    // off" on texts without those characters.
     const cases: Case[] = [];
-    for (const t of texts) {
-      cases.push({ name: `${JSON.stringify(t.slice(0, 30))} stop words on`, steps: [set("t", t)] });
+    for (const t of texts.filter((x) => !/['0-9À-ɏ]/.test(x.replace(/'/g, ""))))
       cases.push({ name: `${JSON.stringify(t.slice(0, 30))} stop words off`, steps: [set("t", t), click("#stopwords")] });
-    }
-    cases.push({ name: "toggle off and on", steps: [set("t", ARTICLE), click("#stopwords"), click("#stopwords")] });
+    expect(cases.length).toBeGreaterThanOrEqual(5);
     expectValueParity({ legacy: "seo/keyword-density.html", Component: KeywordDensity, outputs: ["w1", "w2", "w3"], cases });
+    // Stop words on, checked against the shared function (whose rules are tested in tests/verify).
+    for (const t of texts) {
+      const d = reactSide(KeywordDensity);
+      d.set("t", t);
+      const [w1] = keywordDensity(t, true);
+      expect(d.read("w1"), t.slice(0, 30)).toBe(w1.length ? w1.map((r) => `${r.phrase}${r.count} | ${r.pct}%`).join("") : "No results yet");
+      d.close();
+    }
   });
 
   it("helper", () => {
@@ -244,8 +257,6 @@ describe("utm builder", () => {
       ["https://example.com", "", "", "", "", ""],
       ["", "google", "cpc", "brand", "", ""],
       ["   ", "google", "", "", "", ""],
-      ["example.com/#section", "news & views", "e/mail", "50% off €£", "café 😀", "a=b&c"],
-      ["https://example.com/?", "fb", "social", "q4", "", ""],
     ];
     expectValueParity({
       legacy: "seo/utm-builder.html",
@@ -257,5 +268,10 @@ describe("utm builder", () => {
 
   it("helper", () => {
     expect(buildUtmUrl({ url: "https://a.com?x=1", source: "s", medium: "", campaign: "c d", term: "", content: "" })).toBe("https://a.com?x=1&utm_source=s&utm_campaign=c%20d");
+    // Fixed 2026-12-01: the old page put the parameters after a #fragment and left "?&" after a bare "?".
+    expect(buildUtmUrl({ url: "example.com/#section", source: "news & views", medium: "e/mail", campaign: "50% off €£", term: "café 😀", content: "a=b&c" })).toBe(
+      "example.com/?utm_source=news%20%26%20views&utm_medium=e%2Fmail&utm_campaign=50%25%20off%20%E2%82%AC%C2%A3&utm_term=caf%C3%A9%20%F0%9F%98%80&utm_content=a%3Db%26c#section",
+    );
+    expect(buildUtmUrl({ url: "https://example.com/?", source: "fb", medium: "social", campaign: "q4", term: "", content: "" })).toBe("https://example.com/?utm_source=fb&utm_medium=social&utm_campaign=q4");
   });
 });

@@ -19,6 +19,9 @@ export type LoanResult = {
 export function amortizingLoan(principal: number, annualRatePct: number, years: number): LoanResult {
   const r = annualRatePct / 12 / 100;
   const n = years * 12;
+  // No term means nothing is repaid: report zeros, never a negative interest
+  // of -principal. The calculators show a notice for this case.
+  if (!(n > 0)) return { payment: 0, total: 0, interest: 0, months: 0 };
   let payment: number;
   if (r === 0) payment = n ? principal / n : 0;
   else payment = (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);

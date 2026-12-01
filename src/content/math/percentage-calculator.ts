@@ -332,6 +332,10 @@ const content: ToolContent = {
       "a": "Subtract the original value from the new value, divide by the original value, then multiply by 100. Going from 100 to 150 is ((150 - 100) ÷ 100) × 100 = +50 percent. Always divide by the starting value, not the ending one."
     },
     {
+      "q": "What if the starting value or the total is zero?",
+      "a": "Then there is no answer, because it would mean dividing by zero. A change from 0 to anything is not a percentage change, and nothing can be a percentage of 0. The calculator shows \"undefined\" with a note in those cases rather than a misleading 0%."
+    },
+    {
       "q": "How do I calculate a discount?",
       "a": "Multiply the price by one minus the discount as a decimal. A 30 percent discount on 2,000 is 2,000 × 0.70 = 1,400. The \"decrease X by Y%\" section of the calculator does this directly."
     },

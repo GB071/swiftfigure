@@ -36,6 +36,9 @@ const content: ToolContent = {
       "formula": "Density % = (keyword occurrences ÷ total words) × 100"
     },
     {
+      "p": "The tool applies that formula to single words and to two- and three-word phrases, and the total always counts every word, stop words included. Ticking \"Ignore stop words\" only hides words and phrases that contain one (the, and, of...); it never joins words across them, so \"mortgage and the calculator\" is not counted as \"mortgage calculator\". Only words and phrases that appear at least twice are listed."
+    },
+    {
       "p": "It is worth being direct about this: keyword density is not a ranking factor and has not been a useful optimization target for well over a decade. Search engines moved to semantic understanding long ago and can recognize that a page about mortgages is about mortgages without counting how many times the word appears."
     },
     {

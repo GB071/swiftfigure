@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Select } from "@/components/controls";
 import { num } from "@/lib/format";
-import { bmrMifflin } from "@/formulas/health";
+import { allPositive, bmrMifflin } from "@/formulas/health";
 import { NumberField } from "./fields";
 
 export default function Calculator() {
@@ -15,6 +15,10 @@ export default function Calculator() {
 
   const bmr = bmrMifflin(gender, num(weight), num(height), num(age));
   const tdee = bmr * (+activity || 1.2);
+  // Every input is needed; an empty or zero one shows dashes (the old page
+  // printed a figure such as "5 kcal" for an empty form).
+  const ok = allPositive(num(weight), num(height), num(age));
+  const kcal = (v: number) => (ok ? Math.round(v) + " kcal" : "-");
 
   return (
     <div className="calc-layout">
@@ -59,38 +63,38 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">BMR (calories/day at rest)</div>
           <div className="value" id="bmr">
-            {Math.round(bmr) + " kcal"}
+            {kcal(bmr)}
           </div>
         </div>
         <div className="result-breakdown">
           <div className="result-row principal">
             <div className="key">TDEE (with activity)</div>
             <div className="value" id="tdee">
-              {Math.round(tdee) + " kcal"}
+              {kcal(tdee)}
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">Maintenance</div>
             <div className="value" id="maintain">
-              {Math.round(tdee) + " kcal"}
+              {kcal(tdee)}
             </div>
           </div>
           <div className="result-row tax">
             <div className="key">Mild weight loss (-250)</div>
             <div className="value" id="loss1">
-              {Math.round(tdee - 250) + " kcal"}
+              {kcal(tdee - 250)}
             </div>
           </div>
           <div className="result-row tax">
             <div className="key">Weight loss (-500)</div>
             <div className="value" id="loss2">
-              {Math.round(tdee - 500) + " kcal"}
+              {kcal(tdee - 500)}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Weight gain (+500)</div>
             <div className="value" id="gain">
-              {Math.round(tdee + 500) + " kcal"}
+              {kcal(tdee + 500)}
             </div>
           </div>
         </div>

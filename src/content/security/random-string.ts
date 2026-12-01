@@ -1,4 +1,5 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
+// Entropy figures are output of tools/figures/random-string.mts.
 import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
@@ -89,13 +90,13 @@ const content: ToolContent = {
             "Password reset token",
             "32",
             "URL-safe",
-            "~190 bits"
+            "192 bits"
           ],
           [
             "Encryption key material",
-            "44",
-            "Base64 (256-bit key)",
-            "256 bits"
+            "43",
+            "URL-safe",
+            "258 bits (covers a 256-bit key)"
           ]
         ],
         "note": "128 bits of entropy is the usual floor for anything that must resist attack. There is little practical benefit above 256."
@@ -106,7 +107,8 @@ const content: ToolContent = {
       "where": [
         "Alphanumeric (62 characters) ≈ 5.95 bits per character",
         "Hexadecimal (16 characters) = 4 bits per character",
-        "Full ASCII printable (94) ≈ 6.55 bits per character"
+        "URL-safe (64 characters) = 6 bits per character",
+        "Alphanumeric + symbols (76 characters) ≈ 6.25 bits per character"
       ]
     },
     {
@@ -144,16 +146,16 @@ const content: ToolContent = {
             "Tokens appearing in URLs"
           ],
           [
-            "Unambiguous",
-            "Excludes 0 O 1 l I",
-            "~54",
+            "Base58",
+            "Alphanumeric without 0 O I l",
+            "58",
             "Anything read aloud or typed by hand"
           ],
           [
-            "Full printable",
-            "Everything on the keyboard",
-            "94",
-            "Maximum entropy per character"
+            "Alphanumeric + symbols",
+            "A-Z a-z 0-9 and !@#$%^&*()_+-=",
+            "76",
+            "The most entropy per character this tool offers"
           ]
         ]
       }

@@ -6,22 +6,22 @@ const content: ToolContent = {
   "intro": "Find the duration between two dates or add/subtract days to find a date.",
   "title": "Date Calculator - Days Between Dates &amp; Add Days",
   "ogTitle": "Date Calculator - Days Between Dates &amp; Add Days",
-  "description": "Free date calculator. Find the number of days between two dates, or add and subtract days, weeks, months and years from any date.",
+  "description": "Free date calculator. Find the number of days between two dates, or add and subtract days from any date and see the resulting day of the week.",
   "keywords": "date calculator, days between dates, add days to date, subtract days, date difference calculator, days until date",
-  "features": "Difference between two dates, add or subtract days weeks months years, weekday output",
+  "features": "Difference between two dates in days and weeks, add or subtract days, weekday output",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
       "name": "Choose what you want to do",
-      "text": "Find the difference between two dates, or add and subtract a duration from one date."
+      "text": "Find the difference between two dates, or add or subtract a number of days from one date."
     },
     {
       "name": "Enter the dates",
       "text": "Pick your start date and, where relevant, an end date."
     },
     {
-      "name": "Enter the duration",
-      "text": "For add and subtract, enter the number of days, weeks, months or years."
+      "name": "Enter the number of days",
+      "text": "For add and subtract, enter the number of days. Use a negative number to go back in time, and multiply weeks by 7."
     },
     {
       "name": "Read the result",
@@ -34,15 +34,15 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "Calendar arithmetic is one of those tasks that feels like it should be easy and reliably is not. Months have different lengths, leap years appear irregularly, and \"three months from 30 November\" has no obvious answer. This calculator handles both of the common cases: the gap between two dates, and shifting a date forward or backward."
+      "lead": "Calendar arithmetic is one of those tasks that feels like it should be easy and reliably is not. Months have different lengths, leap years appear irregularly, and \"three months from 30 November\" has no obvious answer. This calculator handles the two common cases in whole days: the gap between two dates, and shifting a date forward or backward by a number of days."
     },
     {
       "takeaways": [
         "Date difference counts the days between two dates, exclusive of the start date by default.",
-        "Adding months is ambiguous when the target month is shorter, so a convention is needed.",
+        "This calculator counts and adds whole calendar days, which avoids the ambiguity of adding months.",
         "Leap years must be counted individually - 365-day arithmetic drifts.",
         "For working days rather than calendar days, use the business days calculator.",
-        "Time zones and daylight saving can shift a date boundary by a day."
+        "Dates here are calendar days, so time zones and daylight saving do not change the result."
       ]
     },
     {
@@ -51,8 +51,8 @@ const content: ToolContent = {
     },
     {
       "steps": [
-        "<strong>To find a difference,</strong> enter both dates. The result gives the total in days along with a years, months and days breakdown.",
-        "<strong>To shift a date,</strong> enter the starting date, the amount, and whether to add or subtract.",
+        "<strong>To find a difference,</strong> enter both dates. The result gives the total in days, with the same span in weeks and approximate months and years.",
+        "<strong>To shift a date,</strong> enter the starting date and the number of days. A negative number subtracts.",
         "<strong>Check the weekday shown</strong> with any resulting date - it is often the detail that actually matters for planning."
       ]
     },
@@ -76,13 +76,13 @@ const content: ToolContent = {
       "p": "Straightforward: add the number of days (weeks × 7) to the day number and convert back to a calendar date."
     },
     {
-      "h3": "Adding months or years"
+      "h3": "Why this calculator does not add months"
     },
     {
-      "p": "This is where a convention becomes necessary. Add one month to 31 January and the result would be 31 February, which does not exist. The standard approach - used here and by most software - is to clamp to the last valid day of the target month, giving 28 or 29 February."
+      "p": "Adding months needs a convention. Add one month to 31 January and the result would be 31 February, which does not exist; some software clamps it to 28 February, some rolls it over to 3 March. To avoid that ambiguity this calculator works in days only. If you need a month-based deadline, count the days to the date you mean and check the weekday shown."
     },
     {
-      "callout": "<strong>Clamping is not reversible.</strong> Add one month to 31 January and you get 28 February. Subtract one month from 28 February and you get 28 January, not 31 January. This is a genuine property of calendar arithmetic rather than a bug, and it is worth knowing about when chaining several operations together."
+      "callout": "<strong>Months are not a fixed number of days.</strong> The \"In months (approx.)\" figure divides the day count by 30.44, close to the average month length (365.25 ÷ 12 = 30.4375), so it is an estimate rather than a count of calendar months."
     },
     {
       "h2": "Worked examples",
@@ -103,9 +103,9 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "14 September 2026 + 90 days = <strong>13 December 2026</strong>",
-        "14 September 2026 + 6 months = <strong>14 March 2027</strong>",
-        "31 January 2026 + 1 month = <strong>28 February 2026</strong> (clamped)"
+        "14 September 2026 + 90 days = <strong>13 December 2026</strong>, a Sunday",
+        "14 September 2026 - 30 days = <strong>15 August 2026</strong>, a Saturday",
+        "28 February 2028 + 1 day = <strong>29 February 2028</strong> (2028 is a leap year)"
       ]
     },
     {
@@ -256,8 +256,8 @@ const content: ToolContent = {
       "a": "Enter the starting date and the number of days to add. The calculator returns the resulting calendar date along with its day of the week. Adding 90 days to 14 September 2026 gives 13 December 2026."
     },
     {
-      "q": "What happens when I add a month to 31 January?",
-      "a": "The result is clamped to the last valid day of the target month, so you get 28 February in a common year or 29 February in a leap year. There is no 31 February, so some convention is required, and clamping is the standard one."
+      "q": "Can I add months or years?",
+      "a": "Not directly: this calculator adds days. Adding a month to 31 January has no single answer, because there is no 31 February, so count the days to the date you mean instead. For an age in years, months and days, use the age calculator."
     },
     {
       "q": "Does the calculator include both the start and end date?",
@@ -273,11 +273,11 @@ const content: ToolContent = {
     },
     {
       "q": "Can I calculate a date in the past?",
-      "a": "Yes. Choose subtract instead of add to shift a date backwards, or enter an earlier date as the second date to measure a difference into the past."
+      "a": "Yes. Enter a negative number of days to shift a date backwards, or enter an earlier date as the second date to measure a difference into the past. The difference is always shown as a positive number of days."
     },
     {
       "q": "Why do date calculations sometimes differ by one day?",
-      "a": "Usually because of a boundary convention - whether the start date is counted - or because of time zones, where the same instant falls on different calendar dates in different places. For contractual deadlines, always confirm which convention the contract uses."
+      "a": "Usually because of a boundary convention - whether the start date is counted - or because of time zones, where the same instant falls on different calendar dates in different places. This calculator works on calendar dates, so it gives the same answer in every time zone. For contractual deadlines, always confirm which convention the contract uses."
     }
   ],
   "related": [

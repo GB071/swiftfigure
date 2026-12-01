@@ -34,13 +34,36 @@ export function profitMargin(cost: number, price: number) {
   return { profit, margin, markup };
 }
 
-/** ROI and CAGR in percent. CAGR is 0 unless cost and final value are both positive. */
+/**
+ * ROI and CAGR in percent. CAGR needs a positive cost, a final value of zero
+ * or more and a positive number of years; otherwise it is 0 (callers check
+ * holdingPeriodProblem first). A total loss (final value 0) is a CAGR of
+ * -100%; the old page showed 0% there.
+ */
 export function roi(cost: number, finalValue: number, years: number) {
   const gain = finalValue - cost;
   const roiPct = cost ? (gain / cost) * 100 : 0;
-  const cagr = cost > 0 && finalValue > 0 ? (Math.pow(finalValue / cost, 1 / years) - 1) * 100 : 0;
+  const cagr = cost > 0 && finalValue >= 0 && years > 0 ? (Math.pow(finalValue / cost, 1 / years) - 1) * 100 : 0;
   const multiplier = cost ? finalValue / cost : 0;
   return { gain, roi: roiPct, cagr, multiplier };
+}
+
+/** Why a holding period cannot give an annualized return, or null. Empty is "". */
+export function holdingPeriodProblem(years: string): string | null {
+  if (years.trim() === "") return "Enter a holding period to see the annualized return.";
+  if (!(+years > 0)) return "The holding period must be more than 0 years.";
+  return null;
+}
+
+/** Why weeks or hours cannot be used, or null. Empty or 0 still counts as 1, as on the old page. */
+export function workTimeProblem(weeks: number, hours: number): string | null {
+  if (weeks < 0 || hours < 0) return "Weeks and hours cannot be negative.";
+  return null;
+}
+
+/** People to split between: below 1 (or empty) counts as 1. */
+export function splitPeople(people: number): number {
+  return people >= 1 ? people : 1;
 }
 
 export type PayPeriod = "hour" | "day" | "week" | "month" | "year";

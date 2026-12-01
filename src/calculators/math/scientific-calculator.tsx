@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ModeTabs } from "@/components/controls";
 import { Notice } from "@/components/notice";
-import { evaluate } from "@/formulas/scientific";
+import { evaluate, type AngleMode } from "@/formulas/scientific";
 
 type Btn = { label: string; cls?: string; i?: string; act?: "clear" | "back" | "eq" };
 
@@ -23,7 +24,7 @@ const BUTTONS: Btn[] = [
   { label: "⌫", cls: "clear", act: "back" },
   { label: "(", cls: "op", i: "(" },
   { label: ")", cls: "op", i: ")" },
-  { label: "%", cls: "op", i: "%" },
+  { label: "mod", cls: "op", i: "%" },
   { label: "÷", cls: "op", i: "/" },
   { label: "7", i: "7" },
   { label: "8", i: "8" },
@@ -46,10 +47,10 @@ const BUTTONS: Btn[] = [
 // msg explains a rejected result (an invalid factorial); cleared by the next key.
 type State = { expr: string; prev: string; msg?: string };
 
-function press(s: State, act: Btn["act"] | undefined, i: string | undefined): State {
+function press(s: State, act: Btn["act"] | undefined, i: string | undefined, mode: AngleMode): State {
   if (act === "clear") return { expr: "", prev: "" };
   if (act === "eq") {
-    const r = evaluate(s.expr);
+    const r = evaluate(s.expr, mode);
     return { prev: s.expr + " =", expr: String(r.value), msg: r.message };
   }
   if (act === "back") return { ...s, expr: s.expr.slice(0, -1), msg: undefined };
@@ -59,19 +60,22 @@ function press(s: State, act: Btn["act"] | undefined, i: string | undefined): St
 
 export default function Calculator() {
   const [s, setS] = useState<State>({ expr: "", prev: "" });
+  // Angles for sin, cos, tan and their inverses. Degrees by default, as on
+  // most handheld calculators and in the article's examples.
+  const [mode, setMode] = useState<AngleMode>("deg");
 
   // Keyboard input anywhere on the page, as on the old page.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Enter") {
-        setS((st) => press(st, "eq", undefined));
+        setS((st) => press(st, "eq", undefined, mode));
         e.preventDefault();
-      } else if (e.key === "Backspace") setS((st) => press(st, "back", undefined));
-      else if (/^[0-9+\-*/().%]$/.test(e.key)) setS((st) => press(st, undefined, e.key));
+      } else if (e.key === "Backspace") setS((st) => press(st, "back", undefined, mode));
+      else if (/^[0-9+\-*/().%]$/.test(e.key)) setS((st) => press(st, undefined, e.key, mode));
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  }, [mode]);
 
   return (
     <div
@@ -85,6 +89,17 @@ export default function Calculator() {
         boxShadow: "var(--shadow-sm)",
       }}
     >
+      <div style={{ marginBottom: 12 }}>
+        <ModeTabs
+          ariaLabel="Angle unit"
+          value={mode}
+          onChange={setMode}
+          modes={[
+            { value: "deg", label: "Degrees (DEG)" },
+            { value: "rad", label: "Radians (RAD)" },
+          ]}
+        />
+      </div>
       <div className="sci-display">
         <div className="sci-prev" id="prev">
           {s.prev}
@@ -104,7 +119,8 @@ export default function Calculator() {
             className={"sci-btn" + (b.cls ? " " + b.cls : "")}
             data-i={b.i}
             data-act={b.act}
-            onClick={() => setS((st) => press(st, b.act, b.i))}
+            aria-label={b.i === "%" ? "mod (remainder)" : undefined}
+            onClick={() => setS((st) => press(st, b.act, b.i, mode))}
           >
             {b.label}
           </button>
