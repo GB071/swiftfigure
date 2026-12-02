@@ -56,8 +56,9 @@ its free Hobby plan is non-commercial. Details in `tech-stack.md`.
 Open decision (in `decisions.md`): analytics (Cloudflare Web Analytics
 recommended). Deferred on purpose: other languages and the server-based SEO
 tools. Ask rather than assume. Settled: India-only pages deleted, US spelling
-for everyone, repo private, number format by browser locale, no new
-calculators for now (2026-12-01).
+for everyone, repo private, number format by browser locale. New
+calculators are paused until launch, then added steadily from keyword data
+(2026-12-02; see decisions.md).
 
 ## The critical rule
 

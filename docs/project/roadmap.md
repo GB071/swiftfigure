@@ -33,7 +33,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [x] Rename and reframe SIP, Mutual Fund, FD, RD, EMI for US/UK search terms (2026-11-30)
 - [x] Rewrite all 10 finance articles for US/UK/EU with script-generated figures (2026-11-30)
 - [x] Convert spelling to US English in all articles (2026-11-30; anchor ids `colour-blindness` and `flavours` kept so links do not break, British variants kept in some keyword lists)
-- [x] New high-value pages (2026-12-01). No more new calculators for now (owner, 2026-12-01)
+- [x] New high-value pages (2026-12-01). New calculators paused until launch (owner, 2026-12-02)
   - [x] Mortgage calculator extras: property tax, insurance, PMI, overpayments (2026-11-30)
   - [x] US paycheck / take-home pay (2026 tax year)
   - [x] UK take-home pay / income tax (2026/27)
@@ -74,7 +74,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 
 | Period | Focus |
 | --- | --- |
-| Month 1-2 | Launch, indexing, 20-30 supporting guides for top tools |
+| Month 1-2 | Launch, indexing, 20-30 supporting guides for top tools; restart tool building from Search Console and keyword data (a few well-built tools a week) |
 | Month 3 | Improve SEO and indexing on what gets impressions |
 | Month 4 | Backlinks, rankings, traffic analysis |
 | Month 5 | Expand topics that work, optimise ad placement |
