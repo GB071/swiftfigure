@@ -79,8 +79,9 @@ export default function Calculator() {
         </div>
         <Donut
           segments={[
-            { value: c, color: "#5738F5" },
-            { value: Math.max(r.gain, 0), color: "#10B981" },
+            // Net gain in purple, as its legend dot; the rest of the slice is what you invested (grey).
+            { value: Math.max(r.gain, 0), color: "#5738F5" },
+            { value: c, color: "#D4D4D8" },
           ]}
         />
         <div className="result-breakdown">
@@ -90,7 +91,7 @@ export default function Calculator() {
               <Money value={r.gain} decimals={2} />
             </div>
           </div>
-          <div className="result-row interest">
+          <div className="result-row">
             <div className="key">Annualized (CAGR)</div>
             <div className="value" id="cagr">
               {yearsProblem ? "-" : r.cagr.toFixed(2) + "%"}

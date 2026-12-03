@@ -43,7 +43,7 @@ export default function Calculator() {
       </div>
       <div className="io-block mt-3">
         <CopyButton id="copy" className="copy-btn" getText={() => out} />
-        <textarea id="out" className="tool-output" readOnly value={out} />
+        <textarea id="out" className="tool-output" readOnly value={out} aria-label="Converted text" />
       </div>
     </>
   );

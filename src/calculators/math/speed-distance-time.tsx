@@ -36,7 +36,7 @@ function Row({
   min?: number;
 }) {
   return (
-    <div id={"row-" + id} className="form-group" style={{ opacity: dimmed ? 0.5 : 1 }}>
+    <div id={"row-" + id} className="form-group" style={{ opacity: dimmed ? 0.7 : 1 }}>
       <label className="form-label" htmlFor={id}>
         {label}
       </label>

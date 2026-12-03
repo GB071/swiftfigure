@@ -174,8 +174,11 @@ export function CurrencySymbol() {
 export function Money({ value, decimals = 0 }: { value: number; decimals?: number }) {
   const text = useFormat().money(value, decimals);
   // Keyed by the text, so a changed figure remounts and plays .value-anim.
+  // Not on the first figure: a fade on page load repaints the result late,
+  // which Chrome counted as the page's Largest Contentful Paint (tip calculator).
+  const first = useRef(text);
   return (
-    <span key={text} className="value-anim">
+    <span key={text} className={text !== first.current ? "value-anim" : undefined}>
       {text}
     </span>
   );

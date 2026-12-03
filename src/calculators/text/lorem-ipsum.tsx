@@ -1,17 +1,28 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { CopyButton, Select } from "@/components/controls";
 import { lorem } from "@/formulas/text";
 import { Notice } from "@/components/notice";
 
 const MAX = 100;
 
+/** Small deterministic PRNG (mulberry32) for the fixed first batch. */
+function seeded(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 export default function Calculator() {
   const [count, setCount] = useState("5");
   const [type, setType] = useState("p");
   const [startStd, setStartStd] = useState("1");
-  const [out, setOut] = useState("");
+  // A fixed first batch (seeded) so it is part of the page HTML.
+  const [out, setOut] = useState(() => lorem(5, "p", true, seeded(1)));
 
   const n = +count;
   const problem = !Number.isInteger(n) || n < 1 || n > MAX ? `Enter a whole number from 1 to ${MAX}.` : null;
@@ -19,12 +30,6 @@ export default function Calculator() {
     if (problem) return;
     setOut(lorem(n, type, startStd === "1"));
   }, [n, problem, type, startStd]);
-
-  // The text is random, so the first batch is made in the browser only.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setOut(lorem(5, "p", true));
-  }, []);
 
   return (
     <>
@@ -75,7 +80,7 @@ export default function Calculator() {
       )}
       <div className="io-block">
         <CopyButton id="copy" className="copy-btn" getText={() => out} />
-        <textarea id="out" className="tool-output" readOnly value={out} />
+        <textarea id="out" className="tool-output" readOnly value={out} aria-label="Generated text" />
       </div>
     </>
   );

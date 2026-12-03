@@ -134,12 +134,12 @@ export default function Calculator() {
 
       <h2 style={{ marginTop: 40, fontSize: 18 }}>World clock (now)</h2>
       <div id="clocks" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(220px,1fr))", gap: 12 }}>
-        {clockDate &&
-          CONVERTER_ZONES.map((z) => (
+        {/* The cards are in the page HTML with "--:--" until the clock starts, so nothing shifts. */}
+        {CONVERTER_ZONES.map((z) => (
             <div className="tool-stat" key={z}>
               <div style={{ fontSize: 13, color: "var(--text-muted)", textAlign: "left" }}>{zoneCity(z)}</div>
               <div className="num" style={{ fontSize: 18, textAlign: "left" }}>
-                {clockHHMM(clockDate, z)}
+                {clockDate ? clockHHMM(clockDate, z) : "--:--"}
               </div>
             </div>
           ))}

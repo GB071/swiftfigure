@@ -47,8 +47,9 @@ export default function Calculator() {
         </div>
         <Donut
           segments={[
-            { value: c, color: "#5738F5" },
-            { value: Math.max(profit, 0), color: "#10B981" },
+            // Colors match the legend: profit purple, cost green.
+            { value: Math.max(profit, 0), color: "#5738F5" },
+            { value: c, color: "#00B386" },
           ]}
         />
         <div className="result-breakdown">
@@ -58,13 +59,13 @@ export default function Calculator() {
               <Money value={profit} decimals={2} />
             </div>
           </div>
-          <div className="result-row interest">
+          <div className="result-row">
             <div className="key">Markup</div>
             <div className="value" id="markup">
               {markup.toFixed(2) + "%"}
             </div>
           </div>
-          <div className="result-row total">
+          <div className="result-row interest">
             <div className="key">Cost</div>
             <div className="value" id="costR">
               <Money value={c} decimals={2} />

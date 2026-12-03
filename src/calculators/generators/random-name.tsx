@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CopyButton, Select } from "@/components/controls";
 import { Notice } from "@/components/notice";
-import { countProblem, MAX_ITEMS, randomNames } from "@/formulas/generators";
+import { countProblem, MAX_ITEMS, randomNames, sampleNames } from "@/formulas/generators";
 import { RefreshCw } from "lucide-react";
 
 const GENDERS = [
@@ -21,18 +21,13 @@ export default function Calculator() {
   const [gender, setGender] = useState("any");
   const [count, setCount] = useState("10");
   const [format, setFormat] = useState("full");
-  // Generated after mount so pre-rendered markup is stable.
-  const [out, setOut] = useState("");
+  // A fixed first example in the page HTML; Generate gives random names.
+  const [out, setOut] = useState(sampleNames);
   const problem = countProblem(count, "names");
   // Invalid counts show a notice and leave the previous names in place.
   const gen = (g: string, c: string, f: string) => {
     if (!countProblem(c, "names")) setOut(randomNames(g, c, f));
   };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- random first batch, client only
-    setOut(randomNames("any", "10", "full"));
-  }, []);
 
   return (
     <>

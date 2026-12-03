@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { formatXml, type XmlMode } from "@/formulas/text-tools";
+import { formatXml, prettyXml, type XmlMode } from "@/formulas/text-tools";
 import { CopyBtn } from "./copy-btn";
 import { StatusIcon } from "@/components/status-icon";
 
@@ -12,19 +12,22 @@ const ACTIONS: [XmlMode, string][] = [
 ];
 
 const noop = () => () => {};
+const SAMPLE = '<root><user id="1"><name>Alice</name><email>alice@example.com</email></user></root>';
+// The sample is known to be valid, so its result can be pre-rendered.
+const SAMPLE_RESULT = { out: prettyXml(SAMPLE, "  "), status: { ok: true, text: "Valid XML" } };
 
 export default function Calculator() {
-  const [input, setInput] = useState('<root><user id="1"><name>Alice</name><email>alice@example.com</email></user></root>');
+  const [input, setInput] = useState(SAMPLE);
   // Typing re-formats with 2 spaces; the buttons apply their own format.
   const [mode, setMode] = useState<XmlMode>("pretty2");
-  // Validation needs the browser's DOMParser, so nothing is computed while
-  // pre-rendering; the browser fills the output in on load.
+  // Validation needs the browser's DOMParser. While pre-rendering only the
+  // untouched sample is shown (it is valid), so the output is in the HTML.
   const inBrowser = useSyncExternalStore(
     noop,
     () => true,
     () => false,
   );
-  const { out, status } = inBrowser ? formatXml(input, mode, DOMParser) : { out: "", status: null };
+  const { out, status } = inBrowser ? formatXml(input, mode, DOMParser) : input === SAMPLE && mode === "pretty2" ? SAMPLE_RESULT : { out: "", status: null };
 
   return (
     <>

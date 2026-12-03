@@ -54,7 +54,7 @@ export default function Calculator() {
       </div>
       <div className="io-block mt-3">
         <CopyButton id="copy" className="copy-btn" getText={() => out} />
-        <textarea id="out" className="tool-output" readOnly style={{ minHeight: 80 }} value={out} />
+        <textarea id="out" className="tool-output" readOnly style={{ minHeight: 80 }} value={out} aria-label="Slug" />
       </div>
     </>
   );

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Select } from "@/components/controls";
-import { businessNames } from "@/formulas/generators";
+import { businessNames, sampleBusinessNames } from "@/formulas/generators";
 import { RefreshCw } from "lucide-react";
 
 const INDUSTRIES = [
@@ -26,13 +26,8 @@ const CARD = {
 export default function Calculator() {
   const [kw, setKw] = useState("Calc");
   const [industry, setIndustry] = useState("tech");
-  // Random output is generated after mount so pre-rendered markup is stable.
-  const [names, setNames] = useState<string[]>([]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- random first batch, client only
-    setNames(businessNames("Calc", "tech"));
-  }, []);
+  // A fixed first example in the page HTML; Generate gives random names.
+  const [names, setNames] = useState<string[]>(() => sampleBusinessNames("Calc", "tech"));
 
   return (
     <>

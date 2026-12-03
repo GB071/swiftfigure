@@ -85,9 +85,10 @@ export default function Calculator() {
         </div>
         <Donut
           segments={[
-            { value: ok ? cal * 0.5 : 0, color: "#F59E0B" },
-            { value: ok ? cal * 0.25 : 0, color: "#5738F5" },
-            { value: ok ? cal * 0.25 : 0, color: "#10B981" },
+            // Colors match the legend: carbs purple, protein green, fats amber.
+            { value: ok ? cal * 0.5 : 0, color: "#5738F5" },
+            { value: ok ? cal * 0.25 : 0, color: "#00B386" },
+            { value: ok ? cal * 0.25 : 0, color: "#F59E0B" },
           ]}
         />
         <div className="result-breakdown">

@@ -11,6 +11,14 @@ type HSV = { H: number; S: number; V: number };
 const OUT_STYLE: CSSProperties = { minHeight: "auto", height: 50, fontSize: 14, width: "100%", textAlign: "left" };
 const SMALL_LABEL: CSSProperties = { fontSize: 12 };
 
+
+/** Black or white, whichever reads better on `hex` (WCAG relative luminance). */
+function textOn(hex: string): string {
+  const ch = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const lum = 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  return (lum + 0.05) / 0.05 >= 1.05 / (lum + 0.05) ? "black" : "white";
+}
+
 export default function Calculator() {
   const [hsv, setHsvRaw] = useState<HSV>({ H: 152, S: 100, V: 70 });
   const [aText, setAText] = useState("1");
@@ -182,7 +190,7 @@ export default function Calculator() {
               alignItems: "flex-end",
               justifyContent: "center",
               fontSize: 10,
-              color: i < 50 ? "white" : "black",
+              color: textOn(hexS),
               padding: 4,
               fontWeight: 600,
               cursor: "pointer",

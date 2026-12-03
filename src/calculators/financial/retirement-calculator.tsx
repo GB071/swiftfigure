@@ -126,21 +126,32 @@ export default function Calculator() {
             { value: problem ? 0 : plan.ownMoney, color: CHART_COLORS.invested },
             { value: problem ? 0 : Math.max(plan.needed - plan.ownMoney, 0), color: CHART_COLORS.returns },
           ]}
+          // The chart splits the fund needed into what you pay in and growth; the rows below are other figures.
+          legend={
+            <p className="text-muted" style={{ fontSize: 13, textAlign: "center", margin: "12px 0 0", display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 3, background: CHART_COLORS.invested }} /> What you pay in
+              </span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 3, background: CHART_COLORS.returns }} /> Investment growth
+              </span>
+            </p>
+          }
         />
         <div className="result-breakdown">
-          <div className="result-row principal">
+          <div className="result-row">
             <div className="key">Monthly expenses at retirement</div>
             <div className="value" id="futureExp">
               {problem ? dash : <Money value={Math.round(plan.futureExpense)} />}
             </div>
           </div>
-          <div className="result-row interest">
+          <div className="result-row">
             <div className="key">Years in retirement</div>
             <div className="value" id="retYears">
               {problem ? "-" : String(plan.yearsInRetirement)}
             </div>
           </div>
-          <div className="result-row tax">
+          <div className="result-row">
             <div className="key">Years to retire</div>
             <div className="value" id="toRet">
               {problem ? "-" : String(plan.yearsToRetire)}

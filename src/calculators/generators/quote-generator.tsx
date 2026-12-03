@@ -1,18 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CopyButton } from "@/components/controls";
-import { nextQuote, quoteText } from "@/formulas/generators";
+import { nextQuote, QUOTES, quoteText } from "@/formulas/generators";
 import { RefreshCw } from "lucide-react";
 
 export default function Calculator() {
-  // Picked after mount so pre-rendered markup does not depend on chance.
-  const [quote, setQuote] = useState<[string, string] | null>(null);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- random first quote, client only
-    setQuote(nextQuote(null));
-  }, []);
+  // Opens on the first quote, part of the page HTML; "Next quote" picks at random.
+  const [quote, setQuote] = useState<[string, string] | null>(QUOTES[0]);
 
   return (
     <>

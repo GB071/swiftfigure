@@ -53,6 +53,7 @@ export function Converter({
                 type="number"
                 id="v1"
                 value={v1}
+                aria-label="From value"
                 step="any"
                 onChange={(e) => {
                   setV1(e.target.value);
@@ -82,6 +83,7 @@ export function Converter({
                 type="number"
                 id="v2"
                 value={v2}
+                aria-label="To value"
                 step="any"
                 onChange={(e) => {
                   setV2(e.target.value);

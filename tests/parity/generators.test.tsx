@@ -7,7 +7,8 @@ import QrCode from "@/calculators/generators/qr-code";
 import QuoteGenerator from "@/calculators/generators/quote-generator";
 import RandomName from "@/calculators/generators/random-name";
 import jsQR from "jsqr";
-import { QUOTES } from "@/formulas/generators";
+import { QUOTES, sampleBusinessNames, sampleNames } from "@/formulas/generators";
+import { renderToString } from "react-dom/server";
 import { QRErrorCorrectLevel, QRTooLongError, QR_QUIET, makeQR, qrMatrix, type ECName } from "@/formulas/qrcode";
 
 // Random tools: Math.random and crypto.getRandomValues are seeded with the
@@ -16,9 +17,27 @@ import { QRErrorCorrectLevel, QRTooLongError, QR_QUIET, makeQR, qrMatrix, type E
 // each case reseeds both sides right before the final regeneration.
 
 describe("generators parity", () => {
+  // Changed 2026-12-03 for speed: the generators open with a fixed example
+  // that is part of the page HTML (shown at once, no layout shift); the
+  // Generate buttons are still random and are compared with the old pages below.
+  it("generators open with a fixed example in the page HTML", () => {
+    const names = sampleNames().split("\n");
+    expect(names).toHaveLength(10);
+    expect(new Set(names).size).toBe(10);
+    expect(sampleNames()).toBe(sampleNames());
+    const biz = sampleBusinessNames("Calc", "tech");
+    expect(biz).toHaveLength(20);
+    expect(new Set(biz).size).toBe(20);
+    expect(biz.every((n) => /calc/i.test(n))).toBe(true);
+    expect(renderToString(<RandomName />)).toContain(names[0]);
+    expect(renderToString(<BusinessName />)).toContain(biz[0]);
+    expect(renderToString(<QuoteGenerator />)).toContain(QUOTES[0][1]);
+  });
+
   it("business name matches business-name.html", () => {
     const outputs = ["names"];
-    const cases: Case[] = [{ name: "first batch", steps: [] }];
+    // The first batch is a fixed example since 2026-12-03 (see the test below), not random.
+    const cases: Case[] = [];
     for (const kw of ["Calc", "nova", "  spaced  ", "", "X", "Acme Labs", "über"])
       for (const ind of ["tech", "finance", "health", "creative", "generic"])
         for (const seed of [1, 99])
@@ -73,7 +92,7 @@ describe("generators parity", () => {
 
   it("random name matches random-name.html", () => {
     const outputs = ["value:out"];
-    const cases: Case[] = [{ name: "first batch", steps: [] }];
+    const cases: Case[] = [];
     for (const g of ["any", "m", "f"])
       for (const n of ["1", "10", "100", "250", "1000"])
         for (const fmt of ["full", "lf", "initial"])

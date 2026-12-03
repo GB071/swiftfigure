@@ -107,7 +107,7 @@ export default function Calculator() {
             <div style={UNIT}>Days</div>
           </div>
           <div style={{ ...BOX, background: "var(--accent-light)" }}>
-            <div style={{ ...NUM, color: "var(--accent)" }} id="h">
+            <div style={{ ...NUM, color: "var(--accent-text)" }} id="h">
               {view.h}
             </div>
             <div style={UNIT}>Hours</div>

@@ -186,3 +186,36 @@ export const decisionOptions = (text: string) =>
     .split("\n")
     .map((s) => s.trim())
     .filter(Boolean);
+
+/* ------------------------------------------------- Fixed first examples */
+// The generators open with these instead of a random batch, so the example is
+// part of the page HTML: it shows at once on a slow phone and the page does
+// not shift when scripts load. The Generate buttons still give random output.
+
+const at = <T,>(arr: readonly T[], i: number): T => arr[i % arr.length];
+
+/** Ten example names, alternating men's and women's first names. */
+export function sampleNames(count = 10): string {
+  const out: string[] = [];
+  for (let i = 0; i < count; i++) out.push(fmtPerson(at(i % 2 ? FEMALE : MALE, i * 17 + 3), at(LAST, i * 29 + 5), "full"));
+  return out.join("\n");
+}
+
+/** 20 example business names built with the same six patterns as businessNames. */
+export function sampleBusinessNames(keyword: string, industry: string): string[] {
+  const kw = keyword.trim() || "Brand";
+  const sufs = NAME_SUFFIXES[industry] ?? NAME_SUFFIXES.generic;
+  const cap = kw[0].toUpperCase() + kw.slice(1);
+  const ideas = new Set<string>();
+  for (let i = 0; ideas.size < 20 && i < 500; i++) {
+    const s = at(sufs, i * 7 + 1);
+    const pattern = i % 6;
+    if (pattern === 0) ideas.add(cap + s);
+    else if (pattern === 1) ideas.add(at(NAME_PREFIXES, i * 5) + cap);
+    else if (pattern === 2) ideas.add(at(NAME_ADJ, i * 5 + 2) + cap);
+    else if (pattern === 3) ideas.add(cap + " " + s[0].toUpperCase() + s.slice(1));
+    else if (pattern === 4) ideas.add(cap.toLowerCase() + s);
+    else ideas.add(at(NAME_ADJ, i * 3 + 1) + cap + at(["ly", "io", "hub", "co"], i));
+  }
+  return Array.from(ideas);
+}

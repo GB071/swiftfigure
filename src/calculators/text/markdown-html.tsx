@@ -49,7 +49,7 @@ export default function Calculator() {
           <label className="form-label" id="outL">{mode === "preview" ? "Preview" : "HTML"}</label>
           <div className="io-block">
             <CopyButton id="copy" className="copy-btn" getText={() => html} />
-            <textarea id="out" className={"tool-output" + (mode === "preview" ? " hidden" : "")} readOnly value={html} />
+            <textarea id="out" className={"tool-output" + (mode === "preview" ? " hidden" : "")} readOnly value={html} aria-labelledby="outL" />
           </div>
           {/* The converter escapes raw HTML and refuses javascript:/vbscript:/data:
               links. The preview is also drawn in a sandboxed frame without
