@@ -3,6 +3,7 @@ import Link from "next/link";
 import { socialMeta } from "@/site/seo";
 import { description, title, updated } from "@/content/info/privacy";
 import { SITE } from "@/site/config";
+import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} - ${SITE.name}` },
@@ -15,6 +16,7 @@ export default function Page() {
   return (
     <main>
       <section className="info-hero">
+        <SideDeco />
         <div className="container">
           <h1>Privacy Policy</h1>
           <p>What happens to your data when you use {SITE.name}.</p>
@@ -28,7 +30,7 @@ export default function Page() {
 
           <h2>The short version</h2>
           <ul>
-            <li>Every tool runs in your browser. What you type into a calculator or tool is never sent to us.</li>
+            <li>Unless a tool&apos;s page says otherwise, it runs in your browser and what you type into it is never sent to us.</li>
             <li>We do not set cookies, show ads or use analytics.</li>
             <li>A few features remember things on your own device, such as your saved tools. You can see and clear them on the <Link href="/privacy-settings">Privacy settings</Link> page.</li>
           </ul>

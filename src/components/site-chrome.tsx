@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { SITE } from "@/site/config";
+import { CATEGORIES, SITE } from "@/site/config";
+import { HOME_CATEGORIES } from "@/site/home-page";
+import { SpeedLines } from "./site-deco";
+import { ToolIcon } from "./tool-icon";
+import f from "./site-footer.module.css";
 import { ChevronDown, Menu, Search, Star } from "lucide-react";
 import { AppTopBar, openSearch } from "./app-shell";
 
@@ -24,36 +28,31 @@ function Logo({ priority }: { priority?: boolean }) {
   );
 }
 
-/** Header menu: each item links to its section and stays selected on every page in it. */
 /**
- * Header menu: every item jumps to a section of the homepage (never another
- * page). It is selected while that homepage section is on screen, and on
- * pages that belong to it (e.g. Text on the word counter).
+ * Header menu: every item opens its category page, and stays selected on
+ * every page in that category (e.g. Text on the word counter).
  */
-type NavItem = { anchor: string; label: string; sections: string[] };
+type NavItem = { href: string; label: string; sections: string[] };
 const NAV: NavItem[] = [
-  { anchor: "finance", label: "Finance", sections: ["financial", "business"] },
-  { anchor: "calculators", label: "Calculators", sections: ["health", "math"] },
-  { anchor: "text", label: "Text", sections: ["text"] },
-  { anchor: "dev", label: "Dev", sections: ["developer"] },
-  { anchor: "image", label: "Image", sections: ["image"] },
-  { anchor: "security", label: "Security", sections: ["security"] },
+  { href: "/financial", label: "Finance", sections: ["financial", "business"] },
+  { href: "/math", label: "Calculators", sections: ["health", "math"] },
+  { href: "/text", label: "Text", sections: ["text"] },
+  { href: "/developer", label: "Dev", sections: ["developer"] },
+  { href: "/image", label: "Image", sections: ["image"] },
+  { href: "/security", label: "Security", sections: ["security"] },
 ];
-/** The remaining categories, under "More". Same behavior: jump to the homepage section. */
+/** The remaining categories, under "More". */
 const MORE: NavItem[] = [
-  { anchor: "seo", label: "SEO & Marketing", sections: ["seo"] },
-  { anchor: "time", label: "Time & Date", sections: ["time"] },
-  { anchor: "generators", label: "Generators", sections: ["generators"] },
-  { anchor: "productivity", label: "Productivity", sections: ["productivity"] },
+  { href: "/seo", label: "SEO & Marketing", sections: ["seo"] },
+  { href: "/time", label: "Time & Date", sections: ["time"] },
+  { href: "/generators", label: "Generators", sections: ["generators"] },
+  { href: "/productivity", label: "Productivity", sections: ["productivity"] },
 ];
-const HOME_ANCHORS = [...NAV, ...MORE].map((n) => n.anchor);
 
 /** "More" dropdown: opens on click (and hover with a mouse), closes on outside click, Escape or a choice. */
-function MoreMenu({ active, items, onHome, homeSection, section, onPick }: {
+function MoreMenu({ active, items, section, onPick }: {
   active: boolean;
   items: NavItem[];
-  onHome: boolean;
-  homeSection: string | null;
   section: string;
   onPick: () => void;
 }) {
@@ -104,14 +103,14 @@ function MoreMenu({ active, items, onHome, homeSection, section, onPick }: {
         More <ChevronDown size={15} aria-hidden="true" />
       </button>
       <div className="nav-more-menu">
-        {items.map(({ anchor, label, sections }) => {
-          const on = onHome ? homeSection === anchor : sections.includes(section);
+        {items.map(({ href, label, sections }) => {
+          const on = sections.includes(section);
           return (
             <Link
-              key={anchor}
-              href={onHome ? `#${anchor}` : `/#${anchor}`}
+              key={href}
+              href={href}
               className={on ? "active" : undefined}
-              aria-current={on ? "location" : undefined}
+              aria-current={on ? "page" : undefined}
               onClick={pick}
             >
               {label}
@@ -131,48 +130,12 @@ function MoreMenu({ active, items, onHome, homeSection, section, onPick }: {
   );
 }
 
-/**
- * Homepage only: which menu section is on screen. The last homepage section
- * whose top has passed a line just below the header wins; sections without a
- * menu item (e.g. General Calculators) clear the highlight.
- */
-function useHomeSection(enabled: boolean) {
-  const [current, setCurrent] = useState<string | null>(null);
-  useEffect(() => {
-    if (!enabled) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const line = 120;
-      let id: string | null = null;
-      for (const el of document.querySelectorAll<HTMLElement>("main section[data-section]")) {
-        if (el.getBoundingClientRect().top <= line) id = el.id;
-      }
-      setCurrent(id && HOME_ANCHORS.includes(id) ? id : null);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("hashchange", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("hashchange", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [enabled]);
-  return enabled ? current : null;
-}
-
 /** First path segment: "/financial/loan-calculator" -> "financial". */
 const sectionOf = (path: string) => path.split("/")[1] ?? "";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const section = sectionOf(usePathname());
-  const onHome = section === "";
-  const homeSection = useHomeSection(onHome);
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -180,14 +143,14 @@ export function SiteHeader() {
           <Logo priority />
         </Link>
         <nav className={"nav" + (open ? " open" : "")} aria-label="Primary">
-          {NAV.map(({ anchor, label, sections }) => {
-            const active = onHome ? homeSection === anchor : sections.includes(section);
+          {NAV.map(({ href, label, sections }) => {
+            const active = sections.includes(section);
             return (
               <Link
-                key={anchor}
-                href={onHome ? `#${anchor}` : `/#${anchor}`}
+                key={href}
+                href={href}
                 className={active ? "active" : undefined}
-                aria-current={active ? "location" : undefined}
+                aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {label}
@@ -196,9 +159,7 @@ export function SiteHeader() {
           })}
           <MoreMenu
             items={MORE}
-            active={onHome ? MORE.some((m) => m.anchor === homeSection) : section === "categories" || MORE.some((m) => m.sections.includes(section))}
-            onHome={onHome}
-            homeSection={homeSection}
+            active={section === "categories" || MORE.some((m) => m.sections.includes(section))}
             section={section}
             onPick={() => setOpen(false)}
           />
@@ -233,41 +194,49 @@ export function SiteHeader() {
   );
 }
 
-const FOOTER_COLS: [string, [string, string][]][] = [
-  ["Finance", [["/financial/loan-calculator", "Loan"], ["/financial/investment-calculator", "Investment"], ["/financial/cd-calculator", "CD"], ["/financial/mortgage-calculator", "Mortgage"], ["/financial/savings-calculator", "Savings"], ["/financial/retirement-calculator", "Retirement"]]],
-  ["Developer", [["/developer/json-formatter", "JSON"], ["/developer/regex-tester", "Regex"], ["/developer/color-picker", "Color"], ["/security/password-generator", "Password"], ["/developer/csv-to-json", "CSV to JSON"], ["/security/base64", "Base64"]]],
-  ["Company", [["/about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/cookies", "Cookies"], ["/terms", "Terms"], ["/privacy-settings", "Privacy settings"]]],
+const COMPANY: [string, string][] = [
+  ["/about", "About"],
+  ["/contact", "Contact"],
+  ["/privacy", "Privacy"],
+  ["/cookies", "Cookies"],
+  ["/terms", "Terms"],
 ];
 
+/**
+ * Site footer (design adopted 2026-12-03): logo and company links, the
+ * categories as chips, a slim bottom bar, speed lines in the wide-screen gutter.
+ */
 export function SiteFooter({ year }: { year: number }) {
   const path = usePathname();
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="footer-grid">
-          <div className="footer-col footer-about">
-            <Link href="/" className="logo" aria-label={`${SITE.name} home`}>
-              <Logo />
-            </Link>
-            <p>Free online calculators and tools. Everything runs in your browser.</p>
-          </div>
-          {FOOTER_COLS.map(([title, links]) => (
-            <div key={title} className="footer-col">
-              <p className="footer-title">{title}</p>
-              <ul>
-                {links.map(([href, label]) => (
-                  <li key={href}>
-                    <Link href={href} className={path === href ? "active" : undefined}>
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+    <footer className={`site-footer ${f.footer}`}>
+      <SpeedLines className={f.deco} />
+      <div className={`container ${f.inner}`}>
+        <div className={f.top}>
+          <Link href="/" className={f.logo} aria-label={`${SITE.name} home`}>
+            <Logo />
+          </Link>
+          <nav aria-label="Company" className={f.company}>
+            {COMPANY.map(([href, label]) => (
+              <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>
+                {label}
+              </Link>
+            ))}
+          </nav>
         </div>
-        <div className="footer-bottom">
-          &copy; {year} {SITE.name}. All tools are for informational purposes only.
+        <nav aria-label="Categories" className={f.chips}>
+          {HOME_CATEGORIES.map(({ id, label }) => (
+            <Link key={id} href={`/${id}`} className={f.chip} aria-current={path === `/${id}` ? "page" : undefined}>
+              <ToolIcon name={CATEGORIES[id].icon} size={15} />
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className={f.bottom}>
+          <span>
+            &copy; {year} {SITE.name}. Free online calculators and tools, for information only.
+          </span>
+          <Link href="/privacy-settings">Privacy settings</Link>
         </div>
       </div>
     </footer>

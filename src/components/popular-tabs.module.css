@@ -1,0 +1,20 @@
+.panel { border: 1px solid var(--border); border-radius: 20px; padding: 20px; background: var(--bg); }
+@media (min-width: 900px) { .panel { padding: 28px; } }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 18px; background: var(--surface-1); border-radius: 999px; width: fit-content; max-width: 100%; }
+/* Phones: one line of tabs that scrolls sideways instead of wrapping. */
+@media (max-width: 699px) {
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; white-space: nowrap; }
+}
+.tab { padding: 8px 16px; border: 0; border-radius: 999px; background: none; color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer; }
+.tab:hover { color: var(--text); }
+.tabOn { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.grid { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; color: var(--text); }
+.tile:hover { background: var(--bg-soft); }
+.name { display: block; font-weight: 600; font-size: 15px; }
+.desc { display: block; margin-top: 2px; font-size: 13px; color: var(--text-muted); }
+.more { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--primary); }

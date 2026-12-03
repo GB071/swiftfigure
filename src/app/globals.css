@@ -3284,3 +3284,6 @@ main section[data-section] { scroll-margin-top: 72px; }
   .nav .nav-more-menu a { display: block; width: 100%; padding: 9px 12px; }
   .nav-more-all { margin-top: 4px; }
 }
+
+/* Bands that hold the side decorations (src/components/site-deco.tsx). */
+.category-hero { position: relative; }

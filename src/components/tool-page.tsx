@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SideDeco } from "./site-deco";
 import { socialMeta } from "@/site/seo";
 import type { ReactNode } from "react";
 import { AdSlot } from "./ad-slot";
@@ -112,7 +113,9 @@ export function ToolPage({ id, content, children }: { id: string; content: ToolC
   const tool = getTool(id);
   const cat = CATEGORIES[tool.category];
   return (
-    <main className="calc-page">
+    <main className="calc-page" style={{ position: "relative" }}>
+      {/* Tool pages have no colored band, so the art sits in the top 320px. */}
+      <SideDeco height={320} />
       <div className="container">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>

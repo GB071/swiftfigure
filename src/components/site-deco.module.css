@@ -1,0 +1,10 @@
+.mark { display: inline-block; flex: none; }
+
+/* Fills its band (the parent must be position: relative). */
+.layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.left, .right { position: absolute; top: 50%; transform: translateY(-50%); display: none; }
+/* The art keeps its proportions and shrinks to fit shorter bands. */
+.left { left: 0; width: 220px; height: min(250px, calc(100% - 40px)); }
+.right { right: 0; width: 200px; height: min(145px, calc(100% - 40px)); }
+/* Only where the gutter beside the 1200px content column is wider than the art. */
+@media (min-width: 1680px) { .left, .right { display: block; } }

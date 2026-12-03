@@ -1,0 +1,39 @@
+/* Site footer (design adopted 2026-12-03). Overrides the older .site-footer
+   rules in globals.css, which still apply some spacing on phones. */
+.footer { position: relative; overflow: hidden; margin-top: 96px !important; padding: 0 !important; background: var(--bg-soft); border-top: 1px solid var(--border-soft); }
+.footer::before { display: none !important; }
+/* Speed lines in the right gutter, only where they cannot touch content. */
+.deco { position: absolute; right: 0; top: 36px; width: 220px; height: 160px; pointer-events: none; display: none; }
+@media (min-width: 1680px) { .deco { display: block; } }
+
+.inner { position: relative; padding-top: 40px !important; padding-bottom: 20px !important; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.logo img { display: block; width: 166px; height: auto; }
+.company { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.company a { color: var(--text); font-size: 14.5px; font-weight: 500; }
+.company a:hover, .company a[aria-current="page"] { color: var(--primary); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px;
+  background: var(--bg); border: 1px solid var(--border); color: var(--text); font-size: 13.5px;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.chip svg { color: var(--primary); flex: none; }
+.chip:hover, .chip[aria-current="page"] { border-color: var(--primary-soft); color: var(--primary); }
+/* Desktop: two even rows of six equal chips. */
+@media (min-width: 1000px) {
+  .chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .chip { justify-content: center; white-space: nowrap; }
+}
+
+.bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+  color: var(--text-muted); font-size: 13px;
+}
+.bottom a { color: var(--text-muted); }
+.bottom a:hover { color: var(--primary); }
+
+/* Phones: leave room above the app tab bar. */
+@media (max-width: 1023px) { .footer { margin-top: 48px !important; } .inner { padding-top: 32px !important; padding-bottom: 28px !important; } }

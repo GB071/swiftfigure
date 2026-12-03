@@ -4,6 +4,7 @@ import { socialMeta } from "@/site/seo";
 import { BadgeCheck, Calculator, Globe, Lock, Smartphone, Zap, type LucideIcon } from "lucide-react";
 import { description, title } from "@/content/info/about";
 import { SITE } from "@/site/config";
+import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} - ${SITE.name}` },
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const POINTS: { Icon: LucideIcon; title: string; text: string }[] = [
-  { Icon: Lock, title: "Runs in your browser", text: "The math happens on your device. What you type is never sent to us; a few tools, like the to-do list, save it only in your own browser." },
+  { Icon: Lock, title: "Private by design", text: "Our tools work on your device wherever they can, so what you type stays with you. If a tool ever needs a server, its page will say so before you use it." },
   { Icon: Zap, title: "Results as you type", text: "No submit button and no page reloads. Change a number and the answer updates." },
   { Icon: Calculator, title: "Formulas explained", text: "Each calculator page explains the formula it uses, so you can check the answer." },
   { Icon: Smartphone, title: "Made for phones", text: "Every tool works on a phone first, and on tablets and desktops too." },
@@ -25,6 +26,7 @@ export default function Page() {
   return (
     <main>
       <section className="info-hero">
+        <SideDeco />
         <div className="container">
           <h1>About {SITE.name}</h1>
           <p>Free calculators and tools for money, health, math, text and code.</p>

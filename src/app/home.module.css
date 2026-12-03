@@ -1,0 +1,68 @@
+/* Homepage styles (design adopted 2026-12-03). */
+.stage { position: relative; background: linear-gradient(180deg, var(--bg-soft) 0%, transparent 100%); padding-bottom: 8px; }
+
+/* Hero: headline left, search right; stacked on phones. */
+.hero { display: grid; gap: 20px; align-items: center; padding-top: 36px; padding-bottom: 28px; }
+@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; padding-top: 52px; padding-bottom: 40px; } }
+.h1 { margin: 0; font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; display: flex; flex-direction: column; }
+@media (min-width: 900px) { .h1 { font-size: 46px; } }
+.h1Row { display: inline-flex; align-items: center; gap: 12px; }
+.accent { color: var(--primary); }
+
+.search {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; height: 58px; padding: 0 20px 0 24px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(24, 24, 27, 0.06); color: var(--primary); cursor: text; text-align: left;
+}
+.search:hover, .search:focus-visible { border-color: var(--primary-soft); outline: none; }
+.searchText { color: var(--text-muted); font-size: 16px; }
+
+/* Category tiles. */
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; } }
+.cat {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 8px;
+  border-radius: 16px; color: var(--text); background: var(--bg-soft);
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+.cat:hover { background: var(--primary-light); transform: translateY(-2px); }
+.catIcon { color: var(--primary); }
+.catName { font-weight: 600; font-size: 14px; text-align: center; }
+
+/* Trust strip. */
+.why { margin-top: 56px; }
+.whyInner { display: grid; gap: 20px; padding: 24px; border-radius: 18px; background: var(--bg-soft); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 800px) { .whyInner { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 28px 32px; } }
+.whyItem { display: flex; gap: 14px; align-items: flex-start; }
+.whyIcon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--bg); color: var(--primary); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+.whyTitle { margin: 0 0 4px; font-size: 15.5px; }
+.whyText { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+
+/* Section blocks. */
+.block { margin-top: 64px; }
+.h2 { margin: 0 0 18px; font-size: 20px; letter-spacing: -0.01em; }
+.h2Plain { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+
+/* Updated for the current year. */
+.updHead { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.updIcon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: #fff4e0; color: #b45309; }
+.updSub { margin: 2px 0 0; font-size: 14px; color: var(--text-muted); }
+.updGrid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .updGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .updGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.updCard {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 40px 18px 18px;
+  border: 1px solid var(--border); border-radius: 14px; color: var(--text); background: var(--bg);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.updCard:hover { border-color: #f5c77e; box-shadow: 0 6px 20px rgba(180, 83, 9, 0.08); }
+.updName { font-weight: 650; font-size: 15px; }
+.updNote { display: inline-block; width: fit-content; padding: 3px 9px; border-radius: 999px; background: #fff4e0; color: #92400e; font-size: 12.5px; font-weight: 600; }
+.updArrow { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+.updCard:hover .updArrow { color: #b45309; }
+
+/* Introduction. */
+.intro { margin-top: 72px; }
+.intro > * { max-width: 820px; }
+.intro p { margin: 0 0 12px; color: var(--text-muted); font-size: 15px; line-height: 1.7; }

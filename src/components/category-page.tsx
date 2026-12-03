@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { socialMeta } from "@/site/seo";
 import { ArrowRight } from "lucide-react";
+import { SideDeco } from "./site-deco";
 import { ToolIcon } from "./tool-icon";
 import { absUrl, CATEGORIES, SITE } from "@/site/config";
 import { toolPath, toolsInHomeOrder } from "@/site/registry";
@@ -42,6 +43,7 @@ export function CategoryPage({ id }: { id: CategoryId }) {
   return (
     <main className="category-page">
       <section className="category-hero">
+        <SideDeco />
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>

@@ -4,6 +4,7 @@ import { socialMeta } from "@/site/seo";
 import { updated } from "@/content/info/privacy";
 import { STORED_ITEMS } from "@/lib/site-storage";
 import { SITE } from "@/site/config";
+import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
   title: { absolute: `Cookie Policy - ${SITE.name}` },
@@ -16,6 +17,7 @@ export default function Page() {
   return (
     <main>
       <section className="info-hero">
+        <SideDeco />
         <div className="container">
           <h1>Cookie Policy</h1>
           <p>What {SITE.name} stores in your browser, and why.</p>

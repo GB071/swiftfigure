@@ -4,6 +4,7 @@ import { socialMeta } from "@/site/seo";
 import { description, title } from "@/content/info/contact";
 import { SITE } from "@/site/config";
 import { Bug, Lightbulb, Mail } from "lucide-react";
+import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} - ${SITE.name}` },
@@ -16,6 +17,7 @@ export default function Page() {
   return (
     <main>
       <section className="info-hero">
+        <SideDeco />
         <div className="container">
           <h1>Get in touch</h1>
           <p>Found a bug, missing a tool, or got an idea? We&apos;re listening.</p>
