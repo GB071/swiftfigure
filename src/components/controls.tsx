@@ -225,7 +225,7 @@ export function SliderField({
 }) {
   return (
     <div className="form-group">
-      <label className="form-label" htmlFor={id}>
+      <label className="form-label" htmlFor={id} id={`${id}-label`}>
         {label}
       </label>
       <div className="input-wrap">
@@ -249,7 +249,7 @@ export function SliderField({
           max={max}
           step={step}
           value={value === "" ? min : value}
-          aria-label={typeof label === "string" ? label : undefined}
+          aria-labelledby={`${id}-label`}
           style={{ background: paint(+value || 0, min, max) }}
           onChange={(e) => onChange(e.target.value)}
         />

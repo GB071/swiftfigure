@@ -54,8 +54,11 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [x] Swap the placeholder domain; regenerate sitemap (done in code 2026-12-01 at the owner's request; domain still to be bought)
 - [ ] Hostinger nameservers to Cloudflare; add `swiftfigure.com` as the Cloudflare Pages custom domain
 - [ ] Cloudflare email routing, HTTPS, single canonical host
+- [ ] Reserve the "swiftfigure" handle on X, Facebook, Instagram, LinkedIn, Pinterest and YouTube (logo + site link only, no posting); optional later: add them to the Organization schema `sameAs`. No social icons in the site (decided 2026-12-03)
 - [ ] Real contact/privacy addresses; review about, privacy, terms
 - [ ] Phone spot-check; link check; validators clean (validators clean and new pages checked on phone/desktop 2026-12-01; repeat after the domain swap)
+- [x] Lighthouse mobile on 8 key pages (2026-12-03, local build, no compression): Performance 93-98 uncompressed, **98-100 with Brotli** as Cloudflare serves it (first paint 1.1-1.2 s), Accessibility 100, Best Practices 100, SEO 100. The remaining 1-2 points on some pages are JavaScript start-up time (100-150 ms) and vary between runs. Cross-browser sweep (WebKit, Firefox, Chromium; phone and desktop) clean
+- [ ] After going live: PageSpeed Insights on the real URL, Google Rich Results Test on a tool page, real iPhone and Android spot-check
 - [ ] Google Search Console + Bing Webmaster Tools; submit sitemap
 - [ ] Analytics: Cloudflare Web Analytics (cookieless, no consent needed) recommended over GA4, which would need consent; decide
 

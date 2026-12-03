@@ -106,7 +106,7 @@ export function BottomNav() {
     { href: "/", label: "Home", Icon: House, active: path === "/" },
     { href: "/categories", label: "Categories", Icon: LayoutGrid, active: inCategories },
     { href: "/saved", label: "Saved", Icon: Star, active: path === "/saved" },
-    { href: "/more", label: "More", aria: "More settings and information", Icon: Menu, active: ["/more", "/about", "/contact", "/privacy", "/terms"].includes(path) },
+    { href: "/more", label: "Menu", aria: "Menu: settings and information", Icon: Menu, active: ["/more", "/about", "/contact", "/privacy", "/terms"].includes(path) },
   ];
   return (
     <nav className="bottom-nav" aria-label="App">

@@ -15,7 +15,7 @@
   --accent-soft: #FDE68A;
 
   /* === SEMANTIC === */
-  --success: #10B981;
+  --success: #047857; /* emerald-700: 5.5:1 on white, readable as text (was #10B981, 2.5:1) */
   --success-light: #D1FAE5;
   --warning: #F59E0B;
   --warning-light: #FEF3C7;
@@ -3287,3 +3287,6 @@ main section[data-section] { scroll-margin-top: 72px; }
 
 /* Bands that hold the side decorations (src/components/site-deco.tsx). */
 .category-hero { position: relative; }
+
+/* Links inside article text are underlined, not told apart by color alone (WCAG 1.4.1). */
+.content-section p a, .content-section li a, .content-section td a { text-decoration: underline; text-underline-offset: 2px; }
