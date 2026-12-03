@@ -115,7 +115,16 @@ export function validateXml(xml: string, Parser: typeof DOMParser): { ok: true }
   try {
     const d = new Parser().parseFromString(xml, "application/xml");
     const e = d.querySelector("parsererror");
-    return e ? { ok: false, msg: (e.textContent || "").split("\n")[0] } : { ok: true };
+    if (!e) return { ok: true };
+    // Chrome and Safari wrap the message in "This page contains the following
+    // errors: ... Below is a rendering of the page" headings; the message
+    // itself is in the inner div. Firefox puts the line and column on a later
+    // line ("Line Number 1, Column 1:"), so bring that into the message.
+    const all = e.textContent || "";
+    let msg = (e.querySelector("div")?.textContent || all).trim().split("\n")[0];
+    const at = all.match(/Line Number (\d+), Column (\d+)/);
+    if (at && !/line \d+/i.test(msg)) msg += ` (line ${at[1]}, column ${at[2]})`;
+    return { ok: false, msg };
   } catch (e) {
     return { ok: false, msg: (e as Error).message };
   }
@@ -138,6 +147,21 @@ export function urlTransform(v: string, encode: boolean, component: boolean): st
   } catch (e) {
     return "Error: " + (e as Error).message;
   }
+}
+
+/**
+ * Bulk mode: each line encoded or decoded on its own, so a list of URLs or
+ * values stays one per line (instead of the line breaks becoming %0A). A line
+ * that cannot be decoded shows its own error and the rest still convert.
+ */
+export function urlTransformLines(v: string, encode: boolean, component: boolean): string {
+  return v
+    .split(/\r?\n/)
+    .map((line, i) => {
+      const out = urlTransform(line, encode, component);
+      return out.startsWith("Error: ") && !line.startsWith("Error: ") ? `Error on line ${i + 1}: ` + out.slice(7) : out;
+    })
+    .join("\n");
 }
 
 /* ------------------------------------------------------------ Meta tags */

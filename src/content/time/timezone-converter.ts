@@ -192,8 +192,8 @@ const content: ToolContent = {
           ],
           [
             "IST",
-            "Israel Standard (UTC+2)",
-            "Irish Standard (UTC+1, summer)"
+            "India Standard (UTC+5:30)",
+            "Israel Standard (UTC+2) or Irish Standard (UTC+1, summer)"
           ],
           [
             "BST",
@@ -237,7 +237,7 @@ const content: ToolContent = {
     },
     {
       "q": "Should I use time zone abbreviations?",
-      "a": "No, they are genuinely ambiguous. CST means US Central Standard, China Standard and Cuba Standard depending on context, and IST can mean Israel or Ireland. Use IANA zone names such as America/Chicago, or an explicit UTC offset."
+      "a": "No, they are genuinely ambiguous. CST means US Central Standard, China Standard and Cuba Standard depending on context, and IST can mean India, Israel or Ireland. Use IANA zone names such as America/Chicago, or an explicit UTC offset."
     },
     {
       "q": "How should I store times in a database?",

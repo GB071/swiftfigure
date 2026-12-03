@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { Select } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { DateInput } from "@/components/date-input";
-import { CONVERTER_ZONES, clockHHMM, convertZonedInfo, nowInZone, zoneCity, type WallKind } from "@/formulas/time";
+import { CONVERTER_ZONES, PICKER_ZONES, clockHHMM, convertZonedInfo, isValidZone, nowInZone, zoneCity, zoneLabel, type WallKind } from "@/formulas/time";
 import { ArrowLeftRight } from "lucide-react";
 
-const OPTIONS = CONVERTER_ZONES.map((z) => ({ value: z, label: z }));
+const BASE_OPTIONS = PICKER_ZONES.map((z) => ({ value: z, label: zoneLabel(z) }));
 const FIELD = { textAlign: "left", padding: 14, fontSize: 16 } as const;
 
 export default function Calculator() {
@@ -20,6 +20,8 @@ export default function Calculator() {
   const [kind, setKind] = useState<WallKind>("ok");
   // Clock time; null until mounted so pre-rendered markup has no clock.
   const [now, setNow] = useState<number | null>(null);
+  // The picker list, plus the visitor's own zone when it is not in it.
+  const [options, setOptions] = useState(BASE_OPTIONS);
 
   const calc = (v: string, a: string, b: string) => {
     if (!v) return;
@@ -34,12 +36,13 @@ export default function Calculator() {
   };
 
   useEffect(() => {
-    // The old page used the visitor's zone even when it was not in the list,
-    // which left the select empty and stopped the script with a RangeError.
-    // Falling back to UTC keeps the page working.
+    // Start from the visitor's own zone. One outside the picker list is added
+    // to it (the old page left the select empty and threw a RangeError); an
+    // unusable zone name falls back to UTC.
     const local = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-    const a = CONVERTER_ZONES.includes(local) ? local : "UTC";
+    const a = isValidZone(local) ? local : "UTC";
     /* eslint-disable react-hooks/set-state-in-effect -- defaults depend on the visitor's zone and clock */
+    if (!PICKER_ZONES.includes(a)) setOptions([{ value: a, label: zoneLabel(a) + " - your zone" }, ...BASE_OPTIONS]);
     setTz1(a);
     // Default target: London, or New York for visitors already in London.
     setToNow(a, a === "Europe/London" ? "America/New_York" : "Europe/London");
@@ -66,7 +69,7 @@ export default function Calculator() {
               setTz1(v);
               calc(dt1, v, tz2);
             }}
-            options={OPTIONS}
+            options={options}
             ariaLabel="From time zone"
           />
           <div className="mt-2">
@@ -93,7 +96,7 @@ export default function Calculator() {
               setTz2(v);
               calc(dt1, tz1, v);
             }}
-            options={OPTIONS}
+            options={options}
             ariaLabel="To time zone"
           />
           <div className="input-wrap mt-2">

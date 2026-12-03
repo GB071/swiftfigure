@@ -228,9 +228,139 @@ export function validateJson(t: string): Validation {
     return { state: "valid", keys: countKeys(j), depth: jsonDepth(j), type: Array.isArray(j) ? "array" : typeof j };
   } catch (e) {
     const msg = (e as Error).message;
-    const pos = msg.match(/position (\d+)/);
-    const line = pos ? t.slice(0, +pos[1]).split("\n").length : "?";
-    // V8 (Chrome, Node 20+) already says "(line L column C)"; add the line only when missing.
-    return { state: "invalid", message: msg + (pos && !/line \d+/i.test(msg) ? " (line " + line + ")" : "") };
+    // V8 (Chrome, Node 20+) already says "(line L column C)"; other browsers
+    // differ (Safari gives no position), so add our own location when missing.
+    const at = jsonErrorPlace(t);
+    return { state: "invalid", message: msg + (at && !/line \d+/i.test(msg) ? " (line " + at.line + " column " + at.column + ")" : "") };
   }
+}
+
+/* ----------------------------------------------------- JSON error location */
+
+/**
+ * Index of the first character where `src` stops being valid JSON (RFC 8259),
+ * `src.length` when it ends too early, or null when it is valid. Browsers word
+ * JSON.parse errors differently (Safari gives no position at all), so the tools
+ * locate the error themselves and every browser shows the same line and column.
+ */
+export function jsonErrorIndex(src: string): number | null {
+  let i = 0;
+  const n = src.length;
+  const STOP = { pos: 0 }; // thrown to unwind to the top with the error index
+  const fail = (p = i): never => {
+    STOP.pos = p;
+    throw STOP;
+  };
+  const ws = () => {
+    while (i < n && (src[i] === " " || src[i] === "\t" || src[i] === "\n" || src[i] === "\r")) i++;
+  };
+  const digits = () => {
+    const s = i;
+    while (i < n && src[i] >= "0" && src[i] <= "9") i++;
+    if (i === s) fail();
+  };
+  const str = () => {
+    i++; // opening quote
+    for (;;) {
+      if (i >= n) fail();
+      const c = src[i];
+      if (c === '"') return void i++;
+      if (c < " ") fail(); // raw control character, e.g. a literal newline
+      if (c === "\\") {
+        const e = src[i + 1];
+        if (e === "u") {
+          for (let k = i + 2; k < i + 6; k++) if (!/[0-9a-fA-F]/.test(src[k] ?? "")) fail(k);
+          i += 6;
+        } else if (e !== undefined && '"\\/bfnrt'.includes(e)) i += 2;
+        else fail(i + 1);
+      } else i++;
+    }
+  };
+  const num = () => {
+    if (src[i] === "-") i++;
+    if (src[i] === "0") i++;
+    else if (src[i] >= "1" && src[i] <= "9") digits();
+    else fail();
+    if (src[i] === ".") {
+      i++;
+      digits();
+    }
+    if (src[i] === "e" || src[i] === "E") {
+      i++;
+      if (src[i] === "+" || src[i] === "-") i++;
+      digits();
+    }
+  };
+  const value = (): void => {
+    ws();
+    const c = src[i];
+    if (c === "{") {
+      i++;
+      ws();
+      if (src[i] === "}") return void i++;
+      for (;;) {
+        ws();
+        if (src[i] !== '"') fail();
+        str();
+        ws();
+        if (src[i] !== ":") fail();
+        i++;
+        value();
+        ws();
+        if (src[i] === ",") i++;
+        else if (src[i] === "}") return void i++;
+        else fail();
+      }
+    }
+    if (c === "[") {
+      i++;
+      ws();
+      if (src[i] === "]") return void i++;
+      for (;;) {
+        value();
+        ws();
+        if (src[i] === ",") i++;
+        else if (src[i] === "]") return void i++;
+        else fail();
+      }
+    }
+    if (c === '"') return str();
+    if (c === "-" || (c >= "0" && c <= "9")) return num();
+    const w = c === "t" ? "true" : c === "f" ? "false" : c === "n" ? "null" : "";
+    if (!w) fail();
+    // Point at the first wrong letter, e.g. the end of "tru".
+    for (let k = 0; k < w.length; k++) if (src[i + k] !== w[k]) fail(i + k);
+    i += w.length;
+  };
+  try {
+    value();
+    ws();
+    return i < n ? i : null;
+  } catch (e) {
+    if (e === STOP) return Math.min(STOP.pos, n);
+    return null; // e.g. nesting too deep for the call stack: show no location
+  }
+}
+
+export type JsonErrorPlace = { line: number; column: number; excerpt: string; caret: number };
+
+/**
+ * Line and column (both from 1) of the first JSON error, plus up to 60
+ * characters of that line around it and the caret's offset in that excerpt.
+ * Null when the JSON is valid.
+ */
+export function jsonErrorPlace(src: string): JsonErrorPlace | null {
+  const pos = jsonErrorIndex(src);
+  if (pos === null) return null;
+  const start = src.lastIndexOf("\n", pos - 1) + 1;
+  let end = src.indexOf("\n", pos);
+  if (end < 0) end = src.length;
+  const lineText = src.slice(start, end).replace(/\r$/, "").replace(/\t/g, " ");
+  const line = src.slice(0, start).split("\n").length;
+  const col = pos - start; // 0-based
+  const from = Math.max(0, col - 30);
+  const to = Math.min(lineText.length, col + 30);
+  const pre = from > 0 ? "..." : "";
+  const excerpt = pre + lineText.slice(from, to) + (to < lineText.length ? "..." : "");
+  return { line, column: col + 1, excerpt, caret: pre.length + col - from };
 }

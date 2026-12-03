@@ -80,6 +80,96 @@ export function defaultCountdownTarget(now: Date): string {
 
 /* ------------------------------------------------------------- Time zones */
 
+/**
+ * Zones offered in the converter and world-clock pickers, with the country or
+ * region people search for ("India" finds Asia/Kolkata). Grouped west to east
+ * by region. Zone names that older browsers lack (e.g. Europe/Kyiv) are left
+ * out. A visitor whose own zone is missing still gets it: the converter adds it.
+ */
+export const ZONE_PLACES: Record<string, string> = {
+  UTC: "Coordinated Universal Time",
+  "Pacific/Honolulu": "Hawaii",
+  "America/Anchorage": "Alaska",
+  "America/Los_Angeles": "US Pacific",
+  "America/Vancouver": "Canada Pacific",
+  "America/Denver": "US Mountain",
+  "America/Phoenix": "Arizona",
+  "America/Chicago": "US Central",
+  "America/Mexico_City": "Mexico",
+  "America/New_York": "US Eastern",
+  "America/Toronto": "Canada Eastern",
+  "America/Bogota": "Colombia",
+  "America/Lima": "Peru",
+  "America/Halifax": "Canada Atlantic",
+  "America/Santiago": "Chile",
+  "America/St_Johns": "Newfoundland",
+  "America/Sao_Paulo": "Brazil",
+  "America/Argentina/Buenos_Aires": "Argentina",
+  "Europe/London": "UK",
+  "Europe/Dublin": "Ireland",
+  "Europe/Lisbon": "Portugal",
+  "Europe/Paris": "France",
+  "Europe/Berlin": "Germany",
+  "Europe/Madrid": "Spain",
+  "Europe/Rome": "Italy",
+  "Europe/Amsterdam": "Netherlands",
+  "Europe/Brussels": "Belgium",
+  "Europe/Zurich": "Switzerland",
+  "Europe/Stockholm": "Sweden",
+  "Europe/Oslo": "Norway",
+  "Europe/Copenhagen": "Denmark",
+  "Europe/Warsaw": "Poland",
+  "Europe/Athens": "Greece",
+  "Europe/Helsinki": "Finland",
+  "Europe/Istanbul": "Turkey",
+  "Europe/Moscow": "Russia (Moscow)",
+  "Africa/Lagos": "Nigeria",
+  "Africa/Cairo": "Egypt",
+  "Africa/Johannesburg": "South Africa",
+  "Africa/Nairobi": "Kenya",
+  "Asia/Riyadh": "Saudi Arabia",
+  "Asia/Tehran": "Iran",
+  "Asia/Dubai": "UAE",
+  "Asia/Karachi": "Pakistan",
+  "Asia/Kolkata": "India",
+  "Asia/Kathmandu": "Nepal",
+  "Asia/Dhaka": "Bangladesh",
+  "Asia/Bangkok": "Thailand",
+  "Asia/Jakarta": "Indonesia (Jakarta)",
+  "Asia/Singapore": "Singapore",
+  "Asia/Kuala_Lumpur": "Malaysia",
+  "Asia/Manila": "Philippines",
+  "Asia/Hong_Kong": "Hong Kong",
+  "Asia/Shanghai": "China",
+  "Asia/Taipei": "Taiwan",
+  "Asia/Seoul": "South Korea",
+  "Asia/Tokyo": "Japan",
+  "Australia/Perth": "Western Australia",
+  "Australia/Adelaide": "South Australia",
+  "Australia/Brisbane": "Queensland",
+  "Australia/Sydney": "Australia Eastern (NSW, Victoria)",
+  "Pacific/Auckland": "New Zealand",
+};
+
+export const PICKER_ZONES = Object.keys(ZONE_PLACES);
+
+/** "Asia/Kolkata" -> "Asia/Kolkata (India)"; zones outside the list show as named. */
+export function zoneLabel(z: string): string {
+  const name = z.replace(/_/g, " ");
+  return ZONE_PLACES[z] ? `${name} (${ZONE_PLACES[z]})` : name;
+}
+
+/** A zone name this browser can use (unknown or misspelled names throw). */
+export function isValidZone(z: string): boolean {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: z });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Clocks shown under the converter (Kolkata restored 2026-12-03, as on the old page). */
 export const CONVERTER_ZONES = [
   "UTC",
   "America/New_York",
@@ -95,32 +185,11 @@ export const CONVERTER_ZONES = [
   "Africa/Cairo",
   "Africa/Johannesburg",
   "Asia/Dubai",
+  "Asia/Kolkata",
   "Asia/Shanghai",
   "Asia/Tokyo",
   "Asia/Singapore",
   "Asia/Seoul",
-  "Australia/Sydney",
-  "Pacific/Auckland",
-];
-
-export const WORLD_CLOCK_ZONES = [
-  "UTC",
-  "America/New_York",
-  "America/Los_Angeles",
-  "America/Chicago",
-  "America/Sao_Paulo",
-  "Europe/London",
-  "Europe/Paris",
-  "Europe/Berlin",
-  "Europe/Moscow",
-  "Africa/Cairo",
-  "Africa/Johannesburg",
-  "Asia/Dubai",
-  "Asia/Bangkok",
-  "Asia/Shanghai",
-  "Asia/Tokyo",
-  "Asia/Seoul",
-  "Asia/Singapore",
   "Australia/Sydney",
   "Pacific/Auckland",
 ];

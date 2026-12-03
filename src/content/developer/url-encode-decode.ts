@@ -8,7 +8,7 @@ const content: ToolContent = {
   "ogTitle": "URL Encoder &amp; Decoder - Percent Encoding",
   "description": "Free URL encoder and decoder. Percent-encode strings for safe use in URLs and query parameters, or decode them back, in your browser.",
   "keywords": "URL encoder, URL decoder, percent encoding, encodeURIComponent, urlencode, query string encoder",
-  "features": "Full-URI and component encoding modes, decoding, browser-only",
+  "features": "Full-URI and component encoding modes, decoding, bulk mode for one value per line, browser-only",
   "appCategory": "DeveloperApplication",
   "howto": [
     {
@@ -276,6 +276,10 @@ const content: ToolContent = {
     {
       "q": "What is double encoding and why is it a problem?",
       "a": "It happens when an already-encoded value is encoded again, turning %20 into %2520. The receiving end decodes once and gets %20 as literal text rather than a space. It usually occurs when a value passes through several layers each applying encoding."
+    },
+    {
+      "q": "Can I encode a list of URLs or values at once?",
+      "a": "Yes. Tick One per line (bulk) and paste one value per line. Each line is encoded or decoded on its own, so the list keeps its line breaks instead of them becoming %0A. If one line cannot be decoded, the output says which line, and the rest still convert."
     },
     {
       "q": "Is my data sent anywhere?",

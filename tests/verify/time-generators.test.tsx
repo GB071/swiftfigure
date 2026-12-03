@@ -31,7 +31,7 @@ import TodoList from "@/calculators/productivity/todo-list";
 import ProsCons from "@/calculators/productivity/pros-cons";
 
 import { parseDay } from "@/formulas/dates";
-import { bizAdd, bizCount, clockDate, clockHHMM, clockHHMMSS, convertZoned, convertZonedInfo, countdownParts, fmtZoned, relTime, tzOffset, zonedToUtc } from "@/formulas/time";
+import { bizAdd, bizCount, clockDate, clockHHMM, clockHHMMSS, convertZoned, convertZonedInfo, countdownParts, fmtZoned, isValidZone, PICKER_ZONES, relTime, tzOffset, zonedToUtc, zoneLabel } from "@/formulas/time";
 import { decimalHours, durationBetween, formatDuration, formatTime12, formatTime24, parseTime, readDuration, shiftTime } from "@/formulas/duration";
 import { QRErrorCorrectLevel, QRTooLongError, drawQR, makeQR, qrMatrix, qrPayload, type ECName, type QRFields } from "@/formulas/qrcode";
 import { NAME_SUFFIXES, QUOTES, businessNames, decisionOptions, nextQuote, pick, quoteText, randomNames } from "@/formulas/generators";
@@ -415,9 +415,16 @@ describe("time zone converter: rendered", () => {
     });
   });
 
-  it("the zone list has no Indian or 30/45-minute zone (noted, not a bug)", () => {
+  // Changed 2026-12-03: the pickers offer 60+ zones with country names, India
+  // and the 30/45-minute zones included, and the clocks show Kolkata again.
+  it("offers India, Nepal and other half-hour zones, searchable by country", () => {
+    for (const z of ["Asia/Kolkata", "Asia/Kathmandu", "Australia/Adelaide", "America/St_Johns", "Asia/Tehran"]) expect(PICKER_ZONES).toContain(z);
+    expect(zoneLabel("Asia/Kolkata")).toBe("Asia/Kolkata (India)");
+    expect(zoneLabel("America/New_York")).toBe("America/New York (US Eastern)");
+    for (const z of PICKER_ZONES) expect(isValidZone(z), z).toBe(true);
+    expect(isValidZone("Mars/Olympus")).toBe(false);
     const d = react(TimezoneConverter, { now: Date.UTC(2026, 2, 6, 15, 4) });
-    expect(d.read("clocks")).not.toMatch(/Kolkata|Kathmandu|Adelaide/);
+    expect(d.read("clocks")).toMatch(/Kolkata\s*20:34/);
     d.close();
   });
 });

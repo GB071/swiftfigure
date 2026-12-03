@@ -27,9 +27,23 @@ describe("fmtNumIn / fmtMoneyIn", () => {
     expect(fmtNumIn(-0.004, 2, "en-US")).toBe("0.00");
   });
 
-  it("treats non-finite input as zero", () => {
+  it("treats NaN (an empty field) as zero", () => {
     expect(fmtNumIn(NaN)).toBe("0");
-    expect(fmtMoneyIn(Infinity, "$", "USD")).toBe("$0");
+    expect(fmtMoneyIn(NaN, "$", "USD")).toBe("$0");
+  });
+
+  // Changed 2026-12-03 after the cross-browser test: an overflow used to show
+  // "$0", a wrong answer, and results past ~16 digits printed meaningless
+  // digits that differ between Chrome and Safari.
+  it("says an overflow is too large instead of showing zero", () => {
+    expect(fmtMoneyIn(Infinity, "$", "USD")).toBe("Too large to show");
+    expect(fmtNumIn(-Infinity)).toBe("Too large to show");
+  });
+  it("shows a quadrillion and up in scientific notation", () => {
+    expect(fmtNumIn(999_999_999_999_999)).toBe("999,999,999,999,999");
+    expect(fmtNumIn(1e15)).toBe("1E15");
+    expect(fmtMoneyIn(1.7836322799921658e300, "$", "USD")).toBe("$1.784E300");
+    expect(fmtMoneyIn(-2.5e20, "€", "EUR", 2, "de-DE")).toBe("-2,5E20 €");
   });
 });
 

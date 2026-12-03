@@ -373,11 +373,15 @@ describe("developer parity", { timeout: 120000 }, () => {
     cases.push({ name: "error on line 3", steps: [{ set: "in", value: '{\n"a": 1,\n"b": tru\n}' }] });
     // Fixed: when the engine message already says "(line L column C)" the old
     // page appended "(line L)" again. Compare with that duplicate removed.
+    // Added 2026-12-03: when the engine message has no position, the new tool
+    // appends its own "(line L column C)"; compare with that suffix removed.
     const outs = ["status", "size", "keys", "depth", "type", "status@style.color"];
     for (const c of cases) {
       const want = await legacyRun("developer/json-validator.html", c.steps, outs);
       want[0] = want[0].replace(/(\(line \d+ column \d+\)) \(line \d+\)$/, "$1");
-      expect(await reactRun(JsonValidator, c.steps, outs), c.name || JSON.stringify(c.steps)).toEqual(want);
+      const got = await reactRun(JsonValidator, c.steps, outs);
+      if (!/line \d+/.test(want[0])) got[0] = got[0].replace(/ \(line \d+ column \d+\)$/, "");
+      expect(got, c.name || JSON.stringify(c.steps)).toEqual(want);
     }
     console.log("json-validator cases:", cases.length);
   });

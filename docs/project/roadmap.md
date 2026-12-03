@@ -70,6 +70,33 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [ ] Apply to AdSense
 - [ ] Later: Journey by Mediavine once traffic qualifies (verify current thresholds)
 
+## Launch growth plan (agreed 2026-12-03)
+
+A new domain does not rank for broad terms ("mortgage calculator") held by
+long-established sites. Win specific searches with better tools, and earn
+links. Do not spread effort evenly over every tool.
+
+**Priority tools (10):** UK take-home pay, stamp duty, paycheck, mortgage,
+compress image, PDF to JPG, JSON formatter, word counter, percentage, profit
+margin. Revisit the list with Search Console data after 60-90 days.
+
+1. [ ] Launch: buy the domain, deploy, submit the sitemap to Google Search Console **and** Bing Webmaster Tools (Bing indexes new sites faster)
+2. [ ] Before writing for each priority tool, look at the pages ranking for its main and specific searches: what they lack, what people ask (Google's "People also ask"), and their search demand (Keyword Planner or Search Console, not guesses)
+3. [ ] Make each priority tool clearly better than those pages: missing features, clearer results, worked examples. Done so far:
+   - [x] JSON formatter and validator: line, column and a caret under the first error, the same in every browser (2026-12-03)
+   - [x] URL encoder: bulk mode, one value per line (2026-12-03)
+4. [ ] Specific-search pages only where each page is genuinely useful (its own figures from the formula scripts, a real question answered). No mass-produced near-duplicates
+5. [ ] Links to the priority pages:
+   - [ ] Embeddable calculator code that includes a link back (finance bloggers, estate agents)
+   - [ ] Genuine answers on Reddit, Quora and forums (r/UKPersonalFinance, r/personalfinance), linking only when the tool answers the question
+   - [ ] Free-tool directories and Product Hunt (image and PDF tools)
+   - [ ] Expert-quote requests from journalists (Qwoted, Featured.com)
+6. [ ] Other channels: Pinterest for money topics; short videos that link to a calculator
+7. [ ] After 60-90 days: pages with impressions at positions 8-20 get improved first; put more effort into what is working
+
+Expect a slow start for 3-6 months and real growth around 6-12 months. Links
+and specific-search pages decide the outcome more than the number of tools.
+
 ## Phase 5 - Growth (from the strategy plan)
 
 | Period | Focus |

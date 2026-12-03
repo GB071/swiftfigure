@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Select } from "@/components/controls";
-import { WORLD_CLOCK_DEFAULT, WORLD_CLOCK_ZONES, clockDate, clockHHMMSS } from "@/formulas/time";
+import { PICKER_ZONES, WORLD_CLOCK_DEFAULT, clockDate, clockHHMMSS, zoneLabel } from "@/formulas/time";
 
 const KEY = "worldclock";
-const OPTIONS = WORLD_CLOCK_ZONES.map((z) => ({ value: z, label: z }));
+const OPTIONS = PICKER_ZONES.map((z) => ({ value: z, label: zoneLabel(z) }));
 
 function save(list: string[]) {
   try {
@@ -26,7 +26,7 @@ function safe(fn: () => string, fallback: string) {
 
 export default function Calculator() {
   const [picked, setPicked] = useState<string[]>(WORLD_CLOCK_DEFAULT);
-  const [addTz, setAddTz] = useState(WORLD_CLOCK_ZONES[0]);
+  const [addTz, setAddTz] = useState(PICKER_ZONES[0]);
   // null until mounted: the pre-rendered page shows the old placeholders.
   const [now, setNow] = useState<number | null>(null);
 

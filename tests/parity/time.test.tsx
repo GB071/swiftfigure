@@ -180,24 +180,24 @@ describe("time parity", () => {
     cases.push({ name: "use current time", steps: [{ set: "tz1", value: "Asia/Tokyo" }, { set: "dt1", value: "2020-01-01T00:00" }, { advance: 5000 }, { click: "now" }] });
     cases.push({ name: "empty date keeps result", steps: [{ set: "dt1", value: "2026-05-05T05:05" }, { set: "dt1", value: "" }, { set: "tz2", value: "Europe/Moscow" }] });
     // Local zones in the converter's list; the old page breaks for others (see below).
-    // The old page showed one more clock (an Indian city) that the new zone list drops.
-    // The pattern must match the old page's output; delete it with the old site.
-    const dropLegacyOnlyClock = (out: string, sel: string) => (sel === "clocks" ? out.replace(/Kolkata\d\d:\d\d/, "") : out);
     // The new default target zone differs from the old page, so pin it first.
     const pinTarget = cases.map((c) => ({ ...c, steps: [{ set: "tz2", value: "Asia/Dubai" }, ...c.steps] }));
     for (const tz of ["Europe/London", "America/New_York", "Asia/Tokyo"])
-      inZone(tz, () => expectParityX({ legacy: "time/timezone-converter.html", Component: TimezoneConverter, outputs, cases: pinTarget, options: { now: NOW }, legacyFix: dropLegacyOnlyClock }));
+      inZone(tz, () => expectParityX({ legacy: "time/timezone-converter.html", Component: TimezoneConverter, outputs, cases: pinTarget, options: { now: NOW } }));
   }, 120000);
 
-  it("time zone converter falls back to UTC for a local zone outside its list", () => {
+  it("time zone converter starts from a local zone outside its list", () => {
     // The old page leaves the select empty and throws here, so there is
-    // nothing to compare against.
-    // Visitor zones outside the converter list fall back to UTC.
-    for (const tz of ["Europe/Madrid", "Asia/Kathmandu"])
+    // nothing to compare against. Since 2026-12-03 the visitor's zone is
+    // added to the picker and selected (it fell back to UTC before).
+    for (const [tz, wall] of [
+      ["Atlantic/Azores", "2026-03-06T14:04"],
+      ["Pacific/Chatham", "2026-03-07T04:49"],
+    ])
       inZone(tz, () => {
         const d = react(TimezoneConverter, { now: NOW });
-        expect(d.read("value:tz1")).toBe("UTC");
-        expect(d.read("value:dt1")).toBe("2026-03-06T15:04");
+        expect(d.read("value:tz1")).toBe(tz);
+        expect(d.read("value:dt1")).toBe(wall);
         expect(d.read("value:dt2")).toBe("Fri, Mar 6, 2026, 03:04 PM"); // default target: London (GMT in March)
         d.close();
       });

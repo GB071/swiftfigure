@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { urlTransform } from "@/formulas/text-tools";
+import { urlTransform, urlTransformLines } from "@/formulas/text-tools";
 import { CopyBtn } from "./copy-btn";
 
 type Mode = "enc" | "dec";
@@ -12,7 +12,9 @@ export default function Calculator() {
   const [labelled, setLabelled] = useState(false);
   const [input, setInput] = useState("Hello World & special=characters?");
   const [component, setComponent] = useState(true);
-  const out = urlTransform(input, mode === "enc", component);
+  // Bulk: each line converted on its own, e.g. a list of URLs or query values.
+  const [perLine, setPerLine] = useState(false);
+  const out = (perLine ? urlTransformLines : urlTransform)(input, mode === "enc", component);
 
   return (
     <>
@@ -56,6 +58,12 @@ export default function Calculator() {
         <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
           <input type="checkbox" id="component" checked={component} onChange={(e) => setComponent(e.target.checked)} /> Encode/decode URI component
           (recommended)
+        </label>
+      </div>
+      <div style={{ marginTop: 8 }}>
+        <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+          <input type="checkbox" id="perLine" checked={perLine} onChange={(e) => setPerLine(e.target.checked)} /> One per line (bulk): convert each line
+          separately
         </label>
       </div>
     </>

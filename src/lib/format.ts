@@ -68,9 +68,35 @@ function roundLikeToFixed(n: number, decimals: number): number {
   return r === 0 ? 0 : n < 0 ? -r : r;
 }
 
+/**
+ * Results this large (a quadrillion and up) are shown in scientific notation,
+ * "1.784E30", rather than as dozens of digits: past about 16 digits a double
+ * has no real precision left, and browsers even print those digits differently.
+ */
+export const SCI_FROM = 1e15;
+export const TOO_LARGE = "Too large to show";
+
+function sciFormat(locale: string, currency?: string): Intl.NumberFormat {
+  const key = `${locale}|sci|${currency ?? ""}`;
+  let f = numFormats.get(key);
+  if (!f) {
+    const opts: Intl.NumberFormatOptions = { notation: "scientific", maximumSignificantDigits: 4 };
+    if (currency) Object.assign(opts, { style: "currency", currency, currencyDisplay: "symbol" });
+    try {
+      f = new Intl.NumberFormat(locale, opts);
+    } catch {
+      f = new Intl.NumberFormat(DEFAULT_LOCALE, opts);
+    }
+    numFormats.set(key, f);
+  }
+  return f;
+}
+
 /** Grouped number in `locale`: fmtNumIn(1234.5, 2, "de-DE") === "1.234,50". */
 export function fmtNumIn(n: number, decimals = 0, locale = DEFAULT_LOCALE): string {
+  if (n === Infinity || n === -Infinity) return TOO_LARGE; // an overflow, not zero
   if (!isFinite(n)) return "0";
+  if (Math.abs(n) >= SCI_FROM) return sciFormat(locale).format(n);
   return numberFormat(locale, decimals).format(roundLikeToFixed(n, decimals));
 }
 
@@ -79,8 +105,10 @@ export function fmtNumIn(n: number, decimals = 0, locale = DEFAULT_LOCALE): stri
  * currency: fmtMoneyIn(1234, "€", "EUR", 0, "de-DE") === "1.234 €".
  */
 export function fmtMoneyIn(n: number, symbol: string, code: string, decimals = 0, locale = DEFAULT_LOCALE): string {
+  if (n === Infinity || n === -Infinity) return TOO_LARGE; // an overflow, not zero
   if (!isFinite(n)) n = 0;
-  const parts = numberFormat(locale, decimals, code).formatToParts(roundLikeToFixed(n, decimals));
+  const big = Math.abs(n) >= SCI_FROM;
+  const parts = (big ? sciFormat(locale, code) : numberFormat(locale, decimals, code)).formatToParts(big ? n : roundLikeToFixed(n, decimals));
   // The locale's own spacing for its symbol is kept ("€ 5" in Dutch, "$5" in
   // US English); only the symbol text is swapped for ours.
   let out = "";

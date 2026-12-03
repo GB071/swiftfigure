@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { formatJson, type JsonMode } from "@/formulas/data-convert";
 import { CopyBtn } from "./copy-btn";
+import { JsonErrorView } from "./json-error";
 import { StatusIcon } from "@/components/status-icon";
 import { Notice } from "@/components/notice";
 
@@ -58,6 +59,7 @@ export default function Calculator() {
         <StatusIcon ok={status?.ok} />
         {status?.text ?? ""}
       </div>
+      {status && !status.ok && <JsonErrorView src={input} />}
       {warning && (
         <Notice tone="warning" id="precision">
           {warning}
