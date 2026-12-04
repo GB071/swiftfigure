@@ -7,6 +7,7 @@ not reopen settled questions.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-04 | Other languages: pilot one language (German by default) on 10-15 universal tools around March 2027, after Search Console data; reviewed translations, `/de/` URLs with hreflang, country-specific tools only if the pilot works. Plan in roadmap Phase 2 | Most EU searches are in the local language, but translating before there is search data, or by mass machine translation, risks wasted work and Google's scaled-content policy |
 | 2026-12-04 | Analytics: Cloudflare Web Analytics (cookieless, no consent banner). Automatic setup: Cloudflare injects the beacon at the edge, so `SITE.webAnalyticsToken` stays empty (a token would double-count); `SITE.webAnalytics` switches the Privacy and Cookie policy wording. Currency guess: device time zone now breaks ties when the browser languages name no country or only the US (en-US is the factory default on many devices) | Owner chose Cloudflare over GA4, which would need a consent banner |
 | 2026-12-04 | Crawl fixes: HSTS header (1 year, no includeSubDomains/preload), llms.txt H2 sections hold only link items, `logo@3x.png` renamed `logo-3x.png` (Cloudflare 307-redirected the `@`), Offer `url` in WebApplication schema, meta keywords removed, longer titles on info pages. Not changed: lorem-ipsum hits (link to the Lorem Ipsum tool), ssa.gov 403 (bot block), FAQ/HowTo rich results (Google retired them) | From the 2026-12-04 site crawl export |
 | 2026-12-04 | One-line "estimates, not financial or tax advice" notice (medical for health) under every financial, business and health calculator, linking to the Terms; set per category in `tool-page.tsx`. Terms: removed the false third-party API claim, expanded the accuracy section | Money and health results should say on the page that they are estimates, not only in the Terms |
@@ -71,4 +72,3 @@ Deferred on purpose (2026-11-30); revisit after launch.
 | Question | Options | Notes |
 | --- | --- | --- |
 | Server-based SEO tools (website status checker, redirect checker, live-URL meta tag analyzer) | Cloudflare Pages Function / Cloudflare Worker / skip | They must fetch other sites, which browsers block (CORS). A Pages Function on the free plan fits the budget; build after the domain is bought. Rate-limit it so it cannot be abused to hit third-party sites. Added 2026-11-30 |
-| Other languages | Separate translated URLs (`/de/...`) with hreflang, after the English launch | Not IP-switched content. Proposed 2026-11-30 |
