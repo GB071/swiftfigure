@@ -3,11 +3,14 @@ import { TITLE_MAX_PX, textWidth } from "./text-width";
 
 export const SITE = {
   name: "SwiftFigure",
-  // Locked by the owner on 2026-12-01 (purchase pending; see CLAUDE.md).
-  // Canonicals, sitemap, Open Graph and schema URLs all derive from this.
+  // Purchased 2026-12-04. Canonicals, sitemap, Open Graph and schema URLs
+  // all derive from this.
   url: "https://swiftfigure.com",
-  // Works once Cloudflare Email Routing is set up for the domain.
+  // Cloudflare Email Routing forwards it to the owner (set up 2026-12-04).
   email: "hello@swiftfigure.com",
+  // Cloudflare Turnstile site key (public) for the contact form. While empty,
+  // the form opens the visitor's email app instead of sending directly.
+  turnstileSiteKey: "",
   // Display ads. Off until AdSense is approved (roadmap Phase 4); while off,
   // ad slots render nothing.
   adsEnabled: false,

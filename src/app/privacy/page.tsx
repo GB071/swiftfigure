@@ -70,11 +70,25 @@ export default function Page() {
           </p>
 
           <h2>If you email us</h2>
-          <p>
-            The contact form opens your own email app; nothing is sent until you send the email yourself. When you write
-            to us we receive your email address and your message. We use them only to reply, and delete them when they
-            are no longer needed for that. Our legal basis is our legitimate interest in answering you.
-          </p>
+          {SITE.turnstileSiteKey ? (
+            <p>
+              When you send the contact form, your name, email address, topic and message go through Cloudflare, our
+              hosting provider, and are delivered to our inbox as an email. Before sending, Cloudflare Turnstile checks
+              that the form is not being sent by a bot; Cloudflare processes technical details such as your IP address
+              and browser for that check only (see the{" "}
+              <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener" target="_blank">
+                Turnstile privacy addendum
+              </a>
+              ). The same applies if you email us directly. We use what you send only to reply, and delete it when it is
+              no longer needed for that. Our legal basis is our legitimate interest in answering you.
+            </p>
+          ) : (
+            <p>
+              The contact form opens your own email app; nothing is sent until you send the email yourself. When you write
+              to us we receive your email address and your message. We use them only to reply, and delete them when they
+              are no longer needed for that. Our legal basis is our legitimate interest in answering you.
+            </p>
+          )}
 
           <h2>Sharing a page</h2>
           <p>

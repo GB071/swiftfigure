@@ -67,14 +67,21 @@ Planned addresses: `hello@swiftfigure.com` (contact page),
 
 ## Once purchased - checklist
 
-- [ ] Set `url: "https://swiftfigure.com"` in `src/site/config.ts` and rebuild
-- [ ] Rebrand CalcHub to SwiftFigure (logo, titles, JSON-LD, about page)
+Live since 2026-12-04: Cloudflare Worker `swiftfigure` (static assets from
+`out/`, config in `wrangler.jsonc`), built from GitHub `main` on every push.
+Custom domains `swiftfigure.com` and `www.swiftfigure.com`; the workers.dev
+URLs are switched off so there is no duplicate copy.
+
+
+- [x] Set `url: "https://swiftfigure.com"` in `src/site/config.ts` and rebuild (2026-12-01)
+- [x] Rebrand CalcHub to SwiftFigure (logo, titles, JSON-LD, about page)
 - [x] Nameservers to Cloudflare (2026-12-04: augustus.ns.cloudflare.com, walk.ns.cloudflare.com; zone active, Free plan)
-- [ ] Email routing set up and tested
-- [ ] Pick one canonical host (bare `swiftfigure.com` or `www`) and redirect the other
-- [ ] HTTPS on, HTTP redirects to HTTPS
-- [ ] `robots.txt` points at `https://swiftfigure.com/sitemap.xml`
-- [ ] Contact and privacy pages show the real addresses
+- [x] Email routing on (2026-12-04): `hello@swiftfigure.com` forwards to the owner's personal inbox (the only address the site uses; `privacy@` not needed). Hostinger's no-email lock records removed; DMARC set to `p=none` until sending is set up. Test email pending
+- [x] Canonical host is bare `swiftfigure.com`; `www` 301-redirects to it (Cloudflare Single Redirect, 2026-12-04)
+- [x] HTTPS on, HTTP 301-redirects to HTTPS (Always Use HTTPS), minimum TLS 1.2 (2026-12-04)
+- [x] `robots.txt` points at `https://swiftfigure.com/sitemap.xml` (checked live 2026-12-04)
+- [x] Contact and privacy pages show the real address (`hello@swiftfigure.com`)
+- [ ] Contact form live: Turnstile widget created, Worker secrets `CONTACT_TO` and `TURNSTILE_SECRET` set, site key in `SITE.turnstileSiteKey`
 - [ ] Verify in Google Search Console; submit the sitemap
 - [ ] Diary note: transfer to Cloudflare Registrar before the first renewal
 
