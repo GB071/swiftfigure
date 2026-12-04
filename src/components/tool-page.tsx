@@ -10,7 +10,7 @@ import { Article } from "./article";
 import { ToolIcon } from "./tool-icon";
 import { absUrl, CATEGORIES, fullTitle, plain, POPULAR, SITE, decode } from "@/site/config";
 import { getTool, toolPath, toolsInCategory } from "@/site/registry";
-import type { SidebarBox, ToolContent } from "@/site/types";
+import type { CategoryId, SidebarBox, ToolContent } from "@/site/types";
 
 /** Page metadata for a tool page. */
 export function toolMetadata(id: string, c: ToolContent): Metadata {
@@ -108,6 +108,14 @@ function Sidebar({ id, boxes }: { id: string; boxes: SidebarBox[] }) {
   );
 }
 
+// Under the calculator on money and health tools: the result is an estimate,
+// not advice. Other categories rely on the footer and the Terms page.
+const DISCLAIMERS: Partial<Record<CategoryId, string>> = {
+  financial: "Results are estimates for information only, not financial or tax advice. Check important decisions with a qualified professional.",
+  business: "Results are estimates for information only, not financial or tax advice. Check important decisions with a qualified professional.",
+  health: "Results are estimates for information only, not medical advice. Talk to a doctor or other qualified professional about your health.",
+};
+
 /** The full tool page: breadcrumb, header, calculator, article and sidebar. */
 export function ToolPage({ id, content, children }: { id: string; content: ToolContent; children: ReactNode }) {
   const tool = getTool(id);
@@ -132,6 +140,11 @@ export function ToolPage({ id, content, children }: { id: string; content: ToolC
           <p dangerouslySetInnerHTML={{ __html: content.intro }} />
         </header>
         {children}
+        {DISCLAIMERS[tool.category] && (
+          <p className="tool-disclaimer">
+            {DISCLAIMERS[tool.category]} <Link href="/terms">Terms of use</Link>
+          </p>
+        )}
         <ResultBar />
         <RecentTracker id={id} />
         <AdSlot placement="tool-below-calculator" />
