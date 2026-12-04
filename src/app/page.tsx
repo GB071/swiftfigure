@@ -19,7 +19,6 @@ import s from "./home.module.css";
 export const metadata: Metadata = {
   title: { absolute: `${SITE.name} - Free Online Calculators and Tools` },
   description: "Free online calculators and tools for loans, mortgages, investments, health, math, text, developer and SEO tasks. Fast, private and no signup needed.",
-  keywords: "online calculators, free calculators, loan calculator, mortgage calculator, text tools, developer tools, free online tools",
   alternates: { canonical: "/" },
   ...socialMeta({ title: `${SITE.name} - Free Online Calculators and Tools`, description: "Free online calculators and tools with instant results, for money, health, math, text and code.", path: "/" }),
 };

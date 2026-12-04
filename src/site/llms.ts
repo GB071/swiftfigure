@@ -38,7 +38,7 @@ export function llmsText(): string {
   for (const c of categoryOrder()) {
     const cat = CATEGORIES[c];
     if (!cat) continue;
-    lines.push(`## ${cat.title}`, "", `${cat.description} Overview: ${absUrl("/" + c)}`, "");
+    lines.push(`## ${cat.title}`, "", `- [${cat.title} overview](${absUrl("/" + c)}): ${cat.description}`);
     for (const t of toolsInHomeOrder(c)) lines.push(`- [${t.name}](${absUrl(toolPath(t.id))}): ${t.desc}`);
     lines.push("");
   }

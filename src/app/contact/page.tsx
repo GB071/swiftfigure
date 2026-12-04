@@ -7,10 +7,10 @@ import { Bug, Lightbulb, Mail } from "lucide-react";
 import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
-  title: { absolute: `${title} - ${SITE.name}` },
+  title: { absolute: `Contact ${SITE.name} - Feedback, Bugs and Tool Requests` },
   description,
   alternates: { canonical: "/contact" },
-  ...socialMeta({ title: `${title} - ${SITE.name}`, description: description, path: "/contact" }),
+  ...socialMeta({ title: `Contact ${SITE.name} - Feedback, Bugs and Tool Requests`, description: description, path: "/contact" }),
 };
 
 export default function Page() {

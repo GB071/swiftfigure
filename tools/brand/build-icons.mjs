@@ -11,7 +11,7 @@
  *
  * Writes to public/: favicon.ico (16+32+48), favicon-16/32/48.png,
  * apple-touch-icon.png (180), icon-192.png, icon-512.png, logo.png and
- * logo@3x.png (header, 2x and 3x), og-image.png (1200x630 social card).
+ * logo-3x.png (header, 2x and 3x), og-image.png (1200x630 social card).
  * Node standard library only.
  */
 import fs from "node:fs";
@@ -237,7 +237,7 @@ const LOGO_H = 72;
 const logoImg = resize(logo, Math.round((logo.w * LOGO_H) / logo.h), LOGO_H);
 write("logo.png", encodePng(logoImg));
 // 3x for the sharpest phone screens (used through srcset).
-write("logo@3x.png", encodePng(resize(logo, Math.round((logo.w * 108) / logo.h), 108)));
+write("logo-3x.png", encodePng(resize(logo, Math.round((logo.w * 108) / logo.h), 108)));
 
 // Social card: logo centered on white, 1200x630.
 const OG_W = 1200, OG_H = 630, ogLogoW = 880;

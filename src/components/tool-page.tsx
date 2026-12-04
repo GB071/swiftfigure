@@ -19,7 +19,6 @@ export function toolMetadata(id: string, c: ToolContent): Metadata {
   return {
     title: { absolute: decode(fullTitle(c.title)) },
     description: decode(c.description),
-    keywords: c.keywords,
     alternates: { canonical: url },
     robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
     ...socialMeta({ title: social, description: decode(c.description), path: url }),
@@ -39,7 +38,7 @@ function jsonLd(id: string, c: ToolContent) {
       applicationCategory: c.appCategory || "UtilitiesApplication",
       operatingSystem: "Any",
       browserRequirements: "Requires JavaScript",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url },
       description: plain(c.schemaDescription || c.description),
       ...(c.features ? { featureList: c.features } : {}),
     },

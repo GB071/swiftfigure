@@ -6,10 +6,10 @@ import { SITE } from "@/site/config";
 import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
-  title: { absolute: `${title} - ${SITE.name}` },
+  title: { absolute: `Privacy Policy - How ${SITE.name} Handles Your Data` },
   description,
   alternates: { canonical: "/privacy" },
-  ...socialMeta({ title: `${title} - ${SITE.name}`, description: description, path: "/privacy" }),
+  ...socialMeta({ title: `Privacy Policy - How ${SITE.name} Handles Your Data`, description: description, path: "/privacy" }),
 };
 
 export default function Page() {

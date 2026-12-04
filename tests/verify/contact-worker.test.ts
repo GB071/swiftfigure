@@ -70,7 +70,7 @@ describe("email", () => {
     expect(html).toContain("New message from Zoë");
     expect(html).toContain("The loan chart is upside down.");
     expect(html).toContain('href="mailto:ada@example.com?subject=Re%3A%20Bug%20report"');
-    expect(html).toContain("https://swiftfigure.com/logo@3x.png");
+    expect(html).toContain("https://swiftfigure.com/logo-3x.png");
   });
 
   it("escapes everything the visitor typed in the HTML", () => {

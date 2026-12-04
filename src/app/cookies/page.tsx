@@ -7,10 +7,10 @@ import { SITE } from "@/site/config";
 import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
-  title: { absolute: `Cookie Policy - ${SITE.name}` },
+  title: { absolute: `Cookie Policy - Cookies and Browser Storage on ${SITE.name}` },
   description: "SwiftFigure cookie policy: we set no cookies and use no ads or analytics. See exactly what a few features store in your browser and how to clear it.",
   alternates: { canonical: "/cookies" },
-  ...socialMeta({ title: `Cookie Policy - ${SITE.name}`, description: "SwiftFigure cookie policy: we set no cookies and use no ads or analytics. See exactly what a few features store in your browser and how to clear it.", path: "/cookies" }),
+  ...socialMeta({ title: `Cookie Policy - Cookies and Browser Storage on ${SITE.name}`, description: "SwiftFigure cookie policy: we set no cookies and use no ads or analytics. See exactly what a few features store in your browser and how to clear it.", path: "/cookies" }),
 };
 
 export default function Page() {

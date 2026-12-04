@@ -120,7 +120,7 @@ export function contactHtml(input: ContactInput, opts: { siteName: string; siteU
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border:1px solid #E8E8EC;border-radius:14px;font-family:${font};">
 <tr><td style="padding:22px 28px;border-bottom:1px solid #E8E8EC;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td><a href="${opts.siteUrl}" style="text-decoration:none;"><img src="${opts.siteUrl}/logo@3x.png" width="166" height="30" alt="${esc(opts.siteName)}" style="display:block;border:0;"></a></td>
+<td><a href="${opts.siteUrl}" style="text-decoration:none;"><img src="${opts.siteUrl}/logo-3x.png" width="166" height="30" alt="${esc(opts.siteName)}" style="display:block;border:0;"></a></td>
 <td align="right" style="color:#71717A;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;">Contact form</td>
 </tr></table>
 </td></tr>

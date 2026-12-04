@@ -18,7 +18,7 @@ function Logo({ priority }: { priority?: boolean }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src="/logo.png"
-      srcSet="/logo.png 2x, /logo@3x.png 3x"
+      srcSet="/logo.png 2x, /logo-3x.png 3x"
       alt={SITE.name}
       width={199}
       height={36}

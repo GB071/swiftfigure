@@ -7,11 +7,11 @@ import { CATEGORIES, SITE } from "@/site/config";
 import type { CategoryId } from "@/site/types";
 
 export const metadata: Metadata = {
-  title: { absolute: `All Categories | ${SITE.name}` },
+  title: { absolute: `All Categories - Free Calculators and Online Tools | ${SITE.name}` },
   description:
     "Browse every SwiftFigure category: financial, business, health and math calculators, developer, security, text, SEO and time tools, generators and more.",
   alternates: { canonical: "/categories" },
-  ...socialMeta({ title: `All Categories | ${SITE.name}`, description: "Browse every SwiftFigure category: financial, business, health and math calculators, developer, security, text, SEO and time tools, generators and more.", path: "/categories" }),
+  ...socialMeta({ title: `All Categories - Free Calculators and Online Tools | ${SITE.name}`, description: "Browse every SwiftFigure category: financial, business, health and math calculators, developer, security, text, SEO and time tools, generators and more.", path: "/categories" }),
 };
 
 const ORDER: CategoryId[] = ["financial", "business", "health", "math", "developer", "text", "seo", "security", "time", "generators", "image", "productivity"];

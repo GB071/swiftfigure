@@ -7,10 +7,10 @@ import { SITE } from "@/site/config";
 import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
-  title: { absolute: `${title} - ${SITE.name}` },
+  title: { absolute: `About ${SITE.name} - Free Online Calculators and Tools` },
   description,
   alternates: { canonical: "/about" },
-  ...socialMeta({ title: `${title} - ${SITE.name}`, description: description, path: "/about" }),
+  ...socialMeta({ title: `About ${SITE.name} - Free Online Calculators and Tools`, description: description, path: "/about" }),
 };
 
 const POINTS: { Icon: LucideIcon; title: string; text: string }[] = [

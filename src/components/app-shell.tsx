@@ -61,7 +61,7 @@ export function AppTopBar() {
       )}
       <Link href="/" className={"app-bar-logo" + (showBack ? " with-back" : "")} aria-label={`${SITE.name} home`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.png" srcSet="/logo.png 2x, /logo@3x.png 3x" alt={SITE.name} width={155} height={28} />
+        <img src="/logo.png" srcSet="/logo.png 2x, /logo-3x.png 3x" alt={SITE.name} width={155} height={28} />
       </Link>
       <span className="app-bar-actions">
         {tool && (

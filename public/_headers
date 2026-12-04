@@ -4,12 +4,15 @@
 # frame-ancestors / X-Frame-Options stop other sites framing ours
 # (clickjacking); they do not affect ad iframes we embed later.
 # Permissions-Policy leaves web-share on for the Share button.
+# HSTS: browsers use HTTPS only for a year. No includeSubDomains or preload,
+# so a future subdomain is not forced onto HTTPS before it is ready.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
 
 # Next.js build files have a content hash in their names, so a changed file
 # gets a new URL: browsers may keep them for a year.
