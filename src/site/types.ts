@@ -60,6 +60,9 @@ export type Block =
 
 export type SidebarBox = { title: string; links: string[] };
 
+/** Official sources behind a page's rates or rules, shown after the article. */
+export type Sources = { note: string; links: readonly { label: string; publisher: string; url: string }[] };
+
 export type ToolContent = {
   h1: string;
   /** One-line description under the h1. */
@@ -75,6 +78,8 @@ export type ToolContent = {
   appCategory: string;
   howto?: { name: string; text: string }[];
   body: Block[];
+  /** Shown as a "Sources" section after the article; keep the data in src/formulas/. */
+  sources?: Sources;
   faq: { q: string; a: string }[];
   /** Tool ids. */
   related: string[];

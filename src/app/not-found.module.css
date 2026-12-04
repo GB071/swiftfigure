@@ -1,0 +1,59 @@
+/* 404 page. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 0 28px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--primary-light, #f1eefe) 0%, var(--bg, #fff) 100%);
+}
+.code {
+  display: block;
+  font-size: clamp(88px, 22vw, 168px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  background: linear-gradient(135deg, #8b5cf6 0%, var(--primary) 55%, #3b1fd1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+.title {
+  margin: 14px 0 8px;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.lead {
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.search {
+  max-width: 520px;
+  margin: 24px auto 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.section {
+  padding: 28px 0 8px;
+}
+.heading {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}

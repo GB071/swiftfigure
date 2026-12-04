@@ -42,3 +42,10 @@ export function removeVat(gross: number, ratePct: number): VatResult {
 export function vatFractionOfGross(ratePct: number): number {
   return ratePct / (100 + ratePct);
 }
+
+// Shown on the page as the article's Sources section. Keep in step with the
+// source notes at the top of this file when the rates are refreshed.
+export const VAT_SOURCES = {
+  note: "UK VAT rates used for the 20%, 5% and 0% presets, checked 30 November 2026. Rates for other countries are entered by hand.",
+  links: [{ label: "VAT rates", publisher: "GOV.UK", url: "https://www.gov.uk/vat-rates" }],
+};

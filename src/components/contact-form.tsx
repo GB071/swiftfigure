@@ -109,6 +109,10 @@ export function ContactForm({ to }: { to: string }) {
       const data = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (r.ok && data.ok) {
         setStatus({ tone: "success", text: `Thanks, ${name.trim()}. Your message has been sent and we will reply to ${email.trim()}.` });
+        // Clear the form so it is ready for another message.
+        setName("");
+        setEmail("");
+        setTopic(TOPICS[0].value);
         setMsg("");
       } else {
         setStatus({ tone: "error", text: data.error || "Your message could not be sent." });

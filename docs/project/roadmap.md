@@ -24,7 +24,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [x] Clean URLs (no `.html`) in canonicals, sitemap and internal links
 - [x] Port validators to run on the build output (`out/`)
 - [x] `sitemap.ts`, `robots.ts`, `not-found.tsx` (404)
-- [ ] Connect Cloudflare Pages to GitHub; preview deployments on every push
+- [x] Connect Cloudflare to GitHub: Workers Builds deploys every push to `main` (2026-12-04; Workers static assets instead of Pages)
 - [x] Fix the old-page bugs in [migration-notes.md](../migration-notes.md), then remove the old static HTML, `assets/` and build scripts (2026-11-30; old pages kept as parity fixtures in `tests/legacy-site/`)
 
 ## Phase 2 - Retarget to US / UK / Europe
@@ -41,7 +41,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
   - [x] 401(k), credit card payoff, inflation, savings goal, UK stamp duty (SDLT, LBTT, LTT)
   - [x] Browser-only image tools (compress, resize, convert) and PDF to JPG (2026-12-01; beats TinyPNG on the owner's sample)
 - [x] Browser-only tools added 2026-11-30: discount, time duration, remove duplicate lines, text sorter, find and replace, text compare, HTML formatter, robots.txt generator, XML sitemap generator, schema markup generator, Open Graph preview
-- [ ] **Pending (deferred 2026-11-30), need a small server** (browsers cannot read other websites because of CORS): website status checker, redirect checker, meta tag analyzer for a live URL. Plan: one Cloudflare Pages Function (free tier) after the domain is bought; the site stays a static export. See [decisions.md](decisions.md#open)
+- [ ] **Pending (deferred 2026-11-30), need a small server** (browsers cannot read other websites because of CORS): website status checker, redirect checker, meta tag analyzer for a live URL. Plan: a route on the site's existing Cloudflare Worker (`worker/`, free tier); the site stays a static export. See [decisions.md](decisions.md#open)
 - [x] Every new page passes the numeric-accuracy rule (figure scripts in tools/figures/, official rates cited in src/formulas/)
 
 - [x] Number format by browser locale (2026-11-30)
@@ -49,17 +49,17 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 
 ## Phase 3 - Launch
 
-- [ ] Buy `swiftfigure.com` (see [domain.md](domain.md)) - already set in code since 2026-12-01; **buy before anything goes public**
+- [x] Buy `swiftfigure.com` (see [domain.md](domain.md)) - bought 2026-12-04 at Hostinger, registered to the company
 - [x] Rebrand CalcHub to SwiftFigure in the Next.js site (old static site removed 2026-11-30)
 - [x] Swap the placeholder domain; regenerate sitemap (done in code 2026-12-01 at the owner's request; domain still to be bought)
-- [ ] Hostinger nameservers to Cloudflare; add `swiftfigure.com` as the Cloudflare Pages custom domain
-- [ ] Cloudflare email routing, HTTPS, single canonical host
+- [x] Hostinger nameservers to Cloudflare; `swiftfigure.com` and `www` attached to the Worker (2026-12-04)
+- [x] Cloudflare email routing (`hello@`), Always Use HTTPS + TLS 1.2 minimum, `www` 301 to the bare domain (2026-12-04)
 - [ ] Reserve the "swiftfigure" handle on X, Facebook, Instagram, LinkedIn, Pinterest and YouTube (logo + site link only, no posting); optional later: add them to the Organization schema `sameAs`. No social icons in the site (decided 2026-12-03)
-- [ ] Real contact/privacy addresses; review about, privacy, terms
+- [x] Real contact/privacy address (`hello@swiftfigure.com`); contact form sends directly via the Worker (2026-12-04). Review about, privacy, terms still open
 - [ ] Phone spot-check; link check; validators clean (validators clean and new pages checked on phone/desktop 2026-12-01; repeat after the domain swap)
 - [x] Lighthouse mobile on 8 key pages (2026-12-03, local build, no compression): Performance 93-98 uncompressed, **98-100 with Brotli** as Cloudflare serves it (first paint 1.1-1.2 s), Accessibility 100, Best Practices 100, SEO 100. The remaining 1-2 points on some pages are JavaScript start-up time (100-150 ms) and vary between runs. Cross-browser sweep (WebKit, Firefox, Chromium; phone and desktop) clean
 - [ ] After going live: PageSpeed Insights on the real URL, Google Rich Results Test on a tool page, real iPhone and Android spot-check
-- [ ] Google Search Console + Bing Webmaster Tools; submit sitemap
+- [x] Google Search Console + Bing Webmaster Tools (added separately); sitemap submitted, Google read 128 pages (2026-12-04). `/llms.txt` added for AI assistants
 - [ ] Analytics: Cloudflare Web Analytics (cookieless, no consent needed) recommended over GA4, which would need consent; decide
 
 ## Phase 4 - Monetisation
@@ -83,7 +83,7 @@ links. Do not spread effort evenly over every tool.
 compress image, PDF to JPG, JSON formatter, word counter, percentage, profit
 margin. Revisit the list with Search Console data after 60-90 days.
 
-1. [ ] Launch: buy the domain, deploy, submit the sitemap to Google Search Console **and** Bing Webmaster Tools (Bing indexes new sites faster)
+1. [x] Launch (2026-12-04): buy the domain, deploy, submit the sitemap to Google Search Console **and** Bing Webmaster Tools (Bing indexes new sites faster)
 2. [ ] Before writing for each priority tool, look at the pages ranking for its main and specific searches: what they lack, what people ask (Google's "People also ask"), and their search demand (Keyword Planner or Search Console, not guesses)
 3. [ ] Make each priority tool clearly better than those pages: missing features, clearer results, worked examples. Done so far:
    - [x] JSON formatter and validator: line, column and a caret under the first error, the same in every browser (2026-12-03)

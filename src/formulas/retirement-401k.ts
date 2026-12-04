@@ -165,3 +165,15 @@ export function project401k(i: K401Input): K401Result {
     totalGrowth: bal - startBalance - totalEmployee - totalEmployer,
   };
 }
+
+// Shown on the page as the article's Sources section. Keep in step with the
+// source notes at the top of this file when the rates are refreshed.
+export const K401_SOURCES = {
+  note: "401(k) contribution limits for 2026, checked 30 November 2026. Later years use the same limits until the IRS announces new ones.",
+  links: [
+    { label: "401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500", publisher: "IRS", url: "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" },
+    { label: "Notice 2025-67 (2026 retirement plan limits)", publisher: "IRS", url: "https://www.irs.gov/pub/irs-drop/n-25-67.pdf" },
+    { label: "COLA increases for dollar limitations on benefits and contributions", publisher: "IRS", url: "https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions" },
+    { label: "Retirement topics: catch-up contributions", publisher: "IRS", url: "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions" },
+  ],
+};

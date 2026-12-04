@@ -2,6 +2,7 @@
 // tools/figures/paycheck-calculator.mts; official parameters and their sources
 // are in src/formulas/us-tax.ts.
 import type { ToolContent } from "@/site/types";
+import { US_TAX_SOURCES } from "@/formulas/us-tax";
 
 const content: ToolContent = {
   h1: "Paycheck Calculator",
@@ -197,6 +198,7 @@ const content: ToolContent = {
       ],
     },
   ],
+  sources: US_TAX_SOURCES,
   faq: [
     {
       q: "How much is $75,000 a year after taxes?",

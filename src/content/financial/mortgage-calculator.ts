@@ -4,6 +4,7 @@
 // tools/figures/mortgage-calculator.mts. PMI rules and sources: see
 // src/formulas/mortgage.ts.
 import type { ToolContent } from "@/site/types";
+import { MORTGAGE_SOURCES } from "@/formulas/mortgage";
 
 const content: ToolContent = {
   "h1": "Mortgage Calculator",
@@ -284,6 +285,7 @@ const content: ToolContent = {
       ]
     }
   ],
+  sources: MORTGAGE_SOURCES,
   "faq": [
     {
       "q": "What is the monthly payment on a $400,000 house?",

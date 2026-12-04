@@ -136,6 +136,22 @@ export function Article({ content }: { content: ToolContent }) {
           <BlockView b={b} />
         </Fragment>
       ))}
+      {content.sources && (
+        <>
+          <h2 id="sources">Sources</h2>
+          <p>{content.sources.note}</p>
+          <ul className="sources-list">
+            {content.sources.links.map((l) => (
+              <li key={l.url}>
+                <a href={l.url} target="_blank" rel="noopener noreferrer">
+                  {l.label}
+                </a>{" "}
+                <span className="text-muted">({l.publisher})</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <h2 id="faq">Frequently Asked Questions</h2>
       <div className="faq">
         {content.faq.map((f, i) => (

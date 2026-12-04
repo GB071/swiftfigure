@@ -227,3 +227,13 @@ export function ukTakeHome(input: TakeHomeInput): TakeHome {
     marginalTotal: marginalTax + marginalNI + marginalLoans,
   };
 }
+
+// Shown on the page as the article's Sources section. Keep in step with the
+// source notes at the top of this file when the rates are refreshed.
+export const UK_TAX_SOURCES = {
+  note: "Income Tax, National Insurance and student loan rates for the 2026/27 tax year (6 April 2026 to 5 April 2027), checked 30 November 2026.",
+  links: [
+    { label: "Income Tax rates and allowances: current and past", publisher: "GOV.UK", url: "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past" },
+    { label: "Rates and thresholds for employers 2026 to 2027", publisher: "GOV.UK", url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" },
+  ],
+};

@@ -82,7 +82,8 @@ URLs are switched off so there is no duplicate copy.
 - [x] `robots.txt` points at `https://swiftfigure.com/sitemap.xml` (checked live 2026-12-04)
 - [x] Contact and privacy pages show the real address (`hello@swiftfigure.com`)
 - [ ] Contact form live: Turnstile widget created, Worker secrets `CONTACT_TO` and `TURNSTILE_SECRET` set, site key in `SITE.turnstileSiteKey`
-- [ ] Verify in Google Search Console; submit the sitemap
+- [x] Google Search Console: Domain property verified, sitemap submitted 2026-12-04 (Success, 128 pages discovered)
+- [x] Bing Webmaster Tools: added separately (not imported), verified by CNAME (DNS only, keep the record), sitemap and main URLs submitted 2026-12-04
 - [ ] Diary note: transfer to Cloudflare Registrar before the first renewal
 
 ## Names considered and rejected

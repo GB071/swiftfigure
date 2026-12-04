@@ -3,6 +3,7 @@
 // sources (gov.uk, revenue.scot, gov.scot, gov.wales) are in
 // src/formulas/property-tax-uk.ts.
 import type { ToolContent } from "@/site/types";
+import { PROPERTY_TAX_UK_SOURCES } from "@/formulas/property-tax-uk";
 
 const content: ToolContent = {
   h1: "Stamp Duty Calculator",
@@ -200,6 +201,7 @@ const content: ToolContent = {
       p: "The result is an estimate. Your conveyancer files the return and pays the tax, normally within 14 days of completion for SDLT, and 30 days for LBTT and LTT. Check the figure with them or with the official calculators from HMRC, Revenue Scotland or the Welsh Revenue Authority.",
     },
   ],
+  sources: PROPERTY_TAX_UK_SOURCES,
   faq: [
     {
       q: "How much stamp duty will I pay on a £300,000 house?",

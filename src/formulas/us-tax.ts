@@ -262,3 +262,16 @@ export function paycheck(i: PaycheckInput): PaycheckResult {
 export function annualFromHourly(rate: number, hoursPerWeek: number): number {
   return rate * hoursPerWeek * 52;
 }
+
+// Shown on the page as the article's Sources section. Keep in step with the
+// source notes at the top of this file when the rates are refreshed.
+export const US_TAX_SOURCES = {
+  note: "Federal income tax, Social Security and Medicare figures for the 2026 tax year, checked 30 November 2026.",
+  links: [
+    { label: "Revenue Procedure 2025-32 (2026 tax brackets and standard deductions)", publisher: "IRS", url: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" },
+    { label: "Contribution and benefit base (Social Security wage base)", publisher: "Social Security Administration", url: "https://www.ssa.gov/oact/COLA/cbb.html" },
+    { label: "Topic no. 560, Additional Medicare Tax", publisher: "IRS", url: "https://www.irs.gov/taxtopics/tc560" },
+    { label: "Publication 15, Employer's Tax Guide", publisher: "IRS", url: "https://www.irs.gov/pub/irs-pdf/p15.pdf" },
+    { label: "401(k) limit increases to $24,500 for 2026", publisher: "IRS", url: "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" },
+  ],
+};

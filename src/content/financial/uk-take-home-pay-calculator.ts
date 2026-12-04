@@ -2,6 +2,7 @@
 // from tools/figures/uk-take-home-pay-calculator.mts; the rates and
 // thresholds and their gov.uk sources are in src/formulas/uk-tax.ts.
 import type { ToolContent } from "@/site/types";
+import { UK_TAX_SOURCES } from "@/formulas/uk-tax";
 
 const content: ToolContent = {
   h1: "UK Take-Home Pay Calculator",
@@ -218,6 +219,7 @@ const content: ToolContent = {
       ],
     },
   ],
+  sources: UK_TAX_SOURCES,
   faq: [
     {
       q: "How much is £35,000 after tax in the UK?",

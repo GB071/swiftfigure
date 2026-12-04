@@ -2,6 +2,7 @@
 // tools/figures/vat-calculator.mts. UK rates (20%, 5%, 0%) checked against
 // https://www.gov.uk/vat-rates on 2026-11-30.
 import type { ToolContent } from "@/site/types";
+import { VAT_SOURCES } from "@/formulas/vat";
 
 const content: ToolContent = {
   h1: "VAT Calculator",
@@ -142,6 +143,7 @@ const content: ToolContent = {
       p: "The United States has no VAT. Most states charge a sales tax instead, added at the till on the shelf price. The arithmetic is the same, so you can use this calculator for US sales tax too: an 8% tax on a $1,200 quote adds $96.00, for a total of $1,296.00.",
     },
   ],
+  sources: VAT_SOURCES,
   faq: [
     {
       q: "How do I add 20% VAT to a price?",

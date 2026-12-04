@@ -211,3 +211,19 @@ export function propertyTax(price: number, nation: Nation, buyer: BuyerType, non
     notes,
   };
 }
+
+// Shown on the page as the article's Sources section. Keep in step with the
+// source notes at the top of this file when the rates are refreshed.
+export const PROPERTY_TAX_UK_SOURCES = {
+  note: "Stamp Duty Land Tax, Land and Buildings Transaction Tax and Land Transaction Tax rates, checked 30 November 2026.",
+  links: [
+    { label: "Stamp Duty Land Tax: residential property rates", publisher: "GOV.UK", url: "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates" },
+    { label: "Stamp Duty Land Tax: buying an additional residential property", publisher: "GOV.UK", url: "https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property" },
+    { label: "Rates of Stamp Duty Land Tax for non-UK residents", publisher: "GOV.UK", url: "https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents" },
+    { label: "Land and Buildings Transaction Tax: residential property", publisher: "Revenue Scotland", url: "https://revenue.scot/taxes/land-buildings-transaction-tax/residential-property" },
+    { label: "Scottish Budget 2026 to 2027: tax ready reckoners", publisher: "Scottish Government", url: "https://www.gov.scot/publications/scottish-budget-2026-2027-scottish-tax-ready-reckoners/pages/4/" },
+    { label: "Additional Dwelling Supplement", publisher: "Revenue Scotland", url: "https://revenue.scot/taxes/land-buildings-transaction-tax/additional-dwelling-supplement-ads" },
+    { label: "Land Transaction Tax rates and bands", publisher: "Welsh Government", url: "https://www.gov.wales/land-transaction-tax-rates-and-bands" },
+    { label: "Higher rates of Land Transaction Tax", publisher: "Welsh Government", url: "https://www.gov.wales/higher-rates-land-transaction-tax-overview" },
+  ],
+};

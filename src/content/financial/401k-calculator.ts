@@ -2,6 +2,7 @@
 // comes from tools/figures/401k-calculator.mts; official limits and their
 // sources are in src/formulas/retirement-401k.ts.
 import type { ToolContent } from "@/site/types";
+import { K401_SOURCES } from "@/formulas/retirement-401k";
 
 const content: ToolContent = {
   h1: "401(k) Calculator",
@@ -183,6 +184,7 @@ const content: ToolContent = {
       ],
     },
   ],
+  sources: K401_SOURCES,
   faq: [
     {
       q: "What is the 401(k) contribution limit for 2026?",
