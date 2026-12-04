@@ -1,15 +1,19 @@
-// US paycheck maths for the 2026 tax year: federal income tax (standard
+// US paycheck maths for the 2027 tax year: federal income tax (standard
 // deduction and the seven brackets), Social Security, Medicare and the
 // Additional Medicare Tax, plus a flat state/local estimate. Shared by the
 // paycheck calculator and tools/figures/paycheck-calculator.mts.
 //
-// Sources, all for tax year 2026 (checked 2026-11-30):
-// - Brackets (Tables 1-3, section 4.01) and standard deductions (section 4.14):
-//   Rev. Proc. 2025-32, https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
-//   (the One Big Beautiful Bill Act made the TCJA rate structure permanent and
-//   set these standard deductions; the revenue procedure reflects it).
-// - Social Security wage base $184,500 and the 6.2% employee rate:
+// Sources, all for tax year 2027 (checked 2026-12-04):
+// - Brackets (Tables 1-3, section 3.01) and standard deductions (section 3.15):
+//   Rev. Proc. 2026-35, https://www.irs.gov/pub/irs-drop/rp-26-35.pdf
+//   announced in IR-2026-133,
+//   https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts
+//   (the One Big Beautiful Bill Act made the TCJA rate structure permanent).
+//   The cumulative "plus" amounts in Tables 1-3 were re-derived from the
+//   thresholds and rates and all match.
+// - Social Security wage base $192,300 for 2027 and the 6.2% employee rate:
 //   https://www.ssa.gov/oact/COLA/cbb.html
+//   (2026 was $184,500.)
 // - Medicare 1.45% and the 0.9% Additional Medicare Tax withheld on wages over
 //   $200,000 regardless of filing status: https://www.irs.gov/taxtopics/tc560
 //   and Publication 15, https://www.irs.gov/pub/irs-pdf/p15.pdf
@@ -17,7 +21,7 @@
 
 import { deferralLimit, type CatchUpAge } from "./retirement-401k.ts";
 
-export const TAX_YEAR = 2026;
+export const TAX_YEAR = 2027;
 
 export type FilingStatus = "single" | "mfj" | "hoh";
 
@@ -27,50 +31,50 @@ export const FILING_STATUS_LABELS: Record<FilingStatus, string> = {
   hoh: "Head of household",
 };
 
-/** Standard deduction by filing status, tax year 2026 (Rev. Proc. 2025-32 s. 4.14). */
+/** Standard deduction by filing status, tax year 2027 (Rev. Proc. 2026-35 s. 3.15). */
 export const STANDARD_DEDUCTION: Record<FilingStatus, number> = {
-  single: 16100,
-  mfj: 32200,
-  hoh: 24150,
+  single: 16600,
+  mfj: 33200,
+  hoh: 24925,
 };
 
 /** One bracket: `rate` applies to taxable income above `from` up to the next bracket's `from`. */
 export type Bracket = { from: number; rate: number };
 
-/** Federal income tax brackets, tax year 2026 (Rev. Proc. 2025-32 s. 4.01). */
+/** Federal income tax brackets, tax year 2027 (Rev. Proc. 2026-35 s. 3.01). */
 export const BRACKETS: Record<FilingStatus, Bracket[]> = {
   single: [
     { from: 0, rate: 0.1 },
-    { from: 12400, rate: 0.12 },
-    { from: 50400, rate: 0.22 },
-    { from: 105700, rate: 0.24 },
-    { from: 201775, rate: 0.32 },
-    { from: 256225, rate: 0.35 },
-    { from: 640600, rate: 0.37 },
+    { from: 12800, rate: 0.12 },
+    { from: 52025, rate: 0.22 },
+    { from: 109125, rate: 0.24 },
+    { from: 208325, rate: 0.32 },
+    { from: 264550, rate: 0.35 },
+    { from: 661375, rate: 0.37 },
   ],
   mfj: [
     { from: 0, rate: 0.1 },
-    { from: 24800, rate: 0.12 },
-    { from: 100800, rate: 0.22 },
-    { from: 211400, rate: 0.24 },
-    { from: 403550, rate: 0.32 },
-    { from: 512450, rate: 0.35 },
-    { from: 768700, rate: 0.37 },
+    { from: 25600, rate: 0.12 },
+    { from: 104050, rate: 0.22 },
+    { from: 218250, rate: 0.24 },
+    { from: 416650, rate: 0.32 },
+    { from: 529100, rate: 0.35 },
+    { from: 793650, rate: 0.37 },
   ],
   hoh: [
     { from: 0, rate: 0.1 },
-    { from: 17700, rate: 0.12 },
-    { from: 67450, rate: 0.22 },
-    { from: 105700, rate: 0.24 },
-    { from: 201750, rate: 0.32 },
-    { from: 256200, rate: 0.35 },
-    { from: 640600, rate: 0.37 },
+    { from: 18250, rate: 0.12 },
+    { from: 69650, rate: 0.22 },
+    { from: 109100, rate: 0.24 },
+    { from: 208300, rate: 0.32 },
+    { from: 264550, rate: 0.35 },
+    { from: 661350, rate: 0.37 },
   ],
 };
 
 export const SOCIAL_SECURITY_RATE = 0.062;
-/** 2026 contribution and benefit base (ssa.gov). */
-export const SOCIAL_SECURITY_WAGE_BASE = 184500;
+/** 2027 contribution and benefit base (ssa.gov). */
+export const SOCIAL_SECURITY_WAGE_BASE = 192300;
 export const MEDICARE_RATE = 0.0145;
 export const ADDITIONAL_MEDICARE_RATE = 0.009;
 /** Employers withhold the Additional Medicare Tax on wages above this, whatever the filing status. */
@@ -266,12 +270,12 @@ export function annualFromHourly(rate: number, hoursPerWeek: number): number {
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const US_TAX_SOURCES = {
-  note: "Federal income tax, Social Security and Medicare figures for the 2026 tax year, checked 30 November 2026.",
+  note: "Federal income tax, Social Security and Medicare figures for the 2027 tax year, checked 4 December 2026.",
   links: [
-    { label: "Revenue Procedure 2025-32 (2026 tax brackets and standard deductions)", publisher: "IRS", url: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" },
+    { label: "Revenue Procedure 2026-35 (2027 tax brackets and standard deductions)", publisher: "IRS", url: "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" },
     { label: "Contribution and benefit base (Social Security wage base)", publisher: "Social Security Administration", url: "https://www.ssa.gov/oact/COLA/cbb.html" },
     { label: "Topic no. 560, Additional Medicare Tax", publisher: "IRS", url: "https://www.irs.gov/taxtopics/tc560" },
     { label: "Publication 15, Employer's Tax Guide", publisher: "IRS", url: "https://www.irs.gov/pub/irs-pdf/p15.pdf" },
-    { label: "401(k) limit increases to $24,500 for 2026", publisher: "IRS", url: "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" },
+    { label: "401(k) limit increases to $25,500 for 2027", publisher: "IRS", url: "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" },
   ],
 };

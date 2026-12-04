@@ -33,17 +33,17 @@ const close = (a: number, b: number, digits = 6) => expect(a).toBeCloseTo(b, dig
 
 /* ------------------------------------------------------------- us-tax */
 
-describe("2026 federal parameters", () => {
+describe("2027 federal parameters", () => {
   it("standard deductions", () => {
-    expect(STANDARD_DEDUCTION).toEqual({ single: 16100, mfj: 32200, hoh: 24150 });
+    expect(STANDARD_DEDUCTION).toEqual({ single: 16600, mfj: 33200, hoh: 24925 });
   });
 
-  it("tax at each bracket top matches the base amounts in Rev. Proc. 2025-32", () => {
+  it("tax at each bracket top matches the base amounts in Rev. Proc. 2026-35", () => {
     // "The Tax Is: $X plus N% of the excess over $T" - $X is the tax at $T.
     const bases: Record<FilingStatus, number[]> = {
-      single: [0, 1240, 5800, 17966, 41024, 58448, 192979.25],
-      mfj: [0, 2480, 11600, 35932, 82048, 116896, 206583.5],
-      hoh: [0, 1770, 7740, 16155, 39207, 56631, 191171],
+      single: [0, 1280, 5987, 18549, 42357, 60349, 199237.75],
+      mfj: [0, 2560, 11974, 37098, 84714, 120698, 213290.5],
+      hoh: [0, 1825, 7993, 16672, 40480, 58480, 197360],
     };
     for (const s of ["single", "mfj", "hoh"] as FilingStatus[])
       BRACKETS[s].forEach((b, i) => close(federalIncomeTax(b.from, s), bases[s][i]));
@@ -64,11 +64,11 @@ describe("2026 federal parameters", () => {
   });
 
   it("Social Security stops at the wage base", () => {
-    expect(SOCIAL_SECURITY_WAGE_BASE).toBe(184500);
+    expect(SOCIAL_SECURITY_WAGE_BASE).toBe(192300);
     close(socialSecurityTax(100000), 6200);
-    close(socialSecurityTax(184500), 11439);
-    close(socialSecurityTax(184501), 11439);
-    close(socialSecurityTax(1e7), 11439);
+    close(socialSecurityTax(192300), 11922.6);
+    close(socialSecurityTax(192301), 11922.6);
+    close(socialSecurityTax(1e7), 11922.6);
   });
 
   it("Additional Medicare Tax starts above $200,000", () => {
@@ -92,12 +92,12 @@ const base: PaycheckInput = {
 describe("paycheck", () => {
   it("$75,000 single, no deductions", () => {
     const r = paycheck(base);
-    close(r.taxableIncome, 58900);
-    close(r.annual.federal, 7670); // 1,240 + 12% x 38,000 + 22% x 8,500
+    close(r.taxableIncome, 58400);
+    close(r.annual.federal, 7389.5); // 1,280 + 12% x 39,225 + 22% x 6,375
     close(r.annual.socialSecurity, 4650);
     close(r.annual.medicare, 1087.5);
-    close(r.annual.net, 61592.5);
-    close(r.perPeriod.net, 61592.5 / 26);
+    close(r.annual.net, 61873);
+    close(r.perPeriod.net, 61873 / 26);
     expect(r.marginalFederalPct).toBe(22);
     close(r.marginalCombinedPct, 29.65);
   });
@@ -105,7 +105,7 @@ describe("paycheck", () => {
   it("401(k) cuts income tax but not FICA; Section 125 cuts both", () => {
     const k = paycheck({ ...base, retirementPct: 10 });
     close(k.annual.retirement, 7500);
-    close(k.annual.federal, 7670 - 0.22 * 7500);
+    close(k.annual.federal, 5852); // taxable 50,900, now inside the 12% band: 1,280 + 12% x 38,100
     close(k.annual.socialSecurity, 4650);
     close(k.annual.medicare, 1087.5);
 
@@ -114,15 +114,15 @@ describe("paycheck", () => {
     close(h.ficaWages, 69800);
     close(h.annual.socialSecurity, 69800 * 0.062);
     close(h.annual.medicare, 69800 * 0.0145);
-    close(h.annual.federal, 7670 - 0.22 * 5200);
+    close(h.annual.federal, 7389.5 - 0.22 * 5200);
   });
 
   it("worked example: $60,000, 6% 401(k), $100 a paycheck health, 5% state", () => {
     const r = paycheck({ ...base, annualGross: 60000, retirementPct: 6, otherPreTaxPerPeriod: 100, stateRatePct: 5 });
-    close(r.taxableIncome, 37700);
-    close(r.annual.federal, 4276);
+    close(r.taxableIncome, 37200);
+    close(r.annual.federal, 4208);
     close(r.annual.state, 2690);
-    close(r.annual.net, 42442.9);
+    close(r.annual.net, 42510.9);
     close(r.marginalCombinedPct, 24.65);
   });
 
@@ -138,22 +138,22 @@ describe("paycheck", () => {
     for (const status of ["single", "mfj", "hoh"] as FilingStatus[]) {
       const r = paycheck({ ...base, annualGross: 250000, status });
       close(r.annual.additionalMedicare, 450);
-      close(r.annual.socialSecurity, 11439);
+      close(r.annual.socialSecurity, 11922.6);
     }
     // The marginal rate drops Social Security above the wage base and adds 0.9% above $200,000.
-    close(paycheck({ ...base, annualGross: 190000 }).marginalCombinedPct, 24 + 1.45);
+    close(paycheck({ ...base, annualGross: 195000 }).marginalCombinedPct, 24 + 1.45);
     close(paycheck({ ...base, annualGross: 250000 }).marginalCombinedPct, 32 + 1.45 + 0.9);
   });
 
   it("caps the 401(k) at the limit for the age band", () => {
     const u = paycheck({ ...base, annualGross: 200000, retirementPct: 15 });
     expect(u.retirementCapped).toBe(true);
-    close(u.annual.retirement, 24500);
+    close(u.annual.retirement, 25500);
     const o = paycheck({ ...base, annualGross: 200000, retirementPct: 15, catchUp: "50plus" });
     expect(o.retirementCapped).toBe(false);
     close(o.annual.retirement, 30000);
     const s = paycheck({ ...base, annualGross: 200000, retirementPct: 20, catchUp: "60to63" });
-    close(s.annual.retirement, 35750);
+    close(s.annual.retirement, 37250);
   });
 
   it("deductions cannot exceed pay and per-period amounts sum to the year", () => {
@@ -190,10 +190,10 @@ const K: K401Input = {
 };
 
 describe("401(k) limits and contributions", () => {
-  it("2026 limits with catch-ups by age", () => {
-    expect(deferralLimit("under50")).toBe(24500);
-    expect(deferralLimit("50plus")).toBe(32500);
-    expect(deferralLimit("60to63")).toBe(35750);
+  it("2027 limits with catch-ups by age", () => {
+    expect(deferralLimit("under50")).toBe(25500);
+    expect(deferralLimit("50plus")).toBe(34000);
+    expect(deferralLimit("60to63")).toBe(37250);
     expect([49, 50, 59, 60, 63, 64].map(catchUpBand)).toEqual(["under50", "50plus", "50plus", "60to63", "60to63", "50plus"]);
   });
 
@@ -204,16 +204,16 @@ describe("401(k) limits and contributions", () => {
   });
 
   it("deferral cap and the match on the capped amount", () => {
-    expect(yearContributions(200000, 45, 30, 50, 6)).toEqual({ employee: 24500, employer: 6000, capped: true });
-    expect(yearContributions(200000, 61, 30, 50, 6).employee).toBe(35750);
-    expect(yearContributions(200000, 64, 30, 50, 6).employee).toBe(32500);
+    expect(yearContributions(200000, 45, 30, 50, 6)).toEqual({ employee: 25500, employer: 6000, capped: true });
+    expect(yearContributions(200000, 61, 30, 50, 6).employee).toBe(37250);
+    expect(yearContributions(200000, 64, 30, 50, 6).employee).toBe(34000);
   });
 
-  it("annual additions limit of $72,000 caps the employer (catch-ups excluded)", () => {
-    // 200% match up to 50% of $300,000 would be $49,000 on a $24,500 deferral.
+  it("annual additions limit of $75,000 caps the employer (catch-ups excluded)", () => {
+    // 200% match up to 50% of $300,000 would be $51,000 on a $25,500 deferral.
     const c = yearContributions(300000, 40, 50, 200, 50);
-    expect(c.employee).toBe(24500);
-    expect(c.employer).toBe(72000 - 24500);
+    expect(c.employee).toBe(25500);
+    expect(c.employer).toBe(75000 - 25500);
   });
 });
 
@@ -267,12 +267,12 @@ function mount(C: ComponentType) {
 describe("PaycheckCalculator", () => {
   it("shows the default result in dollars", () => {
     const d = mount(PaycheckCalculator);
-    expect(d.text("#net-value")).toBe("$2,146.83");
-    expect(d.text("#effective-rate")).toBe("20.58%");
+    expect(d.text("#net-value")).toBe("$2,157.62");
+    expect(d.text("#effective-rate")).toBe("20.2%");
     expect(d.text("#marginal-federal")).toBe("22%");
     expect(d.text("#marginal-combined")).toBe("33.65%");
-    expect(d.text('[data-annual="net"]')).toBe("$55,817.50");
-    expect(d.text('[data-annual="federal"]')).toBe("-$6,845.00");
+    expect(d.text('[data-annual="net"]')).toBe("$56,098.00");
+    expect(d.text('[data-annual="federal"]')).toBe("-$6,564.50");
     expect(d.q("#problem")).toBeNull();
   });
 
@@ -283,20 +283,20 @@ describe("PaycheckCalculator", () => {
     d.set("#salary", "90000");
     d.set("#frequency", "monthly");
     d.set("#status", "hoh");
-    expect(d.text("#net-value")).toBe("$6,297.25");
+    expect(d.text("#net-value")).toBe("$6,305.92");
     d.click('[data-mode="hourly"]');
     d.set("#hourly-rate", "22");
     d.set("#hours", "40");
     d.set("#frequency", "weekly");
     d.set("#status", "single");
-    expect(d.text("#net-value")).toBe("$749.00");
+    expect(d.text("#net-value")).toBe("$750.31");
   });
 
   it("shows the 401(k) cap notice and a problem notice", () => {
     const d = mount(PaycheckCalculator);
     d.set("#salary", "200000");
     d.set("#k401", "15");
-    expect(d.text("#capped")).toMatch(/\$24,500/);
+    expect(d.text("#capped")).toMatch(/\$25,500/);
     d.set("#age", "50plus");
     expect(d.q("#capped")).toBeNull();
     d.set("#state-rate", "30");
@@ -325,7 +325,7 @@ describe("401(k) Calculator", () => {
     d.set("#raise", "0");
     d.set("#employee-pct", "25");
     d.set("#return", "6");
-    expect(d.text("#final-balance")).toBe("$1,479,041");
+    expect(d.text("#final-balance")).toBe("$1,505,035");
     expect(d.q("#capped")).not.toBeNull();
     d.set("#retire-age", "50");
     expect(d.text("#problem")).toMatch(/later than your current age/);

@@ -1,4 +1,4 @@
-// Written for US readers on 2026-11-30, 2026 contribution limits. Every figure
+// Written for US readers on 2026-11-30; updated to the 2027 limits on 2026-12-04. Every figure
 // comes from tools/figures/401k-calculator.mts; official limits and their
 // sources are in src/formulas/retirement-401k.ts.
 import type { ToolContent } from "@/site/types";
@@ -9,11 +9,11 @@ const content: ToolContent = {
   intro: "Project your 401(k) balance at retirement from your salary, contribution rate, employer match and expected return.",
   title: "401(k) Calculator - Balance at Retirement With Employer Match",
   description:
-    "Free 401(k) calculator. See your balance at retirement with salary raises, employer match, 2026 contribution limits and catch-ups, plus a year-by-year table.",
+    "Free 401(k) calculator. See your balance at retirement with salary raises, employer match, 2027 contribution limits and catch-ups, plus a year-by-year table.",
   keywords:
-    "401k calculator, 401(k) calculator, 401k retirement calculator, employer match calculator, 401k growth calculator, 401k contribution limit 2026, catch-up contributions, 403b calculator",
+    "401k calculator, 401(k) calculator, 401k retirement calculator, employer match calculator, 401k growth calculator, 401k contribution limit 2027, catch-up contributions, 403b calculator",
   features:
-    "Balance at retirement, your contributions, employer contributions and investment growth, annual salary increases, employer match with a cap, 2026 contribution limit with age 50+ and age 60-63 catch-ups, monthly compounding, year-by-year table",
+    "Balance at retirement, your contributions, employer contributions and investment growth, annual salary increases, employer match with a cap, 2027 contribution limit with age 50+ and age 60-63 catch-ups, monthly compounding, year-by-year table",
   appCategory: "FinanceApplication",
   howto: [
     { name: "Enter your ages", text: "Enter your current age and the age you plan to retire." },
@@ -36,7 +36,7 @@ const content: ToolContent = {
     },
     {
       takeaways: [
-        "The 2026 employee contribution limit is $24,500, plus a catch-up of $8,000 from age 50 or $11,250 at ages 60 to 63.",
+        "The 2027 employee contribution limit is $25,500, plus a catch-up of $8,500 from age 50 or $11,750 at ages 60 to 63.",
         "An employer match is part of your pay: contribute at least enough to get all of it.",
         "Time matters most. Starting at 25 instead of 35 gives more than twice the balance at 65 in the example below.",
         "The figures are in future dollars and are not adjusted for inflation.",
@@ -61,7 +61,7 @@ const content: ToolContent = {
         "Your contribution = min(Salary x Your % , Limit for your age)<br><br>Employer contribution = Match % x min(Your contribution, Salary x Match cap %)<br><br>Monthly growth rate = (1 + r)<sup>1/12</sup> - 1",
       where: [
         "Salary in year n = Starting salary x (1 + raise)<sup>n - 1</sup>",
-        "Limit = $24,500, or $32,500 at age 50 to 59 and 64 and over, or $35,750 at ages 60 to 63",
+        "Limit = $25,500, or $34,000 at age 50 to 59 and 64 and over, or $37,250 at ages 60 to 63",
         "r = expected annual return",
       ],
     },
@@ -69,7 +69,7 @@ const content: ToolContent = {
       p: "Each year's contributions are paid in 12 equal monthly amounts at the end of each month, as they would be from monthly paychecks, and the balance compounds monthly. The monthly rate is chosen so that a full year with no contributions grows by exactly the annual return: at 7%, $25,000 left alone for a year becomes $26,750. The age used for the catch-up is your current age plus the number of years elapsed, treated as your age at the end of that year.",
     },
     {
-      p: "Limits are held at their 2026 amounts for every future year. In reality the IRS raises the base limit and the age 50 catch-up with inflation most years, so a projection for someone who maxes out their 401(k) is conservative. The calculator also applies two less familiar limits: employee and employer contributions together (catch-ups excluded) cannot exceed $72,000 a year, and pay above $360,000 is ignored when working out percentages.",
+      p: "Limits are held at their 2027 amounts for every future year. In reality the IRS raises the base limit and the age 50 catch-up with inflation most years, so a projection for someone who maxes out their 401(k) is conservative. The calculator also applies two less familiar limits: employee and employer contributions together (catch-ups excluded) cannot exceed $75,000 a year, and pay above $375,000 is ignored when working out percentages.",
     },
 
     { h2: "Worked example", id: "example" },
@@ -152,24 +152,24 @@ const content: ToolContent = {
       },
     },
 
-    { h2: "2026 contribution limits and catch-ups", id: "limits" },
+    { h2: "2027 contribution limits and catch-ups", id: "limits" },
     {
       table: {
         head: ["Age at the end of the year", "Base limit", "Catch-up", "Total you can contribute"],
         num: [1, 2, 3],
         rows: [
-          ["Under 50", "$24,500", "$0", "$24,500"],
-          ["50 to 59, or 64 and over", "$24,500", "$8,000", "$32,500"],
-          ["60 to 63", "$24,500", "$11,250", "$35,750"],
+          ["Under 50", "$25,500", "$0", "$25,500"],
+          ["50 to 59, or 64 and over", "$25,500", "$8,500", "$34,000"],
+          ["60 to 63", "$25,500", "$11,750", "$37,250"],
         ],
-        note: "Employee elective deferrals to 401(k), 403(b) and governmental 457(b) plans, 2026. Source: IRS, IR-2025-111.",
+        note: "Employee elective deferrals to 401(k), 403(b) and governmental 457(b) plans, 2027. Source: IRS, IR-2026-136.",
       },
     },
     {
-      p: "The higher catch-up for ages 60 to 63 comes from the SECURE 2.0 Act. At 64 the catch-up returns to the standard amount. A 55-year-old earning $180,000 who contributes 25% of pay is capped at $32,500 a year, rising to $35,750 from 60 to 63 and returning to $32,500 at 64; the year-by-year table marks capped years with an asterisk.",
+      p: "The higher catch-up for ages 60 to 63 comes from the SECURE 2.0 Act. At 64 the catch-up returns to the standard amount. A 55-year-old earning $180,000 who contributes 25% of pay is capped at $34,000 a year, rising to $37,250 from 60 to 63 and returning to $34,000 at 64; the year-by-year table marks capped years with an asterisk.",
     },
     {
-      p: "From 2026, if you earned more than $150,000 from your employer the previous year, your catch-up contributions must go in as Roth (after-tax) contributions. That changes the tax treatment but not the amount, so it does not change this projection.",
+      p: "Since 2026, catch-up contributions must go in as Roth (after-tax) contributions if you earned more than a set amount from your employer the previous year. For 2027 catch-ups the threshold is $155,000 of 2026 wages. That changes the tax treatment but not the amount, so it does not change this projection.",
     },
 
     { h2: "What the calculator does not include", id: "not-included" },
@@ -180,15 +180,15 @@ const content: ToolContent = {
         "<strong>Vesting.</strong> Employer contributions may take several years to vest. If you leave early you may forfeit some of them.",
         "<strong>Fees</strong>, other than through the return you enter.",
         "<strong>Breaks in work, pay cuts or changes in your contribution rate</strong> over time.",
-        "<strong>Future limit increases.</strong> Limits are held at 2026 amounts.",
+        "<strong>Future limit increases.</strong> Limits are held at 2027 amounts.",
       ],
     },
   ],
   sources: K401_SOURCES,
   faq: [
     {
-      q: "What is the 401(k) contribution limit for 2026?",
-      a: "$24,500 of employee contributions. Workers aged 50 or over can add a catch-up of $8,000, for $32,500 in total, and workers aged 60 to 63 can add $11,250 instead, for $35,750. Employer contributions do not count toward these limits.",
+      q: "What is the 401(k) contribution limit for 2027?",
+      a: "$25,500 of employee contributions. Workers aged 50 or over can add a catch-up of $8,500, for $34,000 in total, and workers aged 60 to 63 can add $11,750 instead, for $37,250. Employer contributions do not count toward these limits.",
     },
     {
       q: "How does an employer match work?",
@@ -212,7 +212,7 @@ const content: ToolContent = {
     },
     {
       q: "Does this work for a 403(b) or 457(b)?",
-      a: "Yes for the projection. 403(b) and governmental 457(b) plans have the same 2026 employee limit of $24,500 and the same age 50 and age 60 to 63 catch-ups. Some 403(b) and 457(b) plans have extra catch-up options this calculator does not model.",
+      a: "Yes for the projection. 403(b) and governmental 457(b) plans have the same 2027 employee limit of $25,500 and the same age 50 and age 60 to 63 catch-ups. Some 403(b) and 457(b) plans have extra catch-up options this calculator does not model.",
     },
   ],
   related: [

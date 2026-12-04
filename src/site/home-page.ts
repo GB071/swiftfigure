@@ -33,8 +33,8 @@ export const POPULAR_TABS: { title: string; more: string; href: string; tools: s
  */
 export const UPDATED_YEAR = 2026;
 export const UPDATED_TOOLS: { id: string; note: string }[] = [
-  { id: "financial/paycheck-calculator", note: "2026 federal tax brackets" },
+  { id: "financial/paycheck-calculator", note: "2027 federal tax brackets" },
   { id: "financial/uk-take-home-pay-calculator", note: "2026/27 tax year" },
-  { id: "financial/401k-calculator", note: "2026 contribution limits" },
+  { id: "financial/401k-calculator", note: "2027 contribution limits" },
   { id: "financial/stamp-duty-calculator", note: "Current SDLT, LBTT and LTT rates" },
 ];

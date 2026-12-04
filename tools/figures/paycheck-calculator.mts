@@ -7,6 +7,7 @@ import {
   STANDARD_DEDUCTION,
   SOCIAL_SECURITY_WAGE_BASE,
   SOCIAL_SECURITY_RATE,
+  TAX_YEAR,
   annualFromHourly,
   federalIncomeTax,
   paycheck,
@@ -37,7 +38,7 @@ const show = (label: string, i: Partial<PaycheckInput> & { annualGross: number }
 console.log("== Defaults: $75,000 salary, biweekly, single, 5% 401(k), $0 other, 4% state");
 show("default", { annualGross: 75000, retirementPct: 5, stateRatePct: 4 });
 
-console.log("\n== Brackets and standard deductions (2026)");
+console.log(`\n== Brackets and standard deductions (${TAX_YEAR})`);
 for (const s of ["single", "mfj", "hoh"] as FilingStatus[]) {
   console.log(`${s}: std ded ${m(STANDARD_DEDUCTION[s], 0)}`);
   const b = BRACKETS[s];
@@ -78,7 +79,7 @@ console.log(`premiums/yr ${m(h1.annual.otherPreTax)}; net drop ${m(h0.annual.net
 
 console.log("\n== Social Security wage base and Additional Medicare Tax");
 console.log(`wage base ${m(SOCIAL_SECURITY_WAGE_BASE, 0)}; max SS ${m(socialSecurityTax(1e9))} (= base x ${SOCIAL_SECURITY_RATE})`);
-for (const w of [184500, 200000, 250000, 400000]) {
+for (const w of [SOCIAL_SECURITY_WAGE_BASE, 200000, 250000, 400000]) {
   const md = medicareTax(w);
   console.log(`wages ${m(w, 0)}: SS ${m(socialSecurityTax(w))} Medicare ${m(md.base)} + addl ${m(md.additional)} = ${m(md.base + md.additional)}`);
 }
@@ -95,11 +96,16 @@ show("200k 20% 60-63", { annualGross: 200000, retirementPct: 20, catchUp: "60to6
 
 console.log("\n== Figures quoted in prose");
 const t = federalIncomeTax(58900, "single");
-console.log(`taxable $58,900 single: 10% x 12,400 = ${m(0.1 * 12400)}, 12% x 38,000 = ${m(0.12 * 38000)}, 22% x 8,500 = ${m(0.22 * 8500)}; total ${m(t)}; average ${pct((t / 58900) * 100)} of taxable`);
-for (const w of [184500, 200000, 250000, 400000]) {
+{
+  const [b1, b2, b3] = BRACKETS.single;
+  const p1 = b2.from, p2 = b3.from - b2.from, p3 = 58900 - b3.from;
+  console.log(`taxable $58,900 single: 10% x ${m(p1, 0)} = ${m(0.1 * p1)}, 12% x ${m(p2, 0)} = ${m(0.12 * p2)}, 22% x ${m(p3, 0)} = ${m(0.22 * p3)}; total ${m(t)}; average ${pct((t / 58900) * 100)} of taxable`);
+  void b1;
+}
+for (const w of [SOCIAL_SECURITY_WAGE_BASE, 200000, 250000, 400000]) {
   const md = medicareTax(w);
   console.log(`FICA total at ${m(w, 0)}: ${m(socialSecurityTax(w) + md.base + md.additional)}`);
 }
 const wk = paycheck({ annualGross: 60000, frequency: "biweekly", status: "single", retirementPct: 6, otherPreTaxPerPeriod: 100, stateRatePct: 5 });
-console.log(`worked: 12% band amount ${m(wk.taxableIncome - 12400)}; state base ${m(wk.incomeTaxWages)}`);
+console.log(`worked: 12% band amount ${m(wk.taxableIncome - BRACKETS.single[1].from)}; state base ${m(wk.incomeTaxWages)}`);
 console.log(`15% of $200,000 = ${m(0.15 * 200000)}`);

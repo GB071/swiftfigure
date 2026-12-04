@@ -3,26 +3,26 @@
 // by the 401(k) calculator, the paycheck calculator's deferral cap and
 // tools/figures/401k-calculator.mts.
 //
-// Limits for 2026 (checked 2026-11-30), held at these amounts in later years:
-// - Elective deferral limit $24,500, age 50+ catch-up $8,000, age 60-63
-//   catch-up $11,250: IR-2025-111,
-//   https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
-//   and Notice 2025-67, https://www.irs.gov/pub/irs-drop/n-25-67.pdf
-// - Annual additions limit (section 415(c)) $72,000 and annual compensation
-//   limit (section 401(a)(17)) $360,000:
+// Limits for 2027 (checked 2026-12-04), held at these amounts in later years:
+// - Elective deferral limit $25,500, age 50+ catch-up $8,500, age 60-63
+//   catch-up $11,750: IR-2026-136,
+//   https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500
+//   and Notice 2026-66, https://www.irs.gov/pub/irs-drop/n-26-66.pdf
+// - Annual additions limit (section 415(c)) $75,000 and annual compensation
+//   limit (section 401(a)(17)) $375,000 (Notice 2026-66):
 //   https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions
 // Roth catch-up rule (article only, not modeled in the math): catch-ups must
-//   be Roth if prior-year wages with the plan sponsor exceeded $150,000 (2026):
+//   be Roth if 2026 wages with the plan sponsor exceeded $155,000 (Notice 2026-66):
 //   https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
 
-export const LIMIT_YEAR = 2026;
-export const DEFERRAL_LIMIT = 24500;
-export const CATCH_UP_50 = 8000;
-export const CATCH_UP_60_63 = 11250;
+export const LIMIT_YEAR = 2027;
+export const DEFERRAL_LIMIT = 25500;
+export const CATCH_UP_50 = 8500;
+export const CATCH_UP_60_63 = 11750;
 /** Employee deferrals (excluding catch-ups) plus employer contributions. */
-export const ANNUAL_ADDITIONS_LIMIT = 72000;
+export const ANNUAL_ADDITIONS_LIMIT = 75000;
 /** Pay above this is ignored for deferral percentages and the match. */
-export const COMPENSATION_LIMIT = 360000;
+export const COMPENSATION_LIMIT = 375000;
 
 export type CatchUpAge = "under50" | "50plus" | "60to63";
 
@@ -169,10 +169,10 @@ export function project401k(i: K401Input): K401Result {
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const K401_SOURCES = {
-  note: "401(k) contribution limits for 2026, checked 30 November 2026. Later years use the same limits until the IRS announces new ones.",
+  note: "401(k) contribution limits for 2027, checked 4 December 2026. Later years use the same limits until the IRS announces new ones.",
   links: [
-    { label: "401(k) limit increases to $24,500 for 2026, IRA limit increases to $7,500", publisher: "IRS", url: "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" },
-    { label: "Notice 2025-67 (2026 retirement plan limits)", publisher: "IRS", url: "https://www.irs.gov/pub/irs-drop/n-25-67.pdf" },
+    { label: "401(k) limit increases to $25,500 for 2027, IRA limit remains $7,500", publisher: "IRS", url: "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500" },
+    { label: "Notice 2026-66 (2027 retirement plan limits)", publisher: "IRS", url: "https://www.irs.gov/pub/irs-drop/n-26-66.pdf" },
     { label: "COLA increases for dollar limitations on benefits and contributions", publisher: "IRS", url: "https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions" },
     { label: "Retirement topics: catch-up contributions", publisher: "IRS", url: "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions" },
   ],

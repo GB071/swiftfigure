@@ -19,9 +19,11 @@
 //   https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/
 //   request at 80% of original value on the scheduled date, automatic at
 //   78% scheduled, final termination the month after the midpoint.
-// - 401(k) 2026 limits checked 2026-12-01 on irs.gov:
-//   https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
-//   (402(g) $24,500, age 50+ catch-up $8,000, age 60-63 catch-up $11,250)
+// - 401(k) 2027 limits checked 2026-12-04 on irs.gov:
+//   https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500
+//   and Notice 2026-66, https://www.irs.gov/pub/irs-drop/n-26-66.pdf
+//   (402(g) $25,500, age 50+ catch-up $8,500, age 60-63 catch-up $11,750,
+//   415(c) $75,000, 401(a)(17) $375,000)
 //   https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions
 //   (415(c) $72,000, 401(a)(17) $360,000). 415(c) is the LESSER of $72,000
 //   and 100% of compensation (26 U.S.C. 415(c)(1)).
@@ -805,39 +807,39 @@ describe("credit card payoff", () => {
 /* ================================================================ 401(k) */
 
 describe("401(k)", () => {
-  it("2026 IRS limits", () => {
-    expect(DEFERRAL_LIMIT).toBe(24500);
-    expect(CATCH_UP_50).toBe(8000);
-    expect(CATCH_UP_60_63).toBe(11250);
-    expect(ANNUAL_ADDITIONS_LIMIT).toBe(72000);
-    expect(COMPENSATION_LIMIT).toBe(360000);
+  it("2027 IRS limits", () => {
+    expect(DEFERRAL_LIMIT).toBe(25500);
+    expect(CATCH_UP_50).toBe(8500);
+    expect(CATCH_UP_60_63).toBe(11750);
+    expect(ANNUAL_ADDITIONS_LIMIT).toBe(75000);
+    expect(COMPENSATION_LIMIT).toBe(375000);
   });
 
-  it("catch-up bands: 50-59 and 64+ get 8,000; 60-63 get 11,250", () => {
+  it("catch-up bands: 50-59 and 64+ get 8,500; 60-63 get 11,750", () => {
     expect(catchUpBand(49)).toBe("under50");
-    expect(deferralLimit(catchUpBand(50))).toBe(32500);
-    expect(deferralLimit(catchUpBand(59))).toBe(32500);
-    for (const a of [60, 61, 62, 63]) expect(deferralLimit(catchUpBand(a))).toBe(35750);
-    expect(deferralLimit(catchUpBand(64))).toBe(32500);
+    expect(deferralLimit(catchUpBand(50))).toBe(34000);
+    expect(deferralLimit(catchUpBand(59))).toBe(34000);
+    for (const a of [60, 61, 62, 63]) expect(deferralLimit(catchUpBand(a))).toBe(37250);
+    expect(deferralLimit(catchUpBand(64))).toBe(34000);
   });
 
   it("deferral cap, match on capped deferral, compensation limit, 415(c)", () => {
     // 75,000 x 8% = 6,000; match 50% of min(6,000, 6% x 75,000 = 4,500) = 2,250.
     expect(yearContributions(75000, 35, 8, 50, 6)).toEqual({ employee: 6000, employer: 2250, capped: false });
-    // 400,000 at 10%: pay capped at 360,000 -> 36,000 requested -> 24,500 at 40.
+    // 400,000 at 10%: pay capped at 375,000 -> 37,500 requested -> 25,500 at 40.
     const c = yearContributions(400000, 40, 10, 100, 6);
-    expect(c.employee).toBe(24500);
-    expect(c.employer).toBe(0.06 * 360000);
+    expect(c.employee).toBe(25500);
+    expect(c.employer).toBe(0.06 * 375000);
     expect(c.capped).toBe(true);
-    // 415(c): 24,500 + 200% x 24,500 = 73,500 > 72,000 -> employer 47,500.
-    expect(yearContributions(300000, 40, 10, 200, 100).employer).toBe(47500);
-    // Catch-ups are outside 415(c): age 61 can defer 35,750 and still get 72,000 - 24,500.
+    // 415(c): 25,500 + 200% x 25,500 = 76,500 > 75,000 -> employer 49,500.
+    expect(yearContributions(300000, 40, 10, 200, 100).employer).toBe(49500);
+    // Catch-ups are outside 415(c): age 61 can defer 37,250 and still get 75,000 - 25,500.
     const old = yearContributions(300000, 61, 50, 200, 100);
-    expect(old.employee).toBe(35750);
-    expect(old.employer).toBe(72000 - 24500);
+    expect(old.employee).toBe(37250);
+    expect(old.employer).toBe(75000 - 25500);
   });
 
-  // Fixed 2026-12-01: 415(c) is the lesser of $72,000 and 100% of pay. A
+  // Fixed 2026-12-01: 415(c) is the lesser of the dollar limit ($75,000 in 2027) and 100% of pay. A
   // $20,000 salary with a 100% deferral and a 100% match used to get $40,000.
   it("415(c) also limits additions to 100% of compensation", () => {
     const c = yearContributions(20000, 40, 100, 100, 100);
@@ -848,7 +850,7 @@ describe("401(k)", () => {
     // 60% deferral = 12,000, match 100% -> capped at 20,000 - 12,000 = 8,000.
     expect(yearContributions(20000, 40, 60, 100, 100).employer).toBe(8000);
     // The dollar limit still applies to high earners (unchanged case).
-    expect(yearContributions(300000, 40, 10, 200, 100).employer).toBe(47500);
+    expect(yearContributions(300000, 40, 10, 200, 100).employer).toBe(49500);
   });
 
   it("year-by-year growth: monthly compounding at (1+R)^(1/12)-1, end-of-month deposits", () => {

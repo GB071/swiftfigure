@@ -2,11 +2,11 @@
 // pay, UK property purchase taxes (SDLT / LBTT / LTT) and VAT.
 //
 // Expected values come from primary sources, NOT from src/formulas:
-// - IRS Rev. Proc. 2025-32, s. 4.01 Tables 1-3 ("$X plus N% of the excess over
-//   $T") and s. 4.14 standard deductions, https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
-//   (fetched 2026-12-01; the tables are re-typed below as [over, base, rate]).
-// - SSA 2026 contribution and benefit base $184,500, https://www.ssa.gov/oact/COLA/cbb.html
-//   (max employee OASDI tax $11,439). Medicare 1.45%, Additional Medicare 0.9%
+// - IRS Rev. Proc. 2026-35, s. 3.01 Tables 1-3 ("$X plus N% of the excess over
+//   $T") and s. 3.15 standard deductions, https://www.irs.gov/pub/irs-drop/rp-26-35.pdf
+//   (fetched 2026-12-04; the tables are re-typed below as [over, base, rate]).
+// - SSA 2027 contribution and benefit base $192,300, https://www.ssa.gov/oact/COLA/cbb.html
+//   (max employee OASDI tax $11,922.60). Medicare 1.45%, Additional Medicare 0.9%
 //   withheld over $200,000: IRS Topic 560 / Pub 15.
 // - gov.uk "Rates and thresholds for employers 2026 to 2027" (fetched 2026-12-01):
 //   PA 12,570; rUK bands 37,700 / 125,140; Scottish bands 3,967 / 16,956 /
@@ -38,37 +38,37 @@ const exact = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
 
 /* =================================================================== US */
 
-// Rev. Proc. 2025-32 tables re-typed: [over, base tax at "over", rate].
+// Rev. Proc. 2026-35 tables re-typed: [over, base tax at "over", rate].
 const IRS: Record<FilingStatus, [number, number, number][]> = {
   mfj: [
     [0, 0, 0.1],
-    [24800, 2480, 0.12],
-    [100800, 11600, 0.22],
-    [211400, 35932, 0.24],
-    [403550, 82048, 0.32],
-    [512450, 116896, 0.35],
-    [768700, 206583.5, 0.37],
+    [25600, 2560, 0.12],
+    [104050, 11974, 0.22],
+    [218250, 37098, 0.24],
+    [416650, 84714, 0.32],
+    [529100, 120698, 0.35],
+    [793650, 213290.5, 0.37],
   ],
   hoh: [
     [0, 0, 0.1],
-    [17700, 1770, 0.12],
-    [67450, 7740, 0.22],
-    [105700, 16155, 0.24],
-    [201750, 39207, 0.32],
-    [256200, 56631, 0.35],
-    [640600, 191171, 0.37],
+    [18250, 1825, 0.12],
+    [69650, 7993, 0.22],
+    [109100, 16672, 0.24],
+    [208300, 40480, 0.32],
+    [264550, 58480, 0.35],
+    [661350, 197360, 0.37],
   ],
   single: [
     [0, 0, 0.1],
-    [12400, 1240, 0.12],
-    [50400, 5800, 0.22],
-    [105700, 17966, 0.24],
-    [201775, 41024, 0.32],
-    [256225, 58448, 0.35],
-    [640600, 192979.25, 0.37],
+    [12800, 1280, 0.12],
+    [52025, 5987, 0.22],
+    [109125, 18549, 0.24],
+    [208325, 42357, 0.32],
+    [264550, 60349, 0.35],
+    [661375, 199237.75, 0.37],
   ],
 };
-const STD: Record<FilingStatus, number> = { single: 16100, mfj: 32200, hoh: 24150 };
+const STD: Record<FilingStatus, number> = { single: 16600, mfj: 33200, hoh: 24925 };
 
 /** Tax from the IRS table form: base + rate x (taxable - over) for the last row with over < taxable. */
 function irsTax(taxable: number, s: FilingStatus): number {
@@ -79,12 +79,12 @@ function irsTax(taxable: number, s: FilingStatus): number {
 }
 
 /** Independent annual paycheck: returns the annual amounts. */
-function refPaycheck(gross: number, s: FilingStatus, k401Pct: number, otherAnnual: number, statePct: number, limit = 24500) {
+function refPaycheck(gross: number, s: FilingStatus, k401Pct: number, otherAnnual: number, statePct: number, limit = 25500) {
   const fica = gross - otherAnnual;
   const k = Math.min((gross * k401Pct) / 100, limit, fica);
   const itw = fica - k;
   const fed = irsTax(Math.max(0, itw - STD[s]), s);
-  const ss = Math.min(fica, 184500) * 0.062;
+  const ss = Math.min(fica, 192300) * 0.062;
   const med = fica * 0.0145 + Math.max(0, fica - 200000) * 0.009;
   const state = (itw * statePct) / 100;
   return { k, fed, ss, med, state, net: gross - k - otherAnnual - fed - ss - med - state };
@@ -100,7 +100,7 @@ const pin = (o: Partial<PaycheckInput>): PaycheckInput => ({
   ...o,
 });
 
-describe("US federal income tax 2026 vs Rev. Proc. 2025-32", () => {
+describe("US federal income tax 2027 vs Rev. Proc. 2026-35", () => {
   const statuses: FilingStatus[] = ["single", "mfj", "hoh"];
   it("matches the IRS table at every threshold, $1 below and $1 above, and mid-bracket", () => {
     for (const s of statuses)
@@ -113,8 +113,8 @@ describe("US federal income tax 2026 vs Rev. Proc. 2025-32", () => {
       expect(federalIncomeTax(0, s)).toBe(0);
       cents(federalIncomeTax(10_000_000, s), irsTax(10_000_000, s));
     }
-    // 10M single: 192,979.25 + 0.37 x 9,359,400 = 3,655,957.25
-    cents(federalIncomeTax(10_000_000, "single"), 3655957.25);
+    // 10M single: 199,237.75 + 0.37 x 9,338,625 = 3,654,529
+    cents(federalIncomeTax(10_000_000, "single"), 3654529);
   });
   it("standard deduction applied per status (income exactly at the deduction owes nothing)", () => {
     for (const s of statuses) {
@@ -129,14 +129,14 @@ describe("US federal income tax 2026 vs Rev. Proc. 2025-32", () => {
 
 describe("US paycheck: full results vs independent calculation", () => {
   it("article default: $75k single biweekly, 5% 401(k), 4% state", () => {
-    // taxable 71,250-16,100 = 55,150 -> 5,800 + 22% x 4,750 = 6,845
+    // taxable 71,250-16,600 = 54,650 -> 5,987 + 22% x 2,625 = 6,564.50
     const r = paycheck(pin({ retirementPct: 5, stateRatePct: 4 }));
-    cents(r.annual.federal, 6845);
+    cents(r.annual.federal, 6564.5);
     cents(r.annual.socialSecurity, 4650);
     cents(r.annual.medicare, 1087.5);
     cents(r.annual.state, 2850);
-    cents(r.annual.net, 55817.5);
-    cents(r.perPeriod.net, 55817.5 / 26); // 2,146.83
+    cents(r.annual.net, 56098);
+    cents(r.perPeriod.net, 56098 / 26); // 2,157.62
     expect(r.marginalFederalPct).toBe(22);
     exact(r.marginalCombinedPct, 22 + 7.65 + 4);
   });
@@ -145,50 +145,50 @@ describe("US paycheck: full results vs independent calculation", () => {
     const r = paycheck(pin({ annualGross: 60000, retirementPct: 6, otherPreTaxPerPeriod: 100, stateRatePct: 5 }));
     cents(r.annual.socialSecurity, 3558.8);
     cents(r.annual.medicare, 832.3);
-    cents(r.taxableIncome, 37700);
-    cents(r.annual.federal, 4276);
+    cents(r.taxableIncome, 37200);
+    cents(r.annual.federal, 4208);
     cents(r.annual.state, 2690);
-    cents(r.annual.net, 42442.9);
-    cents(r.perPeriod.net, 1632.42);
+    cents(r.annual.net, 42510.9);
+    cents(r.perPeriod.net, 1635.03);
   });
 
   it("HoH $120k weekly, 10% 401(k), $50/week Section 125, 3% state", () => {
-    // fica 117,400; 401k 12,000; itw 105,400; taxable 81,250 -> 7,740 + 22% x 13,800 = 10,776
+    // fica 117,400; 401k 12,000; itw 105,400; taxable 80,475 -> 7,993 + 22% x 10,825 = 10,374.50
     const r = paycheck(pin({ annualGross: 120000, frequency: "weekly", status: "hoh", retirementPct: 10, otherPreTaxPerPeriod: 50, stateRatePct: 3 }));
-    cents(r.annual.federal, 10776);
+    cents(r.annual.federal, 10374.5);
     cents(r.annual.socialSecurity, 7278.8);
     cents(r.annual.medicare, 1702.3);
     cents(r.annual.state, 3162);
-    cents(r.annual.net, 82480.9);
-    cents(r.perPeriod.net, 82480.9 / 52);
+    cents(r.annual.net, 82882.4);
+    cents(r.perPeriod.net, 82882.4 / 52);
     const ref = refPaycheck(120000, "hoh", 10, 2600, 3);
     cents(r.annual.net, ref.net);
   });
 
   it("MFJ $900k monthly: 37% bracket, wage base, Additional Medicare", () => {
-    // taxable 867,800 -> 206,583.50 + 37% x 99,100 = 243,250.50
+    // taxable 866,800 -> 213,290.50 + 37% x 73,150 = 240,356
     const r = paycheck(pin({ annualGross: 900000, frequency: "monthly", status: "mfj" }));
-    cents(r.annual.federal, 243250.5);
-    cents(r.annual.socialSecurity, 11439);
+    cents(r.annual.federal, 240356);
+    cents(r.annual.socialSecurity, 11922.6);
     cents(r.annual.additionalMedicare, 6300);
     cents(r.annual.medicare, 13050 + 6300);
-    cents(r.annual.net, 625960.5);
-    cents(r.perPeriod.net, 625960.5 / 12);
+    cents(r.annual.net, 628371.4);
+    cents(r.perPeriod.net, 628371.4 / 12);
     exact(r.marginalCombinedPct, 37 + 1.45 + 0.9);
   });
 
   it("single $250k semimonthly, above the wage base", () => {
-    // taxable 233,900 -> 41,024 + 32% x 32,125 = 51,304
+    // taxable 233,400 -> 42,357 + 32% x 25,075 = 50,381
     const r = paycheck(pin({ annualGross: 250000, frequency: "semimonthly" }));
-    cents(r.annual.federal, 51304);
+    cents(r.annual.federal, 50381);
     cents(r.annual.medicare, 4075);
-    cents(r.annual.net, 183182);
-    cents(r.perPeriod.net, 183182 / 24);
+    cents(r.annual.net, 183621.4);
+    cents(r.perPeriod.net, 183621.4 / 24);
   });
 
   it("wage base and Additional Medicare boundaries", () => {
-    expect(paycheck(pin({ annualGross: 184500 })).annual.socialSecurity).toBeCloseTo(11439, 6);
-    expect(paycheck(pin({ annualGross: 184501 })).annual.socialSecurity).toBeCloseTo(11439, 6);
+    expect(paycheck(pin({ annualGross: 192300 })).annual.socialSecurity).toBeCloseTo(11922.6, 6);
+    expect(paycheck(pin({ annualGross: 192301 })).annual.socialSecurity).toBeCloseTo(11922.6, 6);
     expect(paycheck(pin({ annualGross: 200000 })).annual.additionalMedicare).toBe(0);
     cents(paycheck(pin({ annualGross: 200001 })).annual.additionalMedicare, 0.009);
     // Section 125 reduces FICA wages; 401(k) does not.
@@ -207,27 +207,27 @@ describe("US paycheck: full results vs independent calculation", () => {
     }
   });
 
-  it("401(k) limits 2026: 24,500 / +8,000 / +11,250", () => {
+  it("401(k) limits 2027: 25,500 / +8,500 / +11,750", () => {
     const u = paycheck(pin({ annualGross: 200000, retirementPct: 15 }));
-    expect(u.annual.retirement).toBe(24500);
+    expect(u.annual.retirement).toBe(25500);
     expect(u.retirementCapped).toBe(true);
     const o = paycheck(pin({ annualGross: 200000, retirementPct: 15, catchUp: "50plus" }));
     expect(o.annual.retirement).toBe(30000);
     expect(o.retirementCapped).toBe(false);
     const s = paycheck(pin({ annualGross: 100000, retirementPct: 50, catchUp: "60to63" }));
-    expect(s.annual.retirement).toBe(35750);
+    expect(s.annual.retirement).toBe(37250);
   });
 
   it("article tables and examples (hand-checked)", () => {
     // Single / MFJ federal tax and biweekly take-home, no 401k, no state.
     const rows: [number, number, number, number, number][] = [
-      [30000, 1420, 1010.96, 0, 1065.58],
-      [50000, 3820, 1629.04, 1780, 1707.5],
-      [75000, 7670, 2368.94, 4640, 2485.48],
-      [100000, 13170, 3045.38, 7640, 3258.08],
-      [150000, 24734, 4376.58, 15340, 4737.88],
-      [200000, 36734, 5727.96, 26340, 6127.73],
-      [300000, 68134.25, 8276.03, 49468, 8993.96],
+      [30000, 1352, 1013.58, 0, 1065.58],
+      [50000, 3752, 1631.65, 1680, 1711.35],
+      [75000, 7389.5, 2379.73, 4504, 2490.71],
+      [100000, 12889.5, 3056.17, 7504, 3263.31],
+      [150000, 24375, 4390.38, 14779, 4759.46],
+      [200000, 36375, 5723.17, 25779, 6130.71],
+      [300000, 66946.5, 8303.11, 48750, 9002.98],
     ];
     for (const [g, fs, ns, fm, nm] of rows) {
       const s = refPaycheck(g, "single", 0, 0, 0);
@@ -239,26 +239,26 @@ describe("US paycheck: full results vs independent calculation", () => {
       cents(paycheck(pin({ annualGross: g })).annual.federal, fs);
       cents(paycheck(pin({ annualGross: g, status: "mfj" })).perPeriod.net, m.net / 26);
     }
-    // $90k monthly by status: 10,970 / 7,548 / 6,440; take-home 6,012.08 / 6,297.25 / 6,389.58
+    // $90k monthly by status: 10,689.50 / 7,444 / 6,304; take-home 6,035.46 / 6,305.92 / 6,400.92
     const by: [FilingStatus, number, number][] = [
-      ["single", 10970, 6012.08],
-      ["hoh", 7548, 6297.25],
-      ["mfj", 6440, 6389.58],
+      ["single", 10689.5, 6035.46],
+      ["hoh", 7444, 6305.92],
+      ["mfj", 6304, 6400.92],
     ];
     for (const [s, fed, net] of by) {
       const r = paycheck(pin({ annualGross: 90000, status: s, frequency: "monthly" }));
       cents(r.annual.federal, fed);
       expect(r.perPeriod.net).toBeCloseTo(net, 2);
     }
-    // 401(k) 0 -> 10% on $75k: tax drops 1,650, take-home falls 5,850.
+    // 401(k) 0 -> 10% on $75k: tax drops 1,537.50, take-home falls 5,962.50.
     const a = paycheck(pin({}));
     const b = paycheck(pin({ retirementPct: 10 }));
-    cents(a.annual.federal - b.annual.federal, 1650);
-    cents(a.annual.net - b.annual.net, 5850);
+    cents(a.annual.federal - b.annual.federal, 1537.5);
+    cents(a.annual.net - b.annual.net, 5962.5);
     // $200/paycheck Section 125 on $75k: take-home falls 3,658.20.
     cents(a.annual.net - paycheck(pin({ otherPreTaxPerPeriod: 200 })).annual.net, 3658.2);
-    // Bracket example: taxable 58,900 single -> 7,670.
-    cents(irsTax(58900, "single"), 7670);
+    // Bracket example: taxable 58,900 single -> 7,499.50.
+    cents(irsTax(58900, "single"), 7499.5);
     expect(annualFromHourly(22, 40)).toBe(45760);
   });
 
@@ -649,14 +649,14 @@ const money = (s: string) => Number(s.replace(/[^0-9.\-]/g, ""));
 describe("Rendered: PaycheckCalculator", () => {
   it("article worked example and per-period = annual / periods in the table", () => {
     const d = mount(PaycheckCalculator);
-    expect(d.text("#net-value")).toBe("$2,146.83");
+    expect(d.text("#net-value")).toBe("$2,157.62");
     d.set("#salary", "60000");
     d.set("#k401", "6");
     d.set("#other-pretax-input", "100");
     d.set("#state-rate", "5");
-    expect(d.text("#net-value")).toBe("$1,632.42");
-    expect(d.text('[data-annual="federal"]')).toBe("-$4,276.00");
-    expect(d.text('[data-annual="net"]')).toBe("$42,442.90");
+    expect(d.text("#net-value")).toBe("$1,635.03");
+    expect(d.text('[data-annual="federal"]')).toBe("-$4,208.00");
+    expect(d.text('[data-annual="net"]')).toBe("$42,510.90");
     for (const [f, n] of [["weekly", 52], ["semimonthly", 24], ["monthly", 12]] as const) {
       d.set("#frequency", f);
       for (const id of ["gross", "federal", "social-security", "medicare", "state", "net"]) {
@@ -675,9 +675,9 @@ describe("Rendered: PaycheckCalculator", () => {
     d.set("#k401", "0");
     d.set("#state-rate", "0");
     d.set("#frequency", "monthly");
-    expect(d.text('[data-annual="federal"]')).toBe("-$243,250.50");
+    expect(d.text('[data-annual="federal"]')).toBe("-$240,356.00");
     expect(d.text('[data-annual="medicare"]')).toBe("-$19,350.00");
-    expect(d.text("#net-value")).toBe("$52,163.38");
+    expect(d.text("#net-value")).toBe("$52,364.28");
     expect(d.text("#marginal-federal")).toBe("37%");
     expect(d.text("#paycheck-notes")).toContain("$6,300.00");
     d.set("#state-rate", "25");

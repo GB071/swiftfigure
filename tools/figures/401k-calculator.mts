@@ -7,6 +7,7 @@ import {
   CATCH_UP_50,
   CATCH_UP_60_63,
   DEFERRAL_LIMIT,
+  LIMIT_YEAR,
   deferralLimit,
   project401k,
   yearContributions,
@@ -43,7 +44,7 @@ const show = (label: string, o: Partial<K401Input> = {}, table = false) => {
   return r;
 };
 
-console.log("== 2026 limits");
+console.log(`== ${LIMIT_YEAR} limits`);
 console.log(`base ${m(DEFERRAL_LIMIT)}, 50+ ${m(CATCH_UP_50)} -> ${m(deferralLimit("50plus"))}, 60-63 ${m(CATCH_UP_60_63)} -> ${m(deferralLimit("60to63"))}, 415(c) ${m(ANNUAL_ADDITIONS_LIMIT)}`);
 
 console.log("\n== Defaults (with table)");
