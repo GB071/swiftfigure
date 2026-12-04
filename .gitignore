@@ -61,3 +61,7 @@ next-env.d.ts
 
 # Local image benchmark samples (not committed)
 /.bench/
+
+# Cloudflare Wrangler local state
+.wrangler/
+.dev.vars

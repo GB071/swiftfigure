@@ -1,20 +1,22 @@
 # Domain
 
-> **SET IN CODE, NOT PURCHASED.** On 2026-12-01 the owner locked
-> `swiftfigure.com` into the code (`SITE.url`), so canonicals, the sitemap,
-> Open Graph and schema use it. It has **not been bought yet**: buy it before
-> anything goes public, and do not configure DNS, email routing or the
-> Cloudflare custom domain until the owner confirms the purchase.
+> **PURCHASED 2026-12-04.** Registered at Hostinger (the owner's personal
+> Hostinger account, company billing). The registrant is the owner's company,
+> Ecreate Infotech, with the owner as contact; privacy protection on. Expires
+> 2027-12-04. **Auto-renew is off by the owner's choice (2026-12-04)**: transfer to
+> Cloudflare Registrar any time after 2027-02-02 (the 60-day lock), and in any
+> case well before 2027-12-04, or renew by hand. Next: nameservers to Cloudflare, Pages custom domain, email
+> routing (checklist below).
 
 ## Chosen domain
 
 | | |
 | --- | --- |
 | Domain | `swiftfigure.com` |
-| Status | Not purchased; set in code 2026-12-01 |
-| Availability | Confirmed unregistered on 2026-11-30 via the Verisign .com RDAP registry. Availability can change at any time |
+| Status | Purchased 2026-12-04 at Hostinger; expires 2027-12-04; set in code 2026-12-01 |
+| Availability | Confirmed unregistered on 2026-11-30 and again on 2026-12-04 via the Verisign .com RDAP registry. Availability can change at any time |
 | Meaning | "Swift" = quick; "figure" = a number / to work something out. Reads as "quick answers" |
-| Backup | `handyfigure.com` (also unregistered on 2026-11-30) |
+| Backup | None. `handyfigure.com` was unregistered on 2026-11-30 but **registered by someone else by 2026-12-04** |
 | Why `.com` | Neutral for US/UK/EU. A country TLD such as `.in` would signal India to Google |
 
 Before buying: check the price and **renewal** price at checkout, and run a
@@ -67,7 +69,8 @@ Planned addresses: `hello@swiftfigure.com` (contact page),
 
 - [ ] Set `url: "https://swiftfigure.com"` in `src/site/config.ts` and rebuild
 - [ ] Rebrand CalcHub to SwiftFigure (logo, titles, JSON-LD, about page)
-- [ ] Nameservers to Cloudflare; email routing set up and tested
+- [x] Nameservers to Cloudflare (2026-12-04: augustus.ns.cloudflare.com, walk.ns.cloudflare.com; zone active, Free plan)
+- [ ] Email routing set up and tested
 - [ ] Pick one canonical host (bare `swiftfigure.com` or `www`) and redirect the other
 - [ ] HTTPS on, HTTP redirects to HTTPS
 - [ ] `robots.txt` points at `https://swiftfigure.com/sitemap.xml`

@@ -69,7 +69,7 @@ country, RPM and revenue, organic clicks and keyword rankings.
   category (compress, resize, convert, PDF to JPG) that runs in the browser.
 - Currency guessed from the browser region (no rupee); numbers display in the
   browser locale.
-- Not launched: the domain is not bought, and there are no ads or analytics
+- Not launched: the domain is bought (2026-12-04) but not yet live, and there are no ads or analytics
   yet. All of Phase 3 onward in the roadmap waits on the domain.
 
 ## Next steps

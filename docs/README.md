@@ -12,7 +12,7 @@ Read these first. They hold the decisions that are not visible in the code.
 | Document | What it covers |
 | --- | --- |
 | [project/overview.md](project/overview.md) | Brand, goals, target market, revenue model, traffic maths, current state |
-| [project/domain.md](project/domain.md) | `swiftfigure.com` (**locked, not purchased**), purchase plan, pricing, free email |
+| [project/domain.md](project/domain.md) | `swiftfigure.com` (**purchased 2026-12-04**), purchase plan, pricing, free email |
 | [project/tech-stack.md](project/tech-stack.md) | Next.js static export on Cloudflare Pages, constraints, URL scheme, migration plan |
 | [project/roadmap.md](project/roadmap.md) | Phased task list, from foundations to growth |
 | [project/decisions.md](project/decisions.md) | Decision log and open questions |
@@ -54,9 +54,8 @@ node tools/dev/serve-out.mjs 4000  # serve out/ with clean URLs
 | `tests/` | Vitest tests; `tests/legacy-site/` holds the old static pages as parity fixtures only |
 | `brand/` | Logo and favicon sources (see brand/README.md) |
 
-The domain `swiftfigure.com` is chosen but **not purchased**, so absolute URLs
-use the placeholder `https://calchub.example.com` (`src/site/config.ts`). Do
-not change it until the purchase is confirmed; see
+The domain `swiftfigure.com` was purchased on 2026-12-04; absolute URLs use
+it (`SITE.url` in `src/site/config.ts`). Setup status is in
 [project/domain.md](project/domain.md).
 
 ## The one rule that matters most

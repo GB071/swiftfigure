@@ -1,0 +1,16 @@
+// Cloudflare deployment: the static export in out/ served as Worker static
+// assets (no server code). Cloudflare runs `npm run build`, then
+// `npx wrangler deploy`, which uploads out/ using these settings.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "swiftfigure",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /financial/loan-calculator serves loan-calculator.html; the .html and
+    // trailing-slash forms redirect to the clean URL.
+    "html_handling": "drop-trailing-slash",
+    // Unknown paths get out/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}

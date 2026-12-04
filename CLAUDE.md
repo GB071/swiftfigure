@@ -24,9 +24,9 @@ static site worked is in [`docs/legacy/`](docs/legacy/) (historical).
 
 - **The domain is `swiftfigure.com`**, locked into the code by the owner on
   2026-12-01 (`SITE.url` in `src/site/config.ts`; canonicals, sitemap and
-  schema follow it). It is **not purchased yet**: do not set up DNS, email
-  routing or a custom domain on Cloudflare until the owner confirms the
-  purchase.
+  schema follow it). **Purchased 2026-12-04** at Hostinger, registered to the
+  owner's company (Ecreate Infotech), expires 2027-12-04. DNS, email routing
+  and Cloudflare setup are done by the owner in their accounts, step by step.
 - **Do not commit or push without being asked.** Remote is
   `https://github.com/GB071/swiftfigure.git`, branch `main`. Commits use the
   owner's git identity (Ghanshyam Bhingradiya).
@@ -39,7 +39,7 @@ static site worked is in [`docs/legacy/`](docs/legacy/) (historical).
 
 | | |
 | --- | --- |
-| Domain | `swiftfigure.com` - set in code 2026-12-01, purchase pending (backup: `handyfigure.com`) |
+| Domain | `swiftfigure.com` - set in code 2026-12-01, purchased 2026-12-04 (Hostinger, registrant: the company) |
 | Stack | Next.js (TypeScript, App Router, `output: 'export'`) on **Cloudflare Pages** (free); Supabase or D1 only if a feature needs a database |
 | URLs | Clean, no `.html`, category-first, no trailing slash: `/financial/mortgage-calculator` |
 | Budget | Rs 0-5,000 total; the domain should be the only recurring cost |
@@ -187,7 +187,7 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - Old-page bugs found during the port are fixed (see
   [docs/migration-notes.md](docs/migration-notes.md)). No alert/confirm/prompt:
   in-page notices only (`src/components/notice.tsx`), enforced by a test.
-- Not yet launched: domain set in code but not bought, no ads, no analytics.
+- Not yet launched: domain bought 2026-12-04 but not yet pointed at Cloudflare, no ads, no analytics.
   Contact email `hello@swiftfigure.com` works only after email routing. Privacy/Cookie policies describe a cookie-free site;
   update them before ads (see `docs/project/privacy-compliance.md`). Any new
   localStorage key goes in `src/lib/site-storage.ts` (a test enforces it).
