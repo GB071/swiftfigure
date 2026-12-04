@@ -1,0 +1,8 @@
+// /llms.txt, served as a static file. Content: src/site/llms.ts.
+import { llmsText } from "@/site/llms";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  return new Response(llmsText(), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
