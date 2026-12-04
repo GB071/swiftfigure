@@ -18,20 +18,21 @@ const PAGE_PRIORITY: Record<string, number> = {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // No lastModified: it would be the build time on every page, which tells
+  // search engines all pages changed on each deploy, so they learn to ignore it.
   return [
-    { url: absUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: absUrl("/"), changeFrequency: "weekly", priority: 1 },
     ...TOOLS.map((t) => ({
       url: absUrl(toolPath(t.id)),
-      lastModified: now,
+     
       changeFrequency: "monthly" as const,
       priority: PAGE_PRIORITY[t.id] ?? CATEGORY_PRIORITY[t.category] ?? 0.5,
     })),
-    { url: absUrl("/categories"), lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 },
-    ...Object.keys(CATEGORY_PRIORITY).map((c) => ({ url: absUrl("/" + c), lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
+    { url: absUrl("/categories"), changeFrequency: "weekly" as const, priority: 0.7 },
+    ...Object.keys(CATEGORY_PRIORITY).map((c) => ({ url: absUrl("/" + c), changeFrequency: "weekly" as const, priority: 0.8 })),
     ...([["about", 0.5], ["contact", 0.4], ["privacy", 0.3], ["cookies", 0.3], ["terms", 0.3]] as const).map(([p, priority]) => ({
       url: absUrl("/" + p),
-      lastModified: now,
+     
       changeFrequency: "yearly" as const,
       priority,
     })),

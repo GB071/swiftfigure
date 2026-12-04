@@ -5,10 +5,10 @@
 | Layer | Choice | Status |
 | --- | --- | --- |
 | Framework | **Next.js** (App Router, React), **static export** (`output: 'export'`) | Decided, not started |
-| Hosting | **Cloudflare Pages** (free plan) | Decided |
+| Hosting | **Cloudflare Workers static assets** (free plan); Cloudflare now steers new sites here instead of Pages. Config in `wrangler.jsonc` | Live 2026-12-04 |
 | DNS / email | Cloudflare (free plan): DNS, Email Routing | Planned; see [domain.md](domain.md) |
 | Database | Supabase or Cloudflare D1, **only if** a feature genuinely needs one | Not needed by any current tool |
-| Source control | GitHub `GB071/swiftfigure`; Cloudflare Pages builds from `main` | Repo created |
+| Source control | GitHub `GB071/swiftfigure`; Cloudflare Workers Builds runs `npm run build` + `npx wrangler deploy` on every push to `main` | Live |
 
 The site is now the Next.js version. The old plain static HTML site (see
 [../legacy/architecture.md](../legacy/architecture.md)) was removed on

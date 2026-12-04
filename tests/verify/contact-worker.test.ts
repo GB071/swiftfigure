@@ -1,12 +1,13 @@
 // Contact form Worker: input checks and the raw email it sends.
 import { describe, expect, it } from "vitest";
-import { CONTACT_LIMITS, buildMime, contactMail, encodeHeader, validateContact } from "../../worker/contact";
+import { CONTACT_LIMITS, buildMime, contactHtml, contactMail, encodeHeader, validateContact } from "../../worker/contact";
 
 const good = { name: "Ada Lovelace", email: "ada@example.com", topic: "Bug report", message: "The loan chart is upside down." };
+const CRLF = "\r\n";
 
 describe("validateContact", () => {
   it("accepts a normal message and trims it", () => {
-    const r = validateContact({ ...good, name: "  Ada Lovelace ", message: "Hi\r\nthere  " });
+    const r = validateContact({ ...good, name: "  Ada Lovelace ", message: "Hi" + CRLF + "there  " });
     expect(r).toEqual({ ok: true, data: { ...good, message: "Hi\nthere" } });
   });
 
@@ -20,20 +21,32 @@ describe("validateContact", () => {
   });
 
   it("blocks header injection through the email and name", () => {
-    expect(validateContact({ ...good, email: "a@b.com\r\nBcc: victim@example.com" })).toMatchObject({ ok: false });
+    expect(validateContact({ ...good, email: "a@b.com" + CRLF + "Bcc: victim@example.com" })).toMatchObject({ ok: false });
     expect(validateContact({ ...good, email: "Ada <a@b.com>" })).toMatchObject({ ok: false });
-    const r = validateContact({ ...good, name: "Ada\r\nBcc: victim@example.com" });
+    const r = validateContact({ ...good, name: "Ada" + CRLF + "Bcc: victim@example.com" });
     expect(r.ok && r.data.name).toBe("Ada Bcc: victim@example.com");
   });
 });
 
+// Decodes one base64 MIME part's body back to text.
+function decodePart(raw: string, type: string): string {
+  const start = raw.indexOf("Content-Type: " + type);
+  const body = raw.slice(raw.indexOf(CRLF + CRLF, start) + 4).split(CRLF + "--")[0];
+  const bin = atob(body.split(CRLF).join(""));
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+
 describe("email", () => {
-  const mail = contactMail(
-    { ...good, topic: "Bug report", name: "Zoë" },
-    { from: "form@swiftfigure.com", to: "owner@example.com", siteName: "SwiftFigure", date: new Date(Date.UTC(2026, 11, 4, 10, 0, 0)), messageId: "<id@swiftfigure.com>" },
-  );
-  const raw = buildMime(mail);
-  const [head, body] = raw.split("\r\n\r\n");
+  const opts = {
+    from: "form@swiftfigure.com",
+    to: "owner@example.com",
+    siteName: "SwiftFigure",
+    siteUrl: "https://swiftfigure.com",
+    date: new Date(Date.UTC(2026, 11, 4, 10, 0, 0)),
+    messageId: "<id@swiftfigure.com>",
+  };
+  const raw = buildMime(contactMail({ ...good, topic: "Bug report", name: "Zoë" }, opts));
+  const head = raw.slice(0, raw.indexOf(CRLF + CRLF));
 
   it("has the headers Cloudflare requires, with Reply-To set to the visitor", () => {
     expect(head).toContain("From: SwiftFigure contact form <form@swiftfigure.com>");
@@ -41,18 +54,32 @@ describe("email", () => {
     expect(head).toContain("Reply-To: ada@example.com");
     expect(head).toContain("Message-ID: <id@swiftfigure.com>");
     expect(head).toContain("Date: Fri, 04 Dec 2026 10:00:00 GMT");
-    expect(head).toContain(`Subject: ${encodeHeader("[SwiftFigure] Bug report from Zoë")}`);
-    expect(head.split("\r\n").every((l) => /^[\x20-\x7e]+$/.test(l))).toBe(true);
+    expect(head).toContain("Subject: " + encodeHeader("[SwiftFigure] Bug report from Zoë"));
+    expect(head).toContain('Content-Type: multipart/alternative; boundary="=_sf_');
+    // Plain ASCII lines within the 998-character limit.
+    expect(raw.split(CRLF).every((l) => l.length <= 998 && [...l].every((ch) => ch >= " " && ch <= "~"))).toBe(true);
   });
 
-  it("encodes non-ASCII text and decodes back to the message", () => {
+  it("carries a plain-text and an HTML version of the same message", () => {
     expect(encodeHeader("plain")).toBe("plain");
-    expect(encodeHeader("Zoë")).toMatch(/^=\?UTF-8\?B\?.+\?=$/);
-    const lines = body.split("\r\n");
-    expect(lines.every((l) => l.length <= 76)).toBe(true);
-    const text = new TextDecoder().decode(Uint8Array.from(atob(lines.join("")), (c) => c.charCodeAt(0)));
+    expect(encodeHeader("Zoë").startsWith("=?UTF-8?B?")).toBe(true);
+    const text = decodePart(raw, "text/plain");
     expect(text).toContain("The loan chart is upside down.");
     expect(text).toContain("Name: Zoë");
-    expect(text).toContain("Email: ada@example.com");
+    const html = decodePart(raw, "text/html");
+    expect(html).toContain("New message from Zoë");
+    expect(html).toContain("The loan chart is upside down.");
+    expect(html).toContain('href="mailto:ada@example.com?subject=Re%3A%20Bug%20report"');
+    expect(html).toContain("https://swiftfigure.com/logo@3x.png");
+  });
+
+  it("escapes everything the visitor typed in the HTML", () => {
+    const html = contactHtml(
+      { name: '<img src=x onerror="alert(1)">', email: "a@b.com", topic: "Tool request", message: "<script>alert(1)</script> & 'quotes'" },
+      { siteName: "SwiftFigure", siteUrl: "https://swiftfigure.com", date: opts.date },
+    );
+    expect(html).not.toContain("<script>");
+    expect(html).not.toContain("<img src=x");
+    expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt; &amp; &#39;quotes&#39;");
   });
 });

@@ -73,6 +73,7 @@ async function contact(request: Request, env: Env): Promise<Response> {
     from: FROM,
     to: env.CONTACT_TO,
     siteName: SITE_NAME,
+    siteUrl: "https://swiftfigure.com",
     date: new Date(),
     messageId: `<${crypto.randomUUID()}@swiftfigure.com>`,
   });

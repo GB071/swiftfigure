@@ -10,7 +10,7 @@ export const SITE = {
   email: "hello@swiftfigure.com",
   // Cloudflare Turnstile site key (public) for the contact form. While empty,
   // the form opens the visitor's email app instead of sending directly.
-  turnstileSiteKey: "",
+  turnstileSiteKey: "0x4AAAAAAGfOuHEz1j3MeCyy",
   // Display ads. Off until AdSense is approved (roadmap Phase 4); while off,
   // ad slots render nothing.
   adsEnabled: false,

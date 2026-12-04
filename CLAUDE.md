@@ -12,7 +12,7 @@ first - they hold decisions the code does not show:
 | --- | --- |
 | [`docs/project/overview.md`](docs/project/overview.md) | Goals, market, revenue model, current state |
 | [`docs/project/domain.md`](docs/project/domain.md) | Domain status, purchase plan, email |
-| [`docs/project/tech-stack.md`](docs/project/tech-stack.md) | Next.js static export on Cloudflare Pages; constraints and migration plan |
+| [`docs/project/tech-stack.md`](docs/project/tech-stack.md) | Next.js static export on Cloudflare (Worker static assets); constraints and migration plan |
 | [`docs/project/roadmap.md`](docs/project/roadmap.md) | Phased task list - tick items off as they are done |
 | [`docs/project/decisions.md`](docs/project/decisions.md) | Decision log and open questions |
 
@@ -40,7 +40,7 @@ static site worked is in [`docs/legacy/`](docs/legacy/) (historical).
 | | |
 | --- | --- |
 | Domain | `swiftfigure.com` - set in code 2026-12-01, purchased 2026-12-04 (Hostinger, registrant: the company) |
-| Stack | Next.js (TypeScript, App Router, `output: 'export'`) on **Cloudflare Pages** (free); Supabase or D1 only if a feature needs a database |
+| Stack | Next.js (TypeScript, App Router, `output: 'export'`) on **Cloudflare Workers static assets** (free; was planned as Pages), live at swiftfigure.com since 2026-12-04 and rebuilt from GitHub `main` on every push. `wrangler.jsonc` holds the config; the only server code is `worker/` (`/api/contact`). Supabase or D1 only if a feature needs a database |
 | URLs | Clean, no `.html`, category-first, no trailing slash: `/financial/mortgage-calculator` |
 | Budget | Rs 0-5,000 total; the domain should be the only recurring cost |
 | Revenue target | Rs 2-3 lakh/month from ads |
@@ -187,8 +187,8 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - Old-page bugs found during the port are fixed (see
   [docs/migration-notes.md](docs/migration-notes.md)). No alert/confirm/prompt:
   in-page notices only (`src/components/notice.tsx`), enforced by a test.
-- Not yet launched: domain bought 2026-12-04 but not yet pointed at Cloudflare, no ads, no analytics.
-  Contact email `hello@swiftfigure.com` works only after email routing. Privacy/Cookie policies describe a cookie-free site;
+- Live at swiftfigure.com since 2026-12-04; no ads, no analytics yet. `hello@swiftfigure.com` forwards to the owner (Cloudflare Email Routing);
+  the contact form emails the owner via `worker/` (Turnstile-protected). Privacy/Cookie policies describe a cookie-free site;
   update them before ads (see `docs/project/privacy-compliance.md`). Any new
   localStorage key goes in `src/lib/site-storage.ts` (a test enforces it).
 

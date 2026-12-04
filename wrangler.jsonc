@@ -20,5 +20,8 @@
   // Contact form mail. The receiving inbox is the CONTACT_TO secret and must be
   // a verified Email Routing destination address.
   "send_email": [{ "name": "CONTACT_EMAIL" }],
+  // CONTACT_TO and TURNSTILE_SECRET are set in the Cloudflare dashboard; keep
+  // them when a push deploys new code.
+  "keep_vars": true,
   "observability": { "enabled": true }
 }
