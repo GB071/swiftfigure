@@ -7,7 +7,7 @@ import s from "@/app/home.module.css";
 
 export function HomeSearch() {
   return (
-    <button type="button" className={s.search} onClick={() => openSearch()} aria-label="Search all tools">
+    <button type="button" className={s.search} onClick={() => openSearch()}>
       <span className={s.searchText}>Search calculators and tools...</span>
       <Search size={22} aria-hidden="true" />
     </button>

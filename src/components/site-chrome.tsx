@@ -174,7 +174,6 @@ export function SiteHeader() {
           <button
             type="button"
             className="nav-search"
-            aria-label="Search tools"
             title="Search tools (Ctrl+K)"
             onClick={() => {
               setOpen(false);
@@ -182,6 +181,7 @@ export function SiteHeader() {
             }}
           >
             <Search size={18} aria-hidden="true" />
+            <span className="sr-only">Search tools</span>
             <kbd>Ctrl K</kbd>
           </button>
         </nav>

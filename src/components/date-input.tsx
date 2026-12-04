@@ -105,7 +105,8 @@ export function DateInput({
         className={"chdate-btn" + (selected ? "" : " empty")}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={ariaLabel}
+        // The name must contain the visible date (WCAG 2.5.3, label in name).
+        aria-label={ariaLabel ? `${ariaLabel}: ${display(selected, withTime)}` : undefined}
         onClick={(e) => {
           e.stopPropagation();
           if (open) setOpen(false);

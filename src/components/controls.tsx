@@ -89,7 +89,7 @@ export function Select({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ? `${ariaLabel}: ${current?.label ?? ""}` : undefined}
         onClick={(e) => {
           e.stopPropagation();
           setQuery("");
