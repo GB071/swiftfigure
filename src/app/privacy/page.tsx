@@ -31,7 +31,11 @@ export default function Page() {
           <h2>The short version</h2>
           <ul>
             <li>Unless a tool&apos;s page says otherwise, it runs in your browser and what you type into it is never sent to us.</li>
-            <li>We do not set cookies, show ads or use analytics.</li>
+            {SITE.webAnalytics ? (
+              <li>We do not set cookies or show ads. We count page views with Cloudflare Web Analytics, which uses no cookies and does not identify you.</li>
+            ) : (
+              <li>We do not set cookies, show ads or use analytics.</li>
+            )}
             <li>A few features remember things on your own device, such as your saved tools. You can see and clear them on the <Link href="/privacy-settings">Privacy settings</Link> page.</li>
           </ul>
 
@@ -97,9 +101,23 @@ export default function Page() {
           </p>
 
           <h2>Ads and analytics</h2>
+          {SITE.webAnalytics ? (
+            <p>
+              We use{" "}
+              <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">
+                Cloudflare Web Analytics
+              </a>{" "}
+              to see which pages are visited and roughly where from (country), which browsers and devices are used and
+              how fast pages load. It sets no cookies, stores nothing on your device, does not use fingerprinting and
+              does not track you across sites. We only see totals, not individual visitors. Our legitimate interest is
+              understanding which tools are used so we can improve them.
+            </p>
+          ) : (
+            <p>We do not use analytics at the moment.</p>
+          )}
           <p>
-            We do not show ads or use analytics at the moment. If we add them, we will update this policy first and, for
-            visitors in the UK, the EU and Switzerland, ask for your consent before any advertising or analytics cookies
+            We do not show ads at the moment. If we add ads, or any analytics that uses cookies, we will update this
+            policy first and, for visitors in the UK, the EU and Switzerland, ask for your consent before those cookies
             are used. You will be able to change that choice at any time on the Privacy settings page.
           </p>
 

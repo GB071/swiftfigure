@@ -5,7 +5,10 @@ privacy laws. Not legal advice; get a professional check before ads launch.
 
 ## Current state (2026-11-30)
 
-- No cookies, no ads, no analytics, no third-party scripts or requests.
+- No cookies, no ads. Third-party scripts: Cloudflare Turnstile on the contact
+  form (loads on first focus) and Cloudflare Web Analytics (cookieless,
+  injected by Cloudflare's automatic setup since 2026-12-04). The policies
+  switch wording with `SITE.webAnalytics`.
 - Browser storage only for features the visitor uses (saved/recent tools,
   currency, to-do, pros and cons, world clock, Pomodoro). These are strictly
   necessary for a requested feature, so no consent is needed. They are listed

@@ -39,19 +39,53 @@ const REGION_CURRENCY: Record<string, CurrencyCode> = {
 // Languages that, with no region given, almost always mean the euro area.
 const EURO_LANGUAGES = new Set(["de", "fr", "es", "it", "nl", "pt", "fi", "el", "sk", "sl", "et", "lv", "lt", "mt", "ga"]);
 
-/** Best guess of the visitor's currency from their browser language tags. */
-export function guessCurrency(languages: readonly string[]): CurrencyCode {
+// Time zones that point clearly to one supported currency. Used when the
+// browser languages name no country, or name only the United States: "en-US"
+// is the factory default on many devices sold outside the US.
+const EURO_ZONE_CITIES = new Set([
+  "Vienna", "Brussels", "Nicosia", "Berlin", "Busingen", "Tallinn", "Madrid", "Ceuta", "Helsinki",
+  "Mariehamn", "Paris", "Athens", "Zagreb", "Dublin", "Rome", "Vatican", "San_Marino", "Vilnius",
+  "Luxembourg", "Riga", "Malta", "Amsterdam", "Lisbon", "Ljubljana", "Bratislava", "Monaco", "Andorra",
+]);
+const ZONE_CURRENCY: Record<string, CurrencyCode> = {
+  "Europe/London": "GBP", "Europe/Belfast": "GBP", "Europe/Guernsey": "GBP", "Europe/Jersey": "GBP", "Europe/Isle_of_Man": "GBP",
+  "Atlantic/Canary": "EUR", "Atlantic/Madeira": "EUR", "Atlantic/Azores": "EUR",
+  "Europe/Zurich": "CHF", "Europe/Vaduz": "CHF",
+  "Asia/Tokyo": "JPY", "Asia/Shanghai": "CNY", "Asia/Singapore": "SGD", "Asia/Dubai": "AED", "Asia/Seoul": "KRW",
+  "Africa/Johannesburg": "ZAR", "America/Sao_Paulo": "BRL", "America/Mexico_City": "MXN",
+  "America/Toronto": "CAD", "America/Vancouver": "CAD", "America/Edmonton": "CAD", "America/Winnipeg": "CAD",
+  "America/Halifax": "CAD", "America/St_Johns": "CAD", "America/Regina": "CAD", "America/Montreal": "CAD",
+};
+
+/** Currency suggested by an IANA time zone, or null when it is not clear-cut. */
+export function currencyForTimeZone(zone: string | undefined): CurrencyCode | null {
+  if (!zone) return null;
+  if (ZONE_CURRENCY[zone]) return ZONE_CURRENCY[zone];
+  const [area, city] = zone.split("/");
+  if (area === "Europe" && city && EURO_ZONE_CITIES.has(city)) return "EUR";
+  if (area === "Australia") return "AUD";
+  return null;
+}
+
+/**
+ * Best guess of the visitor's currency from their browser language tags,
+ * with the device time zone as a fallback when the languages name no country
+ * or only the US.
+ */
+export function guessCurrency(languages: readonly string[], timeZone?: string): CurrencyCode {
+  const zone = currencyForTimeZone(timeZone);
   for (const tag of languages) {
     const parts = tag.split(/[-_]/);
     const region = parts.find((p, i) => i > 0 && /^[A-Za-z]{2}$/.test(p))?.toUpperCase();
     if (region) {
+      if (region === "US") return zone ?? "USD";
       if (EURO_REGIONS.has(region)) return "EUR";
       if (REGION_CURRENCY[region]) return REGION_CURRENCY[region];
     } else if (EURO_LANGUAGES.has(parts[0].toLowerCase())) {
       return "EUR";
     }
   }
-  return DEFAULT_CURRENCY;
+  return zone ?? DEFAULT_CURRENCY;
 }
 
 function isCode(c: unknown): c is CurrencyCode {
@@ -65,7 +99,7 @@ function readInitial(): CurrencyCode {
   } catch {
     /* storage blocked */
   }
-  return guessCurrency(browserLanguages());
+  return guessCurrency(browserLanguages(), browserTimeZone());
 }
 
 /** The browser's first language tag that Intl can format numbers in. */
@@ -79,6 +113,14 @@ export function pickLocale(languages: readonly string[]): string {
     }
   }
   return DEFAULT_LOCALE;
+}
+
+function browserTimeZone(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    return undefined;
+  }
 }
 
 function browserLanguages(): readonly string[] {

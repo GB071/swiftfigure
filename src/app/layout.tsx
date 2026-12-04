@@ -48,6 +48,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SearchHost />
           <ShareHost />
         </CurrencyProvider>
+        {SITE.webAnalyticsToken && (
+          // Cloudflare Web Analytics: cookieless page views, loaded after the page.
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: SITE.webAnalyticsToken })}
+          />
+        )}
       </body>
     </html>
   );

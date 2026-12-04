@@ -11,6 +11,15 @@ export const SITE = {
   // Cloudflare Turnstile site key (public) for the contact form. While empty,
   // the form opens the visitor's email app instead of sending directly.
   turnstileSiteKey: "0x4AAAAAAGfOuHEz1j3MeCyy",
+  // Cloudflare Web Analytics (cookieless page views, no consent needed),
+  // chosen 2026-12-04. It runs with Cloudflare's automatic setup: Cloudflare
+  // adds the beacon to every HTML page at the edge, so the site loads nothing
+  // itself. webAnalytics switches the Privacy and Cookie policy wording.
+  webAnalytics: true,
+  // Only for manual setup: the site token, which makes the layout load the
+  // beacon itself. Leave empty while automatic setup is on, or every visit is
+  // counted twice.
+  webAnalyticsToken: "",
   // Display ads. Off until AdSense is approved (roadmap Phase 4); while off,
   // ad slots render nothing.
   adsEnabled: false,

@@ -8,9 +8,9 @@ import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
   title: { absolute: `Cookie Policy - Cookies and Browser Storage on ${SITE.name}` },
-  description: "SwiftFigure cookie policy: we set no cookies and use no ads or analytics. See exactly what a few features store in your browser and how to clear it.",
+  description: "SwiftFigure cookie policy: we set no cookies, show no ads and use no tracking. See exactly what a few features store in your browser and how to clear it.",
   alternates: { canonical: "/cookies" },
-  ...socialMeta({ title: `Cookie Policy - Cookies and Browser Storage on ${SITE.name}`, description: "SwiftFigure cookie policy: we set no cookies and use no ads or analytics. See exactly what a few features store in your browser and how to clear it.", path: "/cookies" }),
+  ...socialMeta({ title: `Cookie Policy - Cookies and Browser Storage on ${SITE.name}`, description: "SwiftFigure cookie policy: we set no cookies, show no ads and use no tracking. See exactly what a few features store in your browser and how to clear it.", path: "/cookies" }),
 };
 
 export default function Page() {
@@ -31,8 +31,11 @@ export default function Page() {
 
           <h2>Cookies</h2>
           <p>
-            {SITE.name} does not set any cookies. There are no advertising, analytics or tracking cookies, and no
-            third-party scripts on the site.
+            {SITE.name} does not set any cookies. There are no advertising, analytics or tracking cookies.
+            {SITE.webAnalytics
+              ? " We count page views with Cloudflare Web Analytics, which is cookieless and stores nothing on your device."
+              : ""}{" "}
+            The contact form uses Cloudflare Turnstile to block spam; it loads only when you start filling in the form.
           </p>
 
           <h2>What we store in your browser</h2>
@@ -75,7 +78,7 @@ export default function Page() {
 
           <h2>If this changes</h2>
           <p>
-            If we add ads or analytics, they may use cookies. Before that happens we will update this page, and visitors
+            If we add ads, or analytics that uses cookies, they may set cookies. Before that happens we will update this page, and visitors
             in the UK, the EU and Switzerland will be asked for consent before any of those cookies are used. You will be
             able to change your choice at any time on the Privacy settings page.
           </p>

@@ -60,7 +60,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [x] Lighthouse mobile on 8 key pages (2026-12-03, local build, no compression): Performance 93-98 uncompressed, **98-100 with Brotli** as Cloudflare serves it (first paint 1.1-1.2 s), Accessibility 100, Best Practices 100, SEO 100. The remaining 1-2 points on some pages are JavaScript start-up time (100-150 ms) and vary between runs. Cross-browser sweep (WebKit, Firefox, Chromium; phone and desktop) clean
 - [ ] After going live: PageSpeed Insights on the real URL, Google Rich Results Test on a tool page, real iPhone and Android spot-check
 - [x] Google Search Console + Bing Webmaster Tools (added separately); sitemap submitted, Google read 128 pages (2026-12-04). `/llms.txt` added for AI assistants
-- [ ] Analytics: Cloudflare Web Analytics (cookieless, no consent needed) recommended over GA4, which would need consent; decide
+- [x] Analytics: **Cloudflare Web Analytics** (2026-12-04), automatic setup (Cloudflare injects the beacon at the edge). Policies updated via `SITE.webAnalytics`
 
 ## Phase 4 - Monetisation
 
