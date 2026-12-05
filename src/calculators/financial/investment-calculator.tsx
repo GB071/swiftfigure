@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Donut } from "@/components/charts";
-import { CurrencyPicker, CurrencySymbol, ModeTabs, Money, SliderField } from "@/components/controls";
+import { CurrencyPicker, CurrencySymbol, ModeTabs, Money, SliderField, MoreOptions } from "@/components/controls";
 import { CHART_COLORS } from "@/lib/charts";
 import { num } from "@/lib/format";
 import { lumpSumFV, monthlyContributionFV, totalContributed } from "@/formulas/investment";
@@ -103,21 +103,23 @@ export default function Calculator() {
           bounds={["1 Yr", "50 Yr"]}
         />
         {mode === "monthly" && (
-          <SliderField
-            id="stepup"
-            label={
-              <>
-                Yearly increase <span className="label-hint">optional, % per year</span>
-              </>
-            }
-            value={stepup}
-            onChange={setStepup}
-            min={0}
-            max={25}
-            suffix="%"
-            bounds={["0%", "25%"]}
-            hint="Raise your monthly contribution by this percentage each year, for example in line with pay rises."
-          />
+          <MoreOptions changed={num(stepup) !== 0}>
+            <SliderField
+              id="stepup"
+              label={
+                <>
+                  Yearly increase <span className="label-hint">optional, % per year</span>
+                </>
+              }
+              value={stepup}
+              onChange={setStepup}
+              min={0}
+              max={25}
+              suffix="%"
+              bounds={["0%", "25%"]}
+              hint="Raise your monthly contribution by this percentage each year, for example in line with pay rises."
+            />
+          </MoreOptions>
         )}
       </div>
 

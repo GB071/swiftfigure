@@ -63,6 +63,36 @@ export function mutualFundLumpSum(amount: number, annualRatePct: number, years: 
   return { fv: amount * Math.pow(1 + annualRatePct / 100, years), invested: amount };
 }
 
+export type FundInput = {
+  mode: "monthly" | "lumpsum";
+  monthly: number;
+  lump: number;
+  /** Expected return before fees, % a year. */
+  ratePct: number;
+  years: number;
+  /** Yearly fund fee (expense ratio / ongoing charge), % a year. */
+  feePct: number;
+};
+
+/**
+ * A fund after its costs. The yearly fee is taken off the return (7% before
+ * fees with a 0.5% fee grows at 6.5%), the usual way fund costs are
+ * illustrated. With no fee this is mutualFundMonthly/LumpSum.
+ */
+export function fundWithFees(i: FundInput) {
+  const netRatePct = i.ratePct - i.feePct;
+  if (i.mode === "monthly") {
+    const { invested } = mutualFundMonthly(i.monthly, i.ratePct, i.years);
+    return { fv: mutualFundMonthly(i.monthly, netRatePct, i.years).fv, invested, netRatePct };
+  }
+  return { fv: mutualFundLumpSum(i.lump, netRatePct, i.years).fv, invested: i.lump, netRatePct };
+}
+
+/** What the fee costs: value with no fee minus value after the fee. */
+export function fundCostOf(i: FundInput) {
+  return fundWithFees({ ...i, feePct: 0 }).fv - fundWithFees(i).fv;
+}
+
 export type RetirementInput = {
   age: number;
   retireAge: number;

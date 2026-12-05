@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Donut } from "@/components/charts";
-import { CurrencyPicker, ModeTabs, Money, SliderField } from "@/components/controls";
+import { CurrencyPicker, ModeTabs, Money, SliderField, MoreOptions } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { useFormat } from "@/lib/currency";
@@ -138,40 +138,42 @@ export default function Calculator() {
             />
           )}
 
-          <h2 style={{ fontSize: 15, margin: "18px 0 8px" }}>Compare with minimum payments</h2>
-          <SliderField
-            id="min-pct"
-            label={
-              <>
-                Minimum payment <span className="label-hint">% of the balance</span>
-              </>
-            }
-            value={minPct}
-            onChange={setMinPct}
-            min={0}
-            max={10}
-            step={0.5}
-            inputMax={100}
-            suffix="%"
-            bounds={["0%", "10%"]}
-          />
-          <SliderField
-            id="min-floor"
-            label={
-              <>
-                Minimum payment floor
-              </>
-            }
-            value={minFloor}
-            onChange={setMinFloor}
-            min={0}
-            max={100}
-            step={1}
-            inputMax={100000}
-            prefix="currency"
-            bounds={["0", "100"]}
-            hint="Each issuer sets its own rule. Check your statement for yours."
-          />
+          <MoreOptions changed={num(minPct) !== 3 || num(minFloor) !== 25}>
+            <p className="form-hint" style={{ marginTop: 0 }}>Your card&apos;s minimum payment rule, used for the comparison with paying only the minimum.</p>
+            <SliderField
+              id="min-pct"
+              label={
+                <>
+                  Minimum payment <span className="label-hint">% of the balance</span>
+                </>
+              }
+              value={minPct}
+              onChange={setMinPct}
+              min={0}
+              max={10}
+              step={0.5}
+              inputMax={100}
+              suffix="%"
+              bounds={["0%", "10%"]}
+            />
+            <SliderField
+              id="min-floor"
+              label={
+                <>
+                  Minimum payment floor
+                </>
+              }
+              value={minFloor}
+              onChange={setMinFloor}
+              min={0}
+              max={100}
+              step={1}
+              inputMax={100000}
+              prefix="currency"
+              bounds={["0", "100"]}
+              hint="Each issuer sets its own rule. Check your statement for yours."
+            />
+          </MoreOptions>
 
           {problem && (
             <Notice tone="warning" id="problem">

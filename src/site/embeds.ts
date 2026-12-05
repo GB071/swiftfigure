@@ -14,6 +14,7 @@ export const EMBEDS: Record<string, { height: number }> = {
   "financial/compound-interest-calculator": { height: 1590 },
   "financial/uk-take-home-pay-calculator": { height: 2280 },
   "financial/paycheck-calculator": { height: 2790 },
+  "financial/gold-value-calculator": { height: 2180 },
 };
 
 export const isEmbeddable = (id: string) => Object.prototype.hasOwnProperty.call(EMBEDS, id);

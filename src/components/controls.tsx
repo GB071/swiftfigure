@@ -376,3 +376,26 @@ export function CopyButton({
     </button>
   );
 }
+
+/* ---------------------------------------------------------- More options */
+
+/**
+ * Settings most visitors never change, folded away so a tool looks simple.
+ * The fields stay in the page (labels, tests and shared links still reach
+ * them) and keep their defaults until opened. `changed`: a value differs
+ * from its default (for example from a shared link), so open the section
+ * rather than hide something that affects the result.
+ */
+export function MoreOptions({ changed = false, children }: { changed?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(changed);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (changed) setOpen(true);
+  }, [changed]);
+  return (
+    <details className="more-options" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>More options</summary>
+      <div className="more-options-body">{children}</div>
+    </details>
+  );
+}

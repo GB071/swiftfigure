@@ -20,7 +20,8 @@ const MAIN_JS = fs.readFileSync(path.join(ROOT, "assets/js/main.js"), "utf8");
 
 /** One interaction. Selectors are CSS; a bare id like "amount" means "#amount". */
 export type Step =
-  | { set: string; value: string }
+  /** `newOnly`: a field the old page did not have, set on the new side only. */
+  | { set: string; value: string; newOnly?: boolean }
   /** `react` overrides the selector on the new side, e.g. for renamed mode tabs. */
   | { click: string; react?: string };
 
@@ -108,8 +109,9 @@ function readText(el: Element) {
 
 function run(d: Driver, steps: Step[], side: "legacy" | "react") {
   for (const st of steps) {
-    if ("set" in st) d.set(st.set, st.value);
-    else d.click(side === "react" && st.react ? st.react : st.click);
+    if ("set" in st) {
+      if (!(st.newOnly && side === "legacy")) d.set(st.set, st.value);
+    } else d.click(side === "react" && st.react ? st.react : st.click);
   }
 }
 

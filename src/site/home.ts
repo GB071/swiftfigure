@@ -24,6 +24,7 @@ export const HOME_SECTIONS: HomeSection[] = [
       "financial/credit-card-payoff-calculator",
       "financial/savings-goal-calculator",
       "financial/inflation-calculator",
+      "financial/gold-value-calculator",
       "financial/stamp-duty-calculator",
       "business/profit-margin",
       "business/roi-calculator",

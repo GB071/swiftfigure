@@ -359,9 +359,11 @@ describe("financial parity: deposits and growth", { timeout: 120_000 }, () => {
     expectParity({ legacy: "financial/compound-interest-calculator.html", Component: CompoundInterestCalculator, outputs, cases });
   });
 
-  it("mutual fund calculator matches mutual-fund-calculator.html", () => {
+  it("mutual fund calculator matches mutual-fund-calculator.html (with the fee set to 0)", () => {
     const outputs = ["fv", "invested", "returns", "total"];
     const cases: Case[] = [];
+    // The fee (added 2026-12-05) defaults to 0.5%; the old page had none.
+    const NOFEE = { set: "fee", value: "0", newOnly: true };
     for (const amount of ["0", "500", "2500", "10000"])
       for (const rate of ["0", "1", "7.5", "12", "30"])
         for (const years of ["1", "10", "40"])
@@ -380,6 +382,7 @@ describe("financial parity: deposits and growth", { timeout: 120_000 }, () => {
         steps: [MONTHLY, { set: "amount", value: "800" }, { set: "rate", value: "9" }, { set: "years", value: "20" }, LUMPSUM, { set: "lump", value: "20000" }, MONTHLY],
       },
     );
+    for (const c of cases) c.steps.unshift(NOFEE);
     expectParity({ legacy: "financial/mutual-fund-calculator.html", Component: MutualFundCalculator, outputs, cases });
   });
 

@@ -533,12 +533,25 @@ describe("mutual fund maths", () => {
     expect(Math.round(mutualFundLumpSum(20000, 6, 10).fv)).toBe(35817);
   });
 
-  it("renders default and lump-sum mode", () => {
+  it("renders default and lump-sum mode (default 0.5% fee: grows at 7% - 0.5% = 6.5%)", () => {
     const d = mount(MutualFundCalculator);
-    expect(money(d.text("#fv"))).toBe(Math.round(500 * fvDue(0.07 / 12, 120)));
+    const net = 500 * fvDue(0.065 / 12, 120);
+    const gross = 500 * fvDue(0.07 / 12, 120);
+    expect(money(d.text("#fv"))).toBe(Math.round(net));
+    expect(money(d.text("#fee-cost"))).toBe(Math.round(gross - net));
     d.click('[data-mode="lumpsum"]');
-    expect(money(d.text("#fv"))).toBe(Math.round(10000 * 1.07 ** 10));
-    expect(money(d.text("#returns"))).toBe(Math.round(10000 * 1.07 ** 10 - 10000));
+    expect(money(d.text("#fv"))).toBe(Math.round(10000 * 1.065 ** 10));
+    expect(money(d.text("#returns"))).toBe(Math.round(10000 * 1.065 ** 10 - 10000));
+  });
+
+  it("fee 0 gives the plain projection; a 0.1% fee grows at 6.9%", () => {
+    const d = mount(MutualFundCalculator);
+    d.set("#fee", "0");
+    expect(money(d.text("#fv"))).toBe(Math.round(500 * fvDue(0.07 / 12, 120)));
+    expect(money(d.text("#fee-cost"))).toBe(0);
+    d.set("#fee", "0.1");
+    expect(money(d.text("#fv"))).toBe(Math.round(500 * fvDue(0.069 / 12, 120)));
+    expect(money(d.text("#invested"))).toBe(60000);
   });
 });
 

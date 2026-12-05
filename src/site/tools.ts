@@ -53,7 +53,7 @@ export const TOOLS: Tool[] = [
     "category": "financial",
     "name": "Mutual Fund Calculator",
     "short": "Mutual Fund",
-    "desc": "Fund growth from monthly or lump sum investing",
+    "desc": "Fund growth after fees, and what the fees cost you",
     "icon": "ChartLine",
     "color": "orange"
   },
@@ -929,6 +929,15 @@ export const TOOLS: Tool[] = [
     "desc": "Monthly saving needed to reach a target by a date",
     "icon": "Target",
     "color": "blue"
+  },
+  {
+    "id": "financial/gold-value-calculator",
+    "category": "financial",
+    "name": "Gold Value Calculator",
+    "short": "Gold Value",
+    "desc": "What gold jewelry or scrap is worth by weight and karat",
+    "icon": "Coins",
+    "color": "orange"
   },
   {
     "id": "financial/stamp-duty-calculator",

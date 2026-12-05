@@ -3326,3 +3326,11 @@ main section[data-section] { scroll-margin-top: 72px; }
 
 /* A donut with a key below it is taller than it is wide. */
 .chart-wrap.has-legend { aspect-ratio: auto; }
+
+/* "More options": rarely changed settings, folded away (controls.tsx). */
+.more-options { margin: 4px 0 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+.more-options > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--primary); padding: 6px 0; }
+.more-options > summary::-webkit-details-marker { display: none; }
+.more-options > summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 13px; line-height: 1; }
+.more-options[open] > summary::before { content: "-"; }
+.more-options-body { padding-top: 10px; }

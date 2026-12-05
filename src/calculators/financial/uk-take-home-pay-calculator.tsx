@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Donut } from "@/components/charts";
-import { ModeTabs, Select, SliderField, type Option } from "@/components/controls";
+import { ModeTabs, Select, SliderField, type Option, MoreOptions } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { useFormat } from "@/lib/currency";
@@ -161,22 +161,6 @@ export default function Calculator() {
             suffix="%"
             bounds={["0%", "30%"]}
           />
-          <div className="form-group">
-            <label className="form-label" htmlFor="pension-method">
-              How the pension is taken
-            </label>
-            <Select
-              id="pension-method"
-              value={method}
-              onChange={(v) => setMethod(v as PensionMethod)}
-              options={METHODS}
-              ariaLabel="Pension method"
-              searchable={false}
-            />
-            <div className="form-hint">
-              Both lower your taxable pay. Salary sacrifice also lowers the pay National Insurance and student loans are charged on.
-            </div>
-          </div>
 
           <div className="form-group">
             <label className="form-label" htmlFor="plan">
@@ -184,9 +168,28 @@ export default function Calculator() {
             </label>
             <Select id="plan" value={plan} onChange={(v) => setPlan(v as StudentPlan)} options={PLANS} ariaLabel="Student loan plan" searchable={false} />
           </div>
-          <label style={TOGGLE}>
-            <input type="checkbox" id="postgrad" checked={postgrad} onChange={(e) => setPostgrad(e.target.checked)} /> I am repaying a Postgraduate Loan
-          </label>
+
+          <MoreOptions changed={method !== "netpay" || postgrad}>
+            <div className="form-group">
+              <label className="form-label" htmlFor="pension-method">
+                How the pension is taken
+              </label>
+              <Select
+                id="pension-method"
+                value={method}
+                onChange={(v) => setMethod(v as PensionMethod)}
+                options={METHODS}
+                ariaLabel="Pension method"
+                searchable={false}
+              />
+              <div className="form-hint">
+                Both lower your taxable pay. Salary sacrifice also lowers the pay National Insurance and student loans are charged on.
+              </div>
+            </div>
+            <label style={TOGGLE}>
+              <input type="checkbox" id="postgrad" checked={postgrad} onChange={(e) => setPostgrad(e.target.checked)} /> I am repaying a Postgraduate Loan
+            </label>
+          </MoreOptions>
 
           {problem && (
             <Notice tone="warning" id="problem">

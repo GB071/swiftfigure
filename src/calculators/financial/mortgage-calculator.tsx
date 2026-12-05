@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Donut } from "@/components/charts";
-import { CurrencyPicker, CurrencySymbol, ModeTabs, Money, Select, SliderField } from "@/components/controls";
+import { CurrencyPicker, CurrencySymbol, ModeTabs, Money, Select, SliderField, MoreOptions } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { num } from "@/lib/format";
@@ -332,21 +332,6 @@ export default function Calculator() {
               suffix="%"
               bounds={["0%", "2%"]}
             />
-            <div className="form-group">
-              <label className="form-label" htmlFor="pmi-rule">
-                PMI stops
-              </label>
-              <Select
-                id="pmi-rule"
-                value={pmiRule}
-                onChange={(v) => setPmiRule(v as PmiRule)}
-                searchable={false}
-                options={[
-                  { value: "auto78", label: "Automatically at 78% of the home price (original schedule)" },
-                  { value: "request80", label: "When you ask, at 80% (overpayments count)" },
-                ]}
-              />
-            </div>
             <SliderField
               id="hoa"
               label={
@@ -366,29 +351,48 @@ export default function Calculator() {
           </>
         )}
 
-        <div>
-          <label style={TOGGLE}>
-            <input type="checkbox" id="use-extra" checked={useExtra} onChange={(e) => setUseExtra(e.target.checked)} /> Add an extra monthly payment (overpayment)
-          </label>
-        </div>
-        {useExtra && (
-          <SliderField
-            id="extra"
-            label={
-              <>
-                Extra payment <span className="label-hint">toward principal every month</span>
-              </>
-            }
-            value={extra}
-            onChange={setExtra}
-            min={0}
-            max={3000}
-            step={25}
-            inputMax={100000000}
-            prefix="currency"
-            bounds={["0", "3K"]}
-          />
-        )}
+        <MoreOptions changed={useExtra || pmiRule !== "auto78"}>
+          <div>
+            <label style={TOGGLE}>
+              <input type="checkbox" id="use-extra" checked={useExtra} onChange={(e) => setUseExtra(e.target.checked)} /> Add an extra monthly payment (overpayment)
+            </label>
+          </div>
+          {useExtra && (
+            <SliderField
+              id="extra"
+              label={
+                <>
+                  Extra payment <span className="label-hint">toward principal every month</span>
+                </>
+              }
+              value={extra}
+              onChange={setExtra}
+              min={0}
+              max={3000}
+              step={25}
+              inputMax={100000000}
+              prefix="currency"
+              bounds={["0", "3K"]}
+            />
+          )}
+          {useCosts && (
+            <div className="form-group">
+              <label className="form-label" htmlFor="pmi-rule">
+                PMI stops
+              </label>
+              <Select
+                id="pmi-rule"
+                value={pmiRule}
+                onChange={(v) => setPmiRule(v as PmiRule)}
+                searchable={false}
+                options={[
+                  { value: "auto78", label: "Automatically at 78% of the home price (original schedule)" },
+                  { value: "request80", label: "When you ask, at 80% (overpayments count)" },
+                ]}
+              />
+            </div>
+          )}
+        </MoreOptions>
       </div>
 
       <aside className="calc-result">

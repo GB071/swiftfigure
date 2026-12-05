@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 import { Donut } from "@/components/charts";
-import { ModeTabs, Select, SliderField } from "@/components/controls";
+import { ModeTabs, Select, SliderField, MoreOptions } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { useFormat } from "@/lib/currency";
@@ -185,29 +185,6 @@ export default function Calculator() {
             suffix="%"
             bounds={["0%", "50%"]}
           />
-          <div className="form-group">
-            <label className="form-label" htmlFor="age">
-              Your age at the end of {TAX_YEAR} <span className="label-hint">sets the 401(k) limit</span>
-            </label>
-            <Select id="age" value={age} onChange={(v) => setAge(v as CatchUpAge)} options={AGES} ariaLabel="Age band" searchable={false} />
-          </div>
-          <SliderField
-            id="other-pretax-input"
-            label={
-              <>
-                Other pre-tax deductions <span className="label-hint">$ {periodName}</span>
-              </>
-            }
-            value={other}
-            onChange={setOther}
-            min={0}
-            max={1000}
-            step={5}
-            inputMax={1000000}
-            prefix="$"
-            bounds={["$0", "$1K"]}
-            hint="Health, dental and vision premiums, HSA or FSA paid through a cafeteria (Section 125) plan. These reduce income tax and Social Security and Medicare."
-          />
           <SliderField
             id="state-rate"
             label={
@@ -225,6 +202,31 @@ export default function Calculator() {
             bounds={["0%", "15%"]}
             hint="One flat rate on your taxable wages. States are not modeled individually; use 0 for states with no income tax."
           />
+          <MoreOptions changed={age !== "under50" || num(other) !== 0}>
+            <div className="form-group">
+              <label className="form-label" htmlFor="age">
+                Your age at the end of {TAX_YEAR} <span className="label-hint">sets the 401(k) limit</span>
+              </label>
+              <Select id="age" value={age} onChange={(v) => setAge(v as CatchUpAge)} options={AGES} ariaLabel="Age band" searchable={false} />
+            </div>
+            <SliderField
+              id="other-pretax-input"
+              label={
+                <>
+                  Other pre-tax deductions <span className="label-hint">$ {periodName}</span>
+                </>
+              }
+              value={other}
+              onChange={setOther}
+              min={0}
+              max={1000}
+              step={5}
+              inputMax={1000000}
+              prefix="$"
+              bounds={["$0", "$1K"]}
+              hint="Health, dental and vision premiums, HSA or FSA paid through a cafeteria (Section 125) plan. These reduce income tax and Social Security and Medicare."
+            />
+          </MoreOptions>
 
           {problem && (
             <Notice tone="warning" id="problem">
