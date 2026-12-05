@@ -109,7 +109,7 @@ function Sidebar({ id, boxes }: { id: string; boxes: SidebarBox[] }) {
 
 // Under the calculator on money and health tools: the result is an estimate,
 // not advice. Other categories rely on the footer and the Terms page.
-const DISCLAIMERS: Partial<Record<CategoryId, string>> = {
+export const DISCLAIMERS: Partial<Record<CategoryId, string>> = {
   financial: "Results are estimates for information only, not financial or tax advice. Check important decisions with a qualified professional.",
   business: "Results are estimates for information only, not financial or tax advice. Check important decisions with a qualified professional.",
   health: "Results are estimates for information only, not medical advice. Talk to a doctor or other qualified professional about your health.",

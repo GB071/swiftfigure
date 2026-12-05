@@ -60,7 +60,9 @@ for (const p of pages) {
   const desc = meta(html, "name", "description") || "";
   const h1 = decode(((body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "")).trim();
   p.title = title;
-  if (!is404) {
+  // Duplicates only matter among pages in search: an embed page (noindex)
+  // repeats its tool page title and description on purpose.
+  if (!is404 && !p.noindex) {
     (byTitle.get(title) || byTitle.set(title, []).get(title)).push(rel);
     (byDesc.get(desc) || byDesc.set(desc, []).get(desc)).push(rel);
     (byH1.get(h1) || byH1.set(h1, []).get(h1)).push(rel);
@@ -169,8 +171,9 @@ for (const p of pages) {
 for (const [map, label] of [[byTitle, "title"], [byDesc, "meta description"], [byH1, "h1"]])
   for (const [k, list] of map) if (list.length > 1) add("error", list.join(", "), `duplicate ${label}: "${k.slice(0, 70)}"`);
 
-// Orphans: pages no other page links to.
-for (const p of pages) if (!p.is404 && p.url !== "/" && !inbound.get(p.url)) add("warn", p.rel, "no internal links point here");
+// Orphans: indexable pages no other page links to (embed pages are reached
+// from other sites, not ours).
+for (const p of pages) if (!p.is404 && !p.noindex && p.url !== "/" && !inbound.get(p.url)) add("warn", p.rel, "no internal links point here");
 
 // Sitemap and robots.txt.
 const sitemapFile = path.join(OUT, "sitemap.xml");

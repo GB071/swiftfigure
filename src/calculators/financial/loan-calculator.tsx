@@ -7,11 +7,17 @@ import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { num } from "@/lib/format";
 import { amortizingLoan } from "@/formulas/loan";
+import { useShareInputs } from "@/lib/share-inputs";
 
 export default function Calculator() {
   const [amount, setAmount] = useState("25000");
   const [rate, setRate] = useState("7.5");
   const [term, setTerm] = useState("5");
+  useShareInputs({
+    amount: { value: amount, set: setAmount },
+    rate: { value: rate, set: setRate },
+    years: { value: term, set: setTerm },
+  });
 
   const P = num(amount);
   const { payment, total, interest } = amortizingLoan(P, num(rate), num(term));

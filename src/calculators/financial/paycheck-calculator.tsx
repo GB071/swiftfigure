@@ -21,6 +21,7 @@ import {
   type Amounts,
   type PayFrequency,
 } from "@/formulas/us-tax";
+import { useShareInputs } from "@/lib/share-inputs";
 
 type Mode = "salary" | "hourly";
 
@@ -50,6 +51,18 @@ export default function Calculator() {
   const [age, setAge] = useState<CatchUpAge>("under50");
   const [other, setOther] = useState("0");
   const [stateRate, setStateRate] = useState("4");
+  useShareInputs({
+    mode: { value: mode, set: (v) => setMode(v as Mode), options: ["salary", "hourly"] },
+    salary: { value: salary, set: setSalary },
+    rate: { value: rate, set: setRate },
+    hours: { value: hours, set: setHours },
+    pay: { value: frequency, set: (v) => setFrequency(v as PayFrequency), options: FREQUENCIES.map((o) => o.value) },
+    status: { value: status, set: (v) => setStatus(v as FilingStatus), options: STATUSES.map((o) => o.value) },
+    k401: { value: k401, set: setK401 },
+    age: { value: age, set: (v) => setAge(v as CatchUpAge), options: AGES.map((o) => o.value) },
+    other: { value: other, set: setOther },
+    state: { value: stateRate, set: setStateRate },
+  });
 
   const f = useFormat();
   const usd = (n: number, d = 2) => fmtMoneyIn(n, "$", "USD", d, f.locale);

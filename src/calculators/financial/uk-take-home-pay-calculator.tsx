@@ -19,6 +19,7 @@ import {
   type Region,
   type StudentPlan,
 } from "@/formulas/uk-tax";
+import { flag, useShareInputs } from "@/lib/share-inputs";
 
 // UK tax rules only apply in pounds, so this page uses a fixed GBP symbol
 // instead of the site-wide currency picker.
@@ -44,6 +45,17 @@ export default function Calculator() {
   const [method, setMethod] = useState<PensionMethod>("netpay");
   const [plan, setPlan] = useState<StudentPlan>("none");
   const [postgrad, setPostgrad] = useState(false);
+  useShareInputs({
+    mode: { value: mode, set: (v) => setMode(v as PayMode), options: ["annual", "hourly"] },
+    salary: { value: salary, set: setSalary },
+    hourly: { value: hourly, set: setHourly },
+    hours: { value: hours, set: setHours },
+    region: { value: region, set: (v) => setRegion(v as Region), options: REGIONS.map((o) => o.value) },
+    pension: { value: pension, set: setPension },
+    method: { value: method, set: (v) => setMethod(v as PensionMethod), options: METHODS.map((o) => o.value) },
+    plan: { value: plan, set: (v) => setPlan(v as StudentPlan), options: PLANS.map((o) => o.value) },
+    postgrad: flag(postgrad, setPostgrad),
+  });
 
   const { locale, num: fnum } = useFormat();
   const money = (n: number, d = 0) => fmtMoneyIn(n, GBP, "GBP", d, locale);

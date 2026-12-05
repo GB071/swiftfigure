@@ -4,6 +4,7 @@ import { Geist } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { BottomNav, SearchHost } from "@/components/app-shell";
 import { ShareHost } from "@/components/share";
+import { HideOnEmbed } from "@/components/embed-client";
 import { CurrencyProvider } from "@/lib/currency";
 import { SITE } from "@/site/config";
 import "./globals.css";
@@ -41,12 +42,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={geist.variable}>
       <body>
         <CurrencyProvider>
-          <SiteHeader />
+          <HideOnEmbed>
+            <SiteHeader />
+          </HideOnEmbed>
           {children}
-          <SiteFooter year={new Date().getFullYear()} />
-          <BottomNav />
-          <SearchHost />
-          <ShareHost />
+          <HideOnEmbed>
+            <SiteFooter year={new Date().getFullYear()} />
+            <BottomNav />
+            <SearchHost />
+            <ShareHost />
+          </HideOnEmbed>
         </CurrencyProvider>
         {SITE.webAnalyticsToken && (
           // Cloudflare Web Analytics: cookieless page views, loaded after the page.

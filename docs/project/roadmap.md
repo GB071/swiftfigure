@@ -94,9 +94,13 @@ margin. Revisit the list with Search Console data after 60-90 days.
 3. [ ] Make each priority tool clearly better than those pages: missing features, clearer results, worked examples. Done so far:
    - [x] JSON formatter and validator: line, column and a caret under the first error, the same in every browser (2026-12-03)
    - [x] URL encoder: bulk mode, one value per line (2026-12-03)
-4. [ ] Specific-search pages only where each page is genuinely useful (its own figures from the formula scripts, a real question answered). No mass-produced near-duplicates
+4. [ ] Specific-search pages only where each page is genuinely useful (its own figures from the formula scripts, a real question answered). No mass-produced near-duplicates. Candidates, in order, each started with 20-40 pages and expanded only if Google indexes and ranks them (agreed 2026-12-05):
+   - [ ] UK salary after tax pages ("35,000 pounds after tax"), from the UK tax formula; salaries chosen from Search Console data (late Dec / Jan)
+   - [ ] US paycheck pages for the states with no state income tax, then large states one at a time, each with sourced state rules
+   - [ ] Skip searches Google answers on the results page ("20% of 150", "180 cm in feet")
 5. [ ] Links to the priority pages:
-   - [ ] Embeddable calculator code that includes a link back (finance bloggers, estate agents)
+   - [x] Embeddable calculator code that includes a link back (2026-12-05): Mortgage, Loan, Compound Interest, UK Take-Home Pay and Paycheck. "Embed" button beside the title; `/embed/...` pages are noindex and the only ones other sites may frame. Add more in `src/site/embeds.ts` once embeds show up in analytics
+   - [x] Shareable result links (2026-12-05): on the same five calculators, Share includes the numbers entered (`?amount=...`) and the link reopens the calculator with them
    - [ ] Genuine answers on Reddit, Quora and forums (r/UKPersonalFinance, r/personalfinance), linking only when the tool answers the question
    - [ ] Free-tool directories and Product Hunt (image and PDF tools)
    - [ ] Expert-quote requests from journalists (Qwoted, Featured.com)

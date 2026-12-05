@@ -5,15 +5,20 @@
 // previews, our own share sheet opens with common services and Copy link.
 
 import { useCallback, useEffect, useState } from "react";
-import { Check, Link2, Mail, Share2, Star, X } from "lucide-react";
+import { Check, CodeXml, Copy, Link2, Mail, Share2, Star, X } from "lucide-react";
 import { copyText } from "./controls";
 import { useSavedTools } from "@/lib/saved";
+import { shareUrl } from "@/lib/share-inputs";
+import { embedPath, embedSnippet, isEmbeddable } from "@/site/embeds";
 
 const OPEN_SHARE = "sf-open-share";
 type ShareDetail = { title: string; url: string };
 
-/** Share a page: system sheet on touch devices when available, else our sheet. */
-export async function sharePage(title: string, url = window.location.href) {
+/**
+ * Share a page: system sheet on touch devices when available, else our sheet.
+ * On a calculator the link includes the numbers entered (share-inputs.ts).
+ */
+export async function sharePage(title: string, url = shareUrl()) {
   const touch = window.matchMedia("(pointer: coarse)").matches;
   if (touch && typeof navigator.share === "function" && window.isSecureContext) {
     try {
@@ -68,6 +73,7 @@ export function ShareHost() {
           </button>
         </div>
         <p className="share-page">{detail.title}</p>
+        {detail.url.includes("?") && <p className="share-note">The link opens the calculator with the numbers you entered.</p>}
         <div className="share-targets">
           {TARGETS.map((t) => (
             <a key={t.name} className="share-target" href={t.href(detail.title, detail.url)} target="_blank" rel="noopener noreferrer" onClick={close}>
@@ -102,10 +108,60 @@ export function ShareHost() {
   );
 }
 
-/** Save and Share buttons beside a tool's title (desktop; phones use the app bar). */
+/** "Embed this calculator": the code for another site, in an in-page sheet. */
+function EmbedSheet({ id, name, onClose }: { id: string; name: string; onClose: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const code = embedSnippet(id, name);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div className="share-backdrop" onClick={onClose}>
+      <div className="share-sheet embed-sheet" role="dialog" aria-modal="true" aria-label="Embed this calculator" onClick={(e) => e.stopPropagation()}>
+        <div className="share-head">
+          <span className="share-title">Embed this calculator</span>
+          <button type="button" className="share-close" aria-label="Close" onClick={onClose}>
+            <X size={18} />
+          </button>
+        </div>
+        <p className="share-note">
+          Add the {name} to your website or blog for free. Paste this code into your page's HTML. The calculator
+          updates by itself when rates or rules change.
+        </p>
+        <textarea className="embed-code" readOnly value={code} rows={6} aria-label="Embed code" onFocus={(e) => e.currentTarget.select()} />
+        <div className="embed-actions">
+          <a className="btn btn-secondary btn-sm" href={embedPath(id)} target="_blank" rel="noopener">
+            Preview
+          </a>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={async () => {
+              if (await copyText(code)) setCopied(true);
+            }}
+          >
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+            {copied ? "Copied" : "Copy code"}
+          </button>
+        </div>
+        <p className="share-note embed-small">
+          The last line resizes the calculator to fit; leave it out if your site does not allow scripts.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Save, Share and Embed buttons beside a tool's title (desktop; phones use the app bar). */
 export function ToolActions({ id, name }: { id: string; name: string }) {
   const { isSaved, toggleSaved } = useSavedTools();
   const saved = isSaved(id);
+  const [embedOpen, setEmbedOpen] = useState(false);
+  const closeEmbed = useCallback(() => setEmbedOpen(false), []);
   return (
     <div className="tool-actions-bar">
       <button type="button" className={"btn btn-secondary btn-sm" + (saved ? " is-saved" : "")} aria-pressed={saved} onClick={() => toggleSaved(id)}>
@@ -116,6 +172,13 @@ export function ToolActions({ id, name }: { id: string; name: string }) {
         <Share2 size={16} />
         Share
       </button>
+      {isEmbeddable(id) && (
+        <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEmbedOpen(true)}>
+          <CodeXml size={16} />
+          Embed
+        </button>
+      )}
+      {embedOpen && <EmbedSheet id={id} name={name} onClose={closeEmbed} />}
     </div>
   );
 }

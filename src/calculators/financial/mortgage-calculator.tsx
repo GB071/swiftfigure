@@ -8,6 +8,7 @@ import { CHART_COLORS } from "@/lib/charts";
 import { num } from "@/lib/format";
 import { useFormat } from "@/lib/currency";
 import { annualPropertyTax, downPaymentAmount, mortgage, yearsMonths, type PmiRule } from "@/formulas/mortgage";
+import { flag, useShareInputs } from "@/lib/share-inputs";
 
 const TOGGLE = { display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 14 } as const;
 
@@ -43,6 +44,27 @@ export default function Calculator() {
 
   const [useExtra, setUseExtra] = useState(false);
   const [extra, setExtra] = useState("200");
+
+  // Shared links set the raw values: price, down payment and loan arrive
+  // together and already agree, so none of the linked setters run.
+  const modes = ["amount", "percent"] as const;
+  useShareInputs({
+    price: { value: price, set: setPriceState },
+    downtype: { value: downMode, set: (v) => setDownModeState(v as Mode), options: modes },
+    down: { value: down, set: setDownState },
+    loan: { value: amount, set: setAmountState },
+    rate: { value: rate, set: setRate },
+    years: { value: term, set: setTerm },
+    costs: flag(useCosts, setUseCosts),
+    taxtype: { value: taxMode, set: (v) => setTaxMode(v as Mode), options: modes },
+    tax: { value: tax, set: setTax },
+    insurance: { value: insurance, set: setInsurance },
+    pmi: { value: pmi, set: setPmi },
+    pmirule: { value: pmiRule, set: (v) => setPmiRule(v as PmiRule), options: ["auto78", "request80"] },
+    hoa: { value: hoa, set: setHoa },
+    extrapay: flag(useExtra, setUseExtra),
+    extra: { value: extra, set: setExtra },
+  });
 
   // First payment month for the payoff date: set after hydration so the
   // pre-rendered page does not depend on the build date.
@@ -494,7 +516,7 @@ export default function Calculator() {
       </aside>
     </div>
 
-    <section className="calc-extra">
+    <section className="calc-extra embed-hide">
       <h2>Amortization schedule</h2>
       {r.extraMonthly > 0 && r.months > 0 && (
         <p id="schedule-note">

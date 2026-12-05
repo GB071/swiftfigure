@@ -48,6 +48,16 @@ app. The two finished examples to copy are
 6. Check: `npx tsc --noEmit --incremental false` and
    `npx vitest run tests/parity/<group>.test.tsx`.
 
+## Shareable links and embeds (optional)
+
+- **Shareable result link:** call `useShareInputs({ name: { value, set } })`
+  from `src/lib/share-inputs.ts` after the `useState` lines. Choices take
+  `options`; booleans use `flag(value, set)`. Use raw setters for linked
+  fields so a link does not trigger recalculation (see the mortgage).
+- **Embed:** add the id and a measured height to `src/site/embeds.ts` and a
+  route at `src/app/embed/<id>/page.tsx` (copy an existing one). Mark long
+  extras that should stay on the full page with the `embed-hide` class.
+
 ## Parity tests
 
 ```ts

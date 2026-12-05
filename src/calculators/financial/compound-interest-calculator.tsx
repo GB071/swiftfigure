@@ -6,6 +6,7 @@ import { CurrencyPicker, ModeTabs, Money, Select, SliderField } from "@/componen
 import { CHART_COLORS } from "@/lib/charts";
 import { num } from "@/lib/format";
 import { compoundInterest, type CompoundMode } from "@/formulas/savings";
+import { useShareInputs } from "@/lib/share-inputs";
 
 const FREQUENCIES = [
   { value: "1", label: "Yearly" },
@@ -22,6 +23,14 @@ export default function Calculator() {
   const [rate, setRate] = useState("8");
   const [years, setYears] = useState("10");
   const [freq, setFreq] = useState("4");
+  useShareInputs({
+    mode: { value: mode, set: (v) => setMode(v as CompoundMode), options: ["lumpsum", "both"] },
+    amount: { value: amount, set: setAmount },
+    monthly: { value: monthly, set: setMonthly },
+    rate: { value: rate, set: setRate },
+    years: { value: years, set: setYears },
+    freq: { value: freq, set: setFreq, options: FREQUENCIES.map((o) => o.value) },
+  });
 
   const { total, deposited, interest } = compoundInterest(mode, num(amount), num(monthly), num(rate), num(years), num(freq));
 
