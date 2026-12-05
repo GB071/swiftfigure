@@ -25,10 +25,15 @@ export const HOME_SECTIONS: HomeSection[] = [
       "financial/savings-goal-calculator",
       "financial/inflation-calculator",
       "financial/gold-value-calculator",
+      "financial/cagr-calculator",
+      "financial/stock-average-calculator",
+      "financial/rental-yield-calculator",
       "financial/stamp-duty-calculator",
       "business/profit-margin",
       "business/roi-calculator",
       "business/salary-calculator",
+      "business/pay-raise-calculator",
+      "business/overtime-calculator",
       "business/freelance-rate",
       "business/discount-calculator",
       "business/vat-calculator",
@@ -113,6 +118,7 @@ export const HOME_SECTIONS: HomeSection[] = [
       "health/ideal-weight-calculator",
       "health/pregnancy-due-date-calculator",
       "math/speed-distance-time",
+      "math/square-footage-calculator",
       "math/area-calculator",
       "math/volume-calculator",
       "health/water-intake",
@@ -133,6 +139,7 @@ export const HOME_SECTIONS: HomeSection[] = [
       "math/date-calculator",
       "time/unix-timestamp",
       "time/business-days",
+      "time/time-card-calculator",
       "time/time-duration-calculator",
       "time/timezone-converter",
       "time/world-clock",
@@ -167,7 +174,7 @@ export const HOME_SECTIONS: HomeSection[] = [
       "generators/random-name",
       "generators/business-name",
       "generators/quote-generator",
-      "generators/decision-maker"
+      "generators/spin-the-wheel"
     ]
   },
   {

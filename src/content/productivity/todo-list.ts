@@ -204,7 +204,7 @@ const content: ToolContent = {
   "related": [
     "productivity/pomodoro-timer",
     "productivity/pros-cons",
-    "generators/decision-maker",
+    "generators/spin-the-wheel",
     "time/business-days",
     "time/countdown-timer",
     "math/date-calculator",

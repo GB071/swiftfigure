@@ -243,7 +243,7 @@ const content: ToolContent = {
   "related": [
     "generators/random-name",
     "generators/qr-code",
-    "generators/decision-maker",
+    "generators/spin-the-wheel",
     "generators/quote-generator",
     "text/slug-generator",
     "text/lorem-ipsum",

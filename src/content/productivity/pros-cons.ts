@@ -123,7 +123,7 @@ const content: ToolContent = {
       }
     },
     {
-      "p": "A tie is not a failure of the method. It means the options really are comparable, and the sensible response is either to gather more information on the largest uncertainty or, as the <a href=\"/generators/decision-maker\">decision maker</a> suggests, to notice which outcome you are hoping for."
+      "p": "A tie is not a failure of the method. It means the options really are comparable, and the sensible response is either to gather more information on the largest uncertainty or, as a <a href=\"/generators/spin-the-wheel\">spin of the wheel</a> often shows, to notice which outcome you are hoping for."
     },
     {
       "h2": "Where the method falls down",
@@ -230,7 +230,7 @@ const content: ToolContent = {
     }
   ],
   "related": [
-    "generators/decision-maker",
+    "generators/spin-the-wheel",
     "productivity/todo-list",
     "productivity/pomodoro-timer",
     "generators/quote-generator",

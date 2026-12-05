@@ -95,6 +95,7 @@ margin. Revisit the list with Search Console data after 60-90 days.
    - [x] JSON formatter and validator: line, column and a caret under the first error, the same in every browser (2026-12-03)
    - [x] URL encoder: bulk mode, one value per line (2026-12-03)
 3b. [x] New tool from the post-launch plan: Gold Value Calculator (2026-12-05). Later, only if it gets impressions: silver and platinum, coin values (sovereign, Eagle) with sourced coin specifications, a dated daily price from a source that allows republishing
+3c. [ ] New tools, agreed order 2026-12-05 (daily needs Google does not answer; best ad earnings first): all done 2026-12-05: [x] Square Footage, [x] Time Card, [x] Overtime, [x] Pay Raise, [x] CAGR, [x] Stock Average, [x] Rental Yield, [x] Spin the Wheel (replaced Decision Maker; `/generators/decision-maker` 301s via `public/_redirects`). Skip anything in Google's built-in tools panel (dice, coin, spinner, metronome, tuner, breathing)
 4. [ ] Specific-search pages only where each page is genuinely useful (its own figures from the formula scripts, a real question answered). No mass-produced near-duplicates. Candidates, in order, each started with 20-40 pages and expanded only if Google indexes and ranks them (agreed 2026-12-05):
    - [ ] UK salary after tax pages ("35,000 pounds after tax"), from the UK tax formula; salaries chosen from Search Console data (late Dec / Jan)
    - [ ] US paycheck pages for the states with no state income tax, then large states one at a time, each with sourced state rules

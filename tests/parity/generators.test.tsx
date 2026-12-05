@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { expectParityX, legacy, react, run, type Case, type Step } from "./legacy-tools";
 import { noopContext } from "../setup";
 import BusinessName from "@/calculators/generators/business-name";
-import DecisionMaker from "@/calculators/generators/decision-maker";
 import QrCode from "@/calculators/generators/qr-code";
 import QuoteGenerator from "@/calculators/generators/quote-generator";
 import RandomName from "@/calculators/generators/random-name";
@@ -50,27 +49,6 @@ describe("generators parity", () => {
       return html.replace(bad, () => "else if(pattern===3){var s3=pick(sufs);n=cap+' '+s3[0].toUpperCase()+s3.slice(1);}");
     };
     expectParityX({ legacy: "generators/business-name.html", Component: BusinessName, outputs, cases, options: { seed: 7, patchHtml } });
-  }, 120000);
-
-  it("decision maker matches decision-maker.html", () => {
-    const cases: Case[] = [{ name: "nothing decided yet", steps: [] }];
-    for (const opts of ["Pizza\nBurger\nSushi\nPasta\nSalad", "Yes\nNo", "  one  \n\n two\n", "Only", "a\nb\nc\nd\ne\nf\ng\nh\ni\nj\nk"])
-      for (const seed of [3, 4, 5]) cases.push({ steps: [{ set: "opts", value: opts }, { reseed: seed }, { click: "decide" }] });
-    cases.push({ name: "empty list alerts and shows nothing", steps: [{ set: "opts", value: " \n \n" }, { click: "decide" }] });
-    cases.push({ name: "decide twice", steps: [{ reseed: 8 }, { click: "decide" }, { click: "decide" }] });
-    // Only the display part of the style is compared; the animation runs on a timer.
-    const strip = (s: string) => (s.match(/display:\s*\w+/) || [""])[0].replace(/\s/g, "");
-    for (const c of cases) {
-      const old = legacy("generators/decision-maker.html");
-      run(old, c.steps, "legacy");
-      const want = [old.read("choice"), strip(old.read("attr:style:result"))];
-      old.close();
-      const neu = react(DecisionMaker);
-      run(neu, c.steps, "react");
-      const got = [neu.read("choice"), strip(neu.read("attr:style:result"))];
-      neu.close();
-      expect(got, c.name || JSON.stringify(c.steps)).toEqual(want);
-    }
   }, 120000);
 
   // The quote list was replaced on 2026-12-01 with sourced quotations (the

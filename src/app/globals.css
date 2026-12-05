@@ -3334,3 +3334,50 @@ main section[data-section] { scroll-margin-top: 72px; }
 .more-options > summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 13px; line-height: 1; }
 .more-options[open] > summary::before { content: "-"; }
 .more-options-body { padding-top: 10px; }
+
+/* Square footage calculator: one card per area, with its shape and measurements. */
+.sqft-row { border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px 10px; margin: 0 0 12px; min-width: 0; }
+.sqft-row-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sqft-row-head .form-label { margin: 0; padding: 0; }
+.sqft-remove { font-size: 13px; font-weight: 600; color: var(--text-muted); padding: 4px 8px; border-radius: 8px; }
+.sqft-remove:hover { background: var(--surface-1); color: var(--text); }
+.sqft-dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 10px; }
+.sqft-dim { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sqft-dim-label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.sqft-row-area { min-height: 20px; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--primary); text-align: right; }
+.sqft-add { margin: 0 0 12px; }
+.sqft-price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+
+/* Checkboxes and radio buttons in the site style (every tool uses the native
+   input, so this one rule restyles them all). Checked: brand purple with a
+   white tick or dot. Keyboard focus shows the same ring as text inputs. */
+input[type="checkbox"], input[type="radio"] {
+  -webkit-appearance: none; appearance: none;
+  flex: none; display: inline-grid; place-content: center;
+  width: 20px; height: 20px; margin: 0 2px 0 0;
+  vertical-align: -4px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, box-shadow .15s;
+}
+input[type="radio"] { border-radius: 50%; }
+input[type="checkbox"]::before {
+  content: ""; width: 11px; height: 11px;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+  background: #fff; transform: scale(0); transition: transform .12s ease-out;
+}
+input[type="radio"]::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: #fff; transform: scale(0); transition: transform .12s ease-out;
+}
+input[type="checkbox"]:checked, input[type="radio"]:checked { background: var(--primary); border-color: var(--primary); }
+input[type="checkbox"]:checked::before, input[type="radio"]:checked::before { transform: scale(1); }
+input[type="checkbox"]:hover:not(:disabled), input[type="radio"]:hover:not(:disabled) { border-color: var(--primary); }
+input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--primary-glow); border-color: var(--primary); }
+input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: .5; cursor: not-allowed; }
+@media (forced-colors: active) {
+  input[type="checkbox"], input[type="radio"] { -webkit-appearance: auto; appearance: auto; }
+  input[type="checkbox"]::before, input[type="radio"]::before { display: none; }
+}

@@ -1,0 +1,2 @@
+# Permanent redirects (Cloudflare static assets). Keep old URLs working when a tool moves.
+/generators/decision-maker /generators/spin-the-wheel 301

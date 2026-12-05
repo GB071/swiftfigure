@@ -814,11 +814,11 @@ export const TOOLS: Tool[] = [
     "color": "blue"
   },
   {
-    "id": "generators/decision-maker",
+    "id": "generators/spin-the-wheel",
     "category": "generators",
-    "name": "Decision Maker",
-    "short": "Decision Maker",
-    "desc": "Let chance pick between your options",
+    "name": "Spin the Wheel - Random Name Picker",
+    "short": "Spin the Wheel",
+    "desc": "Spin a wheel to pick a random name or option",
     "icon": "Dices",
     "color": "orange"
   },
@@ -928,6 +928,69 @@ export const TOOLS: Tool[] = [
     "short": "Savings Goal",
     "desc": "Monthly saving needed to reach a target by a date",
     "icon": "Target",
+    "color": "blue"
+  },
+  {
+    "id": "time/time-card-calculator",
+    "category": "time",
+    "name": "Time Card Calculator",
+    "short": "Time Card",
+    "desc": "Add up weekly work hours, breaks and overtime pay",
+    "icon": "Clock",
+    "color": "purple"
+  },
+  {
+    "id": "business/overtime-calculator",
+    "category": "business",
+    "name": "Overtime Calculator",
+    "short": "Overtime",
+    "desc": "Overtime rate and total weekly pay at 1.5× or 2×",
+    "icon": "Timer",
+    "color": "orange"
+  },
+  {
+    "id": "business/pay-raise-calculator",
+    "category": "business",
+    "name": "Pay Raise Calculator",
+    "short": "Pay Raise",
+    "desc": "New pay after a raise, per month, week and hour",
+    "icon": "TrendingUp",
+    "color": "orange"
+  },
+  {
+    "id": "financial/cagr-calculator",
+    "category": "financial",
+    "name": "CAGR Calculator",
+    "short": "CAGR",
+    "desc": "Yearly growth rate between two values over time",
+    "icon": "TrendingUp",
+    "color": "blue"
+  },
+  {
+    "id": "financial/stock-average-calculator",
+    "category": "financial",
+    "name": "Stock Average Calculator",
+    "short": "Stock Average",
+    "desc": "Average price per share across several buys",
+    "icon": "ChartLine",
+    "color": "blue"
+  },
+  {
+    "id": "financial/rental-yield-calculator",
+    "category": "financial",
+    "name": "Rental Yield Calculator",
+    "short": "Rental Yield",
+    "desc": "Gross and net yield on a rental property",
+    "icon": "House",
+    "color": "blue"
+  },
+  {
+    "id": "math/square-footage-calculator",
+    "category": "math",
+    "name": "Square Footage Calculator",
+    "short": "Square Footage",
+    "desc": "Square feet and meters of rooms and floors, with cost",
+    "icon": "Square",
     "color": "blue"
   },
   {

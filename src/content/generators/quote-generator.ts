@@ -173,7 +173,7 @@ const content: ToolContent = {
     }
   ],
   "related": [
-    "generators/decision-maker",
+    "generators/spin-the-wheel",
     "generators/random-name",
     "generators/business-name",
     "text/lorem-ipsum",

@@ -24,7 +24,6 @@ import TimeDuration from "@/calculators/time/time-duration-calculator";
 import QrCode from "@/calculators/generators/qr-code";
 import RandomName from "@/calculators/generators/random-name";
 import BusinessName from "@/calculators/generators/business-name";
-import DecisionMaker from "@/calculators/generators/decision-maker";
 import QuoteGenerator from "@/calculators/generators/quote-generator";
 import Pomodoro from "@/calculators/productivity/pomodoro-timer";
 import TodoList from "@/calculators/productivity/todo-list";
@@ -34,7 +33,7 @@ import { parseDay } from "@/formulas/dates";
 import { bizAdd, bizCount, clockDate, clockHHMM, clockHHMMSS, convertZoned, convertZonedInfo, countdownParts, fmtZoned, isValidZone, PICKER_ZONES, relTime, tzOffset, zonedToUtc, zoneLabel } from "@/formulas/time";
 import { decimalHours, durationBetween, formatDuration, formatTime12, formatTime24, parseTime, readDuration, shiftTime } from "@/formulas/duration";
 import { QRErrorCorrectLevel, QRTooLongError, drawQR, makeQR, qrMatrix, qrPayload, type ECName, type QRFields } from "@/formulas/qrcode";
-import { NAME_SUFFIXES, QUOTES, businessNames, decisionOptions, nextQuote, pick, quoteText, randomNames } from "@/formulas/generators";
+import { NAME_SUFFIXES, QUOTES, businessNames, nextQuote, quoteText, randomNames } from "@/formulas/generators";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -881,29 +880,6 @@ describe("business name", () => {
     d.click("gen");
     const text = d.read("names");
     expect(text.toLowerCase()).toContain("acme");
-    d.close();
-  });
-});
-
-describe("decision maker", () => {
-  it("options are trimmed non-empty lines; picks are uniform", () => {
-    expect(decisionOptions("  a \n\n b\n \n")).toEqual(["a", "b"]);
-    const counts = { a: 0, b: 0, c: 0 };
-    const N = 30000;
-    for (let i = 0; i < N; i++) counts[pick(["a", "b", "c"] as const)]++;
-    // chi-square, 2 dof, 99.9% critical value 13.8
-    const chi = Object.values(counts).reduce((s, o) => s + (o - N / 3) ** 2 / (N / 3), 0);
-    expect(chi).toBeLessThan(13.8);
-  });
-
-  it("rendered: picks one of the options; empty list shows a notice", () => {
-    const d = react(DecisionMaker);
-    d.set("opts", "Red\n  Green \n\nBlue");
-    d.click("decide");
-    expect(["Red", "Green", "Blue"]).toContain(d.read("choice"));
-    d.set("opts", " \n ");
-    d.click("decide");
-    expect(document.body.textContent).toContain("Add at least one option");
     d.close();
   });
 });

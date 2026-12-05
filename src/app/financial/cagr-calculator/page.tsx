@@ -1,8 +1,8 @@
-import Calculator from "@/calculators/generators/decision-maker";
-import content from "@/content/generators/decision-maker";
+import Calculator from "@/calculators/financial/cagr-calculator";
+import content from "@/content/financial/cagr-calculator";
 import { ToolPage, toolMetadata } from "@/components/tool-page";
 
-const ID = "generators/decision-maker";
+const ID = "financial/cagr-calculator";
 export const metadata = toolMetadata(ID, content);
 
 export default function Page() {

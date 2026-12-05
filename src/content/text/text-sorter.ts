@@ -149,7 +149,7 @@ const content: ToolContent = {
     "text/case-converter",
     "text/reverse-text",
     "math/random-number",
-    "generators/decision-maker",
+    "generators/spin-the-wheel",
   ],
 };
 

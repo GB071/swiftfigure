@@ -26,6 +26,7 @@ export const STORED_ITEMS: StoredItem[] = [
   { key: "todo_v1", label: "To-do list", usedBy: "To-do list", purpose: "The tasks you added and which are done.", kept: "Until you clear it" },
   { key: "proscons_v1", label: "Pros and cons", usedBy: "Pros and cons list", purpose: "The pros, cons and weights you entered.", kept: "Until you clear it" },
   { key: "worldclock", label: "World clock cities", usedBy: "World clock", purpose: "The cities you added to the clock.", kept: "Until you clear it" },
+  { key: "sf_wheel_sound", label: "Wheel sound", usedBy: "Spin the Wheel", purpose: "Whether you turned the wheel's sound on or off.", kept: "Until you clear it" },
   { key: "pomo_streak", label: "Focus streak", usedBy: "Pomodoro timer", purpose: "How many focus sessions you have completed in a row.", kept: "Until you clear it" },
   { key: "pomo_done_", prefix: true, label: "Sessions per day", usedBy: "Pomodoro timer", purpose: "How many sessions you completed on each day.", kept: "Until you clear it" },
 ];

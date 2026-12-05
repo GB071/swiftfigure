@@ -219,7 +219,7 @@ const content: ToolContent = {
     "productivity/todo-list",
     "productivity/pros-cons",
     "time/countdown-timer",
-    "generators/decision-maker",
+    "generators/spin-the-wheel",
     "time/business-days",
     "time/timezone-converter",
     "generators/quote-generator",

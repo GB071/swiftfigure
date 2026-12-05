@@ -223,7 +223,7 @@ const content: ToolContent = {
     "math/random-number",
     "text/lorem-ipsum",
     "generators/qr-code",
-    "generators/decision-maker",
+    "generators/spin-the-wheel",
     "generators/quote-generator",
     "text/slug-generator",
     "productivity/todo-list"

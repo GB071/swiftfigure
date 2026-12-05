@@ -297,7 +297,7 @@ const content: ToolContent = {
   "related": [
     "generators/business-name",
     "generators/random-name",
-    "generators/decision-maker",
+    "generators/spin-the-wheel",
     "generators/quote-generator",
     "seo/utm-builder",
     "text/slug-generator",

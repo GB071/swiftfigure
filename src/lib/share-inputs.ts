@@ -15,6 +15,8 @@ export type ShareField = {
   set: (v: string) => void;
   /** Allowed values for a choice; omit for a number. */
   options?: readonly string[];
+  /** Allowed shape for a value that is neither (a list of rooms, say). */
+  pattern?: RegExp;
 };
 
 /** Up to 12 digits before the point and 6 after; optional minus. */
@@ -25,13 +27,14 @@ const NUMBER = /^-?(\d{1,12}(\.\d{0,6})?|\.\d{1,6})$/;
  * unknown, malformed or outside a choice list is ignored, so a bad link
  * falls back to the defaults instead of breaking the page.
  */
-export function readShareParams(search: string, fields: Record<string, { options?: readonly string[] }>): Record<string, string> {
+export function readShareParams(search: string, fields: Record<string, { options?: readonly string[]; pattern?: RegExp }>): Record<string, string> {
   const params = new URLSearchParams(search);
   const out: Record<string, string> = {};
   for (const [key, field] of Object.entries(fields)) {
     const v = params.get(key);
     if (v === null) continue;
-    if (field.options ? field.options.includes(v) : NUMBER.test(v)) out[key] = v;
+    const ok = field.options ? field.options.includes(v) : field.pattern ? field.pattern.test(v) : NUMBER.test(v);
+    if (ok) out[key] = v;
   }
   return out;
 }

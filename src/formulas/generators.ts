@@ -178,14 +178,6 @@ export function nextQuote(prev: [string, string] | null): [string, string] {
 /** Copy text for a quote, as the old page built it. */
 export const quoteText = (q: [string, string]) => '"' + q[0] + '" - ' + q[1];
 
-/* --------------------------------------------------------- Decision maker */
-
-/** Non-empty trimmed lines. */
-export const decisionOptions = (text: string) =>
-  text
-    .split("\n")
-    .map((s) => s.trim())
-    .filter(Boolean);
 
 /* ------------------------------------------------- Fixed first examples */
 // The generators open with these instead of a random batch, so the example is
