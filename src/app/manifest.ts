@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE.name} - Free Online Calculators and Tools`,
+    name: SITE.name,
     short_name: SITE.name,
     start_url: "/",
     display: "standalone",
