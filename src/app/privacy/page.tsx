@@ -140,7 +140,7 @@ export default function Page() {
               Information Commissioner&apos;s Office
             </a>
             , and in the EU the{" "}
-            <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" rel="noopener" target="_blank">
+            <a href="https://www.edpb.europa.eu/about-edpb/our-members_en" rel="noopener" target="_blank">
               authority in your country
             </a>
             .
