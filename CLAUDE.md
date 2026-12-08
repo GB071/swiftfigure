@@ -15,6 +15,7 @@ first - they hold decisions the code does not show:
 | [`docs/project/tech-stack.md`](docs/project/tech-stack.md) | Next.js static export on Cloudflare (Worker static assets); constraints and migration plan |
 | [`docs/project/roadmap.md`](docs/project/roadmap.md) | Phased task list - tick items off as they are done |
 | [`docs/project/decisions.md`](docs/project/decisions.md) | Decision log and open questions |
+| [`docs/project/search-status.md`](docs/project/search-status.md) | Google/Bing indexing requests, Search Console findings, next steps |
 
 Before adding or porting a calculator read
 [`docs/porting-calculators.md`](docs/porting-calculators.md). How the old
@@ -194,6 +195,12 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 
 ## Working style
 
+- **Project state lives in the repo, not in Claude memory.** The owner often
+  starts fresh sessions. Plans, status, pending steps and decisions go in
+  `docs/` (roadmap.md, decisions.md, search-status.md or a new .md linked from
+  `docs/README.md`), never only in auto-memory and never as a Claude Doc or
+  artifact. Pending work (e.g. the finance batch in roadmap 3d) starts only
+  when the owner says go.
 - Verify claims against the code or a computation rather than asserting them.
 - Prefer fixing shared code (formula, registry, component) over fixing every page.
 - Run the validators after changes; each one caught a real bug.

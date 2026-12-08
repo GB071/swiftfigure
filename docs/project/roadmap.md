@@ -97,10 +97,17 @@ margin. Revisit the list with Search Console data after 60-90 days.
    - [x] URL encoder: bulk mode, one value per line (2026-12-03)
 3b. [x] New tool from the post-launch plan: Gold Value Calculator (2026-12-05). Later, only if it gets impressions: silver and platinum, coin values (sovereign, Eagle) with sourced coin specifications, a dated daily price from a source that allows republishing
 3c. [ ] New tools, agreed order 2026-12-05 (daily needs Google does not answer; best ad earnings first): all done 2026-12-05: [x] Square Footage, [x] Time Card, [x] Overtime, [x] Pay Raise, [x] CAGR, [x] Stock Average, [x] Rental Yield, [x] Spin the Wheel (replaced Decision Maker; `/generators/decision-maker` 301s via `public/_redirects`). Skip anything in Google's built-in tools panel (dice, coin, spinner, metronome, tuner, breathing)
-3d. [ ] High-ad-value finance batch (agreed 2026-12-07; start when the owner says, then build over a few days). Each follows the numeric-accuracy rule; tax-rate tools cite dated official sources in `src/formulas/`:
-   - Missing tools: [ ] Rent vs. Buy, [ ] Debt Snowball vs. Avalanche, [ ] Student Loan Repayment (UK Plans 1/2/4/5 + Postgraduate; US federal), [ ] Capital Gains Tax (US and UK), [ ] Break-Even, [ ] Business / SBA Loan, [ ] SaaS Runway & Burn Rate
-   - Fix existing: [ ] Mortgage overpayment (lump-sum overpayments; possibly a separate UK-style overpayment page), [ ] Freelance rate reverse mode (day rate to salary), [ ] Compound interest dividend reinvestment, [ ] Retirement drawdown (withdrawal phase; Roth IRA, UK SIPP and State Pension, FIRE), [ ] Profit margin break-even (or link to the new tool), [ ] Property purchase costs beyond UK stamp duty (US closing costs and property tax; EU transfer taxes only where every rate is verified)
-   - Larger, needs per-country/state tax tables refreshed yearly, after the above: [ ] EU take-home pay (Germany, France, Netherlands, Ireland), [ ] US paycheck with real state tax tables (now a flat state estimate)
+3d. [ ] High-ad-value finance batch (agreed 2026-12-07; priority order set 2026-12-08 after an outside review of the Mortgage and Paycheck pages). Start when the owner says, work top to bottom, tick each item with its date. Every item follows the numeric-accuracy rule; tax-rate tools cite dated official sources in `src/formulas/` and are refreshed every tax year:
+   - Step 0, shared groundwork (needed by most items below): [ ] over-time chart component (see the charts rule below)
+   - Priority 1, quick wins with big search demand:
+     1. [ ] UK Mortgage Calculator (`/financial/uk-mortgage-calculator`, pounds fixed). Same payment formula as the US page, UK rules and words: price, deposit, loan-to-value; repayment or interest-only; terms to 35-40 years; introductory fixed rate for 2 or 5 years, then a revert rate; optional arrangement fee; stamp duty from the existing calculator; no PMI, property tax, escrow or HOA. Own UK worked examples from a figure script. US Mortgage page stays as it is
+     2. [ ] US Paycheck with real state tax, stage 1: state selector with the states that have no income tax on wages and the flat-rate states, each from the state tax department, dated. Bracket states keep the flat estimate until stage 2; city/county tax stays an optional "local tax %" field
+   - Priority 2, missing money tools: [ ] Rent vs. Buy, [ ] Debt Snowball vs. Avalanche, [ ] Mortgage overpayment (lump sums; a UK overpayment page with the 10%-a-year allowance and early repayment charges, from the same engine), [ ] Student Loan Repayment (UK Plans 1/2/4/5 + Postgraduate; US federal), [ ] Capital Gains Tax (US and UK), [ ] Break-Even, [ ] Business / SBA Loan, [ ] SaaS Runway & Burn Rate
+   - Priority 3, improve existing tools: [ ] year-by-year table and chart on Loan, Personal Loan, Car Loan, Compound Interest, Investment, CD and Savings, [ ] Retirement drawdown (withdrawal phase; Roth IRA, UK SIPP and State Pension, FIRE), [ ] Compound interest dividend reinvestment, [ ] Freelance rate reverse mode (day rate to salary), [ ] Profit margin break-even (or link to the new tool), [ ] Property purchase costs beyond UK stamp duty (US closing costs and property tax; EU transfer taxes only where every rate is verified)
+   - Priority 4, larger tax-table work (weeks; yearly refresh):
+     1. [ ] US Paycheck stage 2: bracket states, biggest first (California, New York, New Jersey, ...). Unlocks the state paycheck pages in item 4
+     2. [ ] Canada and Australia take-home pay (high advertiser spend, nothing local for them yet)
+     3. [ ] EU take-home pay (Germany, France, Netherlands, Ireland), tied to the language pilot around March 2027
    - Rules for the batch (owner, 2026-12-07):
      - **Regional variants from one engine.** One formula in `src/formulas/` can power separate country pages (UK Mortgage Overpayment in pounds, US Mortgage Payoff in dollars, Ireland Mortgage in euros), each with its own currency, local rules, examples and FAQs. A variant ships only when its rules really differ (UK 10%-a-year overpayment allowance and early repayment charges; US PMI, property tax and escrow; Irish rules sourced), otherwise it is a doorway page (see the 2026-12-05 gold and programmatic-pages decisions). Regional pages fix their currency instead of guessing it from the browser
      - **Charts and tables on every money tool.** A year-by-year table (amortization or growth) plus a chart over time (principal vs interest, balance by year, contributions vs growth). Today `src/components/charts.tsx` has only Donut and Gauge, so first build a shared over-time chart (stacked bars or area, plain SVG, no chart library), then add it to the new tools and the existing ones. Year-by-year tables are missing today on Loan, Personal Loan, Car Loan, Compound Interest, Investment, CD and Savings (`amortizationSchedule` in `src/formulas/loan.ts` exists but no page shows it). Table and chart figures come from the same formula as the result (numeric-accuracy rule)
@@ -133,3 +140,23 @@ and specific-search pages decide the outcome more than the number of tools.
 
 These are work milestones, not traffic or revenue promises. Reaching
 Rs 2-3 lakh a month may take considerably longer than six months.
+
+### Targets, markets and tracking (strategy review, 2026-12-08)
+
+Planning targets, not forecasts. The arithmetic is checked; the RPM is an assumption to replace with real AdSense data.
+
+- **Revenue maths.** Rs 2-3 lakh a month at Rs 400-600 page RPM needs 3.3-7.5 lakh page views; at 1.5 pages a visit that is about 2.2-5 lakh organic clicks a month, or roughly 10 million Google impressions at a 3% click rate (about 3.3 lakh impressions and 10,000 clicks a day). Rs 400-600 RPM is realistic for money pages and optimistic for text and developer tools, so money tools stay first.
+- **Traffic mix to aim for:** about 60% US, 25% UK, 15% other high-value countries.
+- **Markets, in order:**
+  - Primary: US, then UK.
+  - English-speaking extras, served by the same pages: Canada, Australia, Ireland, New Zealand, Singapore. Local tax tools only where rules differ (Canada and Australia take-home pay in 3d).
+  - Later, with the language pilot (around March 2027): Germany, Netherlands, France, Nordics, Switzerland. Separate language URLs (`/de/`, `/fr/`), keywords researched in each language rather than translated, a few strong tools first, expand only if they rank.
+  - Not targeted: India and other low-RPM markets (no blocking; visitors are welcome).
+- **Localization means rules, not symbols.** A regional page changes the calculation (tax, mortgage conventions, units, dates, terminology), not just the currency sign. Same rule as the 3d regional-variants rule.
+- **Tool priority by earnings:** money and tax tools first; text, developer and SEO tools only when Google does not answer them on the results page.
+- **Monthly Search Console check, per country (US, UK, other):** impressions, clicks, CTR, average position, and the top pages and queries for each. Note the figures in this file or decisions.md with the date.
+
+**90-day plan (from about 2026-12-20, once Search Console has data):**
+1. [ ] Days 1-30: pick the 10 pages with the most impressions; research US and UK keywords separately for them; improve the tool, examples, FAQs and title for each.
+2. [ ] Days 31-60: supporting guides where a real question needs one, internal links between related tools, and links from item 5 (Reddit/forum answers, directories, journalist requests).
+3. [ ] Days 61-90: compare US and UK results; rewrite titles and descriptions on pages with many impressions but a low click rate; expand the topics that work.

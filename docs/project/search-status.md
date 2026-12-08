@@ -1,0 +1,59 @@
+# Search engine status
+
+Where swiftfigure.com stands in Google and Bing, and what to do next. Update
+this file (with the date) whenever the owner reports progress, so a new
+session can pick up from here.
+
+## Google Search Console: indexing requests
+
+The owner requests indexing by hand (URL Inspection > Request indexing, about
+10 a day).
+
+- **2026-12-07:** the homepage and every important tool URL are on Google or
+  requested. The last three (CAGR, Stock Average, Time Duration) were
+  requested 2026-12-07. **Nothing pending.**
+- **Page indexing report, 2026-12-07:**
+  - 89 pages indexed.
+  - 3 "Excluded by noindex". These are expected to be /saved, /more,
+    /privacy-settings, embeds or a 404; the URL list is not confirmed yet.
+  - 12 "Crawled - currently not indexed", but URL Inspection says each "URL is
+    on Google". The report lags, so expect them to move to Indexed.
+  - The sitemap has about 136 URLs, so about 30 are not discovered yet.
+
+**What to do:**
+
+- **Each new tool:** when it goes live, give the owner its full live URL to
+  request. Money and tax pages come first, because they earn most from ads.
+- **Never request** embed pages, /saved, /more or /privacy-settings. They are
+  noindex on purpose.
+- **Around 2026-12-19:** check Search Console > Pages for "Discovered" or
+  "Crawled - currently not indexed", and look into any important page that
+  is stuck.
+
+## Google Search Console: queries
+
+- **2026-12-07, first real traffic:**
+  - About 901 impressions and 2 clicks in 24 hours, from 414 queries.
+  - Average position 36.6.
+  - Early top topics: age calculator (about 46 impressions), UK stamp duty
+    price questions (about 21), remove duplicate lines (2 of 2 clicks), UUID
+    generator, pregnancy due date, meta description checker.
+- **Decision:** wait a few days for more data. One day is too thin, and the
+  daily view lags the hourly view by 1-2 days.
+- **Next:** analyze a 28-day CSV export saved in the gitignored `.bench/gsc/`.
+  Group it by page and topic, find queries close to page 1, and look for gaps
+  that suggest new calculators. This feeds the 90-day plan in
+  [roadmap.md](roadmap.md) (Phase 5).
+
+## Bing Webmaster Tools: URL submissions
+
+- **2026-12-07:** 100 URLs submitted, not in sitemap order.
+- **2026-12-08:** the remaining 36 submitted (or 33 of them). The live
+  sitemap had 136 URLs on 2026-12-08.
+- **Never submit** pages outside the sitemap (/more, /saved,
+  /privacy-settings, /embed/*).
+- **To find what is still pending,** use Bing's "SubmittedUrls" CSV export
+  (`Downloads/swiftfigure.com_SubmittedUrls_<date>.csv`) and compare it with
+  the live sitemap. Do not guess from the sitemap order: that once gave the
+  wrong list. The tapreview.in exports in Downloads belong to a different
+  site; ignore them.
