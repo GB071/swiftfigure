@@ -47,6 +47,7 @@ export default function Home() {
     name: SITE.name,
     url: absUrl("/"),
     logo: { "@type": "ImageObject", url: absUrl("/icon-512.png"), width: 512, height: 512 },
+    sameAs: SITE.social,
   };
   return (
     <main className={s.page}>

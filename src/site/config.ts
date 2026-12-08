@@ -8,6 +8,11 @@ export const SITE = {
   url: "https://swiftfigure.com",
   // Cloudflare Email Routing forwards it to the owner (set up 2026-12-04).
   email: "hello@swiftfigure.com",
+  // Official social profiles. They go into the homepage Organization schema
+  // as sameAs, which helps Google tie the brand to the site. Handle on X is
+  // swiftfigurehq because swiftfigure was taken (2026-12-08).
+  xHandle: "@swiftfigurehq",
+  social: ["https://x.com/swiftfigurehq", "https://www.pinterest.com/swiftfigure"],
   // Cloudflare Turnstile site key (public) for the contact form. While empty,
   // the form opens the visitor's email app instead of sending directly.
   turnstileSiteKey: "0x4AAAAAAGfOuHEz1j3MeCyy",

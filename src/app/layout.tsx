@@ -26,7 +26,10 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: SITE.name, statusBarStyle: "default" },
   // Default share image; pages without their own image use this.
   openGraph: { type: "website", siteName: SITE.name, locale: "en_US", images: [OG_IMAGE] },
-  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+  twitter: { card: "summary_large_image", site: SITE.xHandle, images: [OG_IMAGE.url] },
+  // Site ownership tags. Keep them: removing one un-claims the site.
+  // Pinterest: claims swiftfigure.com for pinterest.com/swiftfigure (2026-12-08).
+  verification: { other: { "p:domain_verify": "7aaca51ad01be2c61a79e00051502766" } },
 };
 
 export const viewport: Viewport = {
