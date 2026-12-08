@@ -12,7 +12,7 @@ export const SITE = {
   // as sameAs, which helps Google tie the brand to the site. Handle on X is
   // swiftfigurehq because swiftfigure was taken (2026-12-08).
   xHandle: "@swiftfigurehq",
-  social: ["https://x.com/swiftfigurehq", "https://www.pinterest.com/swiftfigure", "https://www.instagram.com/swiftfigure", "https://www.linkedin.com/company/swiftfigure"],
+  social: ["https://x.com/swiftfigurehq", "https://www.pinterest.com/swiftfigure", "https://www.instagram.com/swiftfigure", "https://www.linkedin.com/company/swiftfigure", "https://www.facebook.com/swiftfigure"],
   // Cloudflare Turnstile site key (public) for the contact form. While empty,
   // the form opens the visitor's email app instead of sending directly.
   turnstileSiteKey: "0x4AAAAAAGfOuHEz1j3MeCyy",
