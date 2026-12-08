@@ -111,7 +111,7 @@ margin. Revisit the list with Search Console data after 60-90 days.
    - [x] Embeddable calculator code that includes a link back (2026-12-05): Mortgage, Loan, Compound Interest, UK Take-Home Pay, Paycheck and Gold Value. "Embed" button beside the title; `/embed/...` pages are noindex and the only ones other sites may frame. Add more in `src/site/embeds.ts` once embeds show up in analytics
    - [x] Shareable result links (2026-12-05): on the same five calculators, Share includes the numbers entered (`?amount=...`) and the link reopens the calculator with them
    - [ ] Genuine answers on Reddit, Quora and forums (r/UKPersonalFinance, r/personalfinance), linking only when the tool answers the question
-   - [ ] Free-tool directories and Product Hunt (image and PDF tools)
+   - [ ] Free-tool directories and Product Hunt (image and PDF tools); listing text ready in [directory-listings.md](directory-listings.md) (2026-12-08)
    - [ ] Expert-quote requests from journalists (Qwoted, Featured.com)
 6. [ ] Other channels: Pinterest for money topics; short videos that link to a calculator
 7. [ ] Around March 2027: review the 13 low-value tools kept on 2026-12-05 (see decisions.md); remove any with almost no Search Console impressions, with redirects
