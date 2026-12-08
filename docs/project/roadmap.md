@@ -64,6 +64,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [x] Real contact/privacy address (`hello@swiftfigure.com`); contact form sends directly via the Worker (2026-12-04). Review about, privacy, terms still open
 - [ ] Phone spot-check; link check; validators clean (validators clean and new pages checked on phone/desktop 2026-12-01; repeat after the domain swap)
 - [x] Lighthouse mobile on 8 key pages (2026-12-03, local build, no compression): Performance 93-98 uncompressed, **98-100 with Brotli** as Cloudflare serves it (first paint 1.1-1.2 s), Accessibility 100, Best Practices 100, SEO 100. The remaining 1-2 points on some pages are JavaScript start-up time (100-150 ms) and vary between runs. Cross-browser sweep (WebKit, Firefox, Chromium; phone and desktop) clean
+- [ ] Anti-scraping (saved 2026-12-08, to do later): Cloudflare bot settings, robots.txt rules blocking AI training crawlers but allowing AI search crawlers (owner to confirm), and checking for copies with DMCA takedowns. Plan in [anti-scraping.md](anti-scraping.md)
 - [ ] After going live: PageSpeed Insights on the real URL, Google Rich Results Test on a tool page, real iPhone and Android spot-check
 - [x] Google Search Console + Bing Webmaster Tools (added separately); sitemap submitted, Google read 128 pages (2026-12-04). `/llms.txt` added for AI assistants
 - [x] Analytics: **Cloudflare Web Analytics** (2026-12-04), automatic setup (Cloudflare injects the beacon at the edge). Policies updated via `SITE.webAnalytics`
