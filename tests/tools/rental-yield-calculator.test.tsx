@@ -69,8 +69,8 @@ describe("rental yield calculator component", () => {
     const d = mount();
     expect(d.text("#gross-yield")).toBe("6.00%");
     expect(d.text("#net-yield")).toBe("4.80%");
-    expect(d.text("#yearly-rent")).toBe("$15,000");
-    expect(d.text("#net-income")).toBe("$12,000");
+    expect(d.text("#yearly-rent")).toBe("$15,000.00");
+    expect(d.text("#net-income")).toBe("$12,000.00");
     expect(d.q("#cash-on-cash")).toBeNull();
     expect(d.q("#rent-lost")).toBeNull();
     // Table: 1,500 a month (120%) is 18,000 a year, 7.2% gross.
@@ -81,7 +81,7 @@ describe("rental yield calculator component", () => {
     window.history.replaceState({}, "", "/financial/rental-yield-calculator?cash=60000&mortgage=800");
     const d = mount();
     // 12000 - 9600 = 2400; / 60000 = 4%
-    expect(d.text("#cash-flow")).toBe("$2,400");
+    expect(d.text("#cash-flow")).toBe("$2,400.00");
     expect(d.text("#cash-on-cash")).toBe("4.00%");
   });
 

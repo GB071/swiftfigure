@@ -170,34 +170,34 @@ export default function Calculator() {
             <div className="result-row">
               <div className="key">Yearly rent</div>
               <div className="value" id="yearly-rent">
-                {problem ? dash : <Money value={r.yearlyRent} />}
+                {problem ? dash : <Money value={r.yearlyRent} decimals={2} />}
               </div>
             </div>
             {!problem && r.rentLost > 0 && (
               <div className="result-row">
                 <div className="key">Rent lost to empty months</div>
                 <div className="value" id="rent-lost">
-                  <Money value={0 - r.rentLost} />
+                  <Money value={0 - r.rentLost} decimals={2} />
                 </div>
               </div>
             )}
             <div className="result-row">
               <div className="key">Yearly costs</div>
               <div className="value" id="yearly-costs">
-                {problem ? dash : <Money value={0 - input.yearlyCosts} />}
+                {problem ? dash : <Money value={0 - input.yearlyCosts} decimals={2} />}
               </div>
             </div>
             <div className="result-row total">
               <div className="key">Yearly net income</div>
               <div className="value" id="net-income">
-                {problem ? dash : <Money value={r.netIncome} />}
+                {problem ? dash : <Money value={r.netIncome} decimals={2} />}
               </div>
             </div>
             {!problem && r.yearlyMortgage > 0 && (
               <div className="result-row">
                 <div className="key">After mortgage payments</div>
                 <div className="value" id="cash-flow">
-                  <Money value={r.cashFlow} />
+                  <Money value={r.cashFlow} decimals={2} />
                 </div>
               </div>
             )}
@@ -231,8 +231,8 @@ export default function Calculator() {
                   const row = rentalYield({ ...input, monthlyRent: input.monthlyRent * s });
                   return (
                     <tr key={s}>
-                      <td className="num">{f.money(input.monthlyRent * s)}</td>
-                      <td className="num">{f.money(row.yearlyRent)}</td>
+                      <td className="num">{f.money(input.monthlyRent * s, 2)}</td>
+                      <td className="num">{f.money(row.yearlyRent, 2)}</td>
                       <td className="num">{pct(row.grossYield)}</td>
                       <td className="num">{pct(row.netYield)}</td>
                     </tr>

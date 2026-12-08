@@ -186,15 +186,15 @@ describe("MortgageCalculator extras", () => {
     expect(d.value("#home-price")).toBe("400000");
     expect(d.value("#down")).toBe("10");
     expect(d.value("#amount")).toBe("360000");
-    expect(d.text("#monthly-total")).toBe("$2,884");
-    expect(d.text("#emi")).toBe("$2,275");
-    expect(d.text("#tax-monthly")).toBe("$333");
-    expect(d.text("#insurance-monthly")).toBe("$125");
-    expect(d.text("#pmi-monthly")).toBe("$150");
-    expect(d.text("#pmi-total")).toBe("$16,350");
+    expect(d.text("#monthly-total")).toBe("$2,883.78");
+    expect(d.text("#emi")).toBe("$2,275.44");
+    expect(d.text("#tax-monthly")).toBe("$333.33");
+    expect(d.text("#insurance-monthly")).toBe("$125.00");
+    expect(d.text("#pmi-monthly")).toBe("$150.00");
+    expect(d.text("#pmi-total")).toBe("$16,350.00");
     expect(d.text("#pmi-note")).toContain("109 payments");
-    expect(d.text("#pmi-note")).toContain("$2,734");
-    expect(d.text("#interest")).toBe("$459,160");
+    expect(d.text("#pmi-note")).toContain("$2,733.78");
+    expect(d.text("#interest")).toBe("$459,160.16");
     expect(d.text("#payoff")).toMatch(/^30 yr/);
     expect(d.q("#hoa-monthly")).toBeNull();
     expect(d.q("#interest-saved")).toBeNull();
@@ -232,10 +232,10 @@ describe("MortgageCalculator extras", () => {
   it("adds HOA and can switch the costs off", () => {
     const d = mount();
     d.set("#hoa", "250");
-    expect(d.text("#hoa-monthly")).toBe("$250");
-    expect(d.text("#monthly-total")).toBe("$3,134");
+    expect(d.text("#hoa-monthly")).toBe("$250.00");
+    expect(d.text("#monthly-total")).toBe("$3,133.78");
     d.click("#use-costs");
-    expect(d.text("#monthly-total")).toBe("$2,275");
+    expect(d.text("#monthly-total")).toBe("$2,275.44");
     expect(d.q("#tax-monthly")).toBeNull();
     expect(d.q("#pmi-total")).toBeNull();
   });
@@ -245,16 +245,16 @@ describe("MortgageCalculator extras", () => {
     d.click('[aria-label="Property tax as"] [data-mode="amount"]');
     expect(d.value("#property-tax")).toBe("4000");
     d.set("#property-tax", "6000");
-    expect(d.text("#tax-monthly")).toBe("$500");
+    expect(d.text("#tax-monthly")).toBe("$500.00");
   });
 
   it("PMI on request with an extra payment", () => {
     const d = mount();
     d.click("#use-extra");
     d.set("#extra", "200");
-    expect(d.text("#pmi-total")).toBe("$16,350");
+    expect(d.text("#pmi-total")).toBe("$16,350.00");
     d.set("#pmi-rule", "request80");
-    expect(d.text("#pmi-total")).toBe("$9,600");
+    expect(d.text("#pmi-total")).toBe("$9,600.00");
   });
 
   it("an extra payment shows time and interest saved and shortens the schedule", () => {
@@ -262,11 +262,11 @@ describe("MortgageCalculator extras", () => {
     d.click("#use-extra");
     d.set("#extra", "200");
     expect(d.text("#time-saved")).toBe("6 yr 1 mo");
-    expect(d.text("#interest-saved")).toBe("$108,917");
-    expect(d.text("#interest")).toBe("$350,243");
+    expect(d.text("#interest-saved")).toBe("$108,916.85");
+    expect(d.text("#interest")).toBe("$350,243.31");
     expect(d.text("#payoff")).toMatch(/^23 yr 11 mo/);
-    expect(d.text("#monthly-with-extra")).toBe("$3,084");
-    expect(d.text("#emi")).toBe("$2,275");
+    expect(d.text("#monthly-with-extra")).toBe("$3,083.78");
+    expect(d.text("#emi")).toBe("$2,275.44");
     const rows = d.q("#schedule")!.querySelectorAll("tbody tr");
     expect(rows).toHaveLength(24);
     expect(rows[9].textContent).toContain("$271,513");

@@ -32,7 +32,7 @@ describe("calculators read and share their inputs", () => {
     window.history.replaceState({}, "", "/financial/loan-calculator?amount=12000&rate=0&years=2");
     const { container } = render(<LoanCalculator />);
     // 12,000 over 24 months at 0% is 500 a month.
-    expect(container.querySelector("#emi-value")?.textContent).toBe("$500");
+    expect(container.querySelector("#emi-value")?.textContent).toBe("$500.00");
     expect(shareUrl()).toBe(window.location.origin + "/financial/loan-calculator?amount=12000&rate=0&years=2");
   });
 

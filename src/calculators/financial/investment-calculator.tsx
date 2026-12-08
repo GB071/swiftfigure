@@ -129,7 +129,7 @@ export default function Calculator() {
             {mode === "lumpsum" ? "Maturity value" : "Future value"}
           </div>
           <div className="value" id="fv">
-            <Money value={Math.round(fv)} />
+            <Money value={fv} decimals={2} />
           </div>
         </div>
         <Donut
@@ -142,19 +142,19 @@ export default function Calculator() {
           <div className="result-row principal">
             <div className="key">Total contributed</div>
             <div className="value" id="invested">
-              <Money value={Math.round(invested)} />
+              <Money value={invested} decimals={2} />
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">Estimated growth</div>
             <div className="value" id="returns">
-              <Money value={Math.round(returns)} />
+              <Money value={returns} decimals={2} />
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Total value</div>
             <div className="value" id="total">
-              <Money value={Math.round(fv)} />
+              <Money value={fv} decimals={2} />
             </div>
           </div>
         </div>

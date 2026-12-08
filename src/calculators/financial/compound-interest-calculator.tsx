@@ -108,7 +108,7 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Final amount</div>
           <div className="value" id="fv">
-            <Money value={Math.round(total)} />
+            <Money value={total} decimals={2} />
           </div>
         </div>
         <Donut
@@ -123,19 +123,19 @@ export default function Calculator() {
               {mode === "both" ? "Total deposited" : "Principal"}
             </div>
             <div className="value" id="invested">
-              <Money value={Math.round(deposited)} />
+              <Money value={deposited} decimals={2} />
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">Compound interest</div>
             <div className="value" id="returns">
-              <Money value={Math.round(interest)} />
+              <Money value={interest} decimals={2} />
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Total</div>
             <div className="value" id="total">
-              <Money value={Math.round(total)} />
+              <Money value={total} decimals={2} />
             </div>
           </div>
         </div>

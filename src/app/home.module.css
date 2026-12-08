@@ -44,7 +44,8 @@
 .h2 { margin: 0 0 18px; font-size: 20px; letter-spacing: -0.01em; }
 .h2Plain { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
 
-/* Updated for the current year. */
+/* Updated for the current year: a full-width warm band, in the amber of its calendar icon and labels. */
+.updBand { margin-top: 64px; padding: 44px 0 48px; background: linear-gradient(180deg, #fffaf0 0%, #fff6e5 100%); border-block: 1px solid #fcebc6; }
 .updHead { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 .updIcon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; background: #fff4e0; color: #b45309; }
 .updSub { margin: 2px 0 0; font-size: 14px; color: var(--text-muted); }

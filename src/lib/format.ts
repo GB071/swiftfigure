@@ -100,6 +100,22 @@ export function fmtNumIn(n: number, decimals = 0, locale = DEFAULT_LOCALE): stri
   return numberFormat(locale, decimals).format(roundLikeToFixed(n, decimals));
 }
 
+const minorUnitCache = new Map<string, number>();
+
+/** Decimal places a currency uses (ISO 4217 minor units): 2 for USD, 0 for JPY and KRW. */
+export function minorUnits(code: string): number {
+  let d = minorUnitCache.get(code);
+  if (d === undefined) {
+    try {
+      d = new Intl.NumberFormat("en", { style: "currency", currency: code }).resolvedOptions().maximumFractionDigits ?? 2;
+    } catch {
+      d = 2;
+    }
+    minorUnitCache.set(code, d);
+  }
+  return d;
+}
+
 /**
  * Money in `locale`, with our own `symbol` in the place the locale puts the
  * currency: fmtMoneyIn(1234, "€", "EUR", 0, "de-DE") === "1.234 €".
@@ -107,6 +123,9 @@ export function fmtNumIn(n: number, decimals = 0, locale = DEFAULT_LOCALE): stri
 export function fmtMoneyIn(n: number, symbol: string, code: string, decimals = 0, locale = DEFAULT_LOCALE): string {
   if (n === Infinity || n === -Infinity) return TOO_LARGE; // an overflow, not zero
   if (!isFinite(n)) n = 0;
+  // Never more decimals than the currency has: cents for USD/EUR/GBP, none
+  // for yen or won, so money(500.95, 2) is "$500.95" but "¥501".
+  decimals = Math.min(decimals, minorUnits(code));
   const big = Math.abs(n) >= SCI_FROM;
   const parts = (big ? sciFormat(locale, code) : numberFormat(locale, decimals, code)).formatToParts(big ? n : roundLikeToFixed(n, decimals));
   // The locale's own spacing for its symbol is kept ("€ 5" in Dutch, "$5" in

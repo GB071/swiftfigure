@@ -84,7 +84,7 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Maturity amount</div>
           <div className="value" id="fv">
-            <Money value={Math.round(maturity)} />
+            <Money value={maturity} decimals={2} />
           </div>
         </div>
         <Donut
@@ -97,19 +97,19 @@ export default function Calculator() {
           <div className="result-row principal">
             <div className="key">Principal</div>
             <div className="value" id="invested">
-              <Money value={Math.round(P)} />
+              <Money value={P} decimals={2} />
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">Interest earned</div>
             <div className="value" id="returns">
-              <Money value={Math.round(interest)} />
+              <Money value={interest} decimals={2} />
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Total at maturity</div>
             <div className="value" id="total">
-              <Money value={Math.round(maturity)} />
+              <Money value={maturity} decimals={2} />
             </div>
           </div>
         </div>

@@ -150,7 +150,7 @@ export default function Calculator() {
           <div className="result-summary">
             <div className="label">Future value after fees</div>
             <div className="value" id="fv">
-              <Money value={Math.round(fv)} />
+              <Money value={fv} decimals={2} />
             </div>
           </div>
           <Donut
@@ -163,25 +163,25 @@ export default function Calculator() {
             <div className="result-row principal">
               <div className="key">Invested amount</div>
               <div className="value" id="invested">
-                <Money value={Math.round(invested)} />
+                <Money value={invested} decimals={2} />
               </div>
             </div>
             <div className="result-row interest">
               <div className="key">Estimated returns</div>
               <div className="value" id="returns">
-                <Money value={Math.round(returns)} />
+                <Money value={returns} decimals={2} />
               </div>
             </div>
             <div className="result-row total">
               <div className="key">Total value</div>
               <div className="value" id="total">
-                <Money value={Math.round(fv)} />
+                <Money value={fv} decimals={2} />
               </div>
             </div>
             <div className="result-row">
               <div className="key">Fees and charges cost you</div>
               <div className="value" id="fee-cost">
-                <Money value={Math.round(cost)} />
+                <Money value={cost} decimals={2} />
               </div>
             </div>
           </div>
@@ -205,9 +205,9 @@ export default function Calculator() {
                 {rows.map((r) => (
                   <tr key={r.year}>
                     <td className="num">{f.num(r.year, r.year % 1 ? 1 : 0)}</td>
-                    <td className="num">{f.money(Math.round(r.after))}</td>
-                    <td className="num">{f.money(Math.round(r.noCost))}</td>
-                    <td className="num">{f.money(Math.round(r.noCost - r.after))}</td>
+                    <td className="num">{f.money(r.after, 2)}</td>
+                    <td className="num">{f.money(r.noCost, 2)}</td>
+                    <td className="num">{f.money(r.noCost - r.after, 2)}</td>
                   </tr>
                 ))}
               </tbody>

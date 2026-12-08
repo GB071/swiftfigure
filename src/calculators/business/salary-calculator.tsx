@@ -79,7 +79,7 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Annual gross</div>
           <div className="value" id="annual">
-            <Money value={s.annual} />
+            <Money value={s.annual} decimals={2} />
           </div>
         </div>
         <div className="result-breakdown">

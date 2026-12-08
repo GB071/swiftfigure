@@ -118,7 +118,7 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Savings needed at retirement</div>
           <div className="value" id="corpus">
-            {problem ? dash : <Money value={Math.round(plan.needed)} />}
+            {problem ? dash : <Money value={plan.needed} decimals={2} />}
           </div>
         </div>
         <Donut
@@ -142,7 +142,7 @@ export default function Calculator() {
           <div className="result-row">
             <div className="key">Monthly expenses at retirement</div>
             <div className="value" id="futureExp">
-              {problem ? dash : <Money value={Math.round(plan.futureExpense)} />}
+              {problem ? dash : <Money value={plan.futureExpense} decimals={2} />}
             </div>
           </div>
           <div className="result-row">
@@ -160,7 +160,7 @@ export default function Calculator() {
           <div className="result-row total">
             <div className="key">Monthly investment required</div>
             <div className="value" id="sip">
-              {problem ? dash : <Money value={Math.round(plan.monthly)} />}
+              {problem ? dash : <Money value={plan.monthly} decimals={2} />}
             </div>
           </div>
         </div>

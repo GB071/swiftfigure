@@ -704,13 +704,13 @@ describe("Rendered: UkTakeHomeCalculator", () => {
     expect(cells[0].textContent).toBe("£33,075.10");
     expect(money(cells[1].textContent!)).toBeCloseTo(net / 12, 2);
     expect(money(cells[2].textContent!)).toBeCloseTo(net / 52, 2);
-    expect(d.text("#net-month")).toBe("£2,756");
+    expect(d.text("#net-month")).toBe("£2,756.26");
   });
   it("taper at 120,000 rUK: allowance 2,570, marginal 60%", () => {
     const d = mount(UkTakeHomeCalculator);
     d.set("#pension", "0");
     d.set("#salary", "120000");
-    expect(d.text("#allowance")).toBe("£2,570");
+    expect(d.text("#allowance")).toBe("£2,570.00");
     expect(d.text("#marginal-tax")).toBe("60%");
     // Tax: taxable 117,430 -> 7,540 + 40% x 79,730 = 39,432.
     expect(d.text("#row-tax")).toContain("£39,432.00");

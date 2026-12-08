@@ -67,7 +67,7 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Monthly payment</div>
           <div className="value" id="emi">
-            {valid ? <Money value={Math.round(payment)} /> : dash}
+            {valid ? <Money value={payment} decimals={2} /> : dash}
           </div>
         </div>
         <Donut
@@ -80,19 +80,19 @@ export default function Calculator() {
           <div className="result-row principal">
             <div className="key">Principal</div>
             <div className="value" id="principal">
-              <Money value={Math.round(P)} />
+              <Money value={P} decimals={2} />
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">Total interest</div>
             <div className="value" id="interest">
-              {valid ? <Money value={Math.round(interest)} /> : dash}
+              {valid ? <Money value={interest} decimals={2} /> : dash}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Total amount</div>
             <div className="value" id="total">
-              {valid ? <Money value={Math.round(total)} /> : dash}
+              {valid ? <Money value={total} decimals={2} /> : dash}
             </div>
           </div>
         </div>

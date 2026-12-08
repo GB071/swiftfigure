@@ -105,7 +105,8 @@ export default function Home() {
         <PopularTabs />
       </section>
 
-      <section className={`container ${s.block}`} aria-label={`Updated for ${UPDATED_YEAR}`}>
+      <div className={s.updBand}>
+      <section className="container" aria-label={`Updated for ${UPDATED_YEAR}`}>
         <div className={s.updHead}>
           <span className={s.updIcon}>
             <CalendarCheck size={22} aria-hidden="true" />
@@ -125,6 +126,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </div>
 
       <AdSlot placement="home-mid" />
 

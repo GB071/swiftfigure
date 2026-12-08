@@ -94,7 +94,7 @@ export default function Calculator() {
           <div className="result-row principal">
             <div className="key">Gross annual</div>
             <div className="value" id="gross">
-              {money(r.gross)}
+              {money(r.gross, 2)}
             </div>
           </div>
           <div className="result-row interest">
@@ -106,13 +106,13 @@ export default function Calculator() {
           <div className="result-row tax">
             <div className="key">Daily rate (8h)</div>
             <div className="value" id="daily">
-              {money(r.daily)}
+              {money(r.daily, 2)}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Project rate (40h)</div>
             <div className="value" id="proj">
-              {money(r.project)}
+              {money(r.project, 2)}
             </div>
           </div>
         </div>

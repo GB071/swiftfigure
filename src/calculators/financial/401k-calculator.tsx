@@ -23,7 +23,7 @@ export default function Calculator() {
   const [ret, setRet] = useState("7");
 
   const f = useFormat();
-  const usd = (n: number) => fmtMoneyIn(Math.round(n), "$", "USD", 0, f.locale);
+  const usd = (n: number) => fmtMoneyIn(n, "$", "USD", 2, f.locale);
 
   const input = {
     currentAge: num(currentAge),

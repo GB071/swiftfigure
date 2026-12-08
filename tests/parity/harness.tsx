@@ -119,6 +119,25 @@ function run(d: Driver, steps: Step[], side: "legacy" | "react") {
  * For each case, apply the steps to a fresh old page and a fresh new
  * component, then compare every output selector.
  */
+/**
+ * The old pages showed whole dollars; the finance results now show cents
+ * (2026-12-08). A new "$500.95" counts as matching an old "$501" when it is
+ * the same amount to within the old page's rounding (half a dollar). Any
+ * other text must match exactly.
+ */
+// Works on whole strings and on table rows, whose cells run together
+// ("1$150,000.00$0.00"): every money amount is compared, all other text exactly.
+const MONEY = /-?\$[\d,]+(?:\.\d{2})?/g;
+export function centsToWhole(got: string, want: string): string {
+  const g = got.match(MONEY) ?? [];
+  const w = want.match(MONEY) ?? [];
+  if (!g.length || g.length !== w.length) return got;
+  if (got.split(MONEY).join("|") !== want.split(MONEY).join("|")) return got;
+  const value = (s: string) => (s.startsWith("-") ? -1 : 1) * Number(s.replace(/[-$,]/g, ""));
+  const ok = g.every((x, i) => (x === w[i]) || (/\.\d{2}$/.test(x) && !w[i].includes(".") && Math.abs(value(x) - value(w[i])) <= 0.5 + 1e-9));
+  return ok ? want : got;
+}
+
 export function expectParity(opts: { legacy: string; Component: ComponentType; outputs: string[]; cases: Case[] }) {
   for (const c of opts.cases) {
     const old = legacyDriver(opts.legacy);
@@ -130,7 +149,7 @@ export function expectParity(opts: { legacy: string; Component: ComponentType; o
 
     const neu = reactDriver(opts.Component);
     run(neu, c.steps, "react");
-    const got = opts.outputs.map((o) => neu.text(o));
+    const got = opts.outputs.map((o, i) => centsToWhole(neu.text(o), want[i]));
 
     const label = c.name || JSON.stringify(c.steps);
     expect(got, label).toEqual(want);

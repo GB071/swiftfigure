@@ -236,8 +236,8 @@ function mount(C: ComponentType) {
 describe("UkTakeHomeCalculator", () => {
   it("shows the default result in pounds", () => {
     const d = mount(UkTakeHomeCalculator);
-    expect(d.text("#net-month")).toBe("£2,277");
-    expect(d.text("#net-year")).toBe("£27,320");
+    expect(d.text("#net-month")).toBe("£2,276.63");
+    expect(d.text("#net-year")).toBe("£27,319.60");
     expect(d.text("#effective-rate")).toBe("16.9%");
     expect(d.text("#marginal-rate")).toBe("28%");
     expect(d.text("#row-net")).toContain("£27,319.60");

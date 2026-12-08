@@ -163,7 +163,7 @@ export default function Calculator() {
             id="down"
             label={
               <>
-                Down payment <span className="label-hint">% of home price ({f.money(downValue)})</span>
+                Down payment <span className="label-hint">% of home price ({f.money(downValue, 2)})</span>
               </>
             }
             value={down}
@@ -399,11 +399,11 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Monthly payment</div>
           <div className="value" id="monthly-total">
-            {noLoan ? dash : <Money value={Math.round(r.monthlyTotal)} />}
+            {noLoan ? dash : <Money value={r.monthlyTotal} decimals={2} />}
           </div>
           {r.pmiMonths > 0 && r.pmiMonths < r.months && (
             <div className="form-hint" id="pmi-note">
-              PMI stops after {r.pmiMonths} payments ({termText(r.pmiMonths)}); then {f.money(Math.round(r.monthlyTotalAfterPmi))} a month.
+              PMI stops after {r.pmiMonths} payments ({termText(r.pmiMonths)}); then {f.money(r.monthlyTotalAfterPmi, 2)} a month.
             </div>
           )}
         </div>
@@ -417,7 +417,7 @@ export default function Calculator() {
           <div className="result-row">
             <div className="key">Principal &amp; interest</div>
             <div className="value" id="emi">
-              {noLoan ? dash : <Money value={Math.round(r.payment)} />}
+              {noLoan ? dash : <Money value={r.payment} decimals={2} />}
             </div>
           </div>
           {useCosts && (
@@ -425,26 +425,26 @@ export default function Calculator() {
               <div className="result-row tax">
                 <div className="key">Property tax</div>
                 <div className="value" id="tax-monthly">
-                  <Money value={Math.round(r.taxMonthly)} />
+                  <Money value={r.taxMonthly} decimals={2} />
                 </div>
               </div>
               <div className="result-row">
                 <div className="key">Home insurance</div>
                 <div className="value" id="insurance-monthly">
-                  <Money value={Math.round(r.insuranceMonthly)} />
+                  <Money value={r.insuranceMonthly} decimals={2} />
                 </div>
               </div>
               <div className="result-row">
                 <div className="key">PMI</div>
                 <div className="value" id="pmi-monthly">
-                  <Money value={Math.round(r.pmiMonthly)} />
+                  <Money value={r.pmiMonthly} decimals={2} />
                 </div>
               </div>
               {r.hoaMonthly > 0 && (
                 <div className="result-row">
                   <div className="key">HOA</div>
                   <div className="value" id="hoa-monthly">
-                    <Money value={Math.round(r.hoaMonthly)} />
+                    <Money value={r.hoaMonthly} decimals={2} />
                   </div>
                 </div>
               )}
@@ -455,13 +455,13 @@ export default function Calculator() {
               <div className="result-row">
                 <div className="key">Extra payment</div>
                 <div className="value" id="extra-monthly">
-                  <Money value={Math.round(r.extraMonthly)} />
+                  <Money value={r.extraMonthly} decimals={2} />
                 </div>
               </div>
               <div className="result-row total">
                 <div className="key">You pay each month</div>
                 <div className="value" id="monthly-with-extra">
-                  <Money value={Math.round(r.monthlyTotal + r.extraMonthly)} />
+                  <Money value={r.monthlyTotal + r.extraMonthly} decimals={2} />
                 </div>
               </div>
             </>
@@ -471,19 +471,19 @@ export default function Calculator() {
           <div className="result-row principal">
             <div className="key">Loan amount</div>
             <div className="value" id="principal">
-              <Money value={Math.round(P)} />
+              <Money value={P} decimals={2} />
             </div>
           </div>
           <div className="result-row interest">
             <div className="key">Total interest</div>
             <div className="value" id="interest">
-              {noLoan ? dash : <Money value={Math.round(r.interest)} />}
+              {noLoan ? dash : <Money value={r.interest} decimals={2} />}
             </div>
           </div>
           <div className="result-row total">
             <div className="key">Total of loan payments</div>
             <div className="value" id="total">
-              {noLoan ? dash : <Money value={Math.round(r.total)} />}
+              {noLoan ? dash : <Money value={r.total} decimals={2} />}
             </div>
           </div>
           <div className="result-row">
@@ -503,7 +503,7 @@ export default function Calculator() {
               <div className="result-row">
                 <div className="key">Interest saved</div>
                 <div className="value" id="interest-saved">
-                  <Money value={Math.round(r.interestSaved)} />
+                  <Money value={r.interestSaved} decimals={2} />
                 </div>
               </div>
             </>
@@ -512,7 +512,7 @@ export default function Calculator() {
             <div className="result-row">
               <div className="key">Total PMI</div>
               <div className="value" id="pmi-total">
-                <Money value={Math.round(r.pmiTotal)} />
+                <Money value={r.pmiTotal} decimals={2} />
               </div>
             </div>
           )}
@@ -524,7 +524,7 @@ export default function Calculator() {
       <h2>Amortization schedule</h2>
       {r.extraMonthly > 0 && r.months > 0 && (
         <p id="schedule-note">
-          Includes {f.money(Math.round(r.extraMonthly))} a month of extra payments, which are counted in principal paid. The loan is repaid after {r.months} payments instead of {r.baseMonths}.
+          Includes {f.money(r.extraMonthly, 2)} a month of extra payments, which are counted in principal paid. The loan is repaid after {r.months} payments instead of {r.baseMonths}.
         </p>
       )}
       <div className="table-scroll">
@@ -541,9 +541,9 @@ export default function Calculator() {
             {r.yearly.map((row) => (
               <tr key={row.year}>
                 <td>{row.year}</td>
-                <td className="num">{f.money(Math.round(row.principalPaid))}</td>
-                <td className="num">{f.money(Math.round(row.interestPaid))}</td>
-                <td className="num">{f.money(Math.max(0, Math.round(row.balance)))}</td>
+                <td className="num">{f.money(row.principalPaid, 2)}</td>
+                <td className="num">{f.money(row.interestPaid, 2)}</td>
+                <td className="num">{f.money(Math.max(0, row.balance), 2)}</td>
               </tr>
             ))}
           </tbody>

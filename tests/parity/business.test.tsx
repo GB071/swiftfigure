@@ -47,7 +47,7 @@ describe("business parity", { timeout: 120_000 }, () => {
     const MSG = "Tax rate must be at least 0% and below 100%.";
     for (const t of ["100", "120", "-5"]) expect(read(t), t).toEqual({ notice: MSG, out: ["-", "-", "1200 hrs", "-", "-"] });
     // Just below 100% is allowed: (80000 + 6000) / 0.01 = 8,600,000 gross, / 1200 h = 7,166.67/h.
-    expect(read("99")).toEqual({ notice: null, out: ["$7,166.67/h", "$8,600,000", "1200 hrs", "$57,333", "$286,667"] });
+    expect(read("99")).toEqual({ notice: null, out: ["$7,166.67/h", "$8,600,000.00", "1200 hrs", "$57,333.33", "$286,666.67"] });
     expect(read("25").notice).toBeNull();
   });
 

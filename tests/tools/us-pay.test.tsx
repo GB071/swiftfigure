@@ -308,10 +308,10 @@ describe("PaycheckCalculator", () => {
 describe("401(k) Calculator", () => {
   it("shows the default projection", () => {
     const d = mount(K401Calculator);
-    expect(d.text("#final-balance")).toBe("$1,293,602");
-    expect(d.text("#total-employee")).toBe("$285,452");
-    expect(d.text("#total-employer")).toBe("$107,045");
-    expect(d.text("#total-growth")).toBe("$876,105");
+    expect(d.text("#final-balance")).toBe("$1,293,602.06");
+    expect(d.text("#total-employee")).toBe("$285,452.49");
+    expect(d.text("#total-employer")).toBe("$107,044.69");
+    expect(d.text("#total-growth")).toBe("$876,104.88");
     expect(d.q("#schedule")?.querySelectorAll("tbody tr").length).toBe(30);
     expect(d.q("#capped")).toBeNull();
   });
@@ -325,7 +325,7 @@ describe("401(k) Calculator", () => {
     d.set("#raise", "0");
     d.set("#employee-pct", "25");
     d.set("#return", "6");
-    expect(d.text("#final-balance")).toBe("$1,479,041");
+    expect(d.text("#final-balance")).toBe("$1,479,041.12");
     expect(d.q("#capped")).not.toBeNull();
     d.set("#retire-age", "50");
     expect(d.text("#problem")).toMatch(/later than your current age/);

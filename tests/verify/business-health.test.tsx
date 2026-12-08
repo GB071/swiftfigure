@@ -281,14 +281,14 @@ describe("salary conversion", () => {
 
   it("renders default 60,000 a year", () => {
     const d = mount(Salary);
-    expect(d.text("#annual")).toBe("$60,000");
+    expect(d.text("#annual")).toBe("$60,000.00");
     expect(d.text("#phour")).toBe("$28.85");
     expect(d.text("#pday")).toBe("$230.77");
     expect(d.text("#pweek")).toBe("$1,153.85");
     expect(d.text("#pmonth")).toBe("$5,000.00");
     d.set("#period", "hour");
     d.set("#amount", "25");
-    expect(d.text("#annual")).toBe("$52,000");
+    expect(d.text("#annual")).toBe("$52,000.00");
   });
 });
 
@@ -313,10 +313,10 @@ describe("freelance rate", () => {
     const d = mount(Freelance);
     // (80,000 + 6,000) / 0.75 = 114,666.67 over 48 x 25 = 1,200 h = 95.56/h
     expect(d.text("#rate")).toBe("$95.56/h");
-    expect(d.text("#gross")).toBe("$114,667");
+    expect(d.text("#gross")).toBe("$114,666.67");
     expect(d.text("#bh")).toBe("1200 hrs");
-    expect(d.text("#daily")).toBe("$764");
-    expect(d.text("#proj")).toBe("$3,822");
+    expect(d.text("#daily")).toBe("$764.44");
+    expect(d.text("#proj")).toBe("$3,822.22");
     d.set("#taxPct", "100");
     expect(d.q("#problem")).not.toBeNull();
     expect(d.text("#rate")).toBe("-");

@@ -133,7 +133,7 @@ export default function Calculator() {
                 step={0.5}
                 suffix="hrs"
                 bounds={["1", "80"]}
-                hint={`Paid for 52 weeks a year: ${money(gross)} a year.`}
+                hint={`Paid for 52 weeks a year: ${money(gross, 2)} a year.`}
               />
             </>
           )}
@@ -202,7 +202,7 @@ export default function Calculator() {
           <div className="result-summary">
             <div className="label">Take-home pay per month</div>
             <div className="value" id="net-month">
-              {r ? money(r.takeHome / 12) : dash}
+              {r ? money(r.takeHome / 12, 2) : dash}
             </div>
           </div>
           <Donut
@@ -216,19 +216,19 @@ export default function Calculator() {
             <div className="result-row interest">
               <div className="key">Take-home per year</div>
               <div className="value" id="net-year">
-                {r ? money(r.takeHome) : dash}
+                {r ? money(r.takeHome, 2) : dash}
               </div>
             </div>
             <div className="result-row principal">
               <div className="key">Tax, NI and loans per year</div>
               <div className="value" id="deductions-year">
-                {r ? money(r.incomeTax + r.ni + r.loans) : dash}
+                {r ? money(r.incomeTax + r.ni + r.loans, 2) : dash}
               </div>
             </div>
             <div className="result-row tax">
               <div className="key">Pension per year</div>
               <div className="value" id="pension-year">
-                {r ? money(r.pension) : dash}
+                {r ? money(r.pension, 2) : dash}
               </div>
             </div>
             <div className="result-row total">
@@ -275,7 +275,7 @@ export default function Calculator() {
             </table>
           </div>
           <p>
-            Personal Allowance: <strong id="allowance">{money(r.allowance)}</strong>. Taxable income: {money(r.taxable)}. Income
+            Personal Allowance: <strong id="allowance">{money(r.allowance, 2)}</strong>. Taxable income: {money(r.taxable, 2)}. Income
             Tax on your next £1: <span id="marginal-tax">{pct(r.marginalTax)}</span>.
           </p>
           {r.adjustedNetIncome >= TAPER_START && r.adjustedNetIncome < TAPER_END && (

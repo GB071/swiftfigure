@@ -193,9 +193,9 @@ describe("Loan calculators (rendered)", () => {
   it("loan defaults: 25,000 at 7.5% over 5 years", () => {
     const d = mount(LoanCalculator);
     const M = refPayment(25000, 7.5, 60); // 500.95
-    expect(money(d.text("#emi-value"))).toBe(Math.round(M));
-    expect(money(d.text("#interest-value"))).toBe(Math.round(M * 60 - 25000)); // 5,057
-    expect(money(d.text("#total-value"))).toBe(Math.round(M * 60)); // 30,057
+    expect(money(d.text("#emi-value"))).toBeCloseTo(M, 2);
+    expect(money(d.text("#interest-value"))).toBeCloseTo(M * 60 - 25000, 2); // 5,057
+    expect(money(d.text("#total-value"))).toBeCloseTo(M * 60, 2); // 30,057
   });
 
   it("loan reacts to inputs (200,000 / 6% / 30y = 1,199)", () => {
@@ -203,8 +203,8 @@ describe("Loan calculators (rendered)", () => {
     d.set("#amount", "200000");
     d.set("#rate", "6");
     d.set("#tenure", "30");
-    expect(d.text("#emi-value")).toBe("$1,199");
-    expect(money(d.text("#total-value"))).toBe(Math.round(refPayment(200000, 6, 360) * 360));
+    expect(d.text("#emi-value")).toBe("$1,199.10");
+    expect(money(d.text("#total-value"))).toBeCloseTo(refPayment(200000, 6, 360) * 360, 2);
   });
 
   // Fixed 2026-12-01: a 0-year term used to show total interest -25,000.
@@ -234,15 +234,15 @@ describe("Loan calculators (rendered)", () => {
 
   it("car loan defaults: 25,000 at 7% over 5 years = 495 a month", () => {
     const d = mount(CarLoanCalculator);
-    expect(money(d.text("#emi"))).toBe(Math.round(refPayment(25000, 7, 60)));
-    expect(money(d.text("#interest"))).toBe(4702);
-    expect(money(d.text("#total"))).toBe(29702);
+    expect(money(d.text("#emi"))).toBeCloseTo(refPayment(25000, 7, 60), 2);
+    expect(money(d.text("#interest"))).toBeCloseTo(refPayment(25000, 7, 60) * 60 - 25000, 2); // 4,701.80
+    expect(money(d.text("#total"))).toBeCloseTo(refPayment(25000, 7, 60) * 60, 2); // 29,701.80
   });
 
   it("personal loan defaults: 10,000 at 12% over 3 years = 332 a month", () => {
     const d = mount(PersonalLoanCalculator);
-    expect(money(d.text("#emi"))).toBe(Math.round(refPayment(10000, 12, 36)));
-    expect(money(d.text("#interest"))).toBe(Math.round(refPayment(10000, 12, 36) * 36 - 10000));
+    expect(money(d.text("#emi"))).toBeCloseTo(refPayment(10000, 12, 36), 2);
+    expect(money(d.text("#interest"))).toBeCloseTo(refPayment(10000, 12, 36) * 36 - 10000, 2);
   });
 });
 
@@ -369,14 +369,14 @@ describe("Mortgage calculator (rendered)", () => {
   it("defaults: 2,884 a month including tax, insurance and PMI; PMI stops after 109 payments", () => {
     const d = mount(MortgageCalculator);
     const pi = refPayment(360000, 6.5, 360);
-    expect(money(d.text("#emi"))).toBe(Math.round(pi));
-    expect(money(d.text("#monthly-total"))).toBe(Math.round(pi + 4000 / 12 + 1500 / 12 + 150));
-    expect(money(d.text("#tax-monthly"))).toBe(333);
+    expect(money(d.text("#emi"))).toBeCloseTo(pi, 2);
+    expect(money(d.text("#monthly-total"))).toBeCloseTo(pi + 4000 / 12 + 1500 / 12 + 150, 2);
+    expect(money(d.text("#tax-monthly"))).toBeCloseTo(4000 / 12, 2);
     expect(money(d.text("#pmi-monthly"))).toBe(150);
     expect(d.text("#pmi-note")).toContain("109 payments");
     expect(money(d.text("#pmi-total"))).toBe(16350);
-    expect(money(d.text("#interest"))).toBe(Math.round(pi * 360 - 360000));
-    expect(money(d.text("#total"))).toBe(Math.round(pi * 360));
+    expect(money(d.text("#interest"))).toBeCloseTo(pi * 360 - 360000, 2);
+    expect(money(d.text("#total"))).toBeCloseTo(pi * 360, 2);
     expect(d.q("#schedule")!.querySelectorAll("tbody tr")).toHaveLength(30);
   });
 
@@ -385,7 +385,7 @@ describe("Mortgage calculator (rendered)", () => {
     d.click("#use-extra");
     expect(d.text("#payoff")).toContain("23 yr 11 mo");
     expect(d.text("#time-saved")).toBe("6 yr 1 mo");
-    expect(money(d.text("#interest-saved"))).toBe(108917);
+    expect(money(d.text("#interest-saved"))).toBe(108916.85);
     expect(d.text("#schedule-note")).toContain("287 payments instead of 360");
   });
 });
@@ -410,8 +410,8 @@ describe("cdMaturity = P(1 + r/n)^(nt)", () => {
 
   it("renders the default (10,000 / 7% / 5y quarterly) and monthly option", () => {
     const d = mount(CdCalculator);
-    expect(money(d.text("#fv"))).toBe(Math.round(10000 * (1 + 0.07 / 4) ** 20)); // 14,148
-    expect(money(d.text("#returns"))).toBe(Math.round(10000 * (1 + 0.07 / 4) ** 20 - 10000));
+    expect(money(d.text("#fv"))).toBeCloseTo(10000 * (1 + 0.07 / 4) ** 20, 2); // 14,148
+    expect(money(d.text("#returns"))).toBeCloseTo(10000 * (1 + 0.07 / 4) ** 20 - 10000, 2);
   });
 });
 
@@ -452,9 +452,9 @@ describe("regularSavings = annuity due, monthly", () => {
   it("renders the default (200/mo, 7%, 5y)", () => {
     const d = mount(SavingsCalculator);
     const exp = 200 * fvDue(0.07 / 12, 60);
-    expect(money(d.text("#fv"))).toBe(Math.round(exp));
+    expect(money(d.text("#fv"))).toBeCloseTo(exp, 2);
     expect(money(d.text("#invested"))).toBe(12000);
-    expect(money(d.text("#returns"))).toBe(Math.round(exp - 12000));
+    expect(money(d.text("#returns"))).toBeCloseTo(exp - 12000, 2);
   });
 });
 
@@ -511,14 +511,14 @@ describe("investment calculator maths", () => {
 
   it("renders monthly default and lump-sum mode", () => {
     const d = mount(InvestmentCalculator);
-    expect(money(d.text("#fv"))).toBe(87047);
+    expect(money(d.text("#fv"))).toBe(87047.23);
     expect(money(d.text("#invested"))).toBe(60000);
-    expect(money(d.text("#returns"))).toBe(27047);
+    expect(money(d.text("#returns"))).toBe(27047.23);
     d.set("#stepup", "3");
     d.set("#years", "20");
-    expect(money(d.text("#fv"))).toBe(329030);
+    expect(money(d.text("#fv"))).toBe(329030.17);
     d.click('[data-mode="lumpsum"]');
-    expect(money(d.text("#fv"))).toBe(Math.round(10000 * 1.07 ** 20));
+    expect(money(d.text("#fv"))).toBeCloseTo(10000 * 1.07 ** 20, 2);
   });
 });
 
@@ -537,20 +537,20 @@ describe("mutual fund maths", () => {
     const d = mount(MutualFundCalculator);
     const net = 500 * fvDue(0.065 / 12, 120);
     const gross = 500 * fvDue(0.07 / 12, 120);
-    expect(money(d.text("#fv"))).toBe(Math.round(net));
-    expect(money(d.text("#fee-cost"))).toBe(Math.round(gross - net));
+    expect(money(d.text("#fv"))).toBeCloseTo(net, 2);
+    expect(money(d.text("#fee-cost"))).toBeCloseTo(gross - net, 2);
     d.click('[data-mode="lumpsum"]');
-    expect(money(d.text("#fv"))).toBe(Math.round(10000 * 1.065 ** 10));
-    expect(money(d.text("#returns"))).toBe(Math.round(10000 * 1.065 ** 10 - 10000));
+    expect(money(d.text("#fv"))).toBeCloseTo(10000 * 1.065 ** 10, 2);
+    expect(money(d.text("#returns"))).toBeCloseTo(10000 * 1.065 ** 10 - 10000, 2);
   });
 
   it("fee 0 gives the plain projection; a 0.1% fee grows at 6.9%", () => {
     const d = mount(MutualFundCalculator);
     d.set("#fee", "0");
-    expect(money(d.text("#fv"))).toBe(Math.round(500 * fvDue(0.07 / 12, 120)));
+    expect(money(d.text("#fv"))).toBeCloseTo(500 * fvDue(0.07 / 12, 120), 2);
     expect(money(d.text("#fee-cost"))).toBe(0);
     d.set("#fee", "0.1");
-    expect(money(d.text("#fv"))).toBe(Math.round(500 * fvDue(0.069 / 12, 120)));
+    expect(money(d.text("#fv"))).toBeCloseTo(500 * fvDue(0.069 / 12, 120), 2);
     expect(money(d.text("#invested"))).toBe(60000);
   });
 });
@@ -589,10 +589,10 @@ describe("compound interest A = P(1 + r/n)^(nt)", () => {
 
   it("renders default (10,000 / 8% / 10y quarterly = 22,080) and both mode", () => {
     const d = mount(CompoundCalculator);
-    expect(money(d.text("#fv"))).toBe(Math.round(10000 * 1.02 ** 40));
+    expect(money(d.text("#fv"))).toBeCloseTo(10000 * 1.02 ** 40, 2);
     d.click('[data-mode="both"]');
     const j = 1.02 ** (4 / 12) - 1;
-    expect(money(d.text("#fv"))).toBe(Math.round(10000 * 1.02 ** 40 + 200 * fvDue(j, 120)));
+    expect(money(d.text("#fv"))).toBeCloseTo(10000 * 1.02 ** 40 + 200 * fvDue(j, 120), 2);
     expect(money(d.text("#invested"))).toBe(10000 + 24000);
   });
 });
@@ -644,11 +644,11 @@ describe("retirement plan", () => {
 
   it("renders the defaults", () => {
     const d = mount(RetirementCalculator);
-    expect(money(d.text("#corpus"))).toBe(1665734);
-    expect(money(d.text("#futureExp"))).toBe(Math.round(3000 * 1.03 ** 35));
+    expect(money(d.text("#corpus"))).toBe(1665733.9);
+    expect(money(d.text("#futureExp"))).toBeCloseTo(3000 * 1.03 ** 35, 2);
     expect(d.text("#retYears")).toBe("20");
     expect(d.text("#toRet")).toBe("35");
-    expect(money(d.text("#sip"))).toBe(920);
+    expect(money(d.text("#sip"))).toBe(919.5);
   });
 });
 
@@ -892,9 +892,9 @@ describe("401(k)", () => {
 
   it("renders the default", () => {
     const d = mount(K401Calculator);
-    expect(money(d.text("#final-balance"))).toBe(1293602);
-    expect(money(d.text("#total-employee"))).toBe(285452);
-    expect(money(d.text("#total-employer"))).toBe(107045);
+    expect(money(d.text("#final-balance"))).toBe(1293602.06);
+    expect(money(d.text("#total-employee"))).toBe(285452.49);
+    expect(money(d.text("#total-employer"))).toBe(107044.69);
     expect(d.q("#schedule")!.querySelectorAll("tbody tr")).toHaveLength(30);
   });
 });

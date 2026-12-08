@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import type { ComponentType } from "react";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { expectParity, legacyDriver, reactDriver, type Case, type Step } from "./harness";
+import { cleanup } from "@testing-library/react";
+import { centsToWhole, expectParity, legacyDriver, reactDriver, type Case, type Step } from "./harness";
 import LoanCalculator from "@/calculators/financial/loan-calculator";
 import InvestmentCalculator from "@/calculators/financial/investment-calculator";
 import CarLoanCalculator from "@/calculators/financial/car-loan-calculator";
@@ -42,7 +43,7 @@ function expectDeliberateChange(opts: { legacy: string; Component: ComponentType
     old.window.close();
     const neu = reactDriver(opts.Component);
     run(neu, c.steps, true);
-    expect(opts.same.map((o) => neu.text(o)), `${c.name}: unchanged outputs`).toEqual(oldSame);
+    expect(opts.same.map((o, i) => centsToWhole(neu.text(o), oldSame[i])), `${c.name}: unchanged outputs`).toEqual(oldSame);
     for (const [o, v] of Object.entries(c.fixed)) expect(neu.text(o), `${c.name}: new ${o}`).toBe(v);
   }
 }
@@ -206,15 +207,26 @@ const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
       // For a fractional term the old page stopped the table after the last
       // whole year with a balance still owing; the new table adds the partial
       // final year (checked separately). Compare the whole years only.
-      const whole = Number.isInteger(years) ? ["#schedule tbody"] : [];
+      // Rows are compared one by one (the whole tbody's text runs the cells
+      // together, so cents and the next year number cannot be told apart);
+      // a whole-year term must also have no extra row.
       expectParity({
         legacy: FIXTURE,
         Component: MortgageCalculator,
-        outputs: [...LOAN_OUTPUTS, ...whole, ...rows],
+        outputs: [...LOAN_OUTPUTS, ...rows],
         cases: amounts.flatMap((a) =>
           rates.map((r) => ({ steps: [{ set: "amount", value: a }, { set: "rate", value: r }, { set: "tenure", value: String(years) }] })),
         ),
       });
+      if (Number.isInteger(years)) {
+        cleanup();
+        const d = reactDriver(MortgageCalculator);
+        d.set("amount", amounts[0]);
+        d.set("rate", rates[0]);
+        d.set("tenure", String(years));
+        expect(document.querySelectorAll("#schedule tbody tr").length, `${years} years: rows`).toBe(years);
+        cleanup();
+      }
     };
 
     it("row by row, 1 to 30 years", () => {
@@ -229,7 +241,7 @@ const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
       d.set("rate", "6.5");
       d.set("tenure", "2.5");
       expect(d.text("#schedule tbody tr:nth-child(3) td:nth-child(1)")).toBe("3");
-      expect(d.text("#schedule tbody tr:nth-child(3) td:nth-child(4)")).toBe("$0");
+      expect(d.text("#schedule tbody tr:nth-child(3) td:nth-child(4)")).toBe("$0.00");
       expect(() => d.text("#schedule tbody tr:nth-child(4)")).toThrow();
 
       // No term or no amount: the old page showed $0 and a negative interest;
@@ -251,6 +263,14 @@ const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
             old: { emi: "$0", interest: "-$300,000", total: "$0" },
             fixed: DASHES,
           },
+        ],
+      });
+      // With no amount the schedule has rows of zeros; compare them row by row.
+      expectDeliberateChange({
+        legacy: FIXTURE,
+        Component: MortgageCalculator,
+        same: ["principal", ...[1, 2, 3].map((k) => `#schedule tbody tr:nth-child(${k})`)],
+        cases: [
           {
             name: "empty amount",
             steps: [{ set: "amount", value: "" }, { set: "rate", value: "6.5" }, { set: "tenure", value: "3" }],
@@ -262,7 +282,7 @@ const ROOT = path.resolve(import.meta.dirname, "../legacy-site");
       expectParity({
         legacy: FIXTURE,
         Component: MortgageCalculator,
-        outputs: [...LOAN_OUTPUTS, "#schedule tbody"],
+        outputs: [...LOAN_OUTPUTS, ...[1, 2, 3].map((k) => `#schedule tbody tr:nth-child(${k})`)],
         cases: [{ name: "empty rate", steps: [{ set: "amount", value: "300000" }, { set: "rate", value: "" }, { set: "tenure", value: "3" }] }],
       });
     });
@@ -319,7 +339,7 @@ describe("financial parity: deposits and growth", { timeout: 120_000 }, () => {
           name: "2.55 years",
           steps: [{ set: "amount", value: "200" }, { set: "rate", value: "5" }, { set: "years", value: "2.55" }],
           old: { invested: "$6,120" },
-          fixed: { invested: "$6,200" },
+          fixed: { invested: "$6,200.00" },
         },
       ],
     });
