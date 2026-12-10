@@ -49,6 +49,7 @@ import {
   checkPassword,
   decodeJwt,
   fmtCrackTime,
+  effectivePasswordLength,
   formatUuid,
   generatedStrength,
   generatePassword,
@@ -391,13 +392,17 @@ describe("security/password-strength", () => {
     expect(passwordPoolSize("aB1")).toBe(62);
     expect(passwordPoolSize("aB1!")).toBe(95);
     expect(passwordPoolSize("")).toBe(0);
+    // A space alone adds 1, not the 33-symbol set; with another symbol the set covers it.
+    expect(passwordPoolSize("ab cd")).toBe(27);
+    expect(passwordPoolSize("ab cd!")).toBe(59);
   });
   it("entropy = L * log2(pool), with the stated pattern penalties", () => {
     expect(checkPassword("x7#kPz$9Lq@2").entropy).toBeCloseTo(12 * Math.log2(95), 9); // 78.84
     expect(checkPassword("MyNameIsJohn").entropy).toBeCloseTo(12 * Math.log2(52), 9); // 68.41
     // All-lowercase: x0.6; three repeats in a row: x0.8.
     expect(checkPassword("qwertyuiop").entropy).toBeCloseTo(10 * Math.log2(26) * 0.6, 9);
-    expect(checkPassword("aaaaaaaaaaaa").entropy).toBeCloseTo(12 * Math.log2(26) * 0.8 * 0.6, 9);
+    // Repeats count once: "aaa" + "aaa" + "aaa" + "aaa" reads as a, a, a, [aaa], [aaa...]: 5.
+    expect(checkPassword("aaaaaaaaaaaa").entropy).toBeCloseTo(5 * Math.log2(26) * 0.8 * 0.6, 9);
     expect(checkPassword("").entropy).toBe(0);
   });
   it("crack time = 2^entropy / 2 / 1e10 guesses per second (average case)", () => {
@@ -405,11 +410,33 @@ describe("security/password-strength", () => {
     const bits = 12 * Math.log2(95);
     const years = 2 ** bits / 2 / 1e10 / (365 * 86400);
     expect(years / 1e3).toBeCloseTo(856.7, 1);
-    expect(checkPassword("x7#kPz$9Lq@2").time).toBe("856.7Ky");
-    expect(fmtCrackTime(59)).toBe("59s");
-    expect(fmtCrackTime(3599)).toBe("60m");
-    expect(fmtCrackTime(86399)).toBe("24h");
-    expect(fmtCrackTime(2 * 31536000)).toBe("2y");
+    expect(checkPassword("x7#kPz$9Lq@2").time).toBe("856,700 years");
+    expect(fmtCrackTime(0.4)).toBe("Less than a second");
+    expect(fmtCrackTime(1)).toBe("1 second");
+    expect(fmtCrackTime(59)).toBe("59 seconds");
+    expect(fmtCrackTime(3599)).toBe("60 minutes");
+    expect(fmtCrackTime(86399)).toBe("24 hours");
+    expect(fmtCrackTime(2 * 31536000)).toBe("2 years");
+    expect(fmtCrackTime(2.1e6 * 31536000)).toBe("2.1 million years");
+    expect(fmtCrackTime(3e9 * 31536000)).toBe("3 billion years");
+    expect(fmtCrackTime(Infinity)).toBe("More than a trillion years");
+  });
+  it("repeated words and chunks count once; spaces are not the whole symbol set", () => {
+    expect(effectivePasswordLength("abcdef")).toBe(6);
+    expect(effectivePasswordLength("abcabcabc")).toBe(5); // a, b, c, [abc], [abc]
+    // "test " (5) + [test ] + [test ] + e + [test] + e + s = 11.
+    expect(effectivePasswordLength("test test test etestes")).toBe(11);
+    const r = checkPassword("test test test etestes"); // pool 26 + 1 space = 27
+    expect(r.pool).toBe(27);
+    expect(r.entropy).toBeCloseTo(11 * Math.log2(27), 9); // 52.30
+    expect(r.label).toBe("Fair");
+    expect(r.tips).toContain("Avoid repeating words or patterns");
+    // A random-looking password is unchanged.
+    expect(checkPassword("x7#kPz$9Lq@2").entropy).toBeCloseTo(12 * Math.log2(95), 9);
+    // A passphrase still rates very strong: 28 characters, no repeats, pool 27.
+    const phrase = checkPassword("correct horse battery staple");
+    expect(phrase.entropy).toBeCloseTo(28 * Math.log2(27), 9);
+    expect(phrase.label).toBe("Very strong");
   });
   it("renders length, entropy, pool, crack time and label", () => {
     render(<PasswordStrength />);
@@ -418,7 +445,7 @@ describe("security/password-strength", () => {
     expect(txt("len")).toBe("12");
     expect(txt("entropy")).toBe("79");
     expect(txt("pool")).toBe("95");
-    expect(txt("time")).toBe("856.7Ky");
+    expect(txt("time")).toBe("856,700 years");
     expect(txt("lbl")).toBe("Strong");
     type("pw", "abc");
     expect(txt("lbl")).toBe("Very weak");
@@ -432,8 +459,10 @@ describe("security/password-strength", () => {
     const p = checkPassword("!@#$%^&*"); // pool 33, 8 * log2(33) = 40.36 bits
     expect(p.entropy).toBeCloseTo(40.36, 2);
     expect(p.label).toBe("Fair");
-    const p2 = checkPassword("!@#$%^&*()!@#$%^&"); // 17 * log2(33) = 85.75 bits
-    expect(p2.label).toBe("Strong"); // article would call 80-99 bits "Very strong"
+    // "!@#$%^&" repeats, so 10 + 1 = 11 effective characters: 11 * log2(33) = 55.49 bits.
+    const p2 = checkPassword("!@#$%^&*()!@#$%^&");
+    expect(p2.entropy).toBeCloseTo(11 * Math.log2(33), 9);
+    expect(p2.label).toBe("Fair");
     // Article: "Password1!" ~59 bits, "Summer2026" ~52 bits. Tool formula: 65.7 and 59.5.
     expect(checkPassword("Password1!").entropy).toBeCloseTo(65.7, 1);
     expect(checkPassword("Summer2026").entropy).toBeCloseTo(59.5, 1);

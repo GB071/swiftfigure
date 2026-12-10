@@ -235,7 +235,7 @@ export function paycheck(i: PaycheckInput): PaycheckResult {
   const medicare = med.base + med.additional;
   const rule = stateRule(i.state);
   const st = rule
-    ? stateIncomeTax(rule, { status: i.status, incomeTaxWages, ficaWages, federalTaxable: taxableIncome })
+    ? stateIncomeTax(rule, { status: i.status, incomeTaxWages, ficaWages, grossWages: gross, federalTaxable: taxableIncome })
     : { tax: (incomeTaxWages * i.stateRatePct) / 100, taxable: incomeTaxWages, marginalPct: i.stateRatePct };
   const state = st.tax;
   const localRatePct = i.localRatePct ?? 0;

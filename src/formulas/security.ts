@@ -298,35 +298,73 @@ export function generatedStrength(pw: string, poolSize: number, noRepeat = false
 
 /* ---------------------------------------------------- Password strength */
 
+/**
+ * Character set size: 26 lower, 26 upper, 10 digits, 33 for symbols (the
+ * rest of printable ASCII, which includes the space). A space with no other
+ * symbol adds 1, not 33: a passphrase of words and spaces is not drawn from
+ * the whole symbol set.
+ */
 export function passwordPoolSize(p: string): number {
   let s = 0;
   if (/[a-z]/.test(p)) s += 26;
   if (/[A-Z]/.test(p)) s += 26;
   if (/\d/.test(p)) s += 10;
-  if (/[^A-Za-z0-9]/.test(p)) s += 33;
+  if (/[^A-Za-z0-9 ]/.test(p)) s += 33;
+  else if (p.includes(" ")) s += 1;
   return s;
 }
 
+/**
+ * Length after repeats: reading left to right, a chunk of 3 or more
+ * characters that already appeared earlier counts as one character, so
+ * "test test test" scores little more than "test ".
+ */
+export function effectivePasswordLength(p: string): number {
+  let i = 0,
+    n = 0;
+  while (i < p.length) {
+    let k = 0;
+    for (let len = p.length - i; len >= 3; len--) {
+      if (p.slice(0, i).includes(p.slice(i, i + len))) {
+        k = len;
+        break;
+      }
+    }
+    i += k || 1;
+    n++;
+  }
+  return n;
+}
+
+const unit = (n: number, word: string) => `${n.toLocaleString("en-US")} ${word}${n === 1 ? "" : "s"}`;
+
+/** Crack time in words (365-day years). */
 export function fmtCrackTime(sec: number): string {
-  if (sec < 60) return Math.round(sec) + "s";
-  if (sec < 3600) return Math.round(sec / 60) + "m";
-  if (sec < 86400) return Math.round(sec / 3600) + "h";
-  if (sec < 31536000) return Math.round(sec / 86400) + "d";
+  if (sec < 1) return "Less than a second";
+  if (sec < 60) return unit(Math.round(sec), "second");
+  if (sec < 3600) return unit(Math.round(sec / 60), "minute");
+  if (sec < 86400) return unit(Math.round(sec / 3600), "hour");
+  if (sec < 31536000) return unit(Math.round(sec / 86400), "day");
   const y = sec / 31536000;
-  if (y < 1e3) return Math.round(y) + "y";
-  if (y < 1e6) return (y / 1e3).toFixed(1) + "Ky";
-  if (y < 1e9) return (y / 1e6).toFixed(1) + "My";
-  if (y < 1e12) return (y / 1e9).toFixed(1) + "By";
-  return "∞";
+  if (y < 1e3) return unit(Math.round(y), "year");
+  if (y < 1e6) return unit(Math.round(y / 100) * 100, "year");
+  if (y < 1e9) return `${+(y / 1e6).toFixed(1)} million years`;
+  if (y < 1e12) return `${+(y / 1e9).toFixed(1)} billion years`;
+  return "More than a trillion years";
 }
 
 export type StrengthCheck = Strength & { length: number; pool: number; time: string; tips: string[] };
 
-/** security/password-strength.html: entropy with pattern penalties, crack time at 1e10 guesses/s. */
+/**
+ * Entropy = effective length (repeats counted once) x log2(pool), with the
+ * old page's penalties for runs and single-case passwords; crack time at
+ * 1e10 guesses/s (average case).
+ */
 export function checkPassword(p: string): StrengthCheck {
   const L = p.length,
-    ps = passwordPoolSize(p);
-  let entropy = L * Math.log2(ps || 1);
+    ps = passwordPoolSize(p),
+    effective = effectivePasswordLength(p);
+  let entropy = effective * Math.log2(ps || 1);
   if (!isFinite(entropy)) entropy = 0;
   if (/(.)\1{2,}/.test(p)) entropy *= 0.8;
   if (/^(?:[a-z]+|[A-Z]+|\d+)$/.test(p)) entropy *= 0.6;
@@ -349,6 +387,7 @@ export function checkPassword(p: string): StrengthCheck {
   if (!/\d/.test(p)) tips.push("Add numbers");
   if (!/[^A-Za-z0-9]/.test(p)) tips.push("Add symbols");
   if (/(.)\1{2,}/.test(p)) tips.push("Avoid repeated characters");
+  else if (effective < L) tips.push("Avoid repeating words or patterns");
   return { entropy, pct, label, color, length: L, pool: ps, time: fmtCrackTime(secs), tips };
 }
 

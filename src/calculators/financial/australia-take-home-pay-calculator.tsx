@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Donut } from "@/components/charts";
+import { Facts } from "@/components/facts";
 import { MoreOptions, Select, SliderField, type Option } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
@@ -183,16 +184,14 @@ export default function Calculator() {
               </tbody>
             </table>
           </div>
-          <p>
-            Income tax before offsets: {money(r.taxBeforeOffsets, 2)}. Low income tax offset used: <strong id="offset">{money(r.offset, 2)}</strong>.
-            Salary plus super: {money(r.pkg, 2)}.
-            {noCover && (
-              <>
-                {" "}
-                Surcharge rate: <span id="mls-rate">{pct(mlsRate(r.salary))}</span> of your whole income.
-              </>
-            )}
-          </p>
+          <Facts
+            items={[
+              { label: "Income tax before offsets", value: money(r.taxBeforeOffsets, 2), id: "tax-before-offsets" },
+              { label: "Low income tax offset used", value: money(r.offset, 2), id: "offset" },
+              { label: "Salary plus super", value: money(r.pkg, 2), id: "package" },
+              { label: "Medicare levy surcharge rate (on your whole income)", value: pct(mlsRate(r.salary)), id: "mls-rate", show: noCover },
+            ]}
+          />
           {r.salary > MAX_CONTRIBUTION_BASE && (
             <Notice tone="info" id="cap-note">
               Your salary is above the {AU_INCOME_YEAR} maximum contribution base of {money(MAX_CONTRIBUTION_BASE)}. Employers only have to pay the{" "}

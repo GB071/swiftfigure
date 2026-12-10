@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Donut } from "@/components/charts";
+import { Facts } from "@/components/facts";
 import { MoreOptions, Select, SliderField, type Option } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
@@ -218,10 +219,13 @@ export default function Calculator() {
               </tbody>
             </table>
           </div>
-          <p>
-            Standard rate band: <strong id="band">{money(r.band)}</strong> taxed at 20%, the rest at 40%. Tax credits: {money(r.credits)}. Income
-            tax on your next €1: <span id="marginal-tax">{pct(r.marginalTax)}</span>.
-          </p>
+          <Facts
+            items={[
+              { label: "Standard rate band (20%, the rest at 40%)", value: money(r.band), id: "band" },
+              { label: "Tax credits", value: money(r.credits), id: "credits" },
+              { label: "Income tax on your next €1", value: pct(r.marginalTax), id: "marginal-tax" },
+            ]}
+          />
           {r.pension > r.pensionRelieved + 0.005 && (
             <Notice tone="info" id="pension-limit">
               Only {money(r.pensionRelieved, 2)} of your {money(r.pension, 2)} pension contribution gets tax relief this year, because of the age-related

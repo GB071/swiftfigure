@@ -1,5 +1,6 @@
 "use client";
 
+import { Facts } from "@/components/facts";
 import { useState } from "react";
 import { Donut } from "@/components/charts";
 import { MoreOptions, Select, SliderField, type Option } from "@/components/controls";
@@ -73,17 +74,16 @@ export default function Calculator() {
 
           <div className="form-group">
             <label className="form-label" htmlFor="province">
-              Province you live in
+              Province or territory you live in
             </label>
             <Select
               id="province"
               value={province}
               onChange={(v) => setProvince(v as Province)}
               options={PROVINCE_OPTIONS}
-              ariaLabel="Province"
-              searchable={false}
+              ariaLabel="Province or territory"
             />
-            <div className="form-hint">Quebec and the other provinces and territories are not covered yet.</div>
+            <div className="form-hint">Quebec is not covered yet.</div>
           </div>
 
           <MoreOptions changed={rrspAmount !== 0}>
@@ -207,19 +207,22 @@ export default function Calculator() {
               </tbody>
             </table>
           </div>
-          {province === "on" && (
-            <p id="ontario-parts">
-              Ontario tax: basic tax {money(r.provincial.basic, 2)} + surtax {money(r.provincial.surtax, 2)} + Ontario Health Premium{" "}
-              {money(r.provincial.healthPremium, 2)} - Ontario tax reduction {money(r.provincial.reduction, 2)}.
-            </p>
-          )}
-          {province === "bc" && r.provincial.reduction > 0 && (
-            <p id="bc-parts">British Columbia tax is lowered by the BC tax reduction of {money(r.provincial.reduction, 2)}.</p>
-          )}
-          <p>
-            Taxable income: <strong id="taxable">{money(r.taxableIncome, 2)}</strong>. Income tax on your next $1:{" "}
-            <span id="marginal-tax">{pct(r.marginalTax)}</span>.
-          </p>
+          <Facts
+            items={[
+              { label: "Taxable income", value: money(r.taxableIncome, 2), id: "taxable" },
+              { label: "Income tax on your next $1", value: pct(r.marginalTax), id: "marginal-tax" },
+              { label: "Ontario basic tax", value: money(r.provincial.basic, 2), show: province === "on" },
+              { label: "Ontario surtax", value: money(r.provincial.surtax, 2), show: province === "on" && r.provincial.surtax > 0 },
+              { label: "Ontario Health Premium", value: money(r.provincial.healthPremium, 2), id: "ontario-health-premium", show: province === "on" && r.provincial.healthPremium > 0 },
+              {
+                label: "Ontario tax reduction",
+                value: `-${money(r.provincial.reduction, 2)}`,
+                id: "ontario-reduction",
+                show: province === "on" && r.provincial.reduction > 0,
+              },
+              { label: "BC tax reduction", value: `-${money(r.provincial.reduction, 2)}`, id: "bc-reduction", show: province === "bc" && r.provincial.reduction > 0 },
+            ]}
+          />
 
           <h2>The same salary in each province</h2>
           <div className="table-scroll">

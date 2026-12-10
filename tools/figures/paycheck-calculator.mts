@@ -140,7 +140,9 @@ for (const c of covered) {
     console.log(`${STATE_NAMES[c]} ${m(g, 0)}: ${cells.join(" | ")}`);
   }
 }
-for (const c of ["CA", "NY"] as StateCode[]) {
+for (const c of covered.filter((s) => STATE_RULES[s]!.kind === "brackets")) {
+  const r150 = paycheck({ annualGross: 150000, frequency: "biweekly", status: "mfj", retirementPct: 0, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: c });
+  console.log(`$150,000 married filing jointly in ${c}: state ${m(r150.annual.state)} (taxable ${m(r150.stateTaxable)}) take-home/paycheck ${m(r150.perPeriod.net)}`);
   const r = paycheck({ annualGross: 75000, frequency: "biweekly", status: "single", retirementPct: 5, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: c });
   const r60 = paycheck({ annualGross: 60000, frequency: "biweekly", status: "single", retirementPct: 0, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: c });
   console.log(`$60,000 single in ${c}: state ${m(r60.annual.state)} take-home/paycheck ${m(r60.perPeriod.net)}`);

@@ -134,7 +134,7 @@ const content: ToolContent = {
           ],
           [
             "aaaaaaaaaaaa",
-            "27 bits",
+            "11 bits",
             "Zero",
             "Single repeated character"
           ],
@@ -145,7 +145,7 @@ const content: ToolContent = {
             "Genuinely random"
           ]
         ],
-        "note": "Only the last row lives up to its calculated entropy. The checker already discounts single-case passwords and runs of one character (which is why qwertyuiop shows 28 bits rather than the 47 its length suggests), but it cannot recognize words, dates or keyboard walks. Any structure a human imposed is structure an attacker can exploit."
+        "note": "Only the last row lives up to its calculated entropy. The checker already discounts single-case passwords, runs of one character and repeated chunks such as \"test test test\" (which is why qwertyuiop shows 28 bits rather than the 47 its length suggests), and counts a space as one extra character rather than the whole symbol set, but it cannot recognize words, dates or keyboard walks. Any structure a human imposed is structure an attacker can exploit."
       }
     },
     {

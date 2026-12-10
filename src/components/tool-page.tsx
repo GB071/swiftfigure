@@ -148,20 +148,24 @@ export function ToolPage({ id, content, children }: { id: string; content: ToolC
           <p dangerouslySetInnerHTML={{ __html: content.intro }} />
         </header>
         {children}
-        {content.sources?.review.rates && (
-          <p className="tool-disclaimer rates-note">
-            Uses {content.sources.review.rates}. Checked{" "}
-            <time dateTime={content.sources.review.checked} data-d="long">
-              {longDate(content.sources.review.checked)}
-            </time>{" "}
-            against{" "}
-            <a href="#sources">official sources</a>.
-          </p>
-        )}
-        {DISCLAIMERS[tool.category] && (
-          <p className="tool-disclaimer">
-            {DISCLAIMERS[tool.category]} <Link href="/terms">Terms of use</Link>
-          </p>
+        {(content.sources?.review.rates || DISCLAIMERS[tool.category]) && (
+          <div className="tool-fineprint">
+            {content.sources?.review.rates && (
+              <p className="tool-disclaimer rates-note">
+                Uses {content.sources.review.rates}. Checked{" "}
+                <time dateTime={content.sources.review.checked} data-d="long">
+                  {longDate(content.sources.review.checked)}
+                </time>{" "}
+                against{" "}
+                <a href="#sources">official sources</a>.
+              </p>
+            )}
+            {DISCLAIMERS[tool.category] && (
+              <p className="tool-disclaimer">
+                {DISCLAIMERS[tool.category]} <Link href="/terms">Terms of use</Link>
+              </p>
+            )}
+          </div>
         )}
         <ResultBar />
         <LocalDates />

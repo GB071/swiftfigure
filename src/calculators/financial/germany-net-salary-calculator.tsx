@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MoreOptions, Select, SliderField, type Option } from "@/components/controls";
+import { Facts } from "@/components/facts";
 import { Notice } from "@/components/notice";
 import { useFormat } from "@/lib/currency";
 import { fmtMoneyIn, num } from "@/lib/format";
@@ -208,10 +209,15 @@ export default function Calculator() {
               </tbody>
             </table>
           </div>
-          <p>
-            Taxable income: <strong id="taxable">{money(r.taxableIncome, 0)}</strong> (gross salary minus the {money(1230, 0)} employee lump sum,
-            the {money(36, 0)} special expenses lump sum and {money(r.deductibleProvisions)} of deductible insurance contributions).
-          </p>
+          <Facts
+            items={[
+              { label: "Taxable income", value: money(r.taxableIncome, 0), id: "taxable" },
+              { label: "Employee lump sum", value: money(1230, 0) },
+              { label: "Special expenses lump sum", value: money(36, 0) },
+              { label: "Deductible insurance contributions", value: money(r.deductibleProvisions), id: "provisions" },
+            ]}
+          />
+          <p className="form-hint">Taxable income is the gross salary minus the two lump sums and the deductible insurance contributions.</p>
           {gross > 0 && gross <= TRANSITION_BAND_MONTHLY * 12 && (
             <Notice tone="info" id="low-pay-note">
               On {money(TRANSITION_BAND_MONTHLY, 0)} a month or less, lower employee social contributions apply (the transition band, or

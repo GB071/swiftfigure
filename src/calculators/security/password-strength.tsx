@@ -51,7 +51,7 @@ export default function Calculator() {
           <div className="lbl">Pool size</div>
         </div>
         <div className="tool-stat">
-          <div className="num" id="time" style={{ fontSize: 14 }}>
+          <div className="num" id="time" style={{ fontSize: 16, lineHeight: 1.3 }}>
             {r.time}
           </div>
           <div className="lbl">Crack time</div>

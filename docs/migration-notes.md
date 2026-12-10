@@ -52,6 +52,7 @@ their parity cases replaced by direct assertions of the correct behavior.
 | Counters | Fixed en-US number grouping, so pre-rendered and live numbers match |
 | Markdown, case converter, reverse text | Output always reflects the current input |
 | CSV to JSON, JSON to CSV | "Converted 1 row" instead of "Converted 1 rows" (2026-12-10) |
+| Password strength | A space alone counts as 1 extra character, not the 33-symbol set; repeated chunks of 3+ characters count once ("test test test" no longer rates very strong); crack time in words ("856,700 years", "More than a trillion years" instead of "856.7Ky" and a tiny infinity sign) (2026-12-10) |
 
 ## Known minor issues
 

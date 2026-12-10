@@ -2,7 +2,8 @@
 // tools/figures/paycheck-calculator.mts; official parameters and their sources
 // are in src/formulas/us-tax.ts. State income tax (stage 1: no-tax and
 // flat-rate states; stage 2: California and New York brackets) added
-// 2026-12-10 from src/formulas/us-state-tax.ts.
+// 2026-12-10 from src/formulas/us-state-tax.ts; stage 3 (Ohio, New Jersey,
+// Virginia, Minnesota) added the same day.
 import type { ToolContent } from "@/site/types";
 import { US_TAX_SOURCES } from "@/formulas/us-tax";
 import { STATE_TAX_SOURCES } from "@/formulas/us-state-tax";
@@ -16,7 +17,7 @@ const content: ToolContent = {
   keywords:
     "paycheck calculator, take home pay calculator, salary after tax calculator, net pay calculator, hourly paycheck calculator, 2026 tax brackets, biweekly paycheck calculator, FICA calculator",
   features:
-    "2026 federal brackets and standard deductions, single, married filing jointly and head of household, Social Security wage base, Additional Medicare Tax, 401(k) and Section 125 pre-tax deductions, 2026 state income tax for the no-tax and flat-tax states, California and New York, a flat estimate for other states, optional local tax, weekly to annual pay periods, effective and marginal rates",
+    "2026 federal brackets and standard deductions, single, married filing jointly and head of household, Social Security wage base, Additional Medicare Tax, 401(k) and Section 125 pre-tax deductions, 2026 state income tax for the no-tax and flat-tax states, California, New York, Ohio, New Jersey, Virginia, Minnesota and Massachusetts, a flat estimate for other states, optional local tax, weekly to annual pay periods, effective and marginal rates",
   appCategory: "FinanceApplication",
   howto: [
     { name: "Enter your pay", text: "Choose Annual salary or Hourly. For hourly pay, enter your rate and the hours you work in a typical week." },
@@ -25,7 +26,7 @@ const content: ToolContent = {
     { name: "Add other pre-tax deductions", text: "Enter health, dental or vision premiums and HSA or FSA contributions taken from each paycheck before tax." },
     {
       name: "Choose your state",
-      text: "Pick the state you live in. States with no income tax, flat-rate states, California and New York are worked out from their 2026 rules; for other states, type your estimated state tax rate. Add a city or county tax under More options.",
+      text: "Pick the state you live in. States with no income tax, flat-rate states, California, New York, Ohio, New Jersey, Virginia, Minnesota and Massachusetts are worked out from their 2026 rules; for other states, type your estimated state tax rate. Add a city or county tax under More options.",
     },
     { name: "Read your take-home pay", text: "The result shows net pay per paycheck and a line-by-line breakdown per paycheck and per year, with your effective and marginal tax rates." },
   ],
@@ -55,7 +56,7 @@ const content: ToolContent = {
         "<strong>Choose your filing status.</strong> Single, married filing jointly or head of household. This sets the standard deduction and the bracket thresholds.",
         "<strong>Enter your 401(k) or 403(b) percentage</strong> and your age band. Contributions above the 2026 limit for your age are capped, and a notice tells you when that happens.",
         "<strong>Enter other pre-tax deductions per paycheck.</strong> Health, dental and vision premiums and HSA or FSA contributions run through a cafeteria plan come out before tax.",
-        "<strong>Choose your state.</strong> For the nine states with no tax on wages, the flat-tax states listed below, California and New York, the calculator applies the state's own 2026 rates and deductions. For any other state, enter one flat percentage of your taxable wages as an estimate. If your city or county taxes income, add its rate under More options.",
+        "<strong>Choose your state.</strong> For the nine states with no tax on wages, the flat-tax states listed below, California, New York, Ohio, New Jersey, Virginia, Minnesota and Massachusetts, the calculator applies the state's own 2026 rates and deductions. For any other state, enter one flat percentage of your taxable wages as an estimate. If your city or county taxes income, add its rate under More options.",
       ],
     },
 
@@ -77,10 +78,16 @@ const content: ToolContent = {
 
     { h2: "How state income tax is handled", id: "state-tax" },
     {
-      p: "Choose your state and the calculator applies that state's own 2026 rules where it has them. Nine states do not tax wages at all: <strong>Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming</strong>. Six states with one flat rate are worked out exactly from their revenue departments' published 2026 rates and deductions: Georgia, Illinois, Iowa, Kentucky, North Carolina and Pennsylvania.",
+      p: "Choose your state and the calculator applies that state's own 2026 rules where it has them. Nine states do not tax wages at all: <strong>Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming</strong>. Seven states with one flat rate are worked out exactly from their revenue departments' published 2026 rates and deductions: Georgia, Illinois, Iowa, Kentucky, Michigan, North Carolina and Pennsylvania.",
     },
     {
       p: "California and New York use their published 2026 tax brackets. California taxes income from 1% to 12.3% after a $5,900 standard deduction ($11,800 joint or head of household), takes off a $158 exemption credit ($316 joint) and adds 1% on taxable income over $1 million. New York State taxes from 3.9% to 10.9% after an $8,000 standard deduction ($16,050 joint, $11,200 head of household), and once income passes $107,650 it phases out the benefit of the lower brackets, so the rate on the next dollar can be higher than the bracket rate for a while. A single filer on $60,000 pays <strong>$1,573.08</strong> in California, taking home $1,877.57 per paycheck, and <strong>$2,643.40</strong> in New York, taking home $1,836.41. New York City and Yonkers tax are not included; add them as a local rate under More options.",
+    },
+    {
+      p: "Ohio, New Jersey, Virginia and Minnesota also use their published 2026 brackets. Ohio taxes nothing on the first $26,050 of taxable income and $332 plus 2.75% of the rest above it, after a personal exemption of $1,900 to $2,400 that depends on income. New Jersey taxes from 1.4% to 10.75% after a $1,000 exemption per person and, unlike most states, taxes health premiums paid through a cafeteria plan (but not 401(k) contributions). Virginia taxes 5.75% on taxable income above $17,000 after an $8,750 standard deduction ($17,500 joint) and a $930 exemption per person. Minnesota taxes from 5.35% to 9.85% after a $15,300 standard deduction ($30,600 joint, $23,000 head of household). A single filer on $60,000 pays <strong>$1,206.50</strong> in Ohio (take-home $1,891.67 per paycheck), <strong>$1,767.25</strong> in New Jersey ($1,870.11), <strong>$2,635.90</strong> in Virginia ($1,836.70) and <strong>$2,556.61</strong> in Minnesota ($1,839.75). Ohio city and school district income taxes are not included; add them as a local rate.",
+    },
+    {
+      p: "Massachusetts taxes wages at 5% after a personal exemption of $4,400 ($8,800 married filing jointly, $6,800 head of household) and a deduction for your own Social Security and Medicare tax of up to $2,000. Like federal tax, it does not tax 401(k) contributions or health premiums paid through a cafeteria plan. A 4% surtax applies only to taxable income over $1,107,750. A single filer on $60,000 pays <strong>$2,680.00</strong>, taking home $1,835.00 per paycheck. On a joint return each spouse can deduct up to $2,000 of their own Social Security and Medicare tax; the calculator counts only the earner whose paycheck you enter. No Tax Status and the Limited Income Tax Credit for very low incomes are not included.",
     },
     {
       p: "Every other state either has several tax brackets not added yet or has rules we have not yet checked for 2026. For those, the calculator asks for one flat rate as an estimate, applied to wages after 401(k) and Section 125 deductions. Exact tables for more bracket states are being added.",
@@ -94,11 +101,12 @@ const content: ToolContent = {
           ["Illinois", "4.95%", "$2,925 / $5,850 / $2,925 exemption", "$2,825.21", "$1,829.41"],
           ["Iowa", "3.8%", "Federal standard deduction, then a $40 / $80 / $80 credit", "$1,628.20", "$1,875.45"],
           ["Kentucky", "3.5%", "$3,360 standard deduction for every status", "$1,982.40", "$1,861.83"],
+          ["Michigan", "4.25%", "$5,900 / $11,800 / $5,900 exemption", "$2,299.25", "$1,849.64"],
           ["North Carolina", "3.99%", "$12,750 / $25,500 / $19,125 standard deduction", "$1,885.27", "$1,865.57"],
           ["Pennsylvania", "3.07%", "None; 401(k) contributions are also taxed", "$1,842.00", "$1,867.23"],
           ["No tax on wages (9 states)", "0%", "-", "$0.00", "$1,938.08"],
         ],
-        note: "Single filer, $60,000 salary, paid every two weeks, no 401(k) or other deductions, no local tax. Illinois allows no exemption once income passes $250,000 ($500,000 joint). Dependent exemptions and state credits are not included.",
+        note: "Single filer, $60,000 salary, paid every two weeks, no 401(k) or other deductions, no local tax. Illinois allows no exemption once income passes $250,000 ($500,000 joint). Michigan city income tax, such as Detroit's, goes in the local rate. Dependent exemptions and state credits are not included.",
       },
     },
     {
@@ -232,7 +240,7 @@ const content: ToolContent = {
         "<strong>Tax credits</strong> such as the Child Tax Credit, which reduce the tax on your return and, if you claim them on your W-4, your withholding.",
         "<strong>Itemized deductions</strong>: the standard deduction is always used.",
         "<strong>The new temporary deductions</strong> for tips, overtime pay, car loan interest and people aged 65 and over, introduced from the 2025 tax year. They are claimed on the tax return and are not included.",
-        "<strong>Graduated state brackets.</strong> Apart from California and New York, states with several brackets are not modeled yet; the flat rate you enter is a rough estimate. New Jersey also taxes traditional 401(k) contributions, so an estimate there is slightly low. California's exemption credit shrinks at high incomes (above $252,203 of federal AGI for a single filer in 2025; the 2026 limit is not yet published), which is not included. State credits beyond the personal ones, dependent exemptions and state payroll taxes for disability or family leave (such as California SDI and New York paid family leave) are not included for any state.",
+        "<strong>Graduated state brackets.</strong> Apart from California, New York, Ohio, New Jersey, Virginia and Minnesota, states with several brackets are not modeled yet; the flat rate you enter is a rough estimate. Maryland counties charge a mandatory local income tax; enter your county's rate under More options. Ohio's joint filing credit for couples who both earn, Virginia's spouse tax adjustment and Minnesota's marriage credit are not included, so a two-earner couple there may pay a little less. California's exemption credit shrinks at high incomes (above $252,203 of federal AGI for a single filer in 2025; the 2026 limit is not yet published), which is not included. State credits beyond the personal ones, dependent exemptions and state payroll taxes for disability or family leave (such as California SDI and New York paid family leave) are not included for any state.",
         "<strong>A second job or a working spouse.</strong> Married filing jointly uses the full joint brackets for this one salary. If both spouses work, combined income may fall into higher brackets.",
         "<strong>Bonuses and other income</strong>, which employers often withhold at a flat supplemental rate rather than through your regular paycheck.",
       ],

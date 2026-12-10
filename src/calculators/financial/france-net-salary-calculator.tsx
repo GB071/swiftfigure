@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ModeTabs, SliderField, MoreOptions } from "@/components/controls";
+import { Facts } from "@/components/facts";
 import { Notice } from "@/components/notice";
 import { useFormat } from "@/lib/currency";
 import { fmtMoneyIn, num } from "@/lib/format";
@@ -207,13 +208,17 @@ export default function Calculator() {
               </tbody>
             </table>
           </div>
-          <p>
-            Net taxable pay (net imposable): <strong id="net-taxable">{money(r.netTaxable, 2)}</strong>. Household taxable income after the 10%
-            expense deduction: {money(r.householdTaxable, 2)}. Shares (parts): <span id="shares">{fnum(r.householdTax.shares, r.householdTax.shares % 1 ? 1 : 0)}</span>. Household
-            income tax: <span id="household-tax">{money(r.householdTax.tax, 2)}</span>
-            {r.householdTax.decote > 0 && <> after a décote of {money(r.householdTax.decote, 2)}</>}. Withholding rate:{" "}
-            <span id="withholding-rate">{pct(r.withholdingRate)}</span>. Top band: {r.householdTax.bandRate}%.
-          </p>
+          <Facts
+            items={[
+              { label: "Net taxable pay (net imposable)", value: money(r.netTaxable, 2), id: "net-taxable" },
+              { label: "Household taxable income after the 10% deduction", value: money(r.householdTaxable, 2), id: "household-taxable" },
+              { label: "Shares (parts)", value: fnum(r.householdTax.shares, r.householdTax.shares % 1 ? 1 : 0), id: "shares" },
+              { label: "Décote (low-income reduction)", value: `-${money(r.householdTax.decote, 2)}`, id: "decote", show: r.householdTax.decote > 0 },
+              { label: "Household income tax", value: money(r.householdTax.tax, 2), id: "household-tax" },
+              { label: "Withholding rate", value: pct(r.withholdingRate), id: "withholding-rate" },
+              { label: "Top band", value: `${r.householdTax.bandRate}%`, id: "top-band" },
+            ]}
+          />
           {r.householdTax.capped && (
             <Notice tone="info" id="cap-note">
               The tax saving from your children&apos;s shares is capped, so your tax is {money(r.householdTax.taxBaseShares, 2)} with no children

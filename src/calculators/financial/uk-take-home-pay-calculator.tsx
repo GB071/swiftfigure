@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Donut } from "@/components/charts";
+import { Facts } from "@/components/facts";
 import { ModeTabs, Select, SliderField, type Option, MoreOptions } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
@@ -274,10 +275,13 @@ export default function Calculator() {
               </tbody>
             </table>
           </div>
-          <p>
-            Personal Allowance: <strong id="allowance">{money(r.allowance, 2)}</strong>. Taxable income: {money(r.taxable, 2)}. Income
-            Tax on your next £1: <span id="marginal-tax">{pct(r.marginalTax)}</span>.
-          </p>
+          <Facts
+            items={[
+              { label: "Personal Allowance", value: money(r.allowance, 2), id: "allowance" },
+              { label: "Taxable income", value: money(r.taxable, 2), id: "taxable" },
+              { label: "Income Tax on your next £1", value: pct(r.marginalTax), id: "marginal-tax" },
+            ]}
+          />
           {r.adjustedNetIncome >= TAPER_START && r.adjustedNetIncome < TAPER_END && (
             <Notice tone="info" id="taper-note">
               Your pay after pension is between {money(TAPER_START)} and {money(TAPER_END)}, where the Personal Allowance is withdrawn at £1 for

@@ -53,6 +53,12 @@ The owner requests indexing by hand (URL Inspection > Request indexing, about
     - https://swiftfigure.com/financial/compound-interest-calculator
     - https://swiftfigure.com/financial/loan-calculator
     - https://swiftfigure.com/text/markdown-html
+  - Day 3, also re-request (changed again 2026-12-10 after Day 1: Canada now
+    covers every province and territory except Quebec with BC corrected;
+    password checker scoring fixed; the paycheck page above also gained six
+    states):
+    - https://swiftfigure.com/financial/canada-take-home-pay-calculator
+    - https://swiftfigure.com/security/password-strength
   - Bing: all 22 submitted by the owner via URL Submission on 2026-12-10.
     Check 3-4 of them with URL Inspection around 2026-12-15; look into any
     still not indexed after about two weeks.

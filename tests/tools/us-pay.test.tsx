@@ -185,8 +185,10 @@ describe("state income tax, stage 1", () => {
 
   it("lists all 50 states and DC; only modeled states have rules", () => {
     expect(STATE_CODES.length).toBe(51);
-    expect(Object.keys(STATE_RULES).sort()).toEqual(["AK", "CA", "FL", "GA", "IA", "IL", "KY", "NC", "NH", "NV", "NY", "PA", "SD", "TN", "TX", "WA", "WY"]);
-    expect(stateRule("NJ")).toBeNull();
+    expect(Object.keys(STATE_RULES).sort()).toEqual([
+      "AK", "CA", "FL", "GA", "IA", "IL", "KY", "MA", "MI", "MN", "NC", "NH", "NJ", "NV", "NY", "OH", "PA", "SD", "TN", "TX", "VA", "WA", "WY",
+    ]);
+    expect(stateRule("CO")).toBeNull();
     expect(stateRule("")).toBeNull();
   });
 
@@ -231,6 +233,32 @@ describe("state income tax, stage 1", () => {
     expect(paycheck({ ...base, annualGross: 16500, state: "IA" }).marginalStatePct).toBe(0);
   });
 
+  it("Michigan: 4.25% after $5,900 per person, on wages after 401(k) and Section 125", () => {
+    // $75,000 single, 5% 401(k): wages 71,250; taxable 65,350; x 4.25% = 2,777.375.
+    close(paycheck({ ...d75, state: "MI" }).annual.state, (71250 - 5900) * 0.0425);
+    // $60,000 joint, no 401(k): taxable 48,200; x 4.25% = 2,048.50.
+    close(paycheck({ ...base, annualGross: 60000, status: "mfj", state: "MI" }).annual.state, 2048.5);
+    // Head of household gets one exemption, like single.
+    close(paycheck({ ...base, annualGross: 60000, status: "hoh", state: "MI" }).annual.state, (60000 - 5900) * 0.0425);
+    expect(paycheck({ ...base, annualGross: 5000, state: "MI" }).annual.state).toBe(0);
+  });
+
+  it("Massachusetts: 5% after exemptions and up to $2,000 of FICA, 4% surtax over $1,107,750", () => {
+    // $75,000 single, 5% 401(k): wages 71,250; FICA 75,000 x 7.65% = 5,737.50, capped at 2,000.
+    // Taxable 71,250 - 4,400 - 2,000 = 64,850; x 5% = 3,242.50.
+    close(paycheck({ ...d75, state: "MA" }).annual.state, 3242.5);
+    // $20,000 single: FICA 1,530 (under the cap). Taxable 20,000 - 4,400 - 1,530 = 14,070; x 5% = 703.50.
+    close(paycheck({ ...base, annualGross: 20000, state: "MA" }).annual.state, 703.5);
+    // $60,000 joint: taxable 60,000 - 8,800 - 2,000 = 49,200; x 5% = 2,460.
+    close(paycheck({ ...base, annualGross: 60000, status: "mfj", state: "MA" }).annual.state, 2460);
+    // $60,000 head of household: 60,000 - 6,800 - 2,000 = 51,200; x 5% = 2,560.
+    close(paycheck({ ...base, annualGross: 60000, status: "hoh", state: "MA" }).annual.state, 2560);
+    // $1,500,000 single: taxable 1,493,600; 74,680 + 4% x (1,493,600 - 1,107,750) = 74,680 + 15,434 = 90,114.
+    const hi = paycheck({ ...base, annualGross: 1500000, state: "MA" });
+    close(hi.annual.state, 90114);
+    expect(hi.marginalStatePct).toBe(9);
+  });
+
   it("Kentucky: 3.5% after $3,360, plus a local rate on the same wages", () => {
     // $50,000 head of household, $100 a paycheck Section 125: wages 47,400.
     close(paycheck({ ...base, annualGross: 50000, status: "hoh", otherPreTaxPerPeriod: 100, state: "KY" }).annual.state, 44040 * 0.035);
@@ -242,12 +270,12 @@ describe("state income tax, stage 1", () => {
   });
 
   it("states not modeled yet use the entered rate; validation follows the state", () => {
-    const nj = paycheck({ ...d75, state: "NJ", stateRatePct: 4 });
-    expect(nj.stateModeled).toBe(false);
-    close(nj.annual.state, 2850);
+    const co = paycheck({ ...d75, state: "CO", stateRatePct: 4 });
+    expect(co.stateModeled).toBe(false);
+    close(co.annual.state, 2850);
     expect(paycheckProblem({ ...base, state: "TX", stateRatePct: 30 })).toBeNull();
     expect(paycheckProblem({ ...base, state: "CA", stateRatePct: 30 })).toBeNull();
-    expect(paycheckProblem({ ...base, state: "NJ", stateRatePct: 30 })).toMatch(/state/);
+    expect(paycheckProblem({ ...base, state: "CO", stateRatePct: 30 })).toMatch(/state/);
     expect(paycheckProblem({ ...base, localRatePct: 11 })).toMatch(/local/);
   });
 });
@@ -307,6 +335,84 @@ describe("state income tax, stage 2 brackets", () => {
 
   it("New York: 10.9% of all taxable income above $25 million of AGI", () => {
     close(paycheck({ ...base, annualGross: 30000000, frequency: "annual", state: "NY" }).annual.state, (30000000 - 8000) * 0.109);
+  });
+});
+
+// Stage 3 bracket states. Expected values worked by hand from each state's
+// published 2026 schedule, sources in us-state-tax.ts. No 401(k) or Section
+// 125 deduction unless stated, so wages = federal AGI = gross.
+describe("state income tax, stage 3 brackets", () => {
+  it("Ohio: $332 plus 2.75% over $26,050, after an exemption that depends on income", () => {
+    // $60,000 single: exemption $2,150 (MAGI $40,001 to $80,000), taxable 57,850.
+    const r = paycheck({ ...base, annualGross: 60000, state: "OH" });
+    close(r.stateTaxable, 57850);
+    close(r.annual.state, 332 + 0.0275 * (57850 - 26050)); // 1,206.50
+    close(r.marginalStatePct, 2.75);
+    // $150,000 joint: two exemptions of $1,900, taxable 146,200.
+    close(paycheck({ ...base, annualGross: 150000, status: "mfj", state: "OH" }).annual.state, 332 + 0.0275 * (146200 - 26050)); // 3,636.125
+    // The booklet's example: taxable $68,050 owes $1,487 ($70,200 less the $2,150 exemption).
+    close(paycheck({ ...base, annualGross: 70200, state: "OH" }).annual.state, 1487);
+    // $30,000 single: exemption $2,400, taxable 27,600, under $30,000 so the $20 exemption credit applies.
+    close(paycheck({ ...base, annualGross: 30000, state: "OH" }).annual.state, 332 + 0.0275 * 1550 - 20); // 354.625
+    // Taxable income up to $26,050 is not taxed: $28,000 less $2,400 = 25,600.
+    expect(paycheck({ ...base, annualGross: 28000, state: "OH" }).annual.state).toBe(0);
+    // From $500,000 of MAGI there is no exemption.
+    close(paycheck({ ...base, annualGross: 500000, frequency: "annual", state: "OH" }).annual.state, 332 + 0.0275 * (500000 - 26050)); // 13,365.625
+  });
+
+  it("New Jersey: Table A for single, Table B for joint and head of household, $1,000 exemptions", () => {
+    // Checked with the published 'multiply, then subtract' form of each table.
+    // $60,000 single: taxable 59,000 in the 5.525% band of Table A.
+    close(paycheck({ ...base, annualGross: 60000, state: "NJ" }).annual.state, 59000 * 0.05525 - 1492.5); // 1,767.25
+    // $150,000 joint: taxable 148,000 in the 5.525% band of Table B.
+    close(paycheck({ ...base, annualGross: 150000, status: "mfj", state: "NJ" }).annual.state, 148000 * 0.05525 - 2775); // 5,402
+    // $60,000 head of household: Table B, taxable 59,000 in the 2.45% band.
+    close(paycheck({ ...base, annualGross: 60000, status: "hoh", state: "NJ" }).annual.state, 59000 * 0.0245 - 420); // 1,025.50
+    // $1.2 million single: the 10.75% band.
+    close(paycheck({ ...base, annualGross: 1200000, frequency: "annual", state: "NJ" }).annual.state, 1199000 * 0.1075 - 32926.25); // 95,966.25
+  });
+
+  it("New Jersey: 401(k) excluded, Section 125 taxed, no tax at or below the filing threshold", () => {
+    // $60,000 single, 5% 401(k) ($3,000), $100 a paycheck Section 125 ($2,600): NJ wages 57,000.
+    const r = paycheck({ ...base, annualGross: 60000, retirementPct: 5, otherPreTaxPerPeriod: 100, state: "NJ" });
+    close(r.stateTaxable, 56000);
+    close(r.annual.state, 56000 * 0.05525 - 1492.5); // 1,601.50
+    expect(paycheck({ ...base, annualGross: 10000, state: "NJ" }).annual.state).toBe(0);
+    close(paycheck({ ...base, annualGross: 10001, state: "NJ" }).annual.state, 9001 * 0.014);
+    expect(paycheck({ ...base, annualGross: 20000, status: "mfj", state: "NJ" }).annual.state).toBe(0);
+  });
+
+  it("Virginia: 2% to 5.75% after the $8,750 / $17,500 standard deduction and $930 exemptions", () => {
+    // $60,000 single: taxable 60,000 - 8,750 - 930 = 50,320; $720 plus 5.75% over $17,000.
+    close(paycheck({ ...base, annualGross: 60000, state: "VA" }).annual.state, 720 + 0.0575 * (50320 - 17000)); // 2,635.90
+    // $150,000 joint: taxable 150,000 - 17,500 - 1,860 = 130,640.
+    close(paycheck({ ...base, annualGross: 150000, status: "mfj", state: "VA" }).annual.state, 720 + 0.0575 * (130640 - 17000)); // 7,254.30
+    // Head of household files as single in Virginia.
+    close(paycheck({ ...base, annualGross: 60000, status: "hoh", state: "VA" }).annual.state, 2635.9);
+    // Low income through the lower brackets: $12,000 single, taxable 2,320 at 2%.
+    close(paycheck({ ...base, annualGross: 12000, state: "VA" }).annual.state, 2320 * 0.02);
+    close(paycheck({ ...base, annualGross: 60000, state: "VA" }).marginalStatePct, 5.75);
+  });
+
+  it("Minnesota: 5.35% to 9.85% after the standard deduction", () => {
+    // $60,000 single: taxable 60,000 - 15,300 = 44,700.
+    close(paycheck({ ...base, annualGross: 60000, state: "MN" }).annual.state, 0.0535 * 33310 + 0.068 * (44700 - 33310)); // 2,556.605
+    // $150,000 joint: taxable 150,000 - 30,600 = 119,400.
+    close(paycheck({ ...base, annualGross: 150000, status: "mfj", state: "MN" }).annual.state, 0.0535 * 48700 + 0.068 * (119400 - 48700)); // 7,413.05
+    // $60,000 head of household: taxable 37,000, all in the 5.35% band.
+    close(paycheck({ ...base, annualGross: 60000, status: "hoh", state: "MN" }).annual.state, 0.0535 * 37000);
+    close(paycheck({ ...base, annualGross: 60000, state: "MN" }).marginalStatePct, 6.8);
+  });
+
+  it("Minnesota: the standard deduction shrinks above $244,400 of AGI", () => {
+    // $300,000 single: cut 3% x 55,600 = 1,668; deduction 13,632; taxable 286,368.
+    const r = paycheck({ ...base, annualGross: 300000, frequency: "annual", state: "MN" });
+    close(r.stateTaxable, 286368);
+    close(r.annual.state, 0.0535 * 33310 + 0.068 * (109430 - 33310) + 0.0785 * (203150 - 109430) + 0.0985 * (286368 - 203150)); // 22,512.238
+    // $400,000 single: cut 3% x 93,400 + 10% x 62,200 = 9,022, under 80% of 15,300 (12,240).
+    close(paycheck({ ...base, annualGross: 400000, frequency: "annual", state: "MN" }).stateTaxable, 400000 - (15300 - 9022));
+    // $600,000 single: the cut is capped at 80%, leaving a $3,060 deduction.
+    close(paycheck({ ...base, annualGross: 600000, frequency: "annual", state: "MN" }).stateTaxable, 600000 - 3060);
   });
 });
 
@@ -457,9 +563,9 @@ describe("PaycheckCalculator", () => {
     d.set("#us-state", "NY");
     expect(d.text('[data-annual="state"]')).toBe("-$3,250.90");
     expect(d.text("#net-value")).toBe("$2,131.41");
-    d.set("#us-state", "NJ");
+    d.set("#us-state", "CO");
     expect(d.q("#state-rate")).not.toBeNull();
-    expect(d.text(".calc-form")).toMatch(/Exact tables for New Jersey are coming; enter your rate/);
+    expect(d.text(".calc-form")).toMatch(/Exact tables for Colorado are coming; enter your rate/);
     expect(d.text("#net-value")).toBe("$2,146.83");
     d.set("#us-state", "KY");
     d.set("#local-rate", "2.25");
