@@ -59,6 +59,43 @@ the Ofgem cap for April), **June** (Australia), and each quarter for Ofgem.
 6. Run `npm run check` (vitest with `--maxWorkers=2` on this PC).
 7. Add the refresh to `docs/project/decisions.md` with the date.
 
+## Open items for the next refresh
+
+Picked up from the work of 2026-12-10; details in `in-progress.md`. Tick
+them off here when done.
+
+**Start dates (the owner starts each one; nothing runs on its own):**
+
+- [ ] Around 20 December 2026: US federal, US states, 401(k), US capital
+      gains, Canada, Germany, Netherlands (the eight sets due 31 December).
+- [ ] Early January 2027: France (finance law can be late), late-publishing
+      US states, the items below.
+- [ ] Mid-March 2027: UK sets and the Ofgem cap for April.
+- [ ] Mid-June 2027: Australia.
+
+**Carried over:**
+
+- [ ] **Ohio:** 2026 figures came from the ODT 2026 **draft** IT 1040
+      booklet; check against the final booklet (and use 2027 figures).
+- [ ] **Manitoba:** CRA rates page shows 47,564 / 101,200 but T4127 and
+      Manitoba Finance give 47,000 / 100,000 (used, indexation paused).
+      Confirm which is right.
+- [ ] **Quebec:** not built; needs Revenu Quebec figures (try fetching
+      first, owner PDFs if blocked), plus QPP and QPIP rows in the UI.
+- [ ] **Arizona:** wait for the 2026/2027 Form 140 booklet (standard
+      deduction follows federal only if the legislature conforms). 2025
+      booklet facts are in `in-progress.md`.
+- [ ] **Indiana:** in.gov was unreachable; get Departmental Notice #1
+      (in.gov/dor, Business taxes, Withholding).
+- [ ] **Maryland:** joint and head of household standard deduction not
+      published for 2026; county rate goes in the local field.
+- [ ] **Colorado:** rate not confirmed (TABOR reduction).
+- [ ] **Massachusetts and Michigan:** built from owner-saved pages; their
+      sites refuse automated fetches, so the owner saves the 2027 versions
+      (mass.gov Tax Rates page for the surtax threshold; Michigan Form 446).
+- [ ] **Homepage band:** set `UPDATED_YEAR` and the notes in
+      `src/site/home-page.ts` to 2027 once the US rates are refreshed.
+
 ## Mid-year changes
 
 Governments sometimes change rates outside the usual dates (emergency
