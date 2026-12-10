@@ -20,6 +20,42 @@ The owner requests indexing by hand (URL Inspection > Request indexing, about
     on Google". The report lags, so expect them to move to Indexed.
   - The sitemap has about 136 URLs, so about 30 are not discovered yet.
 
+- **2026-12-10: 22 new pages live (commit a37c982), all pending.** Request in
+  this order, about 10 a day; tick them off here as they are done.
+  - Day 1:
+    - https://swiftfigure.com/financial/uk-mortgage-calculator
+    - https://swiftfigure.com/financial/home-affordability-calculator
+    - https://swiftfigure.com/financial/mortgage-payoff-calculator
+    - https://swiftfigure.com/financial/debt-payoff-calculator
+    - https://swiftfigure.com/financial/capital-gains-tax-calculator
+    - https://swiftfigure.com/financial/uk-capital-gains-tax-calculator
+    - https://swiftfigure.com/financial/canada-take-home-pay-calculator
+    - https://swiftfigure.com/financial/australia-take-home-pay-calculator
+    - https://swiftfigure.com/financial/uk-student-loan-calculator
+    - https://swiftfigure.com/financial/rent-vs-buy-calculator
+  - Day 2:
+    - https://swiftfigure.com/financial/closing-costs-calculator
+    - https://swiftfigure.com/financial/uk-mortgage-overpayment-calculator
+    - https://swiftfigure.com/financial/germany-net-salary-calculator
+    - https://swiftfigure.com/financial/ireland-take-home-pay-calculator
+    - https://swiftfigure.com/financial/france-net-salary-calculator
+    - https://swiftfigure.com/financial/netherlands-net-salary-calculator
+    - https://swiftfigure.com/business/business-loan-calculator
+    - https://swiftfigure.com/business/break-even-calculator
+    - https://swiftfigure.com/business/runway-calculator
+    - https://swiftfigure.com/financial/heat-pump-calculator
+  - Day 3, new pages:
+    - https://swiftfigure.com/financial/solar-payback-calculator
+    - https://swiftfigure.com/financial/ev-vs-petrol-calculator
+  - Day 3, re-request (changed a lot: state tax, drawdown, charts, preview fix):
+    - https://swiftfigure.com/financial/paycheck-calculator
+    - https://swiftfigure.com/financial/retirement-calculator
+    - https://swiftfigure.com/financial/compound-interest-calculator
+    - https://swiftfigure.com/financial/loan-calculator
+    - https://swiftfigure.com/text/markdown-html
+  - Bing: submit all 22 at once in Bing Webmaster Tools > URL Submission
+    (higher daily quota), or rely on the sitemap.
+
 **What to do:**
 
 - **Each new tool:** when it goes live, give the owner its full live URL to
