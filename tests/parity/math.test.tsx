@@ -159,48 +159,61 @@ describe("math parity", () => {
     parity({ legacy: "math/speed-distance-time.html", Component: Sdt, outputs: ["rLbl", "rVal"], cases });
   }, T);
 
-  it("scientific calculator (button-driven)", () => {
+  // Rewritten 2026-12-10 (docs/migration-notes.md): the old page showed
+  // JavaScript in the display (Math.sin(, **, %), so only the results are
+  // compared, on keys both pages share; the display text is asserted directly.
+  it("scientific calculator (button-driven): same results on shared keys", () => {
     const btn = (i: string) => click(`.sci-btn[data-i="${i}"]`);
     const EQ = click('[data-act="eq"]');
     const keys = (s: string) => [...s].map((ch) => btn(ch));
-    // The old page had radians only; the new page defaults to degrees
-    // (2026-12-01), so each case first picks RAD on the new side (the old side
-    // clicks the display, which does nothing).
     const RAD: Step = { click: "#disp", react: '[data-mode="rad"]' };
     const cases0: Case[] = [
       { name: "initial", steps: [] },
       { steps: [...keys("12+7*3"), EQ] },
-      { steps: [...keys("2"), btn("**"), ...keys("10"), EQ] },
       { steps: [...keys("7/2"), EQ] },
       { steps: [...keys("1/3"), EQ] },
       { steps: [...keys("0.1+0.2"), EQ] },
-      { steps: [...keys("10%3"), EQ] },
       { steps: [...keys("1/0"), EQ] },
       { steps: [...keys("5"), btn("!"), EQ] },
       { steps: [...keys("171"), btn("!"), EQ] },
-      { steps: [btn("Math.sin("), btn("Math.PI"), ...keys("/2)"), EQ] },
-      { steps: [btn("Math.cos("), ...keys("0)"), EQ] },
-      { steps: [btn("Math.tan("), ...keys("1)"), EQ] },
-      { steps: [btn("Math.log10("), ...keys("1000)"), EQ] },
-      { steps: [btn("Math.log("), btn("Math.E"), btn(")"), EQ] },
-      { steps: [btn("Math.sqrt("), ...keys("2)"), EQ] },
-      { steps: [btn("Math.asin("), ...keys("1)"), EQ] },
-      { steps: [btn("Math.acos("), ...keys("2)"), EQ] },
-      { steps: [btn("Math.atan("), ...keys("1)"), EQ] },
       { name: "syntax error", steps: [...keys("5+*2"), EQ] },
-      { name: "empty =", steps: [EQ] },
       { name: "chain after result", steps: [...keys("6*7"), EQ, ...keys("+1"), EQ] },
       { name: "backspace", steps: [...keys("123"), click('[data-act="back"]'), ...keys("9"), EQ] },
-      { name: "clear", steps: [...keys("8*8"), EQ, click('[data-act="clear"]')] },
-      { name: "Error then digits", steps: [...keys("1/0"), EQ, ...keys("2")] },
       { name: "big number", steps: [...keys("99999999*99999999"), EQ] },
     ];
     const cases = cases0.map((c) => ({ ...c, steps: [RAD, ...c.steps] }));
-    parity({ legacy: "math/scientific-calculator.html", Component: Scientific, outputs: ["disp", "prev"], cases });
+    parity({ legacy: "math/scientific-calculator.html", Component: Scientific, outputs: ["disp"], cases });
   }, T);
 
+  it("scientific calculator: functions, display text and the new behavior", () => {
+    const run = (seq: string[], rad = true) => {
+      const neu = reactDriver(Scientific);
+      if (rad) act(() => (document.querySelector('[data-mode="rad"]') as HTMLElement).click());
+      for (const i of seq) act(() => (document.querySelector(i === "=" ? '[data-act="eq"]' : i === "AC" ? '[data-act="clear"]' : `.sci-btn[data-i="${i}"]`) as HTMLElement).click());
+      const out = [neu.text("disp"), neu.text("prev"), document.querySelector("#sciMsg")?.textContent?.replace(/^!/, "") ?? ""];
+      cleanup();
+      return out;
+    };
+    const k = (s: string) => [...s];
+    // Results the old page also gave (radians).
+    expect(run(["2", "^", ...k("10"), "="]).slice(0, 2)).toEqual(["1024", "2^10 ="]);
+    expect(run([...k("10"), "mod", "3", "="]).slice(0, 2)).toEqual(["1", "10 mod 3 ="]);
+    expect(run(["sin(", "pi", ...k("/2)"), "="]).slice(0, 2)).toEqual(["1", "sin(π÷2) ="]);
+    expect(run(["cos(", ...k("0)"), "="])[0]).toBe("1");
+    expect(run(["log(", ...k("1000)"), "="])[0]).toBe("3");
+    expect(run(["ln(", "e", ")", "="])[0]).toBe("1");
+    expect(run(["sqrt(", ...k("2)"), "="])[0]).toBe("1.41421356237");
+    expect(run(["asin(", ...k("1)"), "="])[0]).toBe("1.57079632679");
+    expect(run(["acos(", ...k("2)"), "="])[0]).toBe("Error");
+    // New: brackets close on "=", shown in the history line.
+    expect(run(["sqrt(", "9", "="]).slice(0, 2)).toEqual(["3", "√(9) ="]);
+    // Old page: "Error2" (digits appended to the word Error). Now a new calculation.
+    expect(run([...k("1/0"), "=", "2"])[0]).toBe("2");
+    expect(run([...k("8*8"), "=", "AC"]).slice(0, 2)).toEqual(["0", ""]);
+    expect(run(["="]).slice(0, 2)).toEqual(["0", ""]);
+  });
+
   it("scientific calculator factorials (fixed: the old page gave Error for (3)!)", () => {
-    // Deliberate change from the old page, so asserted directly.
     const run = (seq: string[]) => {
       const neu = reactDriver(Scientific);
       for (const i of seq) act(() => (document.querySelector(i === "=" ? '[data-act="eq"]' : `.sci-btn[data-i="${i}"]`) as HTMLElement).click());
@@ -214,29 +227,24 @@ describe("math parity", () => {
     expect(run([...k("(2+3)"), "!", "="])).toEqual(["120", ""]);
     expect(run([...k("3"), "!", "!", "="])).toEqual(["720", ""]);
     expect(run([...k("2*3"), "!", ...k("+1"), "="])).toEqual(["13", ""]);
-    expect(run(["Math.sqrt(", ...k("16)"), "!", "="])).toEqual(["24", ""]);
+    expect(run(["sqrt(", ...k("16)"), "!", "="])).toEqual(["24", ""]);
     expect(run([...k("0"), "!", "="])).toEqual(["1", ""]);
     expect(run([...k("170"), "!", "="])).toEqual(["7.25741561531e+306", ""]);
     expect(run([...k("2.5"), "!", "="])).toEqual(["Error", NEG]);
     expect(run([...k("(0-3)"), "!", "="])).toEqual(["Error", NEG]);
     expect(run([...k("171"), "!", "="])).toEqual(["Error", "That factorial is too large. The largest is 170!."]);
     expect(run(["!", "="])).toEqual(["Error", ""]);
-    // The message clears on the next key.
-    expect(run([...k("2.5"), "!", "=", "1"])).toEqual(["Error1", ""]);
+    // The message clears on the next key, which starts a new calculation.
+    expect(run([...k("2.5"), "!", "=", "1"])).toEqual(["1", ""]);
   });
 
   it("scientific calculator keyboard input", () => {
-    const type = (doc: Document, win: { KeyboardEvent: typeof KeyboardEvent }, keys: string[]) => {
-      for (const k of keys) doc.dispatchEvent(new win.KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+    const type = (keys: string[]) => {
+      for (const k of keys) document.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
     };
-    const keys = [..."(4+5)*2", "Backspace", "3", "Enter"];
-    const old = legacyDriver("math/scientific-calculator.html");
-    type(old.window.document as unknown as Document, old.window as unknown as { KeyboardEvent: typeof KeyboardEvent }, keys);
-    const want = [old.text("disp"), old.text("prev")];
-    old.window.close();
     const neu = reactDriver(Scientific);
-    act(() => type(document, window, keys));
-    expect([neu.text("disp"), neu.text("prev")]).toEqual(want);
+    act(() => type([..."(4+5)*2", "Backspace", "3", "Enter"]));
+    expect([neu.text("disp"), neu.text("prev")]).toEqual(["27", "(4+5)×3 ="]);
     cleanup();
   });
 

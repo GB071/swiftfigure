@@ -38,7 +38,7 @@ const content: ToolContent = {
         "Operator precedence follows the standard order of operations.",
         "Trigonometric functions use degrees by default; switch to radians with the RAD button.",
         "log means base 10 and ln means base e; mixing them is a common error.",
-        "Keyboard input works for digits and the basic operators."
+        "Brackets you leave open close when you press =, so sin 30 = gives 0.5. Ans reuses the last answer."
       ]
     },
     {
@@ -154,7 +154,7 @@ const content: ToolContent = {
       "p": "So 2 + 3 × 4 is 14, not 20, because multiplication is evaluated before addition. Use brackets whenever you want a different order: (2 + 3) × 4 = 20."
     },
     {
-      "callout": "<strong>When in doubt, add brackets.</strong> They cost nothing and remove all ambiguity. This matters most with negative numbers and exponents: on paper -3² is -9, because the exponent binds tighter than the minus sign, whereas (-3)² is 9. This calculator does not guess: typing -3^2 shows Error, so enter -(3^2) for -9 or (-3)^2 for 9."
+      "callout": "<strong>When in doubt, add brackets.</strong> They cost nothing and remove all ambiguity. This matters most with negative numbers and exponents: on paper -3² is -9, because the exponent binds tighter than the minus sign, whereas (-3)² is 9. This calculator follows the paper convention, as handheld calculators do: -3^2 gives -9. Enter (-3)^2 for 9."
     },
     {
       "h2": "Degrees and radians",
@@ -298,7 +298,7 @@ const content: ToolContent = {
         "<strong>tan 90°</strong> is undefined, because cosine is zero there.",
         "<strong>Factorials of non-integers or negatives</strong> are not defined by the standard factorial function.",
         "<strong>Very large factorials</strong> exceed the range of floating-point arithmetic - 170! is the largest this calculator can show; 171! overflows.",
-        "<strong>A minus sign directly before a power</strong>, as in -3^2, is ambiguous and shows Error; add brackets."
+        "<strong>An operator with nothing after it</strong>, as in 5 + or 2 × ÷ 3, shows Error. A bracket left open is fine: it closes when you press =."
       ]
     },
     {
@@ -306,6 +306,10 @@ const content: ToolContent = {
     }
   ],
   "faq": [
+    {
+      "q": "Do I have to close the brackets?",
+      "a": "No. Brackets still open show faintly at the end of the display and close when you press =, so sin 3 0 = gives 0.5 in degree mode. A number written next to a bracket, a function or a constant multiplies it: 2π is 6.28318530718 and 2(3 + 4) is 14."
+    },
     {
       "q": "Is this scientific calculator free?",
       "a": "Yes, entirely free with no sign-up, no download and no limit on use. It runs in your browser, so the numbers you enter stay on your own device."
@@ -336,7 +340,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can I use my keyboard instead of the buttons?",
-      "a": "Yes. Digits, the decimal point, brackets and + - * / work directly from the keyboard, with Enter for equals and Backspace to delete; % types mod (remainder). Functions such as sin and log use the buttons."
+      "a": "Yes. Digits, the decimal point, brackets and + - * / work directly from the keyboard, ^ for powers and ! for factorial, with Enter for equals, Backspace to delete and Escape to clear; % types mod (remainder). Functions such as sin and log use the buttons."
     },
     {
       "q": "Is there a percent key?",

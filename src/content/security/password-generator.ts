@@ -34,7 +34,7 @@ const content: ToolContent = {
       "lead": "A strong password is one that cannot be guessed, and guessing is a numbers game. Strength comes from two things only: how many characters there are, and how unpredictable each one is. Everything else - substituting 3 for E, adding an exclamation mark at the end - is decoration that attackers accounted for decades ago."
     },
     {
-      "p": "This generator uses your browser's cryptographically secure random number source, the same class of generator used for encryption keys. The result is genuinely unpredictable rather than merely random-looking."
+      "p": "This generator uses your browser's cryptographically secure random number source, the same class of generator used for encryption keys. The result is genuinely unpredictable rather than merely random-looking. Every character type you tick appears at least once, so the password passes sites that demand a number or a symbol."
     },
     {
       "takeaways": [
@@ -111,7 +111,7 @@ const content: ToolContent = {
       "id": "cracking"
     },
     {
-      "p": "Average time for an offline attack at 10 billion guesses per second (the same assumption as our password strength checker), using this generator's 90-character set:"
+      "p": "Average time for an offline attack at 10 billion guesses per second (the fast-hash case in our password strength checker), using this generator's 90-character set:"
     },
     {
       "table": {

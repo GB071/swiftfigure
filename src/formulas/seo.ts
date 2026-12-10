@@ -74,29 +74,92 @@ export function keywordDensity(text: string, ignoreStop: boolean): [DensityRow[]
   return [top(ngrams(toks, 1, ignoreStop), total), top(ngrams(toks, 2, ignoreStop), total), top(ngrams(toks, 3, ignoreStop), total)];
 }
 
+/* ------------------------------------------------- Pixel width (shared) */
+
+/**
+ * Google cuts titles and descriptions by rendered width, not characters.
+ * Google publishes no limits; these are the widely used desktop estimates
+ * the articles cite: titles about 580 px in 20px Arial, descriptions about
+ * 920 px in 14px Arial.
+ */
+export const TITLE_FONT = "20px Arial";
+export const DESC_FONT = "14px Arial";
+export const TITLE_MAX_PX = 580;
+export const DESC_MAX_PX = 920;
+
+/** Text width in a CSS font (canvas measureText in the browser). */
+export type Measure = (text: string, font: string) => number;
+
+/** Canvas-based measurer, or null where there is no canvas (pre-rendering, tests). */
+export function canvasMeasure(): Measure | null {
+  if (typeof document === "undefined") return null;
+  let ctx: CanvasRenderingContext2D | null = null;
+  try {
+    ctx = document.createElement("canvas").getContext("2d");
+  } catch {
+    return null;
+  }
+  if (!ctx) return null;
+  const c = ctx;
+  return (text, font) => {
+    c.font = font;
+    return c.measureText(text).width;
+  };
+}
+
+/**
+ * The text as it would show within maxPx: whole if it fits, otherwise the
+ * longest start that fits with "..." added, cut back to the last space when
+ * there is one (Google breaks at a word).
+ */
+export function fitToWidth(text: string, maxPx: number, font: string, measure: Measure): string {
+  if (measure(text, font) <= maxPx) return text;
+  let lo = 0,
+    hi = text.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (measure(text.slice(0, mid).trimEnd() + "...", font) <= maxPx) lo = mid;
+    else hi = mid - 1;
+  }
+  let cut = text.slice(0, lo);
+  const space = cut.lastIndexOf(" ");
+  if (space > 0 && text[lo] !== " ") cut = cut.slice(0, space);
+  return cut.trimEnd() + "...";
+}
+
 /* ---------------------------------------------------- Meta description */
 
 export type LengthCheck = { status: string; color: string; pct: number; preview: string };
 
-/** Status bands: under 70 too short, 140-160 optimal, over 160 too long. */
-export function checkMetaDescription(v: string): LengthCheck & { chars: number; words: number } {
+/**
+ * Too long when wider than 920 px (over 160 characters until the width can be
+ * measured); otherwise under 70 characters too short, 140 or more optimal.
+ */
+export function checkMetaDescription(v: string, measure: Measure | null = null): LengthCheck & { chars: number; words: number; pixels: number } {
   const ch = v.length;
   const w = v.trim() ? v.trim().split(/\s+/).length : 0;
+  const px = measure ? Math.ceil(measure(v, DESC_FONT)) : 0;
+  const tooLong = measure ? px > DESC_MAX_PX : ch > 160;
   let status = "Good",
     color = "var(--success)";
-  if (ch < 70) [status, color] = ["Too short", "var(--warning)"];
-  else if (ch > 160) [status, color] = ["Too long", "var(--danger)"];
+  if (tooLong) [status, color] = ["Too long", "var(--danger)"];
+  else if (ch < 70) [status, color] = ["Too short", "var(--warning)"];
   else if (ch >= 140) [status, color] = ["Optimal", "var(--success)"];
-  return { chars: ch, words: w, status, color, pct: Math.min(100, (ch / 160) * 100), preview: ch > 160 ? v.slice(0, 157) + "..." : v };
+  return {
+    chars: ch,
+    words: w,
+    pixels: px,
+    status,
+    color,
+    pct: Math.min(100, measure ? (px / DESC_MAX_PX) * 100 : (ch / 160) * 100),
+    preview: measure ? fitToWidth(v, DESC_MAX_PX, DESC_FONT, measure) : ch > 160 ? v.slice(0, 157) + "..." : v,
+  };
 }
 
 /* ---------------------------------------------------------- Meta title */
 
-/** Font the title width is measured in (Google's desktop title). */
-export const TITLE_FONT = "20px Arial";
-
-/** `px` is the measured width (canvas measureText) before rounding up. */
-export function checkMetaTitle(v: string, width: number): LengthCheck & { chars: number; pixels: number } {
+/** `width` is the measured width (canvas measureText) before rounding up. */
+export function checkMetaTitle(v: string, width: number, measure: Measure | null = null): LengthCheck & { chars: number; pixels: number } {
   const ch = v.length;
   const px = Math.ceil(width);
   let status = "Good",
@@ -109,7 +172,7 @@ export function checkMetaTitle(v: string, width: number): LengthCheck & { chars:
     status,
     color,
     pct: Math.min(100, (px / 580) * 100),
-    preview: px > 580 ? v.slice(0, Math.floor((v.length * 580) / px)) + "..." : v,
+    preview: px <= 580 ? v : measure ? fitToWidth(v, TITLE_MAX_PX, TITLE_FONT, measure) : v.slice(0, Math.floor((v.length * 580) / px)) + "...",
   };
 }
 
@@ -117,7 +180,14 @@ export function checkMetaTitle(v: string, width: number): LengthCheck & { chars:
 
 export type SerpView = "desktop" | "mobile";
 
-export function serpPreview(title: string, url: string, desc: string, view: SerpView) {
+/**
+ * Desktop: title and description cut by pixel width (580 px and 920 px), the
+ * same measure as the meta title and description tools. Mobile: a phone-width
+ * box, title up to two lines and description up to three, cut by the browser
+ * (titleLines/descLines). Until widths can be measured, desktop falls back to
+ * 60 and 160 characters.
+ */
+export function serpPreview(title: string, url: string, desc: string, view: SerpView, measure: Measure | null = null) {
   const urlDisp = url
     .replace(/^https?:\/\//, "")
     .replace(/^www\./, "")
@@ -128,9 +198,15 @@ export function serpPreview(title: string, url: string, desc: string, view: Serp
     titleLimit = view === "desktop" ? 60 : 50;
   let t = title,
     d = desc;
-  if (t.length > titleLimit) t = t.slice(0, titleLimit - 3) + "...";
-  if (d.length > descLimit) d = d.slice(0, descLimit - 3) + "...";
-  return { urlDisp, titleSize, title: t, desc: d };
+  if (view === "mobile") return { urlDisp, titleSize, title: t, desc: d, titleLines: 2, descLines: 3 };
+  if (measure) {
+    t = fitToWidth(t, TITLE_MAX_PX, TITLE_FONT, measure);
+    d = fitToWidth(d, DESC_MAX_PX, DESC_FONT, measure);
+  } else {
+    if (t.length > titleLimit) t = t.slice(0, titleLimit - 3) + "...";
+    if (d.length > descLimit) d = d.slice(0, descLimit - 3) + "...";
+  }
+  return { urlDisp, titleSize, title: t, desc: d, titleLines: 1, descLines: 2 };
 }
 
 /* ------------------------------------------------------------------ UTM */

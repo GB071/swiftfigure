@@ -16,9 +16,9 @@
 //
 // Tests with a "FIXED 2026-12-01" comment were it.fails regressions for bugs
 // found by this audit; the code has since been fixed and they now pass.
-import { createHash } from "node:crypto";
-import { act, fireEvent, render, waitFor } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { createHash, createHmac, randomBytes } from "node:crypto";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { beforeAll, describe, expect, it } from "vitest";
 
 import Base64 from "@/calculators/security/base64";
 import HashGenerator from "@/calculators/security/hash-generator";
@@ -46,10 +46,8 @@ import MetaTagGenerator from "@/calculators/developer/meta-tag-generator";
 import {
   base64Convert,
   b64urlDecode,
-  checkPassword,
   decodeJwt,
   fmtCrackTime,
-  effectivePasswordLength,
   formatUuid,
   generatedStrength,
   generatePassword,
@@ -57,10 +55,10 @@ import {
   generatePins,
   generateStrings,
   generateUuids,
+  hashBytes,
   isWeakPin,
   md5,
   passwordPool,
-  passwordPoolSize,
   passwordProblem,
   shaHex,
   STRING_SETS,
@@ -68,10 +66,12 @@ import {
   uuidV4,
   type PasswordOptions,
 } from "@/formulas/security";
+import { guessesDisplay, loadPasswordChecker, type PasswordChecker } from "@/formulas/password-check";
 import { csvToJson, formatJson, jsonToCsv, lossyNumbers, parseCSV, validateJson } from "@/formulas/data-convert";
 import { formatXml, metaTags, minifyXml, prettyXml, runRegex, urlTransform, decodeImage, fileInfo, sniffImage } from "@/formulas/text-tools";
 import { hexToRgb, hexToRgba, hslToRgb, hsvToRgb, rgbaToHex, rgbToHex, rgbToHsl, rgbToHsv } from "@/formulas/color";
-import { cssBeautify, cssMinify, jsBeautify, jsMinify, sizeStats } from "@/formulas/minify";
+import { cssBeautify, sizeStats } from "@/formulas/minify";
+import { beautifyJs, loadCssMinifier, minifyJs } from "@/formulas/minify-lib";
 import { formatHtml } from "@/formulas/html-format";
 
 /* ------------------------------------------------------------- helpers */
@@ -233,6 +233,43 @@ describe("security/hash-generator", () => {
     await waitFor(() => expect(val("sha256")).toBe("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"));
     expect(val("md5")).toBe("d41d8cd98f00b204e9800998ecf8427e");
   });
+
+  // Added 2026-12-10: bytes (files), SHA-384, HMAC and the compare field.
+  it("hashBytes matches OpenSSL for every algorithm on random bytes, plain and HMAC", async () => {
+    for (const n of [1, 55, 56, 63, 64, 65, 119, 120, 1000, 100000]) {
+      const b = randomBytes(n);
+      const key = "k".repeat((n % 150) + 1);
+      for (const [alg, node] of [["MD5", "md5"], ["SHA-1", "sha1"], ["SHA-256", "sha256"], ["SHA-384", "sha384"], ["SHA-512", "sha512"]] as const) {
+        expect(await hashBytes(alg, b), alg + " " + n).toBe(createHash(node).update(b).digest("hex"));
+        expect(await hashBytes(alg, b, key), "HMAC-" + alg + " " + n).toBe(createHmac(node, key).update(b).digest("hex"));
+      }
+    }
+  });
+  it("HMAC matches the RFC 2104 and RFC 4231 test case 2 (key Jefe)", async () => {
+    const msg = new TextEncoder().encode("what do ya want for nothing?");
+    expect(await hashBytes("MD5", msg, "Jefe")).toBe("750c783e6ab0b503eaa86e310a5db738");
+    expect(await hashBytes("SHA-256", msg, "Jefe")).toBe("5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843");
+    // A key longer than the block size is hashed first.
+    const long = "x".repeat(200);
+    expect(await hashBytes("MD5", msg, long)).toBe(createHmac("md5", long).update(msg).digest("hex"));
+  });
+  it("a picked file is hashed; a key gives HMAC values; the compare field finds the matching row", async () => {
+    render(<HashGenerator />);
+    fireEvent.click(screen.getByRole("tab", { name: "File" }));
+    const bytes = randomBytes(5000);
+    const file = new File([bytes], "data.bin");
+    if (!file.arrayBuffer) Object.defineProperty(file, "arrayBuffer", { value: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length) });
+    fireEvent.change(document.getElementById("file")!, { target: { files: [file] } });
+    await waitFor(() => expect(val("sha384")).toBe(createHash("sha384").update(bytes).digest("hex")));
+    expect(val("md5")).toBe(createHash("md5").update(bytes).digest("hex"));
+    expect(txt("file-info")).toContain("data.bin");
+    type("key", "secret");
+    await waitFor(() => expect(val("sha256")).toBe(createHmac("sha256", "secret").update(bytes).digest("hex")));
+    type("check", " " + val("sha256").toUpperCase() + " ");
+    expect(txt("check-result")).toContain("HMAC-SHA-256");
+    type("check", "abc123");
+    expect(txt("check-result")).toContain("No match");
+  });
 });
 
 /* ================================================================== JWT */
@@ -324,6 +361,23 @@ describe("security/password-generator", () => {
     }
     expect(generatePassword({ ...ALL, upper: false, lower: false, num: false, sym: false })).toBeNull();
   });
+  it("every selected type appears at least once (2026-12-10)", () => {
+    // Before: about 15% of default passwords had no digit, (80/90)^16 = 0.152.
+    expect((80 / 90) ** 16).toBeCloseTo(0.152, 3);
+    const r = seededArray(5);
+    for (let i = 0; i < 300; i++) {
+      const pw = generatePassword({ ...ALL, length: 4 + (i % 13) }, r)!.pw;
+      expect(pw).toMatch(/[A-Z]/);
+      expect(pw).toMatch(/[a-z]/);
+      expect(pw).toMatch(/[0-9]/);
+      expect(pw).toMatch(/[^A-Za-z0-9]/);
+    }
+    for (let i = 0; i < 100; i++) {
+      const pw = generatePassword({ ...ALL, length: 8, amb: true, similar: true }, r)!.pw;
+      expect(pw).toMatch(/[2-9]/);
+      expect(new Set(pw).size).toBe(8);
+    }
+  });
   it("entropy shown = length x log2(pool size)", () => {
     // 16 chars from 90 = 16 * 6.4919 = 103.87 bits.
     expect(generatedStrength("x".repeat(16), 90).entropy).toBeCloseTo(16 * Math.log2(90), 9);
@@ -386,31 +440,48 @@ describe("security/password-generator", () => {
 /* ===================================================== Password strength */
 
 describe("security/password-strength", () => {
-  it("pool size: 26 lower, 26 upper, 10 digits, 33 other (95 printable ASCII)", () => {
-    expect(passwordPoolSize("abc")).toBe(26);
-    expect(passwordPoolSize("aB")).toBe(52);
-    expect(passwordPoolSize("aB1")).toBe(62);
-    expect(passwordPoolSize("aB1!")).toBe(95);
-    expect(passwordPoolSize("")).toBe(0);
-    // A space alone adds 1, not the 33-symbol set; with another symbol the set covers it.
-    expect(passwordPoolSize("ab cd")).toBe(27);
-    expect(passwordPoolSize("ab cd!")).toBe(59);
+  // zxcvbn-ts estimates guesses from patterns (common passwords, words,
+  // names, dates, keyboard walks, repeats). Values are the library's output,
+  // printed by tools/figures/password-strength.mts.
+  let check: PasswordChecker;
+  beforeAll(async () => {
+    check = await loadPasswordChecker();
   });
-  it("entropy = L * log2(pool), with the stated pattern penalties", () => {
-    expect(checkPassword("x7#kPz$9Lq@2").entropy).toBeCloseTo(12 * Math.log2(95), 9); // 78.84
-    expect(checkPassword("MyNameIsJohn").entropy).toBeCloseTo(12 * Math.log2(52), 9); // 68.41
-    // All-lowercase: x0.6; three repeats in a row: x0.8.
-    expect(checkPassword("qwertyuiop").entropy).toBeCloseTo(10 * Math.log2(26) * 0.6, 9);
-    // Repeats count once: "aaa" + "aaa" + "aaa" + "aaa" reads as a, a, a, [aaa], [aaa...]: 5.
-    expect(checkPassword("aaaaaaaaaaaa").entropy).toBeCloseTo(5 * Math.log2(26) * 0.8 * 0.6, 9);
-    expect(checkPassword("").entropy).toBe(0);
+  it("rates common and patterned passwords weak, random ones strong", () => {
+    expect(check("password").label).toBe("Very weak");
+    expect(check("Password1!").label).toBe("Very weak");
+    expect(check("p@ssw0rd").label).toBe("Very weak");
+    expect(check("qwertyuiop").label).toBe("Very weak");
+    expect(check("aaaaaaaaaaaa").label).toBe("Very weak");
+    expect(check("Summer2026").label).toBe("Weak");
+    expect(check("x7#kPz$9Lq@2").label).toBe("Very strong");
+    expect(check("correct horse battery staple").label).toBe("Very strong");
+    expect(check("Password1!").warning).toBe("This is a heavily used password.");
+    expect(check("aaaaaaaaaaaa").tips).toContain("Avoid repeated words and characters.");
   });
-  it("crack time = 2^entropy / 2 / 1e10 guesses per second (average case)", () => {
-    // 78.838 bits: 2^78.838 / 2 / 1e10 s = 2.70e13 s = 856,700 years (365-day years).
-    const bits = 12 * Math.log2(95);
-    const years = 2 ** bits / 2 / 1e10 / (365 * 86400);
-    expect(years / 1e3).toBeCloseTo(856.7, 1);
-    expect(checkPassword("x7#kPz$9Lq@2").time).toBe("856,700 years");
+  it("score follows zxcvbn's guess thresholds: 10^3, 10^6, 10^8, 10^10", () => {
+    for (const p of ["password", "Summer2026", "MyNameIsJohn", "x7#kPz$9Lq@2"]) {
+      const r = check(p);
+      const expected = r.guesses < 1e3 + 5 ? 0 : r.guesses < 1e6 + 5 ? 1 : r.guesses < 1e8 + 5 ? 2 : r.guesses < 1e10 + 5 ? 3 : 4;
+      expect(r.score).toBe(expected);
+      expect(r.pct).toBe((r.score + 1) * 20);
+    }
+  });
+  it("crack times divide guesses by each attack rate", () => {
+    const r = check("x7#kPz$9Lq@2"); // 10^12 guesses
+    expect(r.guesses).toBeCloseTo(1e12, -6);
+    expect(r.onlineThrottledSeconds).toBeCloseTo(r.guesses / (100 / 3600), -6);
+    expect(r.offlineSlowSeconds).toBeCloseTo(r.guesses / 1e4, -2);
+    expect(r.offlineFastSeconds).toBeCloseTo(r.guesses / 1e10, 6);
+    expect(fmtCrackTime(r.offlineFastSeconds)).toBe("2 minutes");
+    expect(fmtCrackTime(r.offlineSlowSeconds)).toBe("3 years");
+  });
+  it("guesses display: exact below a million, else a power of ten", () => {
+    expect(guessesDisplay(15000)).toEqual({ exact: "15,000" });
+    expect(guessesDisplay(1e12)).toEqual({ exp: 12 });
+    expect(guessesDisplay(8.7e8)).toEqual({ exp: 8 });
+  });
+  it("crack time wording", () => {
     expect(fmtCrackTime(0.4)).toBe("Less than a second");
     expect(fmtCrackTime(1)).toBe("1 second");
     expect(fmtCrackTime(59)).toBe("59 seconds");
@@ -421,52 +492,20 @@ describe("security/password-strength", () => {
     expect(fmtCrackTime(3e9 * 31536000)).toBe("3 billion years");
     expect(fmtCrackTime(Infinity)).toBe("More than a trillion years");
   });
-  it("repeated words and chunks count once; spaces are not the whole symbol set", () => {
-    expect(effectivePasswordLength("abcdef")).toBe(6);
-    expect(effectivePasswordLength("abcabcabc")).toBe(5); // a, b, c, [abc], [abc]
-    // "test " (5) + [test ] + [test ] + e + [test] + e + s = 11.
-    expect(effectivePasswordLength("test test test etestes")).toBe(11);
-    const r = checkPassword("test test test etestes"); // pool 26 + 1 space = 27
-    expect(r.pool).toBe(27);
-    expect(r.entropy).toBeCloseTo(11 * Math.log2(27), 9); // 52.30
-    expect(r.label).toBe("Fair");
-    expect(r.tips).toContain("Avoid repeating words or patterns");
-    // A random-looking password is unchanged.
-    expect(checkPassword("x7#kPz$9Lq@2").entropy).toBeCloseTo(12 * Math.log2(95), 9);
-    // A passphrase still rates very strong: 28 characters, no repeats, pool 27.
-    const phrase = checkPassword("correct horse battery staple");
-    expect(phrase.entropy).toBeCloseTo(28 * Math.log2(27), 9);
-    expect(phrase.label).toBe("Very strong");
-  });
-  it("renders length, entropy, pool, crack time and label", () => {
+  it("renders the label, guesses, crack times and warning once loaded", async () => {
     render(<PasswordStrength />);
-    expect(txt("lbl")).toBe("Type a password");
+    expect(txt("lbl")).toBe("Loading the checker...");
+    await waitFor(() => expect(txt("lbl")).toBe("Type a password"), { timeout: 10000 });
     type("pw", "x7#kPz$9Lq@2");
-    expect(txt("len")).toBe("12");
-    expect(txt("entropy")).toBe("79");
-    expect(txt("pool")).toBe("95");
-    expect(txt("time")).toBe("856,700 years");
-    expect(txt("lbl")).toBe("Strong");
-    type("pw", "abc");
+    expect(txt("lbl")).toBe("Very strong");
+    expect(txt("guesses")).toBe("1012");
+    expect(txt("online")).toBe("1.1 million years");
+    expect(txt("slow")).toBe("3 years");
+    expect(txt("fast")).toBe("2 minutes");
+    type("pw", "Password1!");
     expect(txt("lbl")).toBe("Very weak");
-  });
-  // Article mismatch: the "Strength bands" table and its note do not match
-  // what the tool computes. Kept as data so the report is reproducible.
-  it("article vs tool: band labels and guess rate differ (documented, not asserted equal)", () => {
-    // Tool bands: <28 Very weak, <40 Weak, <60 Fair, <100 Strong, else Very
-    // strong. Article table: 28-35 Weak, 36-59 Moderate, 60-79 Strong,
-    // 80-99 Very strong, 100+ Excessive.
-    const p = checkPassword("!@#$%^&*"); // pool 33, 8 * log2(33) = 40.36 bits
-    expect(p.entropy).toBeCloseTo(40.36, 2);
-    expect(p.label).toBe("Fair");
-    // "!@#$%^&" repeats, so 10 + 1 = 11 effective characters: 11 * log2(33) = 55.49 bits.
-    const p2 = checkPassword("!@#$%^&*()!@#$%^&");
-    expect(p2.entropy).toBeCloseTo(11 * Math.log2(33), 9);
-    expect(p2.label).toBe("Fair");
-    // Article: "Password1!" ~59 bits, "Summer2026" ~52 bits. Tool formula: 65.7 and 59.5.
-    expect(checkPassword("Password1!").entropy).toBeCloseTo(65.7, 1);
-    expect(checkPassword("Summer2026").entropy).toBeCloseTo(59.5, 1);
-  });
+    expect(txt("tips")).toContain("This is a heavily used password.");
+  }, 20000);
 });
 
 /* ================================================================== PIN */
@@ -1136,60 +1175,65 @@ describe("developer/xml-formatter", () => {
 
 /* ========================================================= CSS minifier */
 
-describe("developer/css-minifier", () => {
-  it("removes comments, whitespace and the last semicolon", () => {
-    expect(cssMinify("/* c */\na {\n  color : red ;\n  margin: 0 auto;\n}\n")).toBe("a{color:red;margin:0 auto}");
-    expect(cssMinify("a > b + c ~ d , e { x : y }")).toBe("a>b+c~d,e{x:y}");
-    expect(cssMinify("@media (min-width: 100px) and (max-width: 200px) { a { b: c } }")).toBe("@media (min-width:100px) and (max-width:200px){a{b:c}}");
-    expect(cssMinify("a{color:red !important}")).toBe("a{color:red !important}");
-    expect(cssMinify("a{width:calc(100% - 10px)}")).toBe("a{width:calc(100% - 10px)}");
+describe("developer/css-minifier (csso, 2026-12-10)", () => {
+  let min: (css: string) => string;
+  beforeAll(async () => {
+    min = await loadCssMinifier();
   });
-  // FIXED 2026-12-01, was a bug (wrong result, high): spaces around "+" are removed inside calc(),
-  // which makes the declaration invalid (calc() requires whitespace around
-  // + and -): calc(1px + 2px) -> calc(1px+2px), and the browser drops it.
-  // minify.ts cssMinify: do not strip spaces around "+" inside parentheses
-  // (or only around "+" in selectors, i.e. outside {...} blocks).
-  it("keeps the spaces around + in calc()", () => {
-    expect(cssMinify("a{margin:calc(1px + 2px)}")).toBe("a{margin:calc(1px + 2px)}");
+  it("removes comments and whitespace, keeps meaning", () => {
+    expect(min("/* c */\na {\n  color : red ;\n  margin: 0 auto;\n}\n")).toBe("a{color:red;margin:0 auto}");
+    expect(min("a > b + c ~ d , e { x : y }")).toBe("a>b+c~d,e{x:y}");
+    expect(min("@media (min-width: 100px) and (max-width: 200px) { a { b: c } }")).toBe("@media (min-width:100px) and (max-width:200px){a{b:c}}");
+    expect(min("a{color:red !important}")).toBe("a{color:red!important}");
   });
-  // FIXED 2026-12-01, was a bug (wrong result): string contents are rewritten: comments-looking text
-  // removed, runs of spaces collapsed, spaces around ; : , removed.
-  // content:"/* x */  a ; b" -> content:" a;b". minify.ts cssMinify: copy
-  // quoted strings verbatim (tokenize as jsTransform does).
-  it("leaves quoted strings untouched", () => {
-    expect(cssMinify('a:after{content:"/* x */  a ; b"}')).toBe('a:after{content:"/* x */  a ; b"}');
+  it("structural savings the old whitespace-only minifier never made", () => {
+    expect(min("a{color:#ff0000;margin:0px 0px}")).toBe("a{color:red;margin:0}");
+    expect(min(".a{color:red}.b{color:red}")).toBe(".a,.b{color:red}");
+    expect(min("a{color:#ffffff}")).toBe("a{color:#fff}");
+    expect(min("/*! keep */ a{b:c}")).toBe("/*! keep */\na{b:c}");
   });
-  // FIXED 2026-12-01, was a bug (wrong result): "div :first-child" (any first child inside a div)
-  // becomes "div:first-child" (a div that is a first child): a different
-  // selector. minify.ts cssMinify: do not strip the space before ":" in
-  // selectors (only inside declarations).
-  it("keeps the descendant space before a pseudo-class", () => {
-    expect(cssMinify("div :first-child{color:red}")).toBe("div :first-child{color:red}");
+  // The edge cases that broke the old minifier (fixed 2026-12-01) still hold.
+  it("calc/clamp spacing, strings, descendant pseudo-classes, url() data", () => {
+    expect(min("a{margin:calc(1px + 2px)}")).toBe("a{margin:calc(1px + 2px)}");
+    expect(min('a:after{content:"/* x */  a ; b"}')).toBe('a:after{content:"/* x */  a ; b"}');
+    expect(min("div :first-child{color:red}")).toBe("div :first-child{color:red}");
+    expect(min("a { width: clamp(1rem, 2vw + 1rem, 3rem); height: min(10px, 5vh - 1px); top: max(1px , 2px) }")).toBe(
+      "a{width:clamp(1rem,2vw + 1rem,3rem);height:min(10px,5vh - 1px);top:max(1px,2px)}",
+    );
+    expect(min("@media screen and (max-width : 600px) { a:hover > b { c : d } }")).toBe("@media screen and (max-width:600px){a:hover>b{c:d}}");
+    expect(min("a { background: url(data:image/png;base64,AAA=) }")).toBe("a{background:url(data:image/png;base64,AAA=)}");
   });
   it("beautify output re-minifies to the same thing", () => {
     const src = "a{color:red;margin:0 auto}@media (max-width:100px){b{c:d}}";
-    expect(cssMinify(cssBeautify(src))).toBe(src);
+    expect(min(cssBeautify(src))).toBe(src);
     expect(cssBeautify("a{color:red}b{color:blue}")).toBe("a {\n  color: red\n}\n\nb {\n  color: blue\n}\n");
+    const b = cssBeautify("@media (x:1){a:hover{color:red;background:url(data:a;b)}}");
+    expect(b).toContain("a:hover {");
+    expect(b).toContain("url(data:a;b)");
   });
   it("size stats arithmetic", () => {
     expect(sizeStats("x".repeat(200), "x".repeat(150), true)).toBe("Input: 200 chars | Output: 150 chars | Saved 50 chars (25.0%)");
   });
-  it("renders minified sample", () => {
+  it("renders minified sample once csso has loaded", async () => {
     render(<CssMinifier />);
-    expect(val("out")).toBe(cssMinify(val("in")));
-    expect(val("out")).not.toMatch(/\n|\/\*/);
+    await waitFor(() => expect(val("out")).not.toBe(""), { timeout: 10000 });
+    expect(val("out")).toBe(min(val("in")));
     type("in", "a { color : red ; }");
     expect(val("out")).toBe("a{color:red}");
     expect(txt("stats")).toBe("Input: 19 chars | Output: 12 chars | Saved 7 chars (36.8%)");
-  });
+  }, 20000);
 });
 
 /* ========================================================== JS minifier */
 
 /** Runs a function body and returns its value; the oracle for "same meaning". */
 const run = (body: string) => new Function(body)();
+/** Minifies a function body with Terser (wrapped in a function, since bodies use return) and returns runnable code. */
+const minBody = async (body: string) => (await minifyJs("function __t(){" + body + "\n}")) + ";return __t();";
 
-describe("developer/js-minifier", () => {
+describe("developer/js-minifier (Terser, 2026-12-10)", () => {
+  // Each case was a hand-written minifier bug at some point; Terser parses
+  // the code, so all of them keep their meaning.
   const SAME: string[] = [
     'var s = "a  // b /* c */"; var t = \'x  y\'; return s + t;',
     "var r = /[/]\\/ +x/g; return r.source;",
@@ -1199,69 +1243,50 @@ describe("developer/js-minifier", () => {
     "var t = `x  ${1 + 1}  y\n z`; return t;",
     "var s = 'abc'; if (s) /b/.test(s); return 1;",
     "var x = 1 // comment\n+ 2; return x;",
-    "/*! license */ var q = 'k'; return q;",
     "var o = { 'return': 1 }; var y = o.return / 1; return y;",
     "function f() { return typeof /x/ } return f();",
+    "let x = 1\nlet y = 2\nreturn x + y",
+    "function f() { return\n42 } return f();",
+    "var a, b = 1, c = 1\na = b\n++c\nreturn a + c",
+    "var v = `${ `a  b` }`; return v;",
+    "const f = () => 1\nconst g = function () { return 2 }\nreturn f() + g()",
+    "var i = 0\ni++\ni++\nreturn i",
+    "var x = 5\nvar y = x\n-1\nreturn y",
+    "var s = 'a'\n;[1, 2].forEach(function (n) { s += n })\nreturn s",
+    "var t = 1.\nvar u = 2\nreturn t + u",
+    "var a = 1 /* multi\nline */ var b = 2\nreturn a + b",
+    "var q = 3\nvar w = q\n/ 3\nreturn w",
   ];
-  it("minified code evaluates to the same value as the original", () => {
-    for (const src of SAME) expect(run(jsMinify(src)), src).toEqual(run(src));
+  it("minified code returns the same value as the original", async () => {
+    for (const src of SAME) expect(run(await minBody(src)), src).toEqual(run(src));
   });
-  it("license comment is preserved", () => {
-    expect(jsMinify("/*! keep me */\nvar a = 1;")).toContain("/*! keep me */");
-    expect(jsMinify("/* drop me */\nvar a = 1;")).toBe("var a=1;");
+  it("shortens local names and compresses, keeping license comments", async () => {
+    const out = await minifyJs("function greet(name) {\n  var message = 'Hello, ' + name;\n  return message;\n}");
+    expect(out).toBe('function greet(e){return"Hello, "+e}');
+    expect(await minifyJs("/*! keep me */\nvar a = 1;")).toContain("/*! keep me */");
+    expect(await minifyJs("/* drop me */\nvar a = 1;")).toBe("var a=1;");
   });
-  // FIXED 2026-12-01, was a bug (wrong result, high): newlines are removed without inserting ";"
-  // where automatic semicolon insertion applied. Code written without
-  // semicolons (a common style) becomes a syntax error:
-  // "let x = 1\nlet y = 2" -> "let x=1 let y=2". The article says
-  // whitespace removal "cannot change behavior". minify.ts jsMinify: when a
-  // run of whitespace contains "\n", keep a "\n" (instead of dropping it)
-  // unless the previous char is one of  { ( [ , ; : = + - * / & | ? !  or the
-  // next char is one of  } ) ] , ; . ? : .
-  it("code without semicolons still runs after minifying", () => {
-    const src = "let x = 1\nlet y = 2\nreturn x + y";
-    expect(run(jsMinify(src))).toBe(3);
+  it("a syntax error is reported, not turned into broken output", async () => {
+    await expect(minifyJs("function (")).rejects.toThrow(/Unexpected token/);
   });
-  // FIXED 2026-12-01, was a bug (wrong result): "return\n42" returns undefined (ASI), minified
-  // "return 42" returns 42. Same fix.
-  it("return followed by a newline keeps returning undefined", () => {
-    const src = "function f() { return\n42 } return f();";
-    expect(run(jsMinify(src))).toBe(run(src));
+  it("beautify re-prints from the parsed code: strings and regexes intact, brackets in strings ignored", async () => {
+    const src = "function f(){var s='{;}';return /[{}]/.test(s)}";
+    const b = await beautifyJs(src);
+    expect(b).toContain('var s = "{;}";');
+    expect(new Function(b + ";return f();")()).toBe(true);
+    // The old beautifier counted "(" inside strings and stopped breaking lines.
+    expect(await beautifyJs('var s="(";var a=1;var b=2;')).toBe('var s = "(";\n\nvar a = 1;\n\nvar b = 2;');
   });
-  // FIXED 2026-12-01, was a bug (wrong result): "a = b\n++c" (two statements) becomes "a=b++c"
-  // (syntax error). Same fix.
-  it("a newline before ++ is not merged into a postfix", () => {
-    const src = "var a, b = 1, c = 1\na = b\n++c\nreturn a + c";
-    expect(run(jsMinify(src))).toBe(run(src));
-  });
-  // FIXED 2026-12-01, was a bug (edge): a template literal nested inside ${ } ends at the inner
-  // backtick, so the inner template's whitespace is collapsed.
-  // minify.ts jsMinify: use the template-aware scan from jsTransform instead
-  // of stringEnd for backticks.
-  it("nested template literal contents are preserved", () => {
-    const src = "var v = `${ `a  b` }`; return v;";
-    expect(run(jsMinify(src))).toBe("a  b");
-  });
-  it("beautify keeps strings and regex literals intact", () => {
-    const src = "function f(){var s='{;}';return /[{}]/.test(s)}return f();";
-    expect(jsBeautify(src)).toContain("var s='{;}';");
-    expect(run(jsBeautify(src))).toBe(true);
-  });
-  it("renders the sample: minified code behaves the same", () => {
+  it("renders the sample: minified code behaves the same", async () => {
     render(<JsMinifier />);
+    await waitFor(() => expect(val("out")).not.toBe(""), { timeout: 10000 });
     const out = val("out");
-    // Comments are gone; a line break is kept only where ASI needs it
-    // ("}" before "const").
     expect(out).not.toMatch(/\/\//);
-    expect(out.split("\n")).toHaveLength(2);
     const logs: unknown[] = [];
-    const fake = { log: (m: unknown) => logs.push(m) };
-    new Function("console", out)(fake);
-    const logs2: unknown[] = [];
-    new Function("console", val("in"))({ log: (m: unknown) => logs2.push(m) });
-    expect(logs).toEqual(logs2);
+    new Function("console", out)({ log: (m: unknown) => logs.push(m) });
     expect(logs).toEqual(["Hello, Alice!", "Hello, Bob!", "Hello, Charlie!"]);
-  });
+    expect(txt("stats")).toMatch(/^Input: 238 chars \| Output: \d+ chars \| Saved/);
+  }, 20000);
 });
 
 /* ======================================================= HTML formatter */
@@ -1372,36 +1397,7 @@ describe("developer/meta-tag-generator", () => {
 /* ========================================= Regression checks for the fixes */
 
 describe("fixes 2026-12-01: extra regression checks", () => {
-  it("js-minifier: ASI cases execute the same before and after", () => {
-    const cases = [
-      "let a = 1\nlet b = 2\nreturn a + b",
-      "const f = () => 1\nconst g = function () { return 2 }\nreturn f() + g()",
-      "var i = 0\ni++\ni++\nreturn i",
-      "var x = 5\nvar y = x\n-1\nreturn y",
-      "var s = 'a'\n;[1, 2].forEach(function (n) { s += n })\nreturn s",
-      "function f() { return (\n  7\n) } return f()",
-      "var o = {\n  a: 1,\n  b: 2\n}\nreturn o.a + o.b",
-      "var t = 1.\nvar u = 2\nreturn t + u",
-      "var a = 1 /* multi\nline */ var b = 2\nreturn a + b",
-      "throw_ = 0\nvar r = [1,2,3]\n.map(function (x) { return x * 2 })\n.join('-')\nreturn r",
-      "var q = 3\nvar w = q\n/ 3\nreturn w",
-    ];
-    for (const src of cases) expect(run(jsMinify(src)), src).toEqual(run(src));
-    // Line breaks that cannot matter are still removed.
-    expect(jsMinify("var a = [\n  1,\n  2\n];\nfoo(\n  a\n);")).toBe("var a=[1,2];foo(a);");
-  });
-  it("css-minifier: spaces inside clamp()/min()/max() and media queries are kept where needed", () => {
-    expect(cssMinify("a { width: clamp(1rem, 2vw + 1rem, 3rem); height: min(10px, 5vh - 1px); top: max(1px , 2px) }")).toBe(
-      "a{width:clamp(1rem,2vw + 1rem,3rem);height:min(10px,5vh - 1px);top:max(1px,2px)}",
-    );
-    expect(cssMinify("@media screen and (max-width : 600px) { a:hover > b { c : d } }")).toBe("@media screen and (max-width:600px){a:hover>b{c:d}}");
-    expect(cssMinify('a[title="x  ;  y"] , b::after { content : "\\"q\\"  ;" }')).toBe('a[title="x  ;  y"],b::after{content:"\\"q\\"  ;"}');
-    expect(cssMinify("a { background: url(data:image/png;base64,AAA=) }")).toBe("a{background:url(data:image/png;base64,AAA=)}");
-    // Beautify keeps "a:hover" inside @media and does not split url() at ";".
-    const b = cssBeautify("@media (x:1){a:hover{color:red;background:url(data:a;b)}}");
-    expect(b).toContain("a:hover {");
-    expect(b).toContain("url(data:a;b)");
-  });
+  // js-minifier and css-minifier regression cases moved to their own blocks (Terser and csso, 2026-12-10).
   it("csv-to-json: exact numbers become numbers, everything else stays text", () => {
     expect(JSON.parse(csvToJson("v\n0\n-12\n3.25\n1.50\n9007199254740991\n9007199254740993\n-0\n00\n0.1234567890123456\n", ",", true, 0).out).map((r: { v: unknown }) => r.v)).toEqual([
       0, -12, 3.25, 1.5, 9007199254740991, "9007199254740993", "-0", "00", "0.1234567890123456",

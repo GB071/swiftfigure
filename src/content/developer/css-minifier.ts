@@ -6,7 +6,7 @@ const content: ToolContent = {
   "intro": "Paste CSS and minify for production, or beautify minified CSS with proper indentation.",
   "title": "CSS Minifier &amp; Beautifier - Compress Stylesheets",
   "ogTitle": "CSS Minifier &amp; Beautifier",
-  "description": "Free CSS minifier and beautifier. Strip comments and whitespace for production, or reformat minified CSS for readability, in your browser.",
+  "description": "Free CSS minifier and beautifier using csso: shorter colors and values, merged rules, no comments or whitespace, or reformat minified CSS.",
   "keywords": "CSS minifier, minify CSS, CSS compressor, CSS beautifier, format CSS, optimize CSS",
   "features": "Minification and beautification, comment stripping, size comparison",
   "appCategory": "DeveloperApplication",
@@ -85,22 +85,22 @@ const content: ToolContent = {
             "Shorten hex colors",
             "#FFFFFF",
             "#FFF",
-            "No"
+            "Yes"
           ],
           [
             "Trim zero units",
             "0px",
             "0",
-            "No"
+            "Yes"
           ],
           [
             "Drop leading zeros",
             "0.5em",
             ".5em",
-            "No"
+            "Yes"
           ]
         ],
-        "note": "More aggressive minifiers also rewrite values like the last three rows, merge duplicate selectors and reorder properties. This tool performs the safe transformations only: it never changes a value, keeps quoted strings exactly as written, keeps the spaces calc() needs around + and -, and keeps the space in selectors such as div :first-child."
+        "note": "This tool uses csso, which also merges rules with the same declarations (.a{color:red}.b{color:red} becomes .a,.b{color:red}). It keeps quoted strings exactly as written, the spaces calc() needs around + and -, and the space in selectors such as div :first-child."
       }
     },
     {
@@ -195,11 +195,11 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "What does minifying CSS do?",
-      "a": "It removes everything the browser does not need - comments, indentation, line breaks, spaces around colons and braces, and the final semicolon in each block. The stylesheet behaves identically and is typically 20 to 40 percent smaller."
+      "a": "It removes everything the browser does not need - comments, indentation, line breaks, spaces around colons and braces, and the final semicolon in each block. This tool also shortens colors and values and merges duplicate rules. The stylesheet behaves identically; the sample on this page is 24.8% smaller."
     },
     {
       "q": "How much does minification actually save?",
-      "a": "Around 20 to 40 percent of raw size, but only a few extra percentage points once gzip or Brotli compression is applied, because those algorithms already compress whitespace very effectively. It is worth doing, but it is not the dominant factor."
+      "a": "The sample on this page loses 24.8% of its raw size, but only a few extra percentage points once gzip or Brotli compression is applied, because those algorithms already compress whitespace very effectively. It is worth doing, but it is not the dominant factor."
     },
     {
       "q": "Is minified CSS slower to parse?",

@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { checkMetaTitle, TITLE_FONT } from "@/formulas/seo";
-
-type Measure = (s: string) => number;
+import { canvasMeasure, checkMetaTitle, TITLE_FONT, type Measure } from "@/formulas/seo";
 
 export default function Calculator() {
   const [text, setText] = useState("Your Page Title - Brand Name");
@@ -11,14 +9,12 @@ export default function Calculator() {
   // it is ready (pre-rendering) the width reads as 0.
   const [measure, setMeasure] = useState<Measure | null>(null);
   useEffect(() => {
-    const ctx = document.createElement("canvas").getContext("2d");
-    if (!ctx) return;
-    ctx.font = TITLE_FONT;
+    const m = canvasMeasure();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- canvas exists only in the browser
-    setMeasure(() => (s: string) => ctx.measureText(s).width);
+    if (m) setMeasure(() => m);
   }, []);
 
-  const r = checkMetaTitle(text, measure ? measure(text) : 0);
+  const r = checkMetaTitle(text, measure ? measure(text, TITLE_FONT) : 0, measure);
 
   return (
     <>

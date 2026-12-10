@@ -47,3 +47,12 @@ console.log(`2,500 rebate then 27,500 at 3%: payment ${m(reb2.payment)} interest
 console.log("\n== Ratios quoted in the article");
 const lo = amortizingLoan(25000, 3, 5), hi = amortizingLoan(25000, 18, 5);
 console.log(`interest at 18% / interest at 3%: ${(hi.interest / lo.interest).toFixed(2)}`);
+
+console.log("\n== Worked example with the More options inputs (carLoan, 2026-12-10)");
+{
+  const { carLoan } = await import("../../src/formulas/car-loan.ts");
+  const r = carLoan({ price: 30000, down: 3000, tradeIn: 8000, owed: 5000, taxPct: 6, taxAfterTradeIn: true, fees: 500, ratePct: 6, years: 5 });
+  console.log(`tax ${m(r.tax)} equity ${m(r.equity)} financed ${m(r.financed)} payment ${m(r.payment)} interest ${m(r.interest)} total of payments ${m(r.totalPaid)} total cost ${m(r.totalCost)}`);
+  const full = carLoan({ price: 30000, down: 3000, tradeIn: 8000, owed: 5000, taxPct: 6, taxAfterTradeIn: false, fees: 500, ratePct: 6, years: 5 });
+  console.log(`same, tax on full price: tax ${m(full.tax)} financed ${m(full.financed)} payment ${m(full.payment)}`);
+}

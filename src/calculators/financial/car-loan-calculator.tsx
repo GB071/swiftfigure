@@ -2,23 +2,46 @@
 
 import { useState } from "react";
 import { Donut, OverTimeChart } from "@/components/charts";
-import { CurrencyPicker, Money, SliderField } from "@/components/controls";
+import { CurrencyPicker, ModeTabs, Money, MoreOptions, SliderField } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { useCurrency, useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
-import { amortizingLoan, loanYearByYear } from "@/formulas/loan";
+import { carLoan, carLoanProblem, type CarLoanInput } from "@/formulas/car-loan";
+import { loanYearByYear } from "@/formulas/loan";
 
 export default function Calculator() {
   const [amount, setAmount] = useState("25000");
   const [rate, setRate] = useState("7");
   const [term, setTerm] = useState("5");
+  // Added 2026-12-10: down payment, trade-in, sales tax and fees. All start at
+  // zero, so the price is the amount financed until one is set.
+  const [down, setDown] = useState("0");
+  const [tradeIn, setTradeIn] = useState("0");
+  const [owed, setOwed] = useState("0");
+  const [tax, setTax] = useState("0");
+  const [taxAfterTradeIn, setTaxAfterTradeIn] = useState<"after" | "full">("after");
+  const [fees, setFees] = useState("0");
 
-  const P = num(amount);
-  const { payment, total, interest } = amortizingLoan(P, num(rate), num(term));
-  // No amount or no term: nothing to repay, so show dashes and a notice
+  const input: CarLoanInput = {
+    price: num(amount),
+    down: num(down),
+    tradeIn: num(tradeIn),
+    owed: num(owed),
+    taxPct: num(tax),
+    taxAfterTradeIn: taxAfterTradeIn === "after",
+    fees: num(fees),
+    ratePct: num(rate),
+    years: num(term),
+  };
+  const r = carLoan(input);
+  const problem = carLoanProblem(input);
+  const P = r.financed;
+  const { payment, totalPaid: total, interest } = r;
+  const extras = input.down + input.tradeIn + input.owed + input.taxPct + input.fees !== 0;
+  // No price or no term: nothing to repay, so show dashes and a notice
   // rather than a $0 payment or a negative interest figure.
-  const valid = P > 0 && num(term) > 0;
+  const valid = !problem;
   const dash = <>-</>;
   const f = useFormat();
   const { symbol } = useCurrency();
@@ -34,7 +57,7 @@ export default function Calculator() {
         <CurrencyPicker />
         <SliderField
           id="amount"
-          label="Loan amount"
+          label="Vehicle price"
           value={amount}
           onChange={setAmount}
           min={1000}
@@ -64,9 +87,70 @@ export default function Calculator() {
           suffix="Yr"
           bounds={["1 Yr", "8 Yr"]}
         />
-        {!valid && (
+        <MoreOptions changed={extras}>
+          <SliderField id="down" label="Down payment" value={down} onChange={setDown} min={0} max={50000} step={500} inputMax={100000000} prefix="currency" bounds={["0", "50K"]} />
+          <SliderField id="tradein" label="Trade-in value" value={tradeIn} onChange={setTradeIn} min={0} max={50000} step={500} inputMax={100000000} prefix="currency" bounds={["0", "50K"]} />
+          <SliderField
+            id="owed"
+            label={
+              <>
+                Owed on the trade-in <span className="label-hint">what is left on its loan</span>
+              </>
+            }
+            value={owed}
+            onChange={setOwed}
+            min={0}
+            max={50000}
+            step={500}
+            inputMax={100000000}
+            prefix="currency"
+            bounds={["0", "50K"]}
+          />
+          <SliderField
+            id="tax"
+            label={
+              <>
+                Sales tax <span className="label-hint">your state and local rate; 0 where VAT is in the price</span>
+              </>
+            }
+            value={tax}
+            onChange={setTax}
+            min={0}
+            max={12}
+            step={0.05}
+            inputMax={30}
+            suffix="%"
+            bounds={["0%", "12%"]}
+          />
+          <ModeTabs
+            ariaLabel="What the sales tax is charged on"
+            value={taxAfterTradeIn}
+            onChange={setTaxAfterTradeIn}
+            modes={[
+              { value: "after", label: "Tax on price minus trade-in" },
+              { value: "full", label: "Tax on full price" },
+            ]}
+          />
+          <SliderField
+            id="fees"
+            label={
+              <>
+                Fees added to the loan <span className="label-hint">documentation, title and registration</span>
+              </>
+            }
+            value={fees}
+            onChange={setFees}
+            min={0}
+            max={5000}
+            step={50}
+            inputMax={100000000}
+            prefix="currency"
+            bounds={["0", "5K"]}
+          />
+        </MoreOptions>
+        {problem && (
           <Notice tone="warning" id="problem">
-            Enter a loan amount and a loan term above zero.
+            {problem}
           </Notice>
         )}
       </div>
@@ -86,11 +170,19 @@ export default function Calculator() {
         />
         <div className="result-breakdown">
           <div className="result-row principal">
-            <div className="key">Principal</div>
+            <div className="key">{extras ? "Amount financed" : "Principal"}</div>
             <div className="value" id="principal">
-              <Money value={P} decimals={2} />
+              {valid ? <Money value={P} decimals={2} /> : dash}
             </div>
           </div>
+          {valid && input.taxPct > 0 && (
+            <div className="result-row">
+              <div className="key">Sales tax</div>
+              <div className="value" id="sales-tax">
+                <Money value={r.tax} decimals={2} />
+              </div>
+            </div>
+          )}
           <div className="result-row interest">
             <div className="key">Total interest</div>
             <div className="value" id="interest">
@@ -98,11 +190,19 @@ export default function Calculator() {
             </div>
           </div>
           <div className="result-row total">
-            <div className="key">Total amount</div>
+            <div className="key">{extras ? "Total of payments" : "Total amount"}</div>
             <div className="value" id="total">
               {valid ? <Money value={total} decimals={2} /> : dash}
             </div>
           </div>
+          {valid && extras && (
+            <div className="result-row">
+              <div className="key">Total cost of the car</div>
+              <div className="value" id="total-cost">
+                <Money value={r.totalCost} decimals={2} />
+              </div>
+            </div>
+          )}
         </div>
       </aside>
     </div>

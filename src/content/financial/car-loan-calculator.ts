@@ -14,8 +14,8 @@ const content: ToolContent = {
   "appCategory": "FinanceApplication",
   "howto": [
     {
-      "name": "Enter the loan amount",
-      "text": "Use the price of the car minus your down payment and any trade-in, plus anything you are adding to the loan."
+      "name": "Enter the vehicle price",
+      "text": "Enter the agreed price. Under More options, add your down payment, trade-in, sales tax and fees; the calculator works out the amount financed."
     },
     {
       "name": "Enter the interest rate",
@@ -46,11 +46,11 @@ const content: ToolContent = {
     },
     {
       "takeaways": [
-        "Use the amount you borrow, not the sticker price: subtract your down payment and trade-in.",
+        "The payment depends on the amount financed: price plus sales tax and fees, minus your down payment and trade-in equity. More options works it out.",
         "Longer terms lower the payment but add interest, and leave you owing more on a car that is losing value.",
         "The rate matters as much as the price. Compare dealer finance with a bank or credit union quote.",
         "A 0% offer is not always the best deal if the alternative is a cash rebate.",
-        "Sales tax, registration, fees and insurance are not included in the result."
+        "Insurance, running costs and add-ons such as warranties are not included in the result."
       ]
     },
     {
@@ -215,8 +215,8 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "<strong>Sales tax, VAT, registration and title fees</strong>, unless you add them to the loan amount yourself.",
-        "<strong>Dealer and lender fees</strong>, such as documentation or arrangement fees.",
+        "<strong>Fees paid in cash.</strong> Fees you enter are added to the loan; any you pay separately are not in the total.",
+        "<strong>Lender fees charged as finance charges</strong>, which would raise the APR above the interest rate.",
         "<strong>Add-ons</strong> such as extended warranties, GAP insurance or service plans.",
         "<strong>Balloon payments</strong> of the kind used in PCP agreements and some US balloon loans.",
         "<strong>Leasing.</strong> A lease payment is calculated differently and is not a loan repayment.",
@@ -238,8 +238,8 @@ const content: ToolContent = {
       "a": "It lowers the payment but costs more interest and raises the risk of owing more than the car is worth. On $25,000 at 7%, a 7-year loan costs $377 a month and $6,695 in interest, against $495 a month and $4,702 over 5 years. Use the shortest term you can comfortably afford."
     },
     {
-      "q": "Should I include sales tax and fees in the loan amount?",
-      "a": "Only if you are financing them. If the dealer adds taxes, fees or add-ons to the loan, include them in the amount so the payment is accurate. If you pay them in cash, leave them out and budget for them separately."
+      "q": "How are sales tax and the trade-in handled?",
+      "a": "Under More options, enter your sales tax rate and choose whether it is charged on the price minus the trade-in value (most US states) or on the full price (states that give no trade-in credit). If you still owe money on the trade-in, enter it: the remainder of its value reduces the loan, and negative equity is added to it. For example, a $30,000 car with $3,000 down, an $8,000 trade-in with $5,000 owed, 6% tax after the trade-in and $500 of fees means $1,320 of tax and $25,820 financed; at 6% over 5 years that is $499 a month and $35,950 in total for the car. With tax on the full price, the tax is $1,800 and the payment $508. In the UK and most of Europe VAT is already in the price, so leave the tax at 0."
     },
     {
       "q": "Is 0% financing better than a cash rebate?",

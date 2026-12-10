@@ -273,10 +273,13 @@ describe("salary conversion", () => {
     expect(s.perDay).toBeCloseTo(200, 9);
   });
 
-  it("convention: with 30 h weeks, 200/day shows 'Per day (8h)' 266.67", () => {
-    // A day is taken as 1/5 of the week (6 h) on input but 8 h on output.
-    const s = salaryBreakdown(200, "day", 30, 52);
-    expect(s.perDay).toBeCloseTo((52000 / 1560) * 8, 9);
+  it("a day is 1/5 of the week on output too, whatever the hours", () => {
+    // Fixed 2026-12-10: the daily figure was hourly x 8, so 200/day at 30 h
+    // showed 266.67 and at 37.5 h showed 213.33.
+    expect(salaryBreakdown(200, "day", 30, 52).perDay).toBeCloseTo(200, 9);
+    expect(salaryBreakdown(200, "day", 37.5, 52).perDay).toBeCloseTo(200, 9);
+    // $45/h at 37.5 h: 45 x 37.5 / 5 = 337.50 a day.
+    expect(salaryBreakdown(45, "hour", 37.5, 52).perDay).toBeCloseTo(337.5, 9);
   });
 
   it("renders default 60,000 a year", () => {
@@ -430,6 +433,19 @@ describe("BMI", () => {
     d.set("#weight", "154");
     expect(d.text("#wUnit")).toBe("lb");
     expect(d.text("#bmi")).toBe("22.7"); // 22.74
+  });
+
+  // Fixed 2026-12-10: age was collected but ignored, so children got adult bands.
+  it("under 20: no adult category or healthy range, a CDC note instead", () => {
+    const d = mount(Bmi);
+    d.set("#age", "12");
+    expect(d.text("#bmi")).toBe("24.2");
+    expect(d.text("#cat")).toBe("Adult bands do not apply");
+    expect(d.text("#range")).toBe("-");
+    expect(d.text("#child")).toMatch(/CDC BMI-for-age/);
+    d.set("#age", "20");
+    expect(d.text("#cat")).toBe("Normal weight");
+    expect(d.q("#child")).toBeNull();
   });
 
   // Fixed 2026-12-01: a BMI of 24.97 displayed as "25.0" yet was labelled "Normal weight".

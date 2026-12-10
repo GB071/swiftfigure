@@ -20,130 +20,136 @@ export function base64Convert(mode: Base64Mode, v: string): string {
 
 /* ------------------------------------------------------------------ MD5 */
 
-// Lightweight MD5 - public domain implementation by Joseph Myers, as used by
-// security/hash-generator.html. Input is hashed as UTF-8.
-export function md5(input: string): string {
-  const r = (a: number, b: number) => (a << b) | (a >>> (32 - b));
-  const ad = (a: number, b: number) => {
-    const l = (a & 0xffff) + (b & 0xffff),
-      m = (a >> 16) + (b >> 16) + (l >> 16);
-    return (m << 16) | (l & 0xffff);
+// MD5 (RFC 1321) over bytes, so files can be hashed as well as text
+// (2026-12-10; replaced a string-only implementation). Works block by block,
+// so a large file is not copied. MD5 is broken for security; it is kept for
+// checksums that are still published as MD5.
+
+const MD5_S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21];
+const MD5_K = Array.from({ length: 64 }, (_, i) => Math.floor(Math.abs(Math.sin(i + 1)) * 2 ** 32) | 0);
+
+/** MD5 digest of `data`, as 16 bytes. */
+export function md5Raw(data: Uint8Array): Uint8Array {
+  let a0 = 0x67452301,
+    b0 = 0xefcdab89 | 0,
+    c0 = 0x98badcfe | 0,
+    d0 = 0x10325476;
+  const M = new Int32Array(16);
+  const block = (buf: Uint8Array, off: number) => {
+    for (let j = 0; j < 16; j++) {
+      const p = off + j * 4;
+      M[j] = buf[p] | (buf[p + 1] << 8) | (buf[p + 2] << 16) | (buf[p + 3] << 24);
+    }
+    let a = a0,
+      b = b0,
+      c = c0,
+      d = d0;
+    for (let i = 0; i < 64; i++) {
+      let f: number, g: number;
+      if (i < 16) {
+        f = (b & c) | (~b & d);
+        g = i;
+      } else if (i < 32) {
+        f = (d & b) | (~d & c);
+        g = (5 * i + 1) & 15;
+      } else if (i < 48) {
+        f = b ^ c ^ d;
+        g = (3 * i + 5) & 15;
+      } else {
+        f = c ^ (b | ~d);
+        g = (7 * i) & 15;
+      }
+      f = (f + a + MD5_K[i] + M[g]) | 0;
+      a = d;
+      d = c;
+      c = b;
+      b = (b + ((f << MD5_S[i]) | (f >>> (32 - MD5_S[i])))) | 0;
+    }
+    a0 = (a0 + a) | 0;
+    b0 = (b0 + b) | 0;
+    c0 = (c0 + c) | 0;
+    d0 = (d0 + d) | 0;
   };
-  const cm = (q: number, a: number, b: number, x: number, s: number, t: number) => ad(r(ad(ad(a, q), ad(x, t)), s), b);
-  const ff = (a: number, b: number, c: number, d: number, x: number, s: number, t: number) => cm((b & c) | (~b & d), a, b, x, s, t);
-  const gg = (a: number, b: number, c: number, d: number, x: number, s: number, t: number) => cm((b & d) | (c & ~d), a, b, x, s, t);
-  const hh = (a: number, b: number, c: number, d: number, x: number, s: number, t: number) => cm(b ^ c ^ d, a, b, x, s, t);
-  const ii = (a: number, b: number, c: number, d: number, x: number, s: number, t: number) => cm(c ^ (b | ~d), a, b, x, s, t);
-  const c2b = (s: string) => {
-    const b: number[] = [],
-      m = (1 << 8) - 1;
-    for (let i = 0; i < s.length * 8; i += 8) b[i >> 5] |= (s.charCodeAt(i / 8) & m) << i % 32;
-    return b;
-  };
-  const bh = (b: number[]) => {
-    const h = "0123456789abcdef";
-    let s = "";
-    for (let i = 0; i < b.length * 4; i++) s += h.charAt((b[i >> 2] >> ((i % 4) * 8 + 4)) & 0xf) + h.charAt((b[i >> 2] >> ((i % 4) * 8)) & 0xf);
-    return s;
-  };
-  const s = unescape(encodeURIComponent(input));
-  const x = c2b(s),
-    len = s.length * 8;
-  x[len >> 5] |= 0x80 << len % 32;
-  x[(((len + 64) >>> 9) << 4) + 14] = len;
-  let a = 1732584193,
-    b = -271733879,
-    c = -1732584194,
-    d = 271733878;
-  for (let i = 0; i < x.length; i += 16) {
-    const oa = a,
-      ob = b,
-      oc = c,
-      od = d;
-    a = ff(a, b, c, d, x[i + 0], 7, -680876936);
-    d = ff(d, a, b, c, x[i + 1], 12, -389564586);
-    c = ff(c, d, a, b, x[i + 2], 17, 606105819);
-    b = ff(b, c, d, a, x[i + 3], 22, -1044525330);
-    a = ff(a, b, c, d, x[i + 4], 7, -176418897);
-    d = ff(d, a, b, c, x[i + 5], 12, 1200080426);
-    c = ff(c, d, a, b, x[i + 6], 17, -1473231341);
-    b = ff(b, c, d, a, x[i + 7], 22, -45705983);
-    a = ff(a, b, c, d, x[i + 8], 7, 1770035416);
-    d = ff(d, a, b, c, x[i + 9], 12, -1958414417);
-    c = ff(c, d, a, b, x[i + 10], 17, -42063);
-    b = ff(b, c, d, a, x[i + 11], 22, -1990404162);
-    a = ff(a, b, c, d, x[i + 12], 7, 1804603682);
-    d = ff(d, a, b, c, x[i + 13], 12, -40341101);
-    c = ff(c, d, a, b, x[i + 14], 17, -1502002290);
-    b = ff(b, c, d, a, x[i + 15], 22, 1236535329);
-    a = gg(a, b, c, d, x[i + 1], 5, -165796510);
-    d = gg(d, a, b, c, x[i + 6], 9, -1069501632);
-    c = gg(c, d, a, b, x[i + 11], 14, 643717713);
-    b = gg(b, c, d, a, x[i + 0], 20, -373897302);
-    a = gg(a, b, c, d, x[i + 5], 5, -701558691);
-    d = gg(d, a, b, c, x[i + 10], 9, 38016083);
-    c = gg(c, d, a, b, x[i + 15], 14, -660478335);
-    b = gg(b, c, d, a, x[i + 4], 20, -405537848);
-    a = gg(a, b, c, d, x[i + 9], 5, 568446438);
-    d = gg(d, a, b, c, x[i + 14], 9, -1019803690);
-    c = gg(c, d, a, b, x[i + 3], 14, -187363961);
-    b = gg(b, c, d, a, x[i + 8], 20, 1163531501);
-    a = gg(a, b, c, d, x[i + 13], 5, -1444681467);
-    d = gg(d, a, b, c, x[i + 2], 9, -51403784);
-    c = gg(c, d, a, b, x[i + 7], 14, 1735328473);
-    b = gg(b, c, d, a, x[i + 12], 20, -1926607734);
-    a = hh(a, b, c, d, x[i + 5], 4, -378558);
-    d = hh(d, a, b, c, x[i + 8], 11, -2022574463);
-    c = hh(c, d, a, b, x[i + 11], 16, 1839030562);
-    b = hh(b, c, d, a, x[i + 14], 23, -35309556);
-    a = hh(a, b, c, d, x[i + 1], 4, -1530992060);
-    d = hh(d, a, b, c, x[i + 4], 11, 1272893353);
-    c = hh(c, d, a, b, x[i + 7], 16, -155497632);
-    b = hh(b, c, d, a, x[i + 10], 23, -1094730640);
-    a = hh(a, b, c, d, x[i + 13], 4, 681279174);
-    d = hh(d, a, b, c, x[i + 0], 11, -358537222);
-    c = hh(c, d, a, b, x[i + 3], 16, -722521979);
-    b = hh(b, c, d, a, x[i + 6], 23, 76029189);
-    a = hh(a, b, c, d, x[i + 9], 4, -640364487);
-    d = hh(d, a, b, c, x[i + 12], 11, -421815835);
-    c = hh(c, d, a, b, x[i + 15], 16, 530742520);
-    b = hh(b, c, d, a, x[i + 2], 23, -995338651);
-    a = ii(a, b, c, d, x[i + 0], 6, -198630844);
-    d = ii(d, a, b, c, x[i + 7], 10, 1126891415);
-    c = ii(c, d, a, b, x[i + 14], 15, -1416354905);
-    b = ii(b, c, d, a, x[i + 5], 21, -57434055);
-    a = ii(a, b, c, d, x[i + 12], 6, 1700485571);
-    d = ii(d, a, b, c, x[i + 3], 10, -1894986606);
-    c = ii(c, d, a, b, x[i + 10], 15, -1051523);
-    b = ii(b, c, d, a, x[i + 1], 21, -2054922799);
-    a = ii(a, b, c, d, x[i + 8], 6, 1873313359);
-    d = ii(d, a, b, c, x[i + 15], 10, -30611744);
-    c = ii(c, d, a, b, x[i + 6], 15, -1560198380);
-    b = ii(b, c, d, a, x[i + 13], 21, 1309151649);
-    a = ii(a, b, c, d, x[i + 4], 6, -145523070);
-    d = ii(d, a, b, c, x[i + 11], 10, -1120210379);
-    c = ii(c, d, a, b, x[i + 2], 15, 718787259);
-    b = ii(b, c, d, a, x[i + 9], 21, -343485551);
-    a = ad(a, oa);
-    b = ad(b, ob);
-    c = ad(c, oc);
-    d = ad(d, od);
+  const n = data.length;
+  const full = n - (n % 64);
+  for (let off = 0; off < full; off += 64) block(data, off);
+  // Last partial block, the 0x80 marker and the bit length (64-bit, little-endian).
+  const rest = n - full;
+  const tail = new Uint8Array(rest < 56 ? 64 : 128);
+  tail.set(data.subarray(full));
+  tail[rest] = 0x80;
+  const bits = n * 8;
+  const lo = bits >>> 0;
+  const hi = Math.floor(bits / 2 ** 32) >>> 0;
+  const L = tail.length - 8;
+  for (let k = 0; k < 4; k++) {
+    tail[L + k] = (lo >>> (8 * k)) & 0xff;
+    tail[L + 4 + k] = (hi >>> (8 * k)) & 0xff;
   }
-  return bh([a, b, c, d]);
+  for (let off = 0; off < tail.length; off += 64) block(tail, off);
+  const out = new Uint8Array(16);
+  [a0, b0, c0, d0].forEach((w, i) => {
+    for (let k = 0; k < 4; k++) out[i * 4 + k] = (w >>> (8 * k)) & 0xff;
+  });
+  return out;
 }
 
 /* ---------------------------------------------------------------- SHA-x */
 
-export type ShaAlg = "SHA-1" | "SHA-256" | "SHA-512";
+export type ShaAlg = "SHA-1" | "SHA-256" | "SHA-384" | "SHA-512";
+export type HashAlg = "MD5" | ShaAlg;
+export const HASH_ALGS: HashAlg[] = ["MD5", "SHA-1", "SHA-256", "SHA-384", "SHA-512"];
 
-const hex = (buf: ArrayBuffer) =>
-  Array.from(new Uint8Array(buf))
+const hex = (buf: ArrayBuffer | Uint8Array) =>
+  Array.from(buf instanceof Uint8Array ? buf : new Uint8Array(buf))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
 
+const utf8 = (s: string) => new TextEncoder().encode(s);
+
+/** MD5 of the UTF-8 bytes of `s` (lone surrogates become U+FFFD, as for the SHA rows), as lowercase hex. */
+export function md5(s: string): string {
+  return hex(md5Raw(utf8(s)));
+}
+
 /** Web Crypto digest of the UTF-8 bytes of `s`, as lowercase hex. */
 export async function shaHex(alg: ShaAlg, s: string): Promise<string> {
-  return hex(await crypto.subtle.digest(alg, new TextEncoder().encode(s)));
+  return hex(await crypto.subtle.digest(alg, utf8(s)));
+}
+
+/** HMAC-MD5 (RFC 2104): block size 64 bytes; keys longer than that are hashed first. */
+function hmacMd5(key: Uint8Array, data: Uint8Array): Uint8Array {
+  const k = new Uint8Array(64);
+  k.set(key.length > 64 ? md5Raw(key) : key);
+  const inner = new Uint8Array(64 + data.length);
+  const outer = new Uint8Array(64 + 16);
+  for (let i = 0; i < 64; i++) {
+    inner[i] = k[i] ^ 0x36;
+    outer[i] = k[i] ^ 0x5c;
+  }
+  inner.set(data, 64);
+  outer.set(md5Raw(inner), 64);
+  return md5Raw(outer);
+}
+
+/**
+ * Hash of `data` with `alg`, as lowercase hex. With a `key` (UTF-8 text) the
+ * result is the HMAC instead. SHA and HMAC-SHA use Web Crypto; MD5 and
+ * HMAC-MD5 use md5Raw above.
+ */
+export async function hashBytes(alg: HashAlg, data: Uint8Array, key?: string): Promise<string> {
+  // Copy into a plain ArrayBuffer-backed view for Web Crypto's types.
+  const bytes = new Uint8Array(data);
+  if (alg === "MD5") return hex(key ? hmacMd5(utf8(key), bytes) : md5Raw(bytes));
+  if (!key) return hex(await crypto.subtle.digest(alg, bytes));
+  const k = await crypto.subtle.importKey("raw", utf8(key), { name: "HMAC", hash: alg }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, bytes));
+}
+
+/** Text form of a hash to compare: spaces removed, lowercase; "" if it is not hex. */
+export function normalizeHash(s: string): string {
+  const t = s.replace(/\s+/g, "").toLowerCase();
+  return /^[0-9a-f]+$/.test(t) ? t : "";
 }
 
 /* ------------------------------------------------------------------ JWT */
@@ -260,20 +266,35 @@ export function passwordProblem(o: PasswordOptions): string | null {
  */
 export function generatePassword(o: PasswordOptions, rand: (n: number) => ArrayLike<number> = randomUint32s): { pw: string; poolSize: number } | null {
   if (passwordProblem(o)) return null;
-  const pool = passwordPool(o).split("");
+  const poolSize = passwordPool(o).length;
   const L = o.length;
-  const rb = rand(L);
-  let pw = "";
-  if (o.similar) {
-    for (let k = 0; k < L; k++) {
-      const j = k + (rb[k] % (pool.length - k));
-      [pool[k], pool[j]] = [pool[j], pool[k]];
-      pw += pool[k];
+  // Every selected type appears at least once, as Bitwarden and 1Password
+  // guarantee (sites often demand "at least one number"). Draws that miss a
+  // type are thrown away and redrawn, so the result stays uniform over the
+  // passwords that qualify. With real randomness this needs a few tries at
+  // most; the cap only guards a fixed test source.
+  const required = (["upper", "lower", "num", "sym"] as const)
+    .filter((k) => o[k])
+    .map((k) => PW_SETS[k].split("").filter((c) => !o.amb || PW_AMBIGUOUS.indexOf(c) < 0).join(""));
+  const draw = () => {
+    const pool = passwordPool(o).split("");
+    const rb = rand(L);
+    let pw = "";
+    if (o.similar) {
+      for (let k = 0; k < L; k++) {
+        const j = k + (rb[k] % (pool.length - k));
+        [pool[k], pool[j]] = [pool[j], pool[k]];
+        pw += pool[k];
+      }
+    } else {
+      for (let k = 0; k < L; k++) pw += pool[rb[k] % pool.length];
     }
-  } else {
-    for (let k = 0; k < L; k++) pw += pool[rb[k] % pool.length];
-  }
-  return { pw, poolSize: pool.length };
+    return pw;
+  };
+  let pw = draw();
+  if (L >= required.length)
+    for (let tries = 0; tries < 1000 && !required.every((set) => [...pw].some((c) => set.includes(c))); tries++) pw = draw();
+  return { pw, poolSize };
 }
 
 export type Strength = { entropy: number; pct: number; label: string; color: string };
@@ -297,44 +318,7 @@ export function generatedStrength(pw: string, poolSize: number, noRepeat = false
 }
 
 /* ---------------------------------------------------- Password strength */
-
-/**
- * Character set size: 26 lower, 26 upper, 10 digits, 33 for symbols (the
- * rest of printable ASCII, which includes the space). A space with no other
- * symbol adds 1, not 33: a passphrase of words and spaces is not drawn from
- * the whole symbol set.
- */
-export function passwordPoolSize(p: string): number {
-  let s = 0;
-  if (/[a-z]/.test(p)) s += 26;
-  if (/[A-Z]/.test(p)) s += 26;
-  if (/\d/.test(p)) s += 10;
-  if (/[^A-Za-z0-9 ]/.test(p)) s += 33;
-  else if (p.includes(" ")) s += 1;
-  return s;
-}
-
-/**
- * Length after repeats: reading left to right, a chunk of 3 or more
- * characters that already appeared earlier counts as one character, so
- * "test test test" scores little more than "test ".
- */
-export function effectivePasswordLength(p: string): number {
-  let i = 0,
-    n = 0;
-  while (i < p.length) {
-    let k = 0;
-    for (let len = p.length - i; len >= 3; len--) {
-      if (p.slice(0, i).includes(p.slice(i, i + len))) {
-        k = len;
-        break;
-      }
-    }
-    i += k || 1;
-    n++;
-  }
-  return n;
-}
+// The checker itself is zxcvbn-ts, in password-check.ts.
 
 const unit = (n: number, word: string) => `${n.toLocaleString("en-US")} ${word}${n === 1 ? "" : "s"}`;
 
@@ -351,44 +335,6 @@ export function fmtCrackTime(sec: number): string {
   if (y < 1e9) return `${+(y / 1e6).toFixed(1)} million years`;
   if (y < 1e12) return `${+(y / 1e9).toFixed(1)} billion years`;
   return "More than a trillion years";
-}
-
-export type StrengthCheck = Strength & { length: number; pool: number; time: string; tips: string[] };
-
-/**
- * Entropy = effective length (repeats counted once) x log2(pool), with the
- * old page's penalties for runs and single-case passwords; crack time at
- * 1e10 guesses/s (average case).
- */
-export function checkPassword(p: string): StrengthCheck {
-  const L = p.length,
-    ps = passwordPoolSize(p),
-    effective = effectivePasswordLength(p);
-  let entropy = effective * Math.log2(ps || 1);
-  if (!isFinite(entropy)) entropy = 0;
-  if (/(.)\1{2,}/.test(p)) entropy *= 0.8;
-  if (/^(?:[a-z]+|[A-Z]+|\d+)$/.test(p)) entropy *= 0.6;
-  let label: string,
-    color: string,
-    pct = Math.min(100, (entropy / 128) * 100);
-  if (L === 0) {
-    label = "Type a password";
-    color = "var(--border)";
-    pct = 0;
-  } else if (entropy < 28) [label, color] = ["Very weak", "var(--danger)"];
-  else if (entropy < 40) [label, color] = ["Weak", "var(--warning)"];
-  else if (entropy < 60) [label, color] = ["Fair", "var(--warning)"];
-  else if (entropy < 100) [label, color] = ["Strong", "var(--success)"];
-  else [label, color] = ["Very strong", "var(--success)"];
-  const secs = Math.pow(2, entropy) / 2 / 1e10;
-  const tips: string[] = [];
-  if (L < 12) tips.push("Use at least 12 characters (16+ ideal)");
-  if (!/[A-Z]/.test(p)) tips.push("Add uppercase letters");
-  if (!/\d/.test(p)) tips.push("Add numbers");
-  if (!/[^A-Za-z0-9]/.test(p)) tips.push("Add symbols");
-  if (/(.)\1{2,}/.test(p)) tips.push("Avoid repeated characters");
-  else if (effective < L) tips.push("Avoid repeating words or patterns");
-  return { entropy, pct, label, color, length: L, pool: ps, time: fmtCrackTime(secs), tips };
 }
 
 /* ------------------------------------------------------------------ PIN */

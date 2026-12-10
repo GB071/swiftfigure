@@ -10,11 +10,12 @@
 
 const TAGS = new Set([
   "a", "b", "blockquote", "br", "code", "del", "em", "h1", "h2", "h3", "h4", "h5", "h6",
-  "hr", "i", "img", "li", "ol", "p", "pre", "s", "strong", "table", "tbody", "td", "th",
+  "hr", "i", "img", "input", "li", "ol", "p", "pre", "s", "strong", "table", "tbody", "td", "th",
   "thead", "tr", "ul",
 ]);
 const DROP_WITH_CONTENT = new Set(["script", "style", "iframe", "object", "embed", "template", "noscript", "svg", "math"]);
-const ATTRS: Record<string, string[]> = { a: ["href", "title"], img: ["src", "alt", "title"], code: ["class"], th: ["align"], td: ["align"] };
+// input is only the disabled checkbox of a GFM task list; any other input is dropped.
+const ATTRS: Record<string, string[]> = { a: ["href", "title"], img: ["src", "alt", "title"], code: ["class"], th: ["align"], td: ["align"], ol: ["start"], input: ["type", "checked", "disabled"] };
 
 export function safeUrl(url: string): boolean {
   const u = url.trim();
@@ -42,10 +43,19 @@ function clean(node: Node, doc: Document): void {
       el.replaceWith(...Array.from(el.childNodes));
       continue;
     }
+    if (tag === "input" && el.getAttribute("type") !== "checkbox") {
+      el.remove();
+      continue;
+    }
+    if (tag === "input") el.setAttribute("disabled", "");
     const allowed = ATTRS[tag] ?? [];
     for (const attr of Array.from(el.attributes)) {
       const name = attr.name.toLowerCase();
-      const keep = allowed.includes(name) && (name === "href" || name === "src" ? safeUrl(attr.value) : true) && (name !== "class" || /^language-[\w-]+$/.test(attr.value));
+      const keep =
+        allowed.includes(name) &&
+        (name === "href" || name === "src" ? safeUrl(attr.value) : true) &&
+        (name !== "class" || /^language-[\w-]+$/.test(attr.value)) &&
+        (name !== "start" || /^\d+$/.test(attr.value));
       if (!keep) el.removeAttribute(attr.name);
     }
     if (tag === "a" && el.hasAttribute("href")) {

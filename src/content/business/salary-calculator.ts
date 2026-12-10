@@ -73,7 +73,7 @@ const content: ToolContent = {
         "Annual = $45 × 40 × 52 = <strong>$93,600</strong>",
         "Monthly = $93,600 ÷ 12 = <strong>$7,800</strong>",
         "Weekly = $45 × 40 = <strong>$1,800</strong>",
-        "Daily (8 hours) = $45 × 8 = <strong>$360</strong>"
+        "Daily (a fifth of the week) = $1,800 ÷ 5 = <strong>$360</strong>"
       ]
     },
     {

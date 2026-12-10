@@ -154,7 +154,8 @@ const loanFixedEdges: ChangeCase[] = [
 
 describe("financial parity: loans", { timeout: 120_000 }, () => {
   it("car, personal and mortgage: no amount or no term shows dashes (old page bug)", () => {
-    expectDeliberateChange({ legacy: "financial/car-loan-calculator.html", Component: CarLoanCalculator, same: ["principal"], cases: loanFixedEdges });
+    // Car: the amount financed also shows a dash (2026-12-10: it is computed from price, tax, fees and trade-in).
+    expectDeliberateChange({ legacy: "financial/car-loan-calculator.html", Component: CarLoanCalculator, same: [], cases: loanFixedEdges });
     expectDeliberateChange({ legacy: "financial/personal-loan-calculator.html", Component: PersonalLoanCalculator, same: ["principal"], cases: loanFixedEdges });
     expectDeliberateChange({ legacy: "financial/home-loan-calculator.html", Component: MortgageCalculator, same: ["principal"], cases: loanFixedEdges });
   });

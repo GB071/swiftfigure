@@ -47,3 +47,14 @@ console.log("\n== Ratios quoted in the article");
 const r6 = amortizingLoan(10000, 6, 3), r30 = amortizingLoan(10000, 30, 3);
 console.log(`interest at 30% / interest at 6%: ${(r30.interest / r6.interest).toFixed(2)}`);
 console.log(`interest 7y / 3y at 12%: ${(t7.interest / t3.interest).toFixed(2)}`);
+
+console.log("\n== Origination fee and APR (businessLoan, as the page uses, 2026-12-10)");
+{
+  const { businessLoan } = await import("../../src/formulas/business-loan.ts");
+  for (const feePaid of ["upfront", "financed"] as const) {
+    const r = businessLoan({ amount: 10000, ratePct: 12, years: 3, frequency: "monthly", fee: 5, feeType: "percent", feePaid });
+    console.log(`5% fee ${feePaid}: fee ${r.fee.toFixed(2)} received ${r.received.toFixed(2)} payment ${r.payment.toFixed(2)} interest ${r.interest.toFixed(2)} APR ${r.effectiveRatePct.toFixed(2)}%`);
+  }
+  const nf = businessLoan({ amount: 10000, ratePct: 15, years: 3, frequency: "monthly", fee: 0, feeType: "percent", feePaid: "upfront" });
+  console.log(`no fee at 15%: payment ${nf.payment.toFixed(2)} interest ${nf.interest.toFixed(2)} APR ${nf.effectiveRatePct.toFixed(2)}%`);
+}

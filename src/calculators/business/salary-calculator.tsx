@@ -90,7 +90,7 @@ export default function Calculator() {
             </div>
           </div>
           <div className="result-row interest">
-            <div className="key">Per day (8h)</div>
+            <div className="key">Per day (5-day week)</div>
             <div className="value" id="pday">
               <Money value={s.perDay} decimals={2} />
             </div>

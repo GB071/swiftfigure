@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Gauge } from "@/components/charts";
 import { Select } from "@/components/controls";
+import { Notice } from "@/components/notice";
 import { num } from "@/lib/format";
 import { allPositive, bmi as calcBmi, bmiCategory, bmiHealthyRange, bmiToImperial, bmiToMetric, heightMetres, type BmiUnit } from "@/formulas/health";
 
@@ -44,6 +45,10 @@ export default function Calculator() {
   // No height or weight: dashes rather than "0.0 / Underweight" (old page).
   const ok = allPositive(hm, num(weight));
   const hasHeight = allPositive(hm);
+  // Adult bands apply from 20. Under 20, BMI is judged against children of
+  // the same age and sex (CDC BMI-for-age percentiles), so no adult category
+  // or healthy-weight range is shown.
+  const child = age.trim() !== "" && num(age) < 20;
 
   return (
     <div className="calc-layout">
@@ -127,9 +132,14 @@ export default function Calculator() {
             {ok ? b.toFixed(1) : "-"}
           </div>
           <div className="label mt-1" id="cat">
-            {ok ? bmiCategory(b) : "-"}
+            {!ok ? "-" : child ? "Adult bands do not apply" : bmiCategory(b)}
           </div>
         </div>
+        {child && (
+          <Notice tone="info" id="child">
+            Under 20, BMI is compared with children of the same age and sex using the CDC BMI-for-age growth charts, not the adult bands below. Ask a doctor or use the CDC child and teen BMI calculator.
+          </Notice>
+        )}
         <Gauge value={ok ? b : 0} ranges={RANGES} valueLabel={ok ? b.toFixed(1) : "-"} />
         <div className="result-breakdown">
           <div className="result-row">
@@ -151,7 +161,7 @@ export default function Calculator() {
           <div className="result-row total">
             <div className="key">Healthy weight range</div>
             <div className="value" id="range">
-              {hasHeight ? bmiHealthyRange(unit, hm) : "-"}
+              {hasHeight && !child ? bmiHealthyRange(unit, hm) : "-"}
             </div>
           </div>
         </div>

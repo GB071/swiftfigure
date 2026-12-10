@@ -30,6 +30,7 @@ import TodoList from "@/calculators/productivity/todo-list";
 import ProsCons from "@/calculators/productivity/pros-cons";
 
 import { parseDay } from "@/formulas/dates";
+import { easterSunday, holidayMap, holidaysInYear } from "@/formulas/holidays";
 import { bizAdd, bizCount, clockDate, clockHHMM, clockHHMMSS, convertZoned, convertZonedInfo, countdownParts, fmtZoned, isValidZone, PICKER_ZONES, relTime, tzOffset, zonedToUtc, zoneLabel } from "@/formulas/time";
 import { decimalHours, durationBetween, formatDuration, formatTime12, formatTime24, parseTime, readDuration, shiftTime } from "@/formulas/duration";
 import { QRErrorCorrectLevel, QRTooLongError, drawQR, makeQR, qrMatrix, qrPayload, type ECName, type QRFields } from "@/formulas/qrcode";
@@ -82,8 +83,8 @@ const ymd = (d: Date) => d.toISOString().slice(0, 10);
 describe("business days: formula", () => {
   it("whole years: 2026 has 261 weekdays (starts Thursday), 2024 has 262 (leap, starts Monday)", () => {
     // 365 = 52 weeks + 1 day (Thu) -> 260 + 1; 366 = 52 weeks + 2 days (Mon, Tue) -> 262.
-    expect(bizCount(day("2026-01-01"), day("2026-12-31"))).toEqual({ bd: 261, total: 365, weekend: 104 });
-    expect(bizCount(day("2024-01-01"), day("2024-12-31"))).toEqual({ bd: 262, total: 366, weekend: 104 });
+    expect(bizCount(day("2026-01-01"), day("2026-12-31"))).toEqual({ bd: 261, total: 365, weekend: 104, holidays: 0 });
+    expect(bizCount(day("2024-01-01"), day("2024-12-31"))).toEqual({ bd: 262, total: 366, weekend: 104, holidays: 0 });
   });
 
   it("counts are inclusive of both dates and order-independent", () => {
@@ -91,7 +92,7 @@ describe("business days: formula", () => {
     expect(bizCount(day("2026-03-07"), day("2026-03-07")).bd).toBe(0); // a Saturday
     expect(bizCount(day("2026-03-02"), day("2026-03-09")).bd).toBe(6); // Mon to next Mon, inclusive
     expect(bizCount(day("2026-03-09"), day("2026-03-02")).bd).toBe(6);
-    expect(bizCount(day("2024-02-26"), day("2024-03-04"))).toEqual({ bd: 6, total: 8, weekend: 2 }); // across 29 Feb
+    expect(bizCount(day("2024-02-26"), day("2024-03-04"))).toEqual({ bd: 6, total: 8, weekend: 2, holidays: 0 }); // across 29 Feb
   });
 
   it("matches an independent calendar walk on 400 pseudo-random ranges", () => {
@@ -178,6 +179,85 @@ describe("business days: rendered", () => {
     expect(d.read("count-rule")).toContain("Both dates are counted");
     expect(d.read("add-rule")).toContain("The start date is not counted");
     d.close();
+  });
+
+  // Added 2026-12-10: holidays and your own days off.
+  it("US federal holidays: May 2026 loses Memorial Day; adding days skips it and lists it", () => {
+    const d = react(BusinessDays);
+    d.set("d1", "2026-05-01");
+    d.set("d2", "2026-05-31");
+    expect([d.read("bd"), d.read("hd")]).toEqual(["21", "0"]);
+    d.set("region", "us");
+    expect([d.read("bd"), d.read("wd"), d.read("hd")]).toEqual(["20", "10", "1"]);
+    expect(d.read("count-skipped")).toContain("Memorial Day");
+    d.click('[data-m="add"]');
+    // Friday 22 May + 1 business day: Monday 25 is Memorial Day, so Tuesday 26.
+    d.set("d3", "2026-05-22");
+    d.set("addN", "1");
+    expect(d.read("rDate")).toBe("Tue, May 26, 2026");
+    expect(d.read("add-skipped")).toContain("Memorial Day");
+    d.close();
+  });
+
+  it("UK England and Wales: Christmas week 2026 skips Christmas Day and the Boxing Day substitute", () => {
+    const d = react(BusinessDays);
+    d.set("region", "uk-ew");
+    // Mon 21 .. Thu 31 Dec 2026: 9 weekdays, minus Fri 25 (Christmas) and Mon 28 (Boxing Day, substitute).
+    d.set("d1", "2026-12-21");
+    d.set("d2", "2026-12-31");
+    expect([d.read("bd"), d.read("hd")]).toEqual(["7", "2"]);
+    expect(d.read("count-skipped")).toContain("Boxing Day (substitute day)");
+    d.close();
+  });
+
+  it("your own days off are skipped, listed, and can be removed", () => {
+    const d = react(BusinessDays);
+    d.set("d1", "2026-03-02");
+    d.set("d2", "2026-03-06");
+    expect(d.read("bd")).toBe("5");
+    d.set("offDate", "2026-03-04");
+    d.click("addOff");
+    expect([d.read("bd"), d.read("hd")]).toEqual(["4", "1"]);
+    expect(d.read("count-skipped")).toContain("Your day off");
+    d.click('[data-off="2026-03-04"]');
+    expect([d.read("bd"), d.read("hd")]).toEqual(["5", "0"]);
+    d.close();
+  });
+});
+
+describe("business days: holiday rules", () => {
+  const iso = (dd: Date) => dd.toISOString().slice(0, 10);
+  it("UK rules match every date in the official gov.uk feed (2021-2029), all three regions", () => {
+    const feed = JSON.parse(readFileSync(resolve(__dirname, "../fixtures/gov-uk-bank-holidays.json"), "utf8"));
+    const regions = { "england-and-wales": "uk-ew", scotland: "uk-sco", "northern-ireland": "uk-ni" } as const;
+    for (const [k, r] of Object.entries(regions)) {
+      const got: string[] = [];
+      for (let y = 2021; y <= 2029; y++) got.push(...holidaysInYear(r, y).map((h) => iso(h.date)));
+      expect(got.sort(), k).toEqual([...feed[k]].sort());
+    }
+  });
+
+  it("US federal holidays follow 5 U.S.C. 6103 and the weekend rule", () => {
+    const us = (y: number) => holidaysInYear("us", y).map((h) => iso(h.date));
+    // 2026: Independence Day on a Saturday is observed Friday 3 July.
+    expect(us(2026)).toEqual(["2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25"]);
+    // 2027: Christmas Saturday -> Friday 24; New Year's Day 2028 (Saturday) -> Friday 31 December 2027.
+    expect(us(2027)).toContain("2027-12-24");
+    expect(us(2027)).toContain("2027-12-31");
+    expect(us(2028)).not.toContain("2028-01-01");
+    // Juneteenth only from 2021.
+    expect(us(2020).length).toBe(10);
+    expect(us(2021)).toContain("2021-06-18");
+  });
+
+  it("Easter dates", () => {
+    expect(["2024", "2025", "2026", "2027", "2038"].map((y) => iso(easterSunday(+y)))).toEqual(["2024-03-31", "2025-04-20", "2026-04-05", "2027-03-28", "2038-04-25"]);
+  });
+
+  it("days off are counted only on weekdays", () => {
+    const off = holidayMap("none", day("2026-03-01"), day("2026-03-31"), ["2026-03-07", "2026-03-09"]);
+    expect(bizCount(day("2026-03-02"), day("2026-03-13"), off)).toEqual({ bd: 9, total: 12, weekend: 2, holidays: 1 });
+    expect(ymd(bizAdd(day("2026-03-06"), 1, off))).toBe("2026-03-10");
   });
 });
 

@@ -3,10 +3,10 @@ import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "JS Minifier & Beautifier",
-  "intro": "Minify JavaScript by removing comments and whitespace, or beautify minified JS with indentation.",
+  "intro": "Minify JavaScript with Terser - shorter local names, dead code removed, no comments or whitespace - or beautify minified JS.",
   "title": "JavaScript Minifier &amp; Beautifier - Compress JS",
   "ogTitle": "JavaScript Minifier &amp; Beautifier",
-  "description": "Free JavaScript minifier and beautifier. Strip comments and whitespace for production, or reformat minified JS, entirely in your browser.",
+  "description": "Free JavaScript minifier and beautifier using Terser: rename locals, drop dead code and whitespace, or reformat minified JS, all in your browser.",
   "keywords": "JavaScript minifier, minify JS, JS compressor, JavaScript beautifier, format JavaScript, uglify",
   "features": "Minification and beautification, comment stripping, size comparison",
   "appCategory": "DeveloperApplication",
@@ -38,10 +38,10 @@ const content: ToolContent = {
     {
       "takeaways": [
         "Minification strips comments and whitespace; full minifiers also rename local variables.",
-        "Typical savings are 30-60% before compression.",
+        "The sample on this page shrinks from 238 to 139 characters, 41.6% smaller.",
         "JavaScript is the most expensive asset on a page - it must be parsed and executed, not just painted.",
         "Source maps let you debug minified code as if it were the original.",
-        "This tool performs safe whitespace and comment removal, not identifier renaming."
+        "This tool runs Terser, which parses the code: it renames local variables and removes dead code, and reports syntax errors instead of producing broken output."
       ]
     },
     {
@@ -79,19 +79,19 @@ const content: ToolContent = {
             "Rename local variables",
             "let userCount",
             "let a",
-            "No"
+            "Yes"
           ],
           [
             "Remove dead code",
             "if (false) { ... }",
             "(removed)",
-            "No"
+            "Yes"
           ],
           [
             "Inline single-use constants",
             "const x = 5; use(x)",
             "use(5)",
-            "No"
+            "Yes, inside functions"
           ],
           [
             "Tree shaking",
@@ -100,11 +100,11 @@ const content: ToolContent = {
             "No"
           ]
         ],
-        "note": "Identifier renaming and dead code elimination require full parsing and scope analysis. Use a build-time tool such as Terser or esbuild for production."
+        "note": "Renaming, dead code removal and inlining need full parsing and scope analysis, which Terser does. Top-level names are kept, since the code may share a page with other scripts. Tree shaking needs a bundler that sees every module, such as esbuild or Rollup."
       }
     },
     {
-      "callout": "<strong>This tool does the safe transformations only.</strong> Removing whitespace and comments cannot change behavior, provided the line breaks that end a statement stay: code written without semicolons relies on them, so a line break is kept wherever removing it could change meaning. Renaming variables and eliminating dead code require understanding scope, and a naive implementation will break code that uses <code>eval</code>, <code>with</code>, or reflection on function names. For production builds, use a real minifier in your pipeline."
+      "callout": "<strong>Renaming is safe because Terser understands scope.</strong> It shortens only local names, keeps top-level ones, and handles code written without semicolons. Code that uses <code>eval</code>, <code>with</code>, or reads function names at run time can still be affected, so test the output. For production builds, run a minifier in your build pipeline so it happens on every release."
     },
     {
       "h2": "Why JavaScript size matters more than other assets",
@@ -203,11 +203,11 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "What does minifying JavaScript do?",
-      "a": "It removes comments and unnecessary whitespace, and in full-featured minifiers renames local variables to single characters. The code behaves identically and is typically 30 to 60 percent smaller before compression."
+      "a": "It removes comments and unnecessary whitespace, and in full-featured minifiers renames local variables to single characters. The code behaves identically; the sample on this page is 41.6% smaller."
     },
     {
       "q": "Does this tool rename variables?",
-      "a": "No. It performs the safe transformations - whitespace and comment removal - which cannot change behavior. Renaming requires full scope analysis and can break code using eval or reflection. Use Terser or esbuild in your build pipeline for production."
+      "a": "Yes, local variables and function parameters, using Terser's scope analysis. Top-level names stay as written, because other scripts on the page may refer to them. License comments that start with /*! or contain @license are kept."
     },
     {
       "q": "Does minification change how my code behaves?",

@@ -27,7 +27,7 @@ const content: ToolContent = {
     },
     {
       "name": "Check the total cost",
-      "text": "Read the monthly payment, the total interest and the total repaid, then add any fees the lender charges."
+      "text": "Read the monthly payment, the total interest and the total repaid. Enter an origination fee under More options to see the money you receive and the APR."
     }
   ],
   "body": [
@@ -48,7 +48,7 @@ const content: ToolContent = {
       "takeaways": [
         "The rate on a personal loan varies more than on almost any other loan, so it drives the cost.",
         "A longer term cuts the payment but can more than double the total interest.",
-        "Origination or arrangement fees are not in the result; add them yourself.",
+        "Enter an origination fee under More options: the calculator shows what you receive and the APR, the figure to compare offers on.",
         "A consolidation loan only saves money if the new rate is lower and the term is not stretched too far.",
         "Compare offers on total repaid, not on the monthly payment alone."
       ]
@@ -63,7 +63,7 @@ const content: ToolContent = {
         "<strong>Enter the interest rate</strong> from a real quote. Many lenders offer a soft-search or pre-qualification check that shows your likely rate without a full credit application.",
         "<strong>Set the term</strong>, from 1 to 7 years.",
         "<strong>Read the three results</strong>: the monthly payment, the total interest and the total repaid.",
-        "<strong>Add any fees</strong> to the total interest to get the full cost, then compare offers on that figure."
+        "<strong>Add any origination fee</strong> under More options, then compare offers on the APR and the total cost."
       ]
     },
     {
@@ -190,17 +190,18 @@ const content: ToolContent = {
       "id": "fees"
     },
     {
-      "p": "Some personal loans charge an origination or arrangement fee, often taken out of the money you receive. The calculator does not include fees, so add them yourself. For example, take the default $10,000 at 12% over 3 years with a 5% fee:"
+      "p": "Some personal loans charge an origination or arrangement fee, often taken out of the money you receive. Enter it under More options. For example, take the default $10,000 at 12% over 3 years with a 5% fee:"
     },
     {
       "ul": [
         "Fee: <strong>$500</strong>. If it is deducted from the loan, you receive $9,500 but repay the full $10,000 plus interest.",
-        "Interest: <strong>$1,957</strong>, so interest plus fee is <strong>$2,457</strong>.",
-        "A fee-free loan of $10,000 at 15% over 3 years costs <strong>$2,480</strong> in interest - about the same, and you would receive the full $10,000."
+        "Interest: <strong>$1,957</strong>, so interest plus fee is <strong>$2,457</strong>. The APR is <strong>15.61%</strong>: the rate at which the payments are worth the $9,500 you receive.",
+        "If the fee is added to the loan instead, you receive the full $10,000, repay $10,500 plus interest, and the APR is <strong>15.43%</strong>.",
+        "A fee-free loan of $10,000 at 15% over 3 years costs <strong>$2,480</strong> in interest, with an APR of exactly 15% - about the same cost, and you would receive the full $10,000."
       ]
     },
     {
-      "p": "This is what the APR is for: it combines the interest rate and certain fees into one yearly figure, so loans with different fee structures can be compared fairly. When comparing offers, look at the APR and the total repaid, and use the interest rate in this calculator to see the monthly payment."
+      "p": "This is what the APR is for: it combines the interest rate and certain fees into one yearly figure, so loans with different fee structures can be compared fairly. When comparing offers, look at the APR and the total repaid. The APR here is worked out from the fee you enter; a lender's APR can also include other charges."
     },
     {
       "h2": "What the calculator does not include",
@@ -208,7 +209,7 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "<strong>Origination, arrangement or late payment fees.</strong>",
+        "<strong>Late payment fees</strong> and any charges other than the origination fee you enter.",
         "<strong>Optional insurance</strong> such as payment protection.",
         "<strong>Early repayment charges.</strong> Some lenders charge for paying a loan off early; others do not.",
         "<strong>Variable rates.</strong> The calculator assumes one fixed rate for the whole term.",
@@ -235,11 +236,11 @@ const content: ToolContent = {
     },
     {
       "q": "What is the difference between the interest rate and APR on a personal loan?",
-      "a": "The interest rate is what is charged on the balance. The APR includes certain fees as well, expressed as a yearly rate, so it is the better figure for comparing offers. This calculator uses the interest rate to work out the monthly payment."
+      "a": "The interest rate is what is charged on the balance. The APR includes certain fees as well, expressed as a yearly rate, so it is the better figure for comparing offers. This calculator uses the interest rate to work out the monthly payment, and shows the APR once you enter an origination fee."
     },
     {
       "q": "Does this calculator include fees?",
-      "a": "No. Add any origination or arrangement fee to the total interest to get the full cost. If the fee is deducted from the loan, remember you will receive less than the amount you are repaying."
+      "a": "Yes, an origination or arrangement fee, as a percentage or an amount, under More options. Choose whether it is taken from the loan (you receive less, the usual US practice) or added to it. The calculator then shows the fee, the money you receive and the APR."
     },
     {
       "q": "Why is the rate I was offered higher than the advertised rate?",

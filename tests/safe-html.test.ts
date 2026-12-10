@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { safeUrl, sanitizeHtml } from "@/lib/safe-html";
-import { markdownToHtml } from "@/formulas/text";
+import { markdownToHtml } from "@/formulas/markdown";
 
 describe("sanitizeHtml", () => {
   it("keeps plain Markdown output", () => {

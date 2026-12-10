@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { cssBeautify, cssMinify, sizeStats } from "@/formulas/minify";
+import { useEffect, useState } from "react";
+import { cssBeautify, sizeStats } from "@/formulas/minify";
+import { loadCssMinifier } from "@/formulas/minify-lib";
 import { CopyBtn, download } from "./copy-btn";
 
 type Mode = "minify" | "beautify";
@@ -15,8 +16,29 @@ export default function Calculator() {
   const [labelled, setLabelled] = useState(false);
   const [input, setInput] = useState(SAMPLE);
 
-  const out = input ? (mode === "minify" ? cssMinify(input) : cssBeautify(input)) : "";
-  const stats = input ? sizeStats(input, out, mode === "minify") : "";
+  // csso loads on demand (only this page downloads it).
+  const [minify, setMinify] = useState<((css: string) => string) | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadCssMinifier().then((m) => live && setMinify(() => m));
+    return () => {
+      live = false;
+    };
+  }, []);
+  let out = "",
+    stats = "";
+  if (input && mode === "beautify") {
+    out = cssBeautify(input);
+    stats = sizeStats(input, out, false);
+  } else if (input && !minify) stats = "Loading the minifier...";
+  else if (input && minify) {
+    try {
+      out = minify(input);
+      stats = sizeStats(input, out, true);
+    } catch (e) {
+      stats = "Error: " + (e as Error).message;
+    }
+  }
 
   return (
     <>

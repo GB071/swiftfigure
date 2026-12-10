@@ -90,6 +90,13 @@ them off here when done.
 - [ ] **Maryland:** joint and head of household standard deduction not
       published for 2026; county rate goes in the local field.
 - [ ] **Colorado:** rate not confirmed (TABOR reduction).
+- [ ] **Business days holidays (every January, and when a one-off UK day
+      is proclaimed):** download https://www.gov.uk/bank-holidays.json into
+      `tests/fixtures/gov-uk-bank-holidays.json` (keep the `source` and
+      `fetched` keys, one date list per region), extend the year range in
+      the "UK rules match" test, and add any new one-off day to
+      `UK_SPECIAL` in `src/formulas/holidays.ts`. US federal holidays only
+      change by Act of Congress.
 - [ ] **Massachusetts and Michigan:** built from owner-saved pages; their
       sites refuse automated fetches, so the owner saves the 2027 versions
       (mass.gov Tax Rates page for the surtax threshold; Michigan Form 446).

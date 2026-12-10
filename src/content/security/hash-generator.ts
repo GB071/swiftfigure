@@ -3,12 +3,12 @@ import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "Hash Generator",
-  "intro": "Generate cryptographic hashes (SHA-1, SHA-256, SHA-512) from any text. Uses the Web Crypto API.",
+  "intro": "Hash text or a file with MD5, SHA-1, SHA-256, SHA-384 and SHA-512, add a key for HMAC, and check a published checksum.",
   "title": "Hash Generator - MD5, SHA-1, SHA-256 &amp; SHA-512",
   "ogTitle": "Hash Generator - MD5, SHA-1, SHA-256, SHA-512",
-  "description": "Free hash generator for MD5, SHA-1, SHA-256 and SHA-512. Generate checksums instantly in your browser, with guidance on which to use.",
+  "description": "Free hash generator for text and files: MD5, SHA-1, SHA-256, SHA-384, SHA-512 and HMAC. Verify a checksum in your browser, nothing uploaded.",
   "keywords": "hash generator, MD5 generator, SHA-256 generator, SHA-1 hash, SHA-512, checksum calculator, hash calculator",
-  "features": "MD5, SHA-1, SHA-256 and SHA-512, instant browser-side hashing",
+  "features": "MD5, SHA-1, SHA-256, SHA-384 and SHA-512 of text or files, HMAC with a secret key, checksum comparison, browser-side hashing",
   "appCategory": "SecurityApplication",
   "howto": [
     {
@@ -170,8 +170,8 @@ const content: ToolContent = {
     {
       "ol": [
         "<strong>Find the publisher's official checksum,</strong> ideally on a different domain or channel from the download itself.",
-        "<strong>Compute the hash of your downloaded file</strong> using your operating system's built-in tool.",
-        "<strong>Compare the two strings carefully</strong> - check the whole string, not just the first few characters.",
+        "<strong>Compute the hash of your downloaded file</strong> with this tool (choose File; the file stays on your device) or your operating system's built-in tool.",
+        "<strong>Compare the two strings carefully</strong> - check the whole string, not just the first few characters. Paste the published value into Compare with and the tool checks every row for you.",
         "<strong>If they differ, do not run the file.</strong> It is either corrupted or has been tampered with."
       ]
     },
@@ -235,11 +235,15 @@ const content: ToolContent = {
     },
     {
       "q": "How do I verify a downloaded file with a hash?",
-      "a": "Compute the file's hash with your operating system's tool - Get-FileHash on Windows, shasum on macOS, sha256sum on Linux - and compare it with the publisher's published value. Compare the entire string, and do not run the file if they differ."
+      "a": "Choose File above, pick the download and paste the publisher's value into Compare with: the tool says which hash matches, if any. The file is read in your browser and never uploaded. Your operating system can do the same - Get-FileHash on Windows, shasum on macOS, sha256sum on Linux. Do not run the file if the values differ."
     },
     {
       "q": "Is my input sent to a server when I hash it here?",
-      "a": "No. Hashing runs entirely in your browser using the Web Crypto API. Nothing is transmitted, logged or stored."
+      "a": "No. Hashing runs entirely in your browser: SHA and HMAC-SHA with the Web Crypto API, MD5 in the page's own code. Text, files and keys are not transmitted, logged or stored."
+    },
+    {
+      "q": "What does the secret key do?",
+      "a": "With a key, every row shows an HMAC instead of a plain hash: a keyed hash (RFC 2104) that only someone with the same key can reproduce. APIs and webhooks use HMAC-SHA-256 to sign requests. For example, the key Jefe and the text what do ya want for nothing? give the HMAC-SHA-256 value 5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843, the RFC 4231 test value. The key is read as UTF-8 text."
     }
   ],
   "related": [

@@ -35,7 +35,7 @@ import { addDays, ageBetween, dayValue, daysBetween, parseDay, todayValue } from
 import { AREA_SHAPES, VOLUME_SHAPES } from "@/formulas/geometry";
 import { decreaseBy, fmtPct, increaseBy, percentChange, percentOf, whatPercent } from "@/formulas/percentage";
 import { randomIntegers } from "@/formulas/random";
-import { evalExpr, evaluate, fact } from "@/formulas/scientific";
+import { evalExpr, evaluate, fact, openBrackets } from "@/formulas/scientific";
 import { convertLength, convertTemperature, convertWeight, sdtProblem, speedDistanceTime, temperatureProblem } from "@/formulas/units";
 import { inZone } from "../parity/hm-helpers";
 
@@ -877,56 +877,56 @@ describe("scientific calculator", () => {
     expect(evalExpr("(2+3)*4")).toBe(20);
     expect(evalExpr("10-4-3")).toBe(3);
     expect(evalExpr("100/10/5")).toBe(2);
-    expect(evalExpr("2**3**2")).toBe(512); // right-associative, as in maths
-    expect(evalExpr("2**10")).toBe(1024);
-    expect(evalExpr("7**2")).toBe(49);
-    expect(evalExpr("(-3)**2")).toBe(9);
-    expect(evalExpr("2**-1")).toBe(0.5);
+    expect(evalExpr("2^3^2")).toBe(512); // right-associative, as in maths
+    expect(evalExpr("2^10")).toBe(1024);
+    expect(evalExpr("7^2")).toBe(49);
+    expect(evalExpr("(-3)^2")).toBe(9);
+    expect(evalExpr("2^-1")).toBe(0.5);
     expect(evalExpr("0.1+0.2")).toBe(0.3);
   });
 
   it("functions: roots, logs, constants", () => {
-    expect(evalExpr("Math.sqrt(16)")).toBe(4);
-    expect(evalExpr("Math.log10(1000)")).toBe(3);
-    expect(evalExpr("Math.log(Math.E)")).toBe(1);
-    expect(evalExpr("Math.log(1)")).toBe(0);
-    expect(evalExpr("Math.PI")).toBe(3.14159265359);
-    expect(evalExpr("Math.E")).toBe(2.71828182846);
+    expect(evalExpr("sqrt(16)")).toBe(4);
+    expect(evalExpr("log(1000)")).toBe(3);
+    expect(evalExpr("ln(e)")).toBe(1);
+    expect(evalExpr("ln(1)")).toBe(0);
+    expect(evalExpr("pi")).toBe(3.14159265359);
+    expect(evalExpr("e")).toBe(2.71828182846);
   });
 
   it("radian mode", () => {
-    expect(evalExpr("Math.sin(Math.PI/6)", "rad")).toBe(0.5);
-    expect(evalExpr("Math.cos(Math.PI/3)", "rad")).toBe(0.5);
-    expect(evalExpr("Math.tan(Math.PI/4)", "rad")).toBe(1);
-    expect(evalExpr("Math.asin(1)", "rad")).toBe(1.57079632679); // pi/2
-    expect(evalExpr("Math.sin(30)", "rad")).toBe(-0.988031624093); // the article's radian-mode value
-    expect(evalExpr("Math.sin(30)")).toBe(-0.988031624093); // the formula's default is radians; the page defaults to DEG
+    expect(evalExpr("sin(pi/6)", "rad")).toBe(0.5);
+    expect(evalExpr("cos(pi/3)", "rad")).toBe(0.5);
+    expect(evalExpr("tan(pi/4)", "rad")).toBe(1);
+    expect(evalExpr("asin(1)", "rad")).toBe(1.57079632679); // pi/2
+    expect(evalExpr("sin(30)", "rad")).toBe(-0.988031624093); // the article's radian-mode value
+    expect(evalExpr("sin(30)")).toBe(-0.988031624093); // the formula's default is radians; the page defaults to DEG
   });
 
   // Exact values: sin 30 = 1/2, cos 60 = 1/2, tan 45 = 1, sin 60 = sqrt(3)/2,
   // tan 60 = sqrt(3); tan is undefined at 90 + 180k degrees.
   it("degree mode (the page default)", () => {
     const D = (e: string) => evalExpr(e, "deg");
-    expect(D("Math.sin(30)")).toBe(0.5);
-    expect(D("Math.cos(60)")).toBe(0.5);
-    expect(D("Math.tan(45)")).toBe(1);
-    expect(D("Math.tan(135)")).toBe(-1);
-    expect(D("Math.sin(-30)")).toBe(-0.5);
-    expect(D("Math.sin(60)")).toBe(parseFloat((Math.sqrt(3) / 2).toPrecision(12)));
-    expect(D("Math.tan(60)")).toBe(parseFloat(Math.sqrt(3).toPrecision(12)));
-    for (const z of ["Math.sin(0)", "Math.sin(180)", "Math.sin(360)", "Math.sin(3600)", "Math.cos(90)", "Math.cos(270)", "Math.tan(180)", "Math.tan(0)"]) expect(D(z), z).toBe(0);
-    expect(D("Math.cos(0)")).toBe(1);
-    expect(D("Math.cos(180)")).toBe(-1);
-    for (const u of ["Math.tan(90)", "Math.tan(270)", "Math.tan(-90)", "Math.tan(450)"]) expect(D(u), u).toBe("Error");
-    expect(D("Math.asin(0.5)")).toBe(30);
-    expect(D("Math.acos(0.5)")).toBe(60);
-    expect(D("Math.atan(1)")).toBe(45);
-    expect(D("Math.asin(1)")).toBe(90);
-    expect(D("Math.acos(-1)")).toBe(180);
-    expect(D("Math.acos(2)")).toBe("Error");
+    expect(D("sin(30)")).toBe(0.5);
+    expect(D("cos(60)")).toBe(0.5);
+    expect(D("tan(45)")).toBe(1);
+    expect(D("tan(135)")).toBe(-1);
+    expect(D("sin(-30)")).toBe(-0.5);
+    expect(D("sin(60)")).toBe(parseFloat((Math.sqrt(3) / 2).toPrecision(12)));
+    expect(D("tan(60)")).toBe(parseFloat(Math.sqrt(3).toPrecision(12)));
+    for (const z of ["sin(0)", "sin(180)", "sin(360)", "sin(3600)", "cos(90)", "cos(270)", "tan(180)", "tan(0)"]) expect(D(z), z).toBe(0);
+    expect(D("cos(0)")).toBe(1);
+    expect(D("cos(180)")).toBe(-1);
+    for (const u of ["tan(90)", "tan(270)", "tan(-90)", "tan(450)"]) expect(D(u), u).toBe("Error");
+    expect(D("asin(0.5)")).toBe(30);
+    expect(D("acos(0.5)")).toBe(60);
+    expect(D("atan(1)")).toBe(45);
+    expect(D("asin(1)")).toBe(90);
+    expect(D("acos(-1)")).toBe(180);
+    expect(D("acos(2)")).toBe("Error");
     // Non-trig functions are unaffected by the mode.
-    expect(D("Math.sqrt(16)+Math.log10(100)")).toBe(6);
-    expect(D("Math.PI")).toBe(3.14159265359);
+    expect(D("sqrt(16)+log(100)")).toBe(6);
+    expect(D("pi")).toBe(3.14159265359);
   });
 
   it("factorial", () => {
@@ -934,7 +934,7 @@ describe("scientific calculator", () => {
     expect(fact(5)).toBe(120);
     expect(evalExpr("5!")).toBe(120);
     expect(evalExpr("(2+1)!")).toBe(6);
-    expect(evalExpr("2**3!")).toBe(64); // factorial binds tighter than power
+    expect(evalExpr("2^3!")).toBe(64); // factorial binds tighter than power
     expect(evalExpr("3!+1")).toBe(7);
     expect(evalExpr("-3!")).toBe(-6);
     expect(evalExpr("20!")).toBe(2.43290200818e18);
@@ -945,23 +945,68 @@ describe("scientific calculator", () => {
   });
 
   it("invalid operations show Error, never Infinity or NaN", () => {
-    for (const e of ["1/0", "-1/0", "0/0", "Math.sqrt(-1)", "Math.log10(0)", "Math.log(-1)", "Math.asin(2)", "2+", "(2", "", "*3"]) expect(evalExpr(e), e).toBe("Error");
+    for (const e of ["1/0", "-1/0", "0/0", "sqrt(-1)", "log(0)", "ln(-1)", "asin(2)", "2+", "", "*3", "2..5", "sin"]) expect(evalExpr(e), e).toBe("Error");
+  });
+
+  // Rewritten 2026-12-10: tokens and a parser instead of JavaScript.
+  it("open brackets close at the end; implicit multiplication; -3^2 is -9", () => {
+    expect(evalExpr("sin(30", "deg")).toBe(0.5); // the audit case: was Error
+    expect(evalExpr("(2")).toBe(2);
+    expect(evalExpr("sqrt(16")).toBe(4);
+    expect(evalExpr("2(3+4")).toBe(14);
+    expect(evalExpr("2pi")).toBe(6.28318530718);
+    expect(evalExpr("2sin(30)", "deg")).toBe(1);
+    expect(evalExpr("(1+2)(3+4)")).toBe(21);
+    expect(evalExpr("-3^2")).toBe(-9);
+    expect(evalExpr("2^-1")).toBe(0.5);
+    expect(evalExpr("Ans*2", "rad", 21)).toBe(42);
+    expect(openBrackets("sin(cos(30")).toBe(2);
+    expect(openBrackets("(1+2)")).toBe(0);
+  });
+  it("display shows maths notation, closes brackets on =, and Backspace removes a whole function", () => {
+    const u = ui(Scientific);
+    const key = (label: string) => {
+      const btn = [...document.querySelectorAll(".sci-btn")].find((b) => b.textContent === label || b.getAttribute("aria-label") === label) as HTMLElement;
+      act(() => {
+        fireEvent.click(btn);
+      });
+    };
+    for (const k of ["sin", "3", "0"]) key(k);
+    expect(u.text("disp")).toBe("sin(30)"); // ")" is the faint auto-close
+    key("=");
+    expect(u.text("prev")).toBe("sin(30) =");
+    expect(u.text("disp")).toBe("0.5");
+    key("×");
+    key("4");
+    key("=");
+    expect(u.text("disp")).toBe("2"); // carried on from the answer
+    key("7");
+    expect(u.text("disp")).toBe("7"); // a digit starts again
+    key("AC");
+    key("sin");
+    key("⌫");
+    expect(u.text("disp")).toBe("0"); // whole "sin(" removed, no stray code
+    key("√");
+    key("9");
+    expect(u.text("disp")).toBe("√(9)");
+    key("=");
+    expect(u.text("disp")).toBe("3");
   });
 
   it("'mod' (the % key) is the remainder operator, not percent", () => {
-    expect(evalExpr("10%3")).toBe(1);
-    expect(evalExpr("50%")).toBe("Error");
+    expect(evalExpr("10mod3")).toBe(1);
+    expect(evalExpr("50mod")).toBe("Error");
   });
 
   // FIXED 2026-12-01 (was a bug, cosmetic): float noise was shown; sin(pi)
   // displayed "1.22464679915e-16" instead of 0, cos(pi/2) "6.12323399574e-17".
   it("sin(pi) and cos(pi/2) display 0", () => {
-    expect(evalExpr("Math.sin(Math.PI)")).toBe(0);
-    expect(evalExpr("Math.cos(Math.PI/2)")).toBe(0);
+    expect(evalExpr("sin(pi)")).toBe(0);
+    expect(evalExpr("cos(pi/2)")).toBe(0);
   });
   // FIXED 2026-12-01 (was a bug, edge): tan(pi/2) showed 16331239353200000.
   it("tan(pi/2) is an error", () => {
-    expect(evalExpr("Math.tan(Math.PI/2)")).toBe("Error");
+    expect(evalExpr("tan(pi/2)")).toBe("Error");
   });
   // FIXED 2026-12-01 (was a bug): a leading zero made a legacy OCTAL literal
   // in new Function (sloppy mode): "010+1" gave 9, not 11.
@@ -971,18 +1016,20 @@ describe("scientific calculator", () => {
     expect(evalExpr("00.5+0.25")).toBe(0.75);
     expect(evalExpr("1.05*100")).toBe(105);
     expect(evalExpr("100-010")).toBe(90);
-    expect(evalExpr("Math.log10(0100)")).toBe(2);
+    expect(evalExpr("log(0100)")).toBe(2);
     expect(evalExpr("0")).toBe(0);
     expect(evalExpr("0.5")).toBe(0.5);
   });
   // The article said "-3^2 is -9". JavaScript refuses a unary minus directly
-  // before ** (ambiguous), so the calculator shows Error and asks for
+  // before ^ (ambiguous), so the calculator shows Error and asks for
   // brackets; the article now says so instead.
-  it("-3^y needs brackets: Error without, both readings with", () => {
-    expect(evalExpr("-3**2")).toBe("Error");
-    expect(evalExpr("-(3**2)")).toBe(-9);
-    expect(evalExpr("(-3)**2")).toBe(9);
-    expect(evalExpr("0-3**2")).toBe(-9);
+  // Changed 2026-12-10: -3^2 follows maths convention (-9), as on handheld
+  // calculators; JavaScript rejected it, so it used to be Error.
+  it("-3^2 is -(3^2); brackets give the other reading", () => {
+    expect(evalExpr("-3^2")).toBe(-9);
+    expect(evalExpr("-(3^2)")).toBe(-9);
+    expect(evalExpr("(-3)^2")).toBe(9);
+    expect(evalExpr("0-3^2")).toBe(-9);
   });
 
   it("rendered: buttons and keyboard", () => {
@@ -994,7 +1041,7 @@ describe("scientific calculator", () => {
     };
     for (const k of ["2", "+", "3", "×", "4", "="]) press(k);
     expect(u.text("disp")).toBe("14");
-    expect(u.text("prev")).toBe("2+3*4 =");
+    expect(u.text("prev")).toBe("2+3×4 =");
     press("AC");
     // Degrees by default.
     expect(u.q('[data-mode="deg"]').getAttribute("aria-selected")).toBe("true");

@@ -6,9 +6,9 @@ const content: ToolContent = {
   "intro": "Convert Markdown to HTML, with a live preview of the result.",
   "title": "Markdown to HTML Converter with Live Preview",
   "ogTitle": "Markdown to HTML Converter with Live Preview",
-  "description": "Free Markdown to HTML converter with a live preview. Turn headings, lists, links, images and code into clean, safe HTML, entirely in your browser.",
+  "description": "Free Markdown to HTML converter with a live preview. CommonMark and GitHub tables, task lists and code turn into clean, safe HTML in your browser.",
   "keywords": "markdown to html, markdown converter, md to html, markdown preview, markdown editor",
-  "features": "Markdown to HTML with a sandboxed live preview, common Markdown syntax support",
+  "features": "Markdown to HTML following CommonMark and GitHub Flavored Markdown (tables, task lists, strikethrough, autolinks), live preview",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
@@ -165,7 +165,7 @@ const content: ToolContent = {
             "Text[^1] with [^1]: the note below"
           ]
         ],
-        "note": "These are extensions, not part of the original Markdown or of CommonMark. Support varies by renderer, so check before relying on them outside GitHub. This converter handles the elements in the first table only (and turns every single line break inside a paragraph into a &lt;br&gt;); the extras above stay as plain text."
+        "note": "These are extensions, not part of the original Markdown or of CommonMark. Support varies by renderer, so check before relying on them outside GitHub. This converter follows CommonMark and supports all of these GitHub extras: tables, task lists, strikethrough and automatic links. As in CommonMark, a single line break inside a paragraph is a soft wrap; end the line with two spaces or a backslash for a &lt;br&gt;."
       }
     },
     {
@@ -259,7 +259,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can I use HTML inside Markdown?",
-      "a": "In most renderers, yes: raw HTML is the usual escape hatch for anything the syntax cannot express. Some renderers strip it for security, particularly for untrusted user content, and this converter is one of them: it escapes raw HTML so it shows as text, refuses javascript: and data: links, and draws the preview in a sandboxed frame where no script can run. That way Markdown pasted from an unknown source cannot run code in your browser."
+      "a": "In most renderers, yes: raw HTML is the usual escape hatch for anything the syntax cannot express. Some renderers strip it for security, particularly for untrusted user content, and this converter is one of them: it escapes raw HTML so it shows as text, refuses javascript: and data: links, and cleans the preview so only plain formatting is drawn. That way Markdown pasted from an unknown source cannot run code in your browser."
     },
     {
       "q": "How do I force a line break in Markdown?",

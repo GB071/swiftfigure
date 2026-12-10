@@ -63,7 +63,7 @@ const content: ToolContent = {
           [
             "SMS with any Unicode",
             "70",
-            "Any emoji or accent drops the whole message to 70"
+            "One emoji, curly quote or letter outside the GSM alphabet drops the whole message to 70"
           ],
           [
             "Tweet / X post",
@@ -109,7 +109,7 @@ const content: ToolContent = {
       }
     },
     {
-      "callout": "<strong>The SMS trap.</strong> A plain GSM-alphabet message fits 160 characters. Include a single emoji, curly quote or accented letter and the whole message switches to Unicode encoding, cutting the limit to 70. A 100-character message with one emoji becomes two billed messages.",
+      "callout": "<strong>The SMS trap.</strong> A plain GSM-alphabet message fits 160 characters. Include a single emoji, curly quote or letter outside the GSM alphabet and the whole message switches to Unicode (UCS-2) encoding, cutting the limit to 70. Some accented letters are in the GSM alphabet (é, ü, ñ) and some are not (ê, ł). A 100-character message with one emoji becomes two billed messages; the counter shows the encoding, the number of messages and which characters forced Unicode.",
       "warn": true
     },
     {
@@ -192,11 +192,11 @@ const content: ToolContent = {
     },
     {
       "q": "How many characters are in an SMS?",
-      "a": "160 for a standard message using the GSM alphabet. If the message contains any character outside that set - an emoji, a curly quote, an accented letter - the whole message switches to Unicode encoding and the limit drops to 70."
+      "a": "160 for a standard message using the GSM alphabet. If the message contains any character outside that set - an emoji, a curly quote, an accented letter - the whole message switches to Unicode encoding and the limit drops to 70. Longer messages are split into parts of 153 characters (GSM) or 67 (Unicode), and the euro sign and the characters ^ { } [ ] ~ | and \ count as two in GSM."
     },
     {
       "q": "How many characters can a tweet be?",
-      "a": "280 characters for a standard post. Links are counted as a fixed length regardless of their actual length, and images and quoted posts do not consume characters."
+      "a": "280 for a standard post, but X weighs characters: Latin letters, digits and common punctuation count one, while emoji and most Chinese, Japanese and Korean characters count two, and every link counts as 23 whatever its length. The counter applies these rules (from X's open-source twitter-text library); it treats text starting with http, https or www as a link."
     },
     {
       "q": "What is the ideal meta description length?",
@@ -204,7 +204,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why do emojis count as more than one character?",
-      "a": "Because most systems count UTF-16 code units rather than visible glyphs. A common emoji uses two, and composed emojis such as family groupings can use eight or more. This is why an emoji-heavy message hits a limit sooner than it appears to."
+      "a": "Because many systems count UTF-16 code units rather than visible glyphs. A common emoji uses two, and composed emojis such as family groupings can use eight or more. SMS in Unicode mode counts the same way. X is an exception: it counts any emoji, even a family group, as two."
     },
     {
       "q": "What is the difference between characters and bytes?",

@@ -279,68 +279,7 @@ export function safeUrl(raw: string, image = false): string | null {
 
 const escAttr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/**
- * A small Markdown converter (headings, bold, italic, code, links, images,
- * quotes, lists, rules, paragraphs). All input is HTML-escaped first, so raw
- * HTML shows as text instead of running. Code spans and fenced blocks are set
- * aside before the other rules, so their contents stay literal. Link and image
- * URLs are checked with safeUrl and every attribute value is escaped.
- */
-export function markdownToHtml(md: string): string {
-  const slots: string[] = [];
-  const slot = (html: string, kind: string) => "\u0000" + kind + (slots.push(html) - 1) + "\u0000";
-  let html = escText(md);
-  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_: string, _lang: string, code: string) => slot("<pre><code>" + code.replace(/\n$/, "") + "</code></pre>", "F"));
-  html = html.replace(/`([^`\n]+)`/g, (_: string, c: string) => slot("<code>" + c + "</code>", "C"));
-  const linkParts = (target: string) => {
-    const m = /^\s*(\S+?)(?:\s+"([^"]*)")?\s*$/.exec(target);
-    return m ? { url: m[1], title: m[2] } : { url: target, title: undefined };
-  };
-  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_: string, alt: string, target: string) => {
-    const { url, title } = linkParts(target);
-    const src = safeUrl(url, true);
-    if (src === null) return alt;
-    const plainAlt = alt.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-    return slot('<img alt="' + escAttr(plainAlt) + '" src="' + escAttr(src) + '"' + (title ? ' title="' + escAttr(title.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")) + '"' : "") + ">", "I");
-  });
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_: string, text: string, target: string) => {
-    const { url, title } = linkParts(target);
-    const href = safeUrl(url);
-    if (href === null) return text;
-    return slot('<a href="' + escAttr(href) + '"' + (title ? ' title="' + escAttr(title.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")) + '"' : "") + ">", "A") + text + slot("</a>", "Z");
-  });
-  html = html.replace(/^(#{1,6})\s+(.+)$/gm, (_: string, h: string, t: string) => "<h" + h.length + ">" + t + "</h" + h.length + ">");
-  html = html.replace(/\*\*([^\*]+)\*\*/g, "<strong>$1</strong>").replace(/__([^_]+)__/g, "<strong>$1</strong>");
-  html = html.replace(/\*([^\*\n]+)\*/g, "<em>$1</em>").replace(/_([^_\n]+)_/g, "<em>$1</em>");
-  // Strikethrough (GitHub-flavored Markdown), added 2026-12-10.
-  html = html.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
-  html = html.replace(/^&gt;\s?(.+)$/gm, "<blockquote>$1</blockquote>");
-  html = html.replace(/(?:^[-*]\s.+\n?)+/gm, (block: string) => {
-    const items = block
-      .trim()
-      .split("\n")
-      .map((l) => "<li>" + l.replace(/^[-*]\s/, "") + "</li>")
-      .join("");
-    return "<ul>" + items + "</ul>";
-  });
-  html = html.replace(/(?:^\d+\.\s.+\n?)+/gm, (block: string) => {
-    const items = block
-      .trim()
-      .split("\n")
-      .map((l) => "<li>" + l.replace(/^\d+\.\s/, "") + "</li>")
-      .join("");
-    return "<ol>" + items + "</ol>";
-  });
-  html = html.replace(/^-{3,}$/gm, "<hr>");
-  html = html
-    .split(/\n\s*\n/)
-    .map((p) => {
-      if (p.match(/^(?:<(h\d|ul|ol|pre|blockquote|hr|p|table)|\u0000F\d+\u0000$)/)) return p;
-      return p.trim() ? "<p>" + p.trim().replace(/\n/g, "<br>") + "</p>" : "";
-    })
-    .join("\n");
-  return html.replace(/\u0000[A-Z](\d+)\u0000/g, (_: string, i: string) => slots[+i]);
-}
+// markdownToHtml lives in markdown.ts (marked, CommonMark + GFM).
 
 /* ------------------------------------------------------------ Whitespace */
 

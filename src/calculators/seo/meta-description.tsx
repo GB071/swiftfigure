@@ -1,13 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { checkMetaDescription } from "@/formulas/seo";
+import { useEffect, useState } from "react";
+import { canvasMeasure, checkMetaDescription, type Measure } from "@/formulas/seo";
 
 export default function Calculator() {
   const [text, setText] = useState(
     "Your meta description goes here. Keep it compelling, include the primary keyword, and stay under 160 characters for best results.",
   );
-  const r = checkMetaDescription(text);
+  // Pixel width needs a canvas, which only exists in the browser.
+  const [measure, setMeasure] = useState<Measure | null>(null);
+  useEffect(() => {
+    const m = canvasMeasure();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- canvas exists only in the browser
+    if (m) setMeasure(() => m);
+  }, []);
+  const r = checkMetaDescription(text, measure);
 
   return (
     <>
@@ -28,6 +35,12 @@ export default function Calculator() {
             {r.words}
           </div>
           <div className="lbl">Words</div>
+        </div>
+        <div className="tool-stat">
+          <div className="num" id="pixels">
+            {measure ? r.pixels : "-"}
+          </div>
+          <div className="lbl">Pixels of 920</div>
         </div>
         <div className="tool-stat">
           <div className="num" id="status" style={{ color: r.color }}>

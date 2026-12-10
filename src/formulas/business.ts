@@ -95,7 +95,7 @@ export function splitPeople(people: number): number {
 
 export type PayPeriod = "hour" | "day" | "week" | "month" | "year";
 
-/** Annual pay from an amount per period. A day is 1/5 of a working week. */
+/** Annual pay from an amount per period. A day is 1/5 of a working week, on input and output. */
 export function salaryBreakdown(amount: number, period: string, hoursPerWeek: number, weeksPerYear: number) {
   const hoursPerYear = hoursPerWeek * weeksPerYear;
   let annual: number;
@@ -105,7 +105,7 @@ export function salaryBreakdown(amount: number, period: string, hoursPerWeek: nu
   else if (period === "month") annual = amount * 12;
   else annual = amount;
   const perHour = hoursPerYear ? annual / hoursPerYear : 0;
-  return { annual, perHour, perDay: perHour * 8, perWeek: annual / weeksPerYear, perMonth: annual / 12 };
+  return { annual, perHour, perDay: weeksPerYear ? annual / (5 * weeksPerYear) : 0, perWeek: annual / weeksPerYear, perMonth: annual / 12 };
 }
 
 /** Tip and split. */

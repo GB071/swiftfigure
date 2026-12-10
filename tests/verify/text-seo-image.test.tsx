@@ -27,6 +27,8 @@ import { describe, expect, it } from "vitest";
 
 import CaseConverter from "@/calculators/text/case-converter";
 import CharacterCounter from "@/calculators/text/character-counter";
+import { smsInfo, xPostLength } from "@/formulas/sms-x";
+import { markdownToHtml } from "@/formulas/markdown";
 import ExtractEmails from "@/calculators/text/extract-emails";
 import ExtractUrls from "@/calculators/text/extract-urls";
 import FindAndReplace from "@/calculators/text/find-and-replace";
@@ -64,7 +66,6 @@ import {
   extractUrls,
   htmlToText,
   lorem,
-  markdownToHtml,
   REVERSE_ACTIONS,
   sentenceStats,
   slugify,
@@ -76,7 +77,7 @@ import {
 } from "@/formulas/text";
 import { compareNatural, findReplace, FIND_DEFAULTS, removeDuplicateLines, DEDUPE_DEFAULTS, sortLines, SORT_DEFAULTS, type FindOptions } from "@/formulas/text-lines";
 import { applyDiff, compareTexts, COMPARE_DEFAULTS, diffArrays } from "@/formulas/diff";
-import { buildUtmUrl, checkMetaDescription, checkMetaTitle, hashtags, keywordDensity, serpPreview } from "@/formulas/seo";
+import { buildUtmUrl, checkMetaDescription, checkMetaTitle, fitToWidth, hashtags, keywordDensity, serpPreview, TITLE_FONT } from "@/formulas/seo";
 import { buildRobots, type RobotsGroup } from "@/formulas/robots";
 import { buildSitemap, escapeXml, MAX_BYTES, MAX_URLS, normalizeUrl, validDate } from "@/formulas/sitemap";
 import { buildSchema, emptyForm, parseHours, scriptSafe } from "@/formulas/schema";
@@ -185,6 +186,42 @@ describe("character-counter", () => {
     expect(u.txt("#ns")).toBe("6");
     expect(u.txt("#bytes")).toBe("10"); // c a f (3) + e-acute (2) + space (1) + emoji (4)
     expect(u.txt("#words")).toBe("2");
+  });
+});
+
+describe("character-counter: SMS and X rules (2026-12-10)", () => {
+  it("SMS: GSM-7 160 / 153 per part, UCS-2 70 / 67, extension characters count 2", () => {
+    expect(smsInfo("")).toMatchObject({ units: 0, segments: 0 });
+    expect(smsInfo("a".repeat(160))).toMatchObject({ encoding: "GSM-7", segments: 1 });
+    expect(smsInfo("a".repeat(161))).toMatchObject({ segments: 2 });
+    expect(smsInfo("a".repeat(306))).toMatchObject({ segments: 2 });
+    expect(smsInfo("a".repeat(307))).toMatchObject({ segments: 3 });
+    // The audit case: 100 letters and one emoji is UCS-2, 102 units, two parts.
+    expect(smsInfo("a".repeat(100) + "😀")).toMatchObject({ encoding: "UCS-2", units: 102, segments: 2, nonGsm: ["😀"] });
+    expect(smsInfo("a".repeat(70))).toMatchObject({ encoding: "GSM-7" });
+    // e-acute is in the GSM alphabet; e-circumflex is not.
+    expect(smsInfo("café").encoding).toBe("GSM-7");
+    expect(smsInfo("ê").encoding).toBe("UCS-2");
+    // Euro and brackets are extension characters: 11 characters, 14 septets.
+    expect(smsInfo("café €5 [x]").units).toBe(14);
+    // A two-septet character is not split between parts.
+    expect(smsInfo("a".repeat(152) + "€" + "a".repeat(10)).segments).toBe(2);
+  });
+  it("X: weights from twitter-text v3; links 23; emoji 2", () => {
+    expect(xPostLength("hello").length).toBe(5);
+    expect(xPostLength("Check https://example.com/very/long/path?x=1 now")).toEqual({ length: 33, links: 1 });
+    expect(xPostLength("😀").length).toBe(2);
+    expect(xPostLength("👨‍👩‍👧").length).toBe(2);
+    expect(xPostLength("日本語").length).toBe(6);
+    expect(xPostLength("café").length).toBe(4);
+  });
+  it("rendered: SMS row explains the encoding and parts", () => {
+    const u = setup(CharacterCounter);
+    u.type("#t", "a".repeat(100) + "😀");
+    expect(u.txt("#smsN")).toBe("102/134");
+    expect(u.txt("#smsNote")).toBe("Sent as 2 messages of up to 67. Unicode because of: 😀");
+    u.type("#t", "See https://example.com");
+    expect(u.txt("#tweetN")).toBe("27/280");
   });
 });
 
@@ -461,22 +498,46 @@ describe("html-text", () => {
 });
 
 describe("markdown-html", () => {
+  // marked puts a line break between block tags; compare without them.
+  const md = (s: string) => markdownToHtml(s).replace(/>\n</g, "><");
   it("CommonMark basics", () => {
-    expect(markdownToHtml("# Title")).toBe("<h1>Title</h1>");
-    expect(markdownToHtml("### Sub")).toBe("<h3>Sub</h3>");
-    expect(markdownToHtml("**b** and *i*")).toBe("<p><strong>b</strong> and <em>i</em></p>");
-    expect(markdownToHtml("- a\n- b")).toBe("<ul><li>a</li><li>b</li></ul>");
-    expect(markdownToHtml("1. a\n2. b")).toBe("<ol><li>a</li><li>b</li></ol>");
-    expect(markdownToHtml("[x](https://e.com)")).toBe('<p><a href="https://e.com">x</a></p>');
-    expect(markdownToHtml("```\n<b>\n```")).toBe("<pre><code>&lt;b&gt;</code></pre>");
+    expect(md("# Title")).toBe("<h1>Title</h1>");
+    expect(md("### Sub")).toBe("<h3>Sub</h3>");
+    expect(md("**b** and *i*")).toBe("<p><strong>b</strong> and <em>i</em></p>");
+    expect(md("- a\n- b")).toBe("<ul><li>a</li><li>b</li></ul>");
+    expect(md("1. a\n2. b")).toBe("<ol><li>a</li><li>b</li></ol>");
+    expect(md("[x](https://e.com)")).toBe('<p><a href="https://e.com">x</a></p>');
+    expect(md("```\n<b>\n```")).toBe("<pre><code>&lt;b&gt;\n</code></pre>");
+  });
+  // Switched to marked (CommonMark + GFM) on 2026-12-10; these were wrong before.
+  it("CommonMark and GFM cases the regex converter got wrong", () => {
+    expect(md("my_var_name")).toBe("<p>my_var_name</p>"); // was my<em>var</em>name
+    expect(md("2 * 3 * 4")).toBe("<p>2 * 3 * 4</p>"); // was 2 <em> 3 </em> 4
+    expect(md("**bold *it* bold**")).toBe("<p><strong>bold <em>it</em> bold</strong></p>");
+    expect(md("- a\n  - b\n- c")).toBe("<ul><li>a<ul><li>b</li></ul></li><li>c</li></ul>");
+    expect(md("3. three\n4. four")).toBe('<ol start="3"><li>three</li><li>four</li></ol>');
+    expect(md("> one\n> two")).toBe("<blockquote><p>one\ntwo</p></blockquote>");
+    expect(md("| a | b |\n|---|:-:|\n| 1 | 2 |")).toBe('<table><thead><tr><th>a</th><th align="center">b</th></tr></thead><tbody><tr><td>1</td><td align="center">2</td></tr></tbody></table>');
+    expect(md("- [x] done")).toBe('<ul><li><input checked="" disabled="" type="checkbox"> done</li></ul>');
+    expect(md("see https://example.com")).toBe('<p>see <a href="https://example.com">https://example.com</a></p>');
+    expect(md("line one\nline two")).toBe("<p>line one\nline two</p>"); // a single newline is a soft wrap
+  });
+  it("the preview keeps tables, task boxes (disabled) and list numbering", () => {
+    const u = setup(MarkdownHtml);
+    u.type("#in", "3. x\n\n- [ ] todo\n\n| a |\n|---|\n| 1 |");
+    u.click('[data-m="preview"]');
+    const box = u.q("#preview") as HTMLElement;
+    expect(box.querySelector("ol")!.getAttribute("start")).toBe("3");
+    expect(box.querySelector("input")!.hasAttribute("disabled")).toBe(true);
+    expect(box.querySelector("table td")!.textContent).toBe("1");
   });
   // Fixed 2026-12-01. Was: emphasis rules run after code spans are built, so asterisks inside
   // code are turned into <em>/<strong>. CommonMark: code span content is literal.
   it("asterisks inside inline code stay literal", () => {
-    expect(markdownToHtml("`a*b*c`")).toBe("<p><code>a*b*c</code></p>");
+    expect(md("`a*b*c`")).toBe("<p><code>a*b*c</code></p>");
   });
   it("code fence content is not parsed as Markdown", () => {
-    expect(markdownToHtml("```\nx = 2**3**4\n# not a heading\n```")).toBe("<pre><code>x = 2**3**4\n# not a heading</code></pre>");
+    expect(md("```\nx = 2**3**4\n# not a heading\n```")).toBe("<pre><code>x = 2**3**4\n# not a heading\n</code></pre>");
   });
   // Fixed 2026-12-01 (security). Was: raw HTML and javascript: links went
   // straight into the preview's dangerouslySetInnerHTML in the site's origin,
@@ -529,7 +590,8 @@ describe("markdown-html", () => {
     expect(markdownToHtml("keep ~~old price~~ new")).toBe("<p>keep <del>old price</del> new</p>");
     expect(markdownToHtml("**~~both~~**")).toBe("<p><strong><del>both</del></strong></p>");
     expect(markdownToHtml("`~~code~~`")).toBe("<p><code>~~code~~</code></p>");
-    expect(markdownToHtml("~single~ and ~~unclosed")).toBe("<p>~single~ and ~~unclosed</p>");
+    // GFM allows one or two tildes (as GitHub does); an unclosed pair stays text.
+    expect(markdownToHtml("~single~ and ~~unclosed")).toBe("<p><del>single</del> and ~~unclosed</p>");
     expect(dangers(markdownToHtml("~~<img src=x onerror=alert(1)>~~"))).toEqual([]);
     const u = setup(MarkdownHtml);
     u.type("#in", "a ~~b~~ c");
@@ -538,9 +600,9 @@ describe("markdown-html", () => {
   });
   it("raw HTML is shown as text; attribute values are escaped", () => {
     expect(markdownToHtml("<b>x</b>")).toBe("<p>&lt;b&gt;x&lt;/b&gt;</p>");
-    expect(markdownToHtml('![a" b](x.png)')).toBe('<p><img alt="a&quot; b" src="x.png"></p>');
-    expect(markdownToHtml("[x](javascript:alert(1))")).toBe("<p>x)</p>");
-    expect(markdownToHtml("![d](data:image/png;base64,AA)")).toBe('<p><img alt="d" src="data:image/png;base64,AA"></p>');
+    expect(markdownToHtml('![a" b](x.png)')).toBe('<p><img src="x.png" alt="a&quot; b"></p>');
+    expect(markdownToHtml("[x](javascript:alert(1))")).toBe("<p>x</p>");
+    expect(markdownToHtml("![d](data:image/png;base64,AA)")).toBe('<p><img src="data:image/png;base64,AA" alt="d"></p>');
     expect(markdownToHtml('[y](https://e.com/a_b?x=1&y=2 "T")')).toBe('<p><a href="https://e.com/a_b?x=1&amp;y=2" title="T">y</a></p>');
   });
   it("rendered: the preview is drawn in the page from sanitized HTML, and the copied HTML is the safe output", () => {
@@ -830,15 +892,50 @@ describe("meta-description", () => {
   });
 });
 
+describe("pixel width shared by the SEO tools (2026-12-10)", () => {
+  // Fake measurer: 10 px per character, W counts 20 (a wide letter).
+  const m = (t: string) => [...t].reduce((w, c) => w + (c === "W" ? 20 : 10), 0);
+  it("fitToWidth keeps text that fits and cuts at a word with ...", () => {
+    expect(fitToWidth("short title", 580, TITLE_FONT, m)).toBe("short title");
+    // 70 chars = 700 px > 580; longest start + "..." within 580 is 55 chars; back to the last space.
+    const t = "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lim";
+    const out = fitToWidth(t, 580, TITLE_FONT, m);
+    expect(m(out)).toBeLessThanOrEqual(580);
+    expect(out).toBe("alpha bravo charlie delta echo foxtrot golf hotel india...");
+  });
+  it("meta title, description and SERP preview agree on a wide 50-character title", () => {
+    const wide = "W".repeat(30) + " " + "a".repeat(19); // 50 chars, 600 + 10 + 190 = 800 px
+    expect(checkMetaTitle(wide, m(wide), m).status).toBe("Too long");
+    const p = serpPreview(wide, "https://a.com/", "d", "desktop", m);
+    expect(p.title.endsWith("...")).toBe(true);
+    expect(m(p.title)).toBeLessThanOrEqual(580);
+    // Before the fix the preview kept it whole: 50 characters is under its old 60-character cut.
+    expect(serpPreview(wide, "https://a.com/", "d", "desktop").title).toBe(wide);
+  });
+  it("meta description: too long past 920 px, preview cut to fit", () => {
+    const d = "word ".repeat(40).trim(); // 199 chars = 1990 px
+    const r = checkMetaDescription(d, m);
+    expect(r.pixels).toBe(1990);
+    expect(r.status).toBe("Too long");
+    expect(m(r.preview)).toBeLessThanOrEqual(920);
+    // 150 narrow characters that fit 920 px under a 6 px measure are not too long.
+    expect(checkMetaDescription("i".repeat(165), (t) => t.length * 5).status).toBe("Optimal");
+  });
+  it("mobile view leaves the cut to two and three lines", () => {
+    expect(serpPreview("t", "https://a.com/", "d", "mobile", m)).toMatchObject({ titleLines: 2, descLines: 3 });
+  });
+});
+
 describe("serp-preview", () => {
   it("breadcrumb URL and truncation limits", () => {
     const s = serpPreview("t".repeat(61), "https://www.example.com/a/b/", "d".repeat(161), "desktop");
     expect(s.urlDisp).toBe("example.com \u203a a \u203a b");
     expect(s.title).toBe("t".repeat(57) + "...");
     expect(s.desc).toBe("d".repeat(157) + "...");
+    // Mobile: text kept whole; the browser cuts it to two and three lines.
     const m = serpPreview("t".repeat(51), "https://e.com", "d".repeat(121), "mobile");
-    expect(m.title.length).toBe(50);
-    expect(m.desc.length).toBe(120);
+    expect(m.title.length).toBe(51);
+    expect(m.desc.length).toBe(121);
   });
   it("rendered", () => {
     const u = setup(SerpPreview);

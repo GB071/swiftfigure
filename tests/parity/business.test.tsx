@@ -113,7 +113,8 @@ describe("business parity", { timeout: 120_000 }, () => {
     expectParity({
       legacy: "business/salary-calculator.html",
       Component: SalaryCalculator,
-      outputs: ["annual", "phour", "pday", "pweek", "pmonth"],
+      // pday left out: fixed 2026-12-10 to 1/5 of the week (was hourly x 8); tests/verify covers it.
+      outputs: ["annual", "phour", "pweek", "pmonth"],
       cases,
     });
   });

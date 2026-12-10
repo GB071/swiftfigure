@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { serpPreview, type SerpView } from "@/formulas/seo";
+import { useEffect, useState, type CSSProperties } from "react";
+import { canvasMeasure, serpPreview, type Measure, type SerpView } from "@/formulas/seo";
+
+/** Cut text to a number of lines (the mobile result is cut by the browser). */
+const clamp = (lines: number): CSSProperties => ({ display: "-webkit-box", WebkitLineClamp: lines, WebkitBoxOrient: "vertical", overflow: "hidden" });
 
 export default function Calculator() {
   const [title, setTitle] = useState("Free Online Calculators - Finance, Health & More | SwiftFigure");
@@ -10,7 +13,14 @@ export default function Calculator() {
     "Free online tools - calculators for mortgages, loans and BMI, plus text utilities, a password generator and JSON tools. Fast and private.",
   );
   const [view, setView] = useState<SerpView>("desktop");
-  const p = serpPreview(title, url, desc, view);
+  const [measure, setMeasure] = useState<Measure | null>(null);
+  useEffect(() => {
+    const m = canvasMeasure();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- canvas exists only in the browser
+    if (m) setMeasure(() => m);
+  }, []);
+  const p = serpPreview(title, url, desc, view, measure);
+  const mobile = view === "mobile";
 
   return (
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
@@ -47,10 +57,10 @@ export default function Calculator() {
       </div>
       <div>
         {/* The old page built this with innerHTML; text is rendered as text here. */}
-        <div id="preview" style={{ background: "white", padding: 24, border: "1px solid var(--border)", borderRadius: 10, fontFamily: "Arial,sans-serif", maxWidth: 600 }}>
+        <div id="preview" style={{ background: "white", padding: 24, border: "1px solid var(--border)", borderRadius: 10, fontFamily: "Arial,sans-serif", maxWidth: mobile ? 360 : 600, boxSizing: "border-box" }}>
           <div style={{ color: "#202124", fontSize: 13, marginBottom: 4 }}>{p.urlDisp}</div>
-          <div style={{ color: "#1a0dab", fontSize: p.titleSize, lineHeight: 1.3, marginBottom: 4, cursor: "pointer" }}>{p.title}</div>
-          <div style={{ color: "#545454", fontSize: 14, lineHeight: 1.5 }}>{p.desc}</div>
+          <div style={{ color: "#1a0dab", fontSize: p.titleSize, lineHeight: 1.3, marginBottom: 4, cursor: "pointer", ...(mobile ? clamp(p.titleLines) : {}) }}>{p.title}</div>
+          <div style={{ color: "#545454", fontSize: 14, lineHeight: 1.5, ...(mobile ? clamp(p.descLines) : {}) }}>{p.desc}</div>
         </div>
       </div>
     </div>

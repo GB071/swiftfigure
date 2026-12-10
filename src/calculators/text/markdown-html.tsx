@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CopyButton } from "@/components/controls";
-import { markdownToHtml } from "@/formulas/text";
+import { markdownToHtml } from "@/formulas/markdown";
 import { sanitizeHtml } from "@/lib/safe-html";
 
 type Mode = "m2h" | "preview";

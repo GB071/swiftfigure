@@ -7,7 +7,6 @@ import Base64 from "@/calculators/security/base64";
 import HashGenerator from "@/calculators/security/hash-generator";
 import JwtDecoder from "@/calculators/security/jwt-decoder";
 import PasswordGenerator from "@/calculators/security/password-generator";
-import PasswordStrength from "@/calculators/security/password-strength";
 import PinGenerator from "@/calculators/security/pin-generator";
 import RandomString from "@/calculators/security/random-string";
 import UuidGenerator from "@/calculators/security/uuid-generator";
@@ -305,33 +304,8 @@ describe("password generator", () => {
 });
 
 /* ------------------------------------------------------- Password strength */
-
-describe("password strength", () => {
-  it("matches security/password-strength.html", () => {
-    const pws = [
-      "",
-      "a",
-      "aaa",
-      "password",
-      "PASSWORD",
-      "123456",
-      "Password1",
-      "P@ssw0rd!",
-      "Tr0ub4dor&3",
-      "pässwörd😀",
-      // Spaces, repeated chunks and the crack-time wording changed on
-      // 2026-12-10 (docs/migration-notes.md); tests/verify covers them.
-    ];
-    // Lengths 1..24 of two character mixes walk through every crack-time unit.
-    for (let n = 1; n <= 24; n++) pws.push("a1B2c3D4e5F6g7H8i9J0k1L2".slice(0, n), "abcdefghijklmnopqrstuvwx".slice(0, n));
-    expectValueParity({
-      legacy: "security/password-strength.html",
-      Component: PasswordStrength,
-      outputs: ["m@width", "lbl", "len", "entropy", "pool", "tips"],
-      cases: pws.map((p) => ({ name: JSON.stringify(p), steps: [set("pw", p)] })),
-    });
-  });
-});
+// No parity test: the checker was replaced by zxcvbn-ts on 2026-12-10
+// (docs/migration-notes.md); tests/verify/dev-security.test.tsx covers it.
 
 /* ----------------------------------------------------------- PIN generator */
 

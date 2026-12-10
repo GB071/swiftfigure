@@ -136,7 +136,8 @@ describe("meta description", () => {
     expectValueParity({
       legacy: "seo/meta-description.html",
       Component: MetaDescription,
-      outputs: ["chars", "words", "status", "meter@width", "previewD"],
+      // Status, meter and preview now follow pixel width (2026-12-10, docs/migration-notes.md); tests/verify covers them.
+      outputs: ["chars", "words"],
       cases: values.map((v) => ({ name: `${v.length}: ${JSON.stringify(v.slice(0, 20))}`, steps: [set("t", v)] })),
     });
   });
@@ -181,7 +182,8 @@ describe("meta title", () => {
       legacy: "seo/meta-title.html",
       Component: MetaTitle,
       beforeParse: withCanvas,
-      outputs: ["chars", "pixels", "status", "meter@width", "previewT"],
+      // The preview now cuts at a word to fit 580 px (2026-12-10); tests/verify covers it.
+      outputs: ["chars", "pixels", "status", "meter@width"],
       cases: values.map((v) => ({ name: `${v.length}: ${JSON.stringify(v.slice(0, 20))}`, steps: [set("t", v)] })),
     });
   });
@@ -223,9 +225,9 @@ describe("serp preview", () => {
       legacy: "seo/serp-preview.html",
       Component: SerpPreview,
       outputs: [
+        // Title and description text now cut by pixel width on desktop and by
+        // two and three lines on mobile (2026-12-10); tests/verify covers them.
         "#preview > div:nth-child(1)",
-        "#preview > div:nth-child(2)",
-        "#preview > div:nth-child(3)",
         "#preview > div:nth-child(2)@fontSize",
         '[data-v="desktop"]@class',
         '[data-v="mobile"]@class',

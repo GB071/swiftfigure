@@ -18,6 +18,7 @@ import ExtractEmails from "@/calculators/text/extract-emails";
 import ExtractUrls from "@/calculators/text/extract-urls";
 import HtmlText from "@/calculators/text/html-text";
 import LoremIpsum from "@/calculators/text/lorem-ipsum";
+import { markdownToHtml } from "@/formulas/markdown";
 import MarkdownHtml from "@/calculators/text/markdown-html";
 import RemoveExtraSpaces from "@/calculators/text/remove-extra-spaces";
 import ReverseText from "@/calculators/text/reverse-text";
@@ -25,7 +26,7 @@ import SentenceCounter from "@/calculators/text/sentence-counter";
 import SlugGenerator from "@/calculators/text/slug-generator";
 import TitleCase from "@/calculators/text/title-case";
 import WordCounter from "@/calculators/text/word-counter";
-import { CASES, extractUrls, htmlToText, markdownToHtml, REVERSE_ACTIONS, sentenceStats, slugify, titleCase, wordStats } from "@/formulas/text";
+import { CASES, extractUrls, htmlToText, REVERSE_ACTIONS, sentenceStats, slugify, titleCase, wordStats } from "@/formulas/text";
 
 /** Render, apply steps, read outputs: for direct assertions where behavior intentionally differs from the old page. */
 function reactRead(Component: ComponentType, steps: Step[], outputs: string[]): string[] {
@@ -171,7 +172,9 @@ describe("text parity", () => {
 
   it("character counter", () => {
     const outputs = ["chars", "ns", "bytes", "words"];
-    for (const m of ["tweet", "sms", "meta", "title"]) outputs.push(`${m}N`, `${m}@style.width`, `${m}@style.background`);
+    // X post and SMS meters now follow X's weighting and GSM-7/UCS-2 segments
+    // (2026-12-10, docs/migration-notes.md); tests/verify covers them.
+    for (const m of ["meta", "title"]) outputs.push(`${m}N`, `${m}@style.width`, `${m}@style.background`);
     const cases = [
       ...textCases("t"),
       // Meter thresholds: below 90%, above 90%, exactly at, over the limit.
@@ -298,11 +301,12 @@ describe("text parity", () => {
       ...textCases("in").filter((c) => oldWasRight((c.steps[0] as { value: string }).value)),
       ...MD.map((value, i) => ({ name: `md ${i}`, steps: [{ set: "in", value }] })).filter((c) => oldWasRight(c.steps[0].value)),
     ];
-    textParity({ legacy: "text/markdown-html.html", Component: MarkdownHtml, outputs: ["out", "outL", "out@class", "preview@class"], cases });
-    expect(markdownToHtml(MD[2])).toBe("<blockquote>quote line</blockquote>\n<blockquote>another</blockquote>\n<p>Text with &lt;b&gt;raw html&lt;/b&gt; &amp; &lt;script&gt;x&lt;/script&gt;</p>");
-    expect(markdownToHtml(MD[4])).toBe('<p><img alt="alt text" src="img.png"> and <a href="https://x.com/a_b_c">link</a> [bad](</p>');
-    expect(markdownToHtml(MD[5])).toBe("<pre><code>plain &lt;code&gt; &amp; stuff</code></pre>\n<pre><code>def f():\n    return 1</code></pre>\n<hr>\n<p>after hr</p>");
-    expect(markdownToHtml(MD[7])).toBe("<p>&lt;img src=x onerror=alert(1)&gt;</p>\n<p>**unclosed</p>");
+    // The HTML now comes from marked (CommonMark + GFM, 2026-12-10,
+    // docs/migration-notes.md); only labels and classes are compared and
+    // tests/verify covers the output.
+    textParity({ legacy: "text/markdown-html.html", Component: MarkdownHtml, outputs: ["outL", "out@class", "preview@class"], cases });
+    expect(markdownToHtml(MD[2])).toContain("&lt;b&gt;raw html&lt;/b&gt; &amp; &lt;script&gt;x&lt;/script&gt;");
+    expect(markdownToHtml(MD[7])).toContain("&lt;img src=x onerror=alert(1)&gt;");
 
     // Preview mode: labels and classes. The preview is drawn in the page from
     // sanitizeHtml(converted HTML); it was a sandboxed iframe until 2026-12-10.
@@ -338,7 +342,7 @@ describe("text parity", () => {
     textParity({
       legacy: "text/markdown-html.html",
       Component: MarkdownHtml,
-      outputs: ["out", "outL", "out@class", "preview@class"],
+      outputs: ["outL", "out@class", "preview@class"],
       cases: [{ name: "preview and back", steps: [{ click: '[data-m="preview"]' }, { set: "in", value: MD[3] }, { click: '[data-m="m2h"]' }] }],
     });
   });

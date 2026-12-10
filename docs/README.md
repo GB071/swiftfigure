@@ -19,6 +19,7 @@ Read these first. They hold the decisions that are not visible in the code.
 | [project/privacy-compliance.md](project/privacy-compliance.md) | Cookies, consent and privacy: current state and steps before ads |
 | [project/search-status.md](project/search-status.md) | Google and Bing indexing requests, Search Console findings, what to do next |
 | [project/rate-calendar.md](project/rate-calendar.md) | When each tax rate and price cap changes, review dates, refresh steps |
+| [project/tool-audit.md](project/tool-audit.md) | Method audit of every tool (2026-12-10): weak methods to fix, ranked |
 | [project/in-progress.md](project/in-progress.md) | Current unfinished batch of work and its queue (temporary) |
 | [project/directory-listings.md](project/directory-listings.md) | Paste-ready AlternativeTo and SaaSHub listings; where to submit later |
 

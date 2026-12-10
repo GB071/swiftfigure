@@ -7,8 +7,17 @@
 
 /* ---------------------------------------------------------- Business days */
 
-/** Inclusive count of weekdays and calendar days between two day Dates (either order). */
-export function bizCount(a: Date, b: Date): { bd: number; total: number; weekend: number } {
+/** Days off besides weekends, keyed "YYYY-MM-DD" (see ./holidays.ts holidayMap). */
+export type DaysOff = ReadonlyMap<string, string> | ReadonlySet<string>;
+const NONE: DaysOff = new Set<string>();
+const dayKey = (d: Date) => d.toISOString().slice(0, 10);
+
+/**
+ * Inclusive count between two day Dates (either order): business days
+ * (weekdays that are not days off), all calendar days, weekend days, and
+ * weekdays lost to holidays or other days off.
+ */
+export function bizCount(a: Date, b: Date, off: DaysOff = NONE): { bd: number; total: number; weekend: number; holidays: number } {
   if (a > b) {
     const t = a;
     a = b;
@@ -16,28 +25,30 @@ export function bizCount(a: Date, b: Date): { bd: number; total: number; weekend
   }
   let bd = 0;
   let total = 0;
+  let weekend = 0;
   const d = new Date(a);
   while (d <= b) {
     const w = d.getUTCDay();
-    if (w >= 1 && w <= 5) bd++;
+    if (w === 0 || w === 6) weekend++;
+    else if (!off.has(dayKey(d))) bd++;
     total++;
     d.setUTCDate(d.getUTCDate() + 1);
   }
-  return { bd, total, weekend: total - bd };
+  return { bd, total, weekend, holidays: total - weekend - bd };
 }
 
 /** Largest business-day count the "add" mode accepts (keeps the loop short). */
 export const BIZ_ADD_MAX = 10000;
 
-/** Move `n` weekdays forward (or back when negative) from the day Date `start`. */
-export function bizAdd(start: Date, n: number): Date {
+/** Move `n` business days forward (or back when negative) from the day Date `start`, skipping weekends and days off. */
+export function bizAdd(start: Date, n: number, off: DaysOff = NONE): Date {
   const d = new Date(start);
   const dir = n >= 0 ? 1 : -1;
   n = Math.abs(n);
   while (n > 0) {
     d.setUTCDate(d.getUTCDate() + dir);
     const w = d.getUTCDay();
-    if (w >= 1 && w <= 5) n--;
+    if (w >= 1 && w <= 5 && !off.has(dayKey(d))) n--;
   }
   return d;
 }

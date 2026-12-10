@@ -1,16 +1,17 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
-// Figures (bands, crack times, example entropies) are output of
-// tools/figures/password-strength.mts, which uses the checker's own functions.
+// Checker switched to zxcvbn-ts on 2026-12-10. Figures (bands, guesses, crack
+// times, example ratings) are output of tools/figures/password-strength.mts,
+// which uses the checker's own functions.
 import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "Password Strength Checker",
-  "intro": "Test your password's strength. Calculated entirely in your browser - your password is never sent anywhere.",
-  "title": "Password Strength Checker - Entropy &amp; Crack Time",
-  "ogTitle": "Password Strength Checker - Entropy &amp; Crack Time",
-  "description": "Free password strength checker. See entropy in bits, estimated crack time and specific weaknesses - analyzed entirely in your browser.",
-  "keywords": "password strength checker, password entropy, crack time estimate, how strong is my password, password tester",
-  "features": "Entropy calculation, crack time estimates, weakness detection, browser-only analysis",
+  "intro": "Test how guessable your password is. Checked entirely in your browser - your password is never sent anywhere.",
+  "title": "Password Strength Checker - How Guessable Is It?",
+  "ogTitle": "Password Strength Checker - How Guessable Is It?",
+  "description": "Free password strength checker that spots common passwords, words, names, dates and keyboard patterns, with crack times. Runs entirely in your browser.",
+  "keywords": "password strength checker, how strong is my password, password crack time, password tester, zxcvbn",
+  "features": "Pattern-aware strength rating (zxcvbn), guesses needed, crack times for online and leaked-database attacks, warnings and tips, browser-only analysis",
   "appCategory": "SecurityApplication",
   "howto": [
     {
@@ -19,7 +20,7 @@ const content: ToolContent = {
     },
     {
       "name": "Read the analysis",
-      "text": "Entropy, estimated crack time and specific weaknesses appear as you type."
+      "text": "The rating, guesses needed, crack times and any warning appear as you type."
     }
   ],
   "body": [
@@ -28,20 +29,20 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "Password strength is measured in entropy - bits of unpredictability. A password with 60 bits of entropy has roughly 2⁶⁰ possible values, and an attacker has to work through them. Each additional bit doubles that work."
+      "lead": "A password is only as strong as it is hard to guess. This checker estimates how many guesses an attacker would need, using the patterns real attackers try first, then turns that into a rating and crack times."
     },
     {
-      "p": "This checker calculates entropy from the character set and length, then estimates how long an offline attack would take on average at 10 billion guesses per second - roughly one high-end GPU against a fast hash such as SHA-256 - assuming the attacker finds the password after trying half of the possibilities. It also flags specific structural weaknesses that raw entropy misses."
+      "p": "It uses <a href=\"https://zxcvbn-ts.github.io/zxcvbn/\" target=\"_blank\" rel=\"noopener\">zxcvbn</a>, an open-source estimator first built at Dropbox. It splits your password into pieces and recognizes common passwords, English words, names and surnames, dates and years, keyboard walks such as qwerty, sequences such as abcd or 1234, repeats, and letter swaps such as @ for a. Each piece is scored by how early an attacker would reach it; anything it cannot recognize is treated as random characters."
     },
     {
-      "callout": "<strong>Everything runs in your browser.</strong> This tool is implemented entirely in client-side JavaScript. Nothing you enter is transmitted to a server, logged or stored, which matters a great deal for anything security-related. You can verify this yourself by opening your browser's network tab and watching it stay empty while you work."
+      "callout": "<strong>Everything runs in your browser.</strong> The checker and its word lists load into the page, and nothing you type is transmitted to a server, logged or stored. You can verify this yourself by opening your browser's network tab and watching it stay quiet while you type."
     },
     {
       "takeaways": [
-        "Entropy = length × log₂(character set size).",
-        "Under 40 bits is weak; 60+ is strong; 100+ is very strong.",
-        "Entropy assumes randomness - a dictionary word scores far worse than its length suggests.",
-        "Crack time depends entirely on how the site stored your password.",
+        "Strength is the number of guesses an attacker needs, not how complicated the password looks.",
+        "Common passwords, words, names, dates and keyboard patterns are guessed first, whatever their length.",
+        "A rating of Strong or Very strong means more than 100 million or 10 billion guesses.",
+        "Crack time depends on how the site stored your password: a slow hash such as bcrypt buys months, a fast hash seconds.",
         "Uniqueness matters more than strength: a strong reused password is still dangerous."
       ]
     },
@@ -52,100 +53,127 @@ const content: ToolContent = {
     {
       "table": {
         "head": [
-          "Entropy",
           "Rating",
-          "Average offline crack time",
-          "Suitable for"
+          "Guesses needed",
+          "Online attack (100 tries an hour)",
+          "Leaked database, slow hash",
+          "Protects against"
         ],
         "rows": [
           [
-            "Under 28 bits",
             "Very weak",
+            "Under 1,000",
+            "Under 10 hours",
             "Under a second",
-            "Nothing"
+            "Nothing: too guessable"
           ],
           [
-            "28-39 bits",
             "Weak",
-            "Up to about a minute",
-            "Nothing important"
+            "1,000 to 1 million",
+            "10 hours to 1 year",
+            "Up to 2 minutes",
+            "Online attacks on a site that limits attempts"
           ],
           [
-            "40-59 bits",
             "Fair",
-            "About a minute to 1.8 years",
-            "Low-value throwaway accounts"
+            "1 million to 100 million",
+            "1 to 114 years",
+            "2 minutes to 3 hours",
+            "Online attacks, even without limits"
           ],
           [
-            "60-99 bits",
             "Strong",
-            "1.8 years to 2 trillion years",
-            "Most accounts; aim for 80+ on financial and email accounts"
+            "100 million to 10 billion",
+            "114 to 11,400 years",
+            "3 hours to 12 days",
+            "Some protection if the site leaks a slow-hashed database"
           ],
           [
-            "100+ bits",
             "Very strong",
-            "Over 2 trillion years",
-            "Master passwords, encryption keys"
+            "Over 10 billion",
+            "Over 11,400 years",
+            "Over 12 days",
+            "Strong protection if the site leaks a slow-hashed database"
           ]
         ],
-        "note": "These are the checker's own bands and crack times: an offline attack at 10 billion guesses per second, finding the password after half of the possibilities on average. Against properly configured Argon2 or bcrypt, the same attack is millions of times slower."
+        "note": "Ratings are zxcvbn's score bands. Times are the guesses divided by each attack rate: 100 an hour online, 10,000 a second against a slow hash such as bcrypt. The checker also shows a fast-hash case (10 billion a second, such as plain SHA-256), where even a Very strong password can fall in seconds or minutes."
       }
     },
     {
-      "h2": "What entropy does not capture",
+      "h2": "Example passwords",
       "id": "limitations"
     },
     {
-      "p": "The entropy formula assumes every character was chosen at random. Human-chosen passwords are not random, so the calculated figure is an <em>upper bound</em> that real passwords rarely reach."
+      "p": "How the checker rates some typical passwords. Each row is the tool's own output."
     },
     {
       "table": {
         "head": [
           "Password",
-          "Entropy this checker shows",
-          "Real-world strength",
+          "Rating",
+          "Guesses needed",
+          "Leaked, slow hash",
           "Why"
         ],
         "rows": [
           [
             "Password1!",
-            "66 bits",
-            "Essentially zero",
-            "In every cracking wordlist"
+            "Very weak",
+            "5",
+            "Less than a second",
+            "One of the most used passwords"
           ],
           [
-            "Summer2026",
-            "60 bits",
-            "Very low",
-            "Predictable season-year pattern"
+            "p@ssw0rd",
+            "Very weak",
+            "3",
+            "Less than a second",
+            "Letter swaps on a common password"
           ],
           [
             "qwertyuiop",
-            "28 bits",
-            "Zero",
-            "Keyboard walk"
-          ],
-          [
-            "MyNameIsJohn",
-            "68 bits",
-            "Low",
-            "Grammatical English phrase"
+            "Very weak",
+            "24",
+            "Less than a second",
+            "Keyboard row, in common password lists"
           ],
           [
             "aaaaaaaaaaaa",
-            "11 bits",
-            "Zero",
-            "Single repeated character"
+            "Very weak",
+            "25",
+            "Less than a second",
+            "One character repeated"
+          ],
+          [
+            "Summer2026",
+            "Weak",
+            "15,000",
+            "2 seconds",
+            "Common word plus a recent year"
+          ],
+          [
+            "JohnSmith1985",
+            "Strong",
+            "10^8",
+            "3 hours",
+            "Name, surname and a year"
           ],
           [
             "x7#kPz$9Lq@2",
-            "79 bits",
-            "79 bits",
-            "Genuinely random"
+            "Very strong",
+            "10^12",
+            "3 years",
+            "Random characters"
+          ],
+          [
+            "correct horse battery staple",
+            "Very strong",
+            "10^20",
+            "474.4 million years",
+            "Four words, long"
           ]
         ],
-        "note": "Only the last row lives up to its calculated entropy. The checker already discounts single-case passwords, runs of one character and repeated chunks such as \"test test test\" (which is why qwertyuiop shows 28 bits rather than the 47 its length suggests), and counts a space as one extra character rather than the whole symbol set, but it cannot recognize words, dates or keyboard walks. Any structure a human imposed is structure an attacker can exploit."
+        "note": "Guesses above a million are shown as powers of ten (10^8 is 100 million). No estimator knows every pattern: zxcvbn's lists are mainly English, and it cannot know personal facts such as your pet's name or your birthday unless they are common words or dates."
       }
     },
     {
@@ -233,11 +261,11 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "How is password strength calculated?",
-      "a": "By entropy: length multiplied by the base-two logarithm of the character set size. A 12-character password drawn from all 95 printable ASCII characters gives about 79 bits (12 x 6.57). Each bit doubles the number of possibilities an attacker must work through."
+      "a": "By estimating how many guesses an attacker would need. The checker uses zxcvbn, which recognizes common passwords, words, names, dates, keyboard walks, sequences, repeats and letter swaps, and treats anything it cannot recognize as random characters. Fewer than 1,000 guesses is very weak; more than 10 billion is very strong."
     },
     {
-      "q": "What is a good entropy score?",
-      "a": "This checker rates under 28 bits very weak, 28-39 weak, 40-59 fair, 60-99 strong and 100 or more very strong. 60 bits is enough for most accounts; aim for 80 or more on financial and email accounts and 100 or more for master passwords and encryption keys."
+      "q": "What is a good score?",
+      "a": "Aim for Strong or Very strong: more than 100 million or 10 billion guesses. For email, banking and password-manager master passwords, use Very strong and make it unique. A random 12-character password or four or more random words gets there."
     },
     {
       "q": "Is my password sent anywhere when I check it?",
@@ -245,11 +273,11 @@ const content: ToolContent = {
     },
     {
       "q": "Why does my long password score badly?",
-      "a": "Because entropy assumes randomness, and the checker also looks for structure. A long password built from dictionary words, names, dates or keyboard patterns falls to a cracking tool in seconds regardless of its length, since those patterns are tried first."
+      "a": "Because the checker looks for structure, not just length. A password built from common words, names, dates, keyboard patterns or repeats is guessed early by cracking tools, so it scores low even when it is long."
     },
     {
       "q": "How accurate are the crack time estimates?",
-      "a": "They are order-of-magnitude illustrations assuming an offline attack against a fast hash at 10 billion guesses per second, with the password found after half of the possibilities on average. Real times vary enormously depending on how the site stored the password - bcrypt or Argon2 makes the same attack millions of times slower."
+      "a": "They are order-of-magnitude illustrations: the estimated guesses divided by an attack rate. Online, a site that limits attempts allows about 100 an hour; if a site's database leaks, a slow hash such as bcrypt allows about 10,000 guesses a second and a fast hash about 10 billion. Real attackers and real sites vary widely."
     },
     {
       "q": "Does adding a symbol at the end make a password strong?",

@@ -2,23 +2,39 @@
 
 import { useState } from "react";
 import { Donut, OverTimeChart } from "@/components/charts";
-import { CurrencyPicker, Money, SliderField } from "@/components/controls";
+import { CurrencyPicker, ModeTabs, Money, MoreOptions, SliderField } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { useCurrency, useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
-import { amortizingLoan, loanYearByYear } from "@/formulas/loan";
+import { businessLoan, type FeePaid, type FeeType } from "@/formulas/business-loan";
+import { loanYearByYear } from "@/formulas/loan";
 
 export default function Calculator() {
   const [amount, setAmount] = useState("10000");
   const [rate, setRate] = useState("12");
   const [term, setTerm] = useState("3");
+  // Added 2026-12-10: origination fee, taken from the loan (you receive less,
+  // the usual US practice) or added to it, and the APR it produces.
+  const [fee, setFee] = useState("0");
+  const [feeType, setFeeType] = useState<FeeType>("percent");
+  const [feePaid, setFeePaid] = useState<FeePaid>("upfront");
 
-  const P = num(amount);
-  const { payment, total, interest } = amortizingLoan(P, num(rate), num(term));
+  // Same maths as the Business Loan Calculator, monthly payments.
+  const r = businessLoan({ amount: num(amount), ratePct: num(rate), years: num(term), frequency: "monthly", fee: num(fee), feeType, feePaid });
+  const hasFee = r.fee > 0;
+  /** What the payments repay: the amount, plus the fee if it is added to the loan. */
+  const P = r.principal;
+  const { payment, totalPaid: total, interest } = r;
+  const feeProblem =
+    !(num(fee) >= 0) || (feeType === "percent" && num(fee) > 100)
+      ? "Enter a fee between 0 and 100%."
+      : feePaid === "upfront" && r.fee >= num(amount) && num(amount) > 0
+        ? "The fee must be less than the loan amount."
+        : null;
   // No amount or no term: nothing to repay, so show dashes and a notice
   // rather than a $0 payment or a negative interest figure.
-  const valid = P > 0 && num(term) > 0;
+  const valid = num(amount) > 0 && num(term) > 0 && !feeProblem;
   const dash = <>-</>;
   const f = useFormat();
   const { symbol } = useCurrency();
@@ -64,9 +80,46 @@ export default function Calculator() {
           suffix="Yr"
           bounds={["1 Yr", "7 Yr"]}
         />
+        <MoreOptions changed={num(fee) !== 0}>
+          <ModeTabs
+            ariaLabel="Fee given as"
+            value={feeType}
+            onChange={setFeeType}
+            modes={[
+              { value: "percent", label: "Fee as %" },
+              { value: "amount", label: "Fee as amount" },
+            ]}
+          />
+          <SliderField
+            id="fee"
+            label={
+              <>
+                Origination fee <span className="label-hint">also called an arrangement or processing fee</span>
+              </>
+            }
+            value={fee}
+            onChange={setFee}
+            min={0}
+            max={feeType === "percent" ? 12 : 5000}
+            step={feeType === "percent" ? 0.05 : 25}
+            inputMax={feeType === "percent" ? 100 : 100000000}
+            prefix={feeType === "amount" ? "currency" : undefined}
+            suffix={feeType === "percent" ? "%" : undefined}
+            bounds={feeType === "percent" ? ["0%", "12%"] : ["0", "5K"]}
+          />
+          <ModeTabs
+            ariaLabel="How the fee is paid"
+            value={feePaid}
+            onChange={setFeePaid}
+            modes={[
+              { value: "upfront", label: "Taken from the loan" },
+              { value: "financed", label: "Added to the loan" },
+            ]}
+          />
+        </MoreOptions>
         {!valid && (
           <Notice tone="warning" id="problem">
-            Enter a loan amount and a loan term above zero.
+            {feeProblem ?? "Enter a loan amount and a loan term above zero."}
           </Notice>
         )}
       </div>
@@ -86,7 +139,7 @@ export default function Calculator() {
         />
         <div className="result-breakdown">
           <div className="result-row principal">
-            <div className="key">Principal</div>
+            <div className="key">{hasFee && feePaid === "financed" ? "Amount repaid (loan plus fee)" : "Principal"}</div>
             <div className="value" id="principal">
               <Money value={P} decimals={2} />
             </div>
@@ -103,6 +156,28 @@ export default function Calculator() {
               {valid ? <Money value={total} decimals={2} /> : dash}
             </div>
           </div>
+          {valid && hasFee && (
+            <>
+              <div className="result-row">
+                <div className="key">{feePaid === "upfront" ? "Fee taken from the loan" : "Fee added to the loan"}</div>
+                <div className="value" id="fee-amount">
+                  <Money value={r.fee} decimals={2} />
+                </div>
+              </div>
+              <div className="result-row">
+                <div className="key">Money you receive</div>
+                <div className="value" id="received">
+                  <Money value={r.received} decimals={2} />
+                </div>
+              </div>
+              <div className="result-row">
+                <div className="key">APR with the fee</div>
+                <div className="value" id="apr">
+                  {f.num(r.effectiveRatePct, 2)}%
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </aside>
     </div>

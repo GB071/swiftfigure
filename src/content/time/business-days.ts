@@ -3,12 +3,12 @@ import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "Business Days Calculator",
-  "intro": "Count business days between two dates, or add/subtract business days. Weekends are skipped.",
+  "intro": "Count business days between two dates, or add/subtract business days. Weekends, US or UK public holidays and your own days off are skipped.",
   "title": "Business Days Calculator - Working Days Between Dates",
   "ogTitle": "Business Days Calculator - Working Days",
-  "description": "Free business days calculator. Count working days between two dates or add working days to a date, skipping Saturdays and Sundays.",
+  "description": "Free business days calculator. Count or add working days, skipping weekends, US federal or UK bank holidays and your own days off.",
   "keywords": "business days calculator, working days between dates, add business days, weekday calculator, net working days",
-  "features": "Count working days, add or subtract business days, weekend exclusion",
+  "features": "Count working days, add or subtract business days, US federal holidays, UK bank holidays (England and Wales, Scotland, Northern Ireland), custom days off",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
@@ -40,7 +40,7 @@ const content: ToolContent = {
         "Business days exclude Saturdays and Sundays.",
         "Five business days is one calendar week; ten is two.",
         "The calendar span depends on which weekday you start from.",
-        "Public holidays vary by country and region and must be handled separately.",
+        "Choose US federal or UK bank holidays, and add your own days off; holidays skipped are listed under the result.",
         "Contracts should always state whether days are business or calendar days."
       ]
     },
@@ -141,14 +141,15 @@ const content: ToolContent = {
       "id": "holidays"
     },
     {
-      "p": "This calculator excludes weekends. Public holidays vary so much by country, region and even by industry that no default set would be correct for most users."
+      "p": "Choose a holiday calendar and the calculator skips those days as well as weekends. The US setting uses the federal holidays in 5 U.S.C. 6103, moved to the Friday before when they fall on a Saturday and the Monday after on a Sunday, as federal offices observe them. The UK settings use the bank holidays of England and Wales, Scotland or Northern Ireland, with substitute days, and match the official gov.uk list. In 2026 a full year has 261 weekdays, 250 business days with US federal holidays and 253 with England and Wales bank holidays."
     },
     {
       "ul": [
-        "<strong>Holidays differ by country</strong> and often by state or province within one.",
+        "<strong>Holidays differ by country</strong> and often by state or province within one. US state holidays and other countries are not built in: add them as your own days off.",
         "<strong>Some move each year.</strong> Easter is the obvious case, and many countries observe holidays on the following Monday when they fall at a weekend.",
         "<strong>Religious holidays follow different calendars,</strong> so their Gregorian dates shift annually.",
-        "<strong>Industries differ.</strong> Banking holidays are not the same as retail closures, and international shipping observes yet another set."
+        "<strong>Industries differ.</strong> Banking holidays are not the same as retail closures, and international shipping observes yet another set.",
+        "<strong>One-off holidays are announced late.</strong> Jubilees, a coronation and Scotland's World Cup holiday on 15 June 2026 were all proclaimed a few months ahead. They are added here when proclaimed."
       ]
     },
     {
@@ -234,7 +235,7 @@ const content: ToolContent = {
     },
     {
       "q": "Does this calculator exclude public holidays?",
-      "a": "It excludes weekends only. Public holidays vary so much by country, region and industry that no default set would be correct for most users. Subtract any applicable holidays from the result yourself."
+      "a": "Yes, if you choose a calendar: US federal holidays, or UK bank holidays for England and Wales, Scotland or Northern Ireland. It preselects the US or UK list from your browser language. You can add your own days off, such as a state holiday or an office closure, and every holiday skipped is listed under the result."
     },
     {
       "q": "Does \"net 30\" mean 30 business days?",
