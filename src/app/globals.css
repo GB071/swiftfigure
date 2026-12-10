@@ -834,7 +834,10 @@ section { padding: 40px 0; }
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  right: 0;
+  /* At least as wide as the button, wider when an option needs it ("Comma (,)" plus the tick). */
+  min-width: 100%;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 32px));
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -884,6 +887,7 @@ section { padding: 40px 0; }
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357534E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>");
 }
 
+.chsel-list:focus { outline: none; } /* focus moves here when there is no search box; the active option is highlighted instead */
 .chsel-list {
   flex: 1;
   overflow-y: auto;
@@ -904,6 +908,7 @@ section { padding: 40px 0; }
   min-height: 40px;
   display: flex;
   align-items: center;
+  gap: 12px;
 }
 .chsel-opt:hover, .chsel-opt.active { background: var(--surface-1); }
 .chsel-opt.selected {
@@ -914,10 +919,10 @@ section { padding: 40px 0; }
 .chsel-opt.selected::after {
   /* Check mark drawn as an SVG mask (no text glyph). */
   content: "";
-  float: right;
+  flex: none;
+  margin-left: auto;
   width: 16px;
   height: 16px;
-  margin-top: 2px;
   background: var(--primary);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -1178,6 +1183,7 @@ input[type="date"], input[type="datetime-local"] {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   padding: 11px 0;
 }
 
@@ -1208,6 +1214,9 @@ input[type="date"], input[type="datetime-local"] {
   font-weight: 700;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  max-width: 60%;
+  text-align: right;
 }
 
 .chart-wrap {
@@ -2132,6 +2141,14 @@ div.contact-link { cursor: default; }
 .md-preview p { margin: 8px 0; }
 .md-preview pre { background: var(--bg-soft); padding: 10px; border-radius: 6px; font-family: monospace; font-size: 13px; overflow-x: auto; }
 .md-preview code { background: var(--bg-soft); padding: 2px 5px; border-radius: 4px; font-size: 90%; }
+.md-preview pre code { padding: 0; background: none; }
+.md-preview ul, .md-preview ol { margin: 8px 0; padding-left: 22px; }
+.md-preview ul { list-style: disc; }
+.md-preview ol { list-style: decimal; }
+.md-preview blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--border); color: var(--text-muted); }
+.md-preview a { color: var(--primary); text-decoration: underline; }
+.md-preview img { max-width: 100%; height: auto; display: inline; }
+.md-preview hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
 
 /* ===== Scientific calculator (math/scientific-calculator) ===== */
 .sci-display{background:#0f172a;color:#fff;padding:20px;border-radius:12px;font-family:ui-monospace,monospace;font-size:24px;text-align:right;min-height:80px;display:flex;flex-direction:column;justify-content:flex-end;word-wrap:break-word;word-break:break-all}
@@ -3124,7 +3141,8 @@ body:has(.embed-page) { padding-bottom: 0 !important; background: var(--bg); }
 .copy-btn:hover { background: #334155; }
 .io-block:has(> .copy-btn) textarea,
 .io-block:has(> .copy-btn) pre,
-.io-block:has(> .copy-btn) .tool-output { padding-right: 68px; }
+.io-block:has(> .copy-btn) .tool-output,
+.io-block:has(> .copy-btn) .md-preview { padding-right: 68px; }
 @media (max-width: 1023px) { .recent-row { padding: 0; } }
 
 /* Same gap above every phone-home heading. */
@@ -3146,6 +3164,7 @@ body:has(.embed-page) { padding-bottom: 0 !important; background: var(--bg); }
 .io-block:has(> .copy-btn) > pre,
 .io-block:has(> .copy-btn) > input,
 .io-block:has(> .copy-btn) > .tool-output,
+.io-block:has(> .copy-btn) > .md-preview,
 .io-block:has(> .copy-btn) > .copy-btn { grid-area: box; }
 .io-block:has(> .copy-btn) > .copy-btn {
   position: relative !important;
@@ -3381,3 +3400,10 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: .5; cur
   input[type="checkbox"], input[type="radio"] { -webkit-appearance: auto; appearance: auto; }
   input[type="checkbox"]::before, input[type="radio"]::before { display: none; }
 }
+
+/* Over-time chart (src/components/charts.tsx OverTimeChart). */
+.over-time-chart { margin: 8px 0 16px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin-top: 8px; font-size: 14px; color: var(--text-muted); }
+.chart-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.chart-swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.chart-swatch.line { height: 3px; width: 16px; border-radius: 2px; }

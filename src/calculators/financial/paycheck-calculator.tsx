@@ -21,6 +21,7 @@ import {
   type Amounts,
   type PayFrequency,
 } from "@/formulas/us-tax";
+import { STATE_CODES, STATE_NAMES, stateRule, type StateCode } from "@/formulas/us-state-tax";
 import { useShareInputs } from "@/lib/share-inputs";
 
 type Mode = "salary" | "hourly";
@@ -31,6 +32,10 @@ const AGES: { value: CatchUpAge; label: string }[] = [
   { value: "under50", label: "Under 50" },
   { value: "50plus", label: "50 to 59, or 64 and over" },
   { value: "60to63", label: "60 to 63" },
+];
+const STATES: { value: StateCode | ""; label: string }[] = [
+  { value: "", label: "Choose your state" },
+  ...STATE_CODES.map((c) => ({ value: c, label: STATE_NAMES[c] })),
 ];
 const PERIOD_NAMES: Record<PayFrequency, string> = {
   weekly: "per week",
@@ -51,6 +56,8 @@ export default function Calculator() {
   const [age, setAge] = useState<CatchUpAge>("under50");
   const [other, setOther] = useState("0");
   const [stateRate, setStateRate] = useState("4");
+  const [usState, setUsState] = useState<StateCode | "">("");
+  const [local, setLocal] = useState("0");
   useShareInputs({
     mode: { value: mode, set: (v) => setMode(v as Mode), options: ["salary", "hourly"] },
     salary: { value: salary, set: setSalary },
@@ -62,6 +69,8 @@ export default function Calculator() {
     age: { value: age, set: (v) => setAge(v as CatchUpAge), options: AGES.map((o) => o.value) },
     other: { value: other, set: setOther },
     state: { value: stateRate, set: setStateRate },
+    st: { value: usState, set: (v) => setUsState(v as StateCode | ""), options: STATES.map((o) => o.value) },
+    local: { value: local, set: setLocal },
   });
 
   const f = useFormat();
@@ -81,7 +90,11 @@ export default function Calculator() {
     catchUp: age,
     otherPreTaxPerPeriod: num(other),
     stateRatePct: num(stateRate),
+    state: usState,
+    localRatePct: num(local),
   };
+  const rule = stateRule(usState);
+  const stateName = usState ? STATE_NAMES[usState] : "";
   const problem = paycheckProblem(input);
   const r = problem ? null : paycheck(input);
   const p = r?.perPeriod;
@@ -96,7 +109,8 @@ export default function Calculator() {
     { key: "federal", id: "federal", label: "Federal income tax", minus: true },
     { key: "socialSecurity", id: "social-security", label: "Social Security", minus: true },
     { key: "medicare", id: "medicare", label: "Medicare", minus: true },
-    { key: "state", id: "state", label: "State and local (estimate)", minus: true },
+    { key: "state", id: "state", label: rule ? `State income tax (${stateName})` : "State income tax (your rate)", minus: true },
+    { key: "local", id: "local", label: "Local income tax", minus: true },
     { key: "net", id: "net", label: "Net (take-home) pay" },
   ];
 
@@ -185,24 +199,41 @@ export default function Calculator() {
             suffix="%"
             bounds={["0%", "50%"]}
           />
-          <SliderField
-            id="state-rate"
-            label={
-              <>
-                State and local income tax <span className="label-hint">flat % estimate</span>
-              </>
-            }
-            value={stateRate}
-            onChange={setStateRate}
-            min={0}
-            max={15}
-            step={0.1}
-            inputMax={20}
-            suffix="%"
-            bounds={["0%", "15%"]}
-            hint="One flat rate on your taxable wages. States are not modeled individually; use 0 for states with no income tax."
-          />
-          <MoreOptions changed={age !== "under50" || num(other) !== 0}>
+          <div className="form-group">
+            <label className="form-label" htmlFor="us-state">
+              State you live in
+            </label>
+            <Select id="us-state" value={usState} onChange={(v) => setUsState(v as StateCode | "")} options={STATES} ariaLabel="State" />
+            {rule && (
+              <p className="form-hint" id="state-rule">
+                {rule.kind === "none" ? `${stateName} has no state income tax on wages.` : `${stateName}, ${TAX_YEAR}: ${rule.summary}`}
+              </p>
+            )}
+          </div>
+          {!rule && (
+            <SliderField
+              id="state-rate"
+              label={
+                <>
+                  State income tax <span className="label-hint">flat % estimate</span>
+                </>
+              }
+              value={stateRate}
+              onChange={setStateRate}
+              min={0}
+              max={15}
+              step={0.1}
+              inputMax={20}
+              suffix="%"
+              bounds={["0%", "15%"]}
+              hint={
+                usState
+                  ? `Exact tables for ${stateName} are coming; enter your rate. One flat rate on your taxable wages.`
+                  : "Choose your state above, or enter one flat rate on your taxable wages. Use 0 if your state has no income tax."
+              }
+            />
+          )}
+          <MoreOptions changed={age !== "under50" || num(other) !== 0 || num(local) !== 0}>
             <div className="form-group">
               <label className="form-label" htmlFor="age">
                 Your age at the end of {TAX_YEAR} <span className="label-hint">sets the 401(k) limit</span>
@@ -225,6 +256,23 @@ export default function Calculator() {
               prefix="$"
               bounds={["$0", "$1K"]}
               hint="Health, dental and vision premiums, HSA or FSA paid through a cafeteria (Section 125) plan. These reduce income tax and Social Security and Medicare."
+            />
+            <SliderField
+              id="local-rate"
+              label={
+                <>
+                  Local income tax <span className="label-hint">city or county, flat %</span>
+                </>
+              }
+              value={local}
+              onChange={setLocal}
+              min={0}
+              max={5}
+              step={0.05}
+              inputMax={10}
+              suffix="%"
+              bounds={["0%", "5%"]}
+              hint="Only if your city or county taxes income. Applied to the same wages as federal income tax."
             />
           </MoreOptions>
 
@@ -251,7 +299,7 @@ export default function Calculator() {
           <Donut
             segments={[
               { value: a ? Math.max(a.net, 0) : 0, color: CHART_COLORS.returns },
-              { value: a ? a.federal + a.socialSecurity + a.medicare + a.state : 0, color: CHART_COLORS.third },
+              { value: a ? a.federal + a.socialSecurity + a.medicare + a.state + a.local : 0, color: CHART_COLORS.third },
               { value: a ? a.retirement + a.otherPreTax : 0, color: CHART_COLORS.invested },
             ]}
           />
@@ -263,7 +311,7 @@ export default function Calculator() {
             <div className="result-row tax">
               <div className="key">Taxes</div>
               <div className="value" id="taxes-value">
-                {p ? usd(p.federal + p.socialSecurity + p.medicare + p.state) : dash}
+                {p ? usd(p.federal + p.socialSecurity + p.medicare + p.state + p.local) : dash}
               </div>
             </div>
             <div className="result-row principal">
@@ -327,9 +375,10 @@ export default function Calculator() {
         {r && (
           <p className="form-hint" id="paycheck-notes">
             Tax year {TAX_YEAR}. Standard deduction {usd(r.standardDeduction, 0)}; federal taxable income {usd(r.taxableIncome, 0)}.
-            {a && a.additionalMedicare > 0 && <> Medicare includes {usd(a.additionalMedicare)} a year of Additional Medicare Tax.</>} An estimate of
-            the year&apos;s tax spread evenly over each paycheck, not your employer&apos;s exact withholding. Credits, itemized deductions and the
-            tips, overtime and senior deductions are not included.
+            {a && a.additionalMedicare > 0 && <> Medicare includes {usd(a.additionalMedicare)} a year of Additional Medicare Tax.</>}
+            {rule && rule.kind !== "none" && <> {stateName} taxable income {usd(r.stateTaxable, 0)}.</>} An estimate of
+            the year&apos;s tax spread evenly over each paycheck, not your employer&apos;s exact withholding. Credits, itemized deductions, dependent
+            exemptions and the tips, overtime and senior deductions are not included.
           </p>
         )}
       </section>

@@ -323,10 +323,11 @@ const content: ToolContent = {
   "related": [
     "financial/loan-calculator",
     "financial/stamp-duty-calculator",
-    "financial/inflation-calculator",
-    "financial/savings-goal-calculator",
     "financial/compound-interest-calculator",
-    "business/salary-calculator"
+    "financial/uk-mortgage-calculator",
+    "financial/mortgage-payoff-calculator",
+    "financial/home-affordability-calculator",
+    "financial/rent-vs-buy-calculator"
   ]
 };
 

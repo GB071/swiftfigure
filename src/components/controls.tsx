@@ -41,6 +41,8 @@ export function Select({
   const q = query.trim().toLowerCase();
   const shown = options.filter((o) => !q || o.label.toLowerCase().includes(q));
   const current = options.find((o) => o.value === value);
+  // A search box only helps on long lists; short ones (Yes/No, a few choices) show the options straight away.
+  const showSearch = searchable && options.length > 8;
 
   useEffect(() => {
     if (!open) return;
@@ -48,7 +50,7 @@ export function Select({
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("click", onDoc);
-    const t = setTimeout(() => searchRef.current?.focus(), 50);
+    const t = setTimeout(() => (searchRef.current ?? listRef.current)?.focus(), 50);
     listRef.current?.querySelector(".chsel-opt.selected")?.scrollIntoView({ block: "center" });
     return () => {
       document.removeEventListener("click", onDoc);
@@ -66,7 +68,7 @@ export function Select({
     setActive(-1);
   };
 
-  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+  const onKey = (e: KeyboardEvent<HTMLElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActive((i) => Math.min(shown.length - 1, i + 1));
@@ -100,7 +102,7 @@ export function Select({
         <span className="chsel-label">{current?.label ?? ""}</span>
       </button>
       <div className={"chsel-panel" + (open ? " open" : "")}>
-        {searchable && (
+        {showSearch && (
           <div className="chsel-search">
             <input
               ref={searchRef}
@@ -117,7 +119,7 @@ export function Select({
             />
           </div>
         )}
-        <div className="chsel-list" role="listbox" id={listId} ref={listRef}>
+        <div className="chsel-list" role="listbox" id={listId} ref={listRef} tabIndex={-1} onKeyDown={showSearch ? undefined : onKey}>
           {shown.length ? (
             shown.map((o, i) => (
               <div

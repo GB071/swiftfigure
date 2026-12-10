@@ -26,6 +26,33 @@ export function freelanceRate(target: number, expenses: number, taxPct: number, 
   return { gross, billableHours, rate, daily: rate * 8, project: rate * 40 };
 }
 
+/** A freelance rate quoted per day (8 hours, as freelanceRate's daily) or per hour. */
+export type RateUnit = "day" | "hour";
+
+/** Hours in a billable day, the same 8 that freelanceRate uses for its day rate. */
+export const HOURS_PER_DAY = 8;
+
+/**
+ * The reverse of freelanceRate: what a rate is worth as a yearly salary.
+ * Revenue = rate × billable days (or hours) a year; salary before tax =
+ * revenue - business costs. This is freelanceRate run backwards with a 0%
+ * tax rate, so freelanceRate(salary, costs, 0, hours, 1).rate gives the
+ * hourly rate back.
+ */
+export function freelanceSalary(rate: number, unit: RateUnit, billablePerYear: number, costs: number) {
+  const revenue = rate * billablePerYear;
+  const billableHours = unit === "day" ? billablePerYear * HOURS_PER_DAY : billablePerYear;
+  const hourly = unit === "day" ? rate / HOURS_PER_DAY : rate;
+  const salary = revenue - costs;
+  return { revenue, billableHours, hourly, daily: hourly * HOURS_PER_DAY, salary, monthly: salary / 12 };
+}
+
+/** Why rate-to-salary inputs cannot be used, or null. Negative values make no sense. */
+export function freelanceSalaryProblem(rate: number, billablePerYear: number, costs: number): string | null {
+  if (rate < 0 || billablePerYear < 0 || costs < 0) return "Rate, billable time and costs cannot be negative.";
+  return null;
+}
+
 /** Margin is profit / price, markup is profit / cost, both in percent (0 when the divisor is 0). */
 export function profitMargin(cost: number, price: number) {
   const profit = price - cost;

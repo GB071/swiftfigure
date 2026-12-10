@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Donut } from "@/components/charts";
+import { Donut, OverTimeChart } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, Money, SliderField } from "@/components/controls";
 import { CHART_COLORS } from "@/lib/charts";
+import { useCurrency, useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
-import { regularSavings } from "@/formulas/savings";
+import { regularSavings, regularSavingsByYear } from "@/formulas/savings";
 
 export default function Calculator() {
   const [amount, setAmount] = useState("200");
@@ -13,8 +14,13 @@ export default function Calculator() {
   const [years, setYears] = useState("5");
 
   const { maturity, deposited, interest } = regularSavings(num(amount), num(rate), num(years));
+  // Same formula as the result: the last row is the displayed result.
+  const yearly = regularSavingsByYear(num(amount), num(rate), num(years));
+  const f = useFormat();
+  const { symbol } = useCurrency();
 
   return (
+    <>
     <div className="calc-layout">
       <div className="calc-form">
         <CurrencyPicker />
@@ -99,5 +105,45 @@ export default function Calculator() {
         </div>
       </aside>
     </div>
+
+    {yearly.length > 0 && (
+      <section className="calc-extra">
+        <h2>Year-by-year growth</h2>
+        <OverTimeChart
+          title="Paid in and growth by the end of each year, and the total value"
+          labels={yearly.map((y) => String(y.year))}
+          bars={[
+            { label: "Paid in", color: CHART_COLORS.invested, values: yearly.map((y) => y.paidIn) },
+            { label: "Growth", color: CHART_COLORS.returns, values: yearly.map((y) => y.growth) },
+          ]}
+          line={{ label: "Total value", color: CHART_COLORS.third, values: yearly.map((y) => y.value) }}
+          start={{ line: 0 }}
+          prefix={symbol}
+        />
+        <div className="table-scroll">
+          <table className="data-table" id="growth-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th className="num">Paid in</th>
+                <th className="num">Growth</th>
+                <th className="num">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {yearly.map((row) => (
+                <tr key={row.year}>
+                  <td>{row.year}</td>
+                  <td className="num">{f.money(row.paidIn, 2)}</td>
+                  <td className="num">{f.money(row.growth, 2)}</td>
+                  <td className="num">{f.money(row.value, 2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+    </>
   );
 }

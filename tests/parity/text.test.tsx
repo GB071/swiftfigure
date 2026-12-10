@@ -7,6 +7,7 @@
 // "selector@attr" to compare an attribute-like property:
 // @class, @innerHTML, @style.width, @style.background.
 
+import { sanitizeHtml } from "@/lib/safe-html";
 import { act, fireEvent, render } from "@testing-library/react";
 import type { ComponentType } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -303,8 +304,8 @@ describe("text parity", () => {
     expect(markdownToHtml(MD[5])).toBe("<pre><code>plain &lt;code&gt; &amp; stuff</code></pre>\n<pre><code>def f():\n    return 1</code></pre>\n<hr>\n<p>after hr</p>");
     expect(markdownToHtml(MD[7])).toBe("<p>&lt;img src=x onerror=alert(1)&gt;</p>\n<p>**unclosed</p>");
 
-    // Preview mode: labels and classes. The preview is now a sandboxed iframe
-    // (no allow-scripts) whose srcdoc holds the converted HTML.
+    // Preview mode: labels and classes. The preview is drawn in the page from
+    // sanitizeHtml(converted HTML); it was a sandboxed iframe until 2026-12-10.
     const pv: Case[] = [
       { name: "preview sample", steps: [{ click: '[data-m="preview"]' }] },
       ...MD.map((value, i) => ({ name: `preview md ${i}`, steps: [{ click: '[data-m="preview"]' }, { set: "in", value }] })),
@@ -328,10 +329,10 @@ describe("text parity", () => {
         if ("set" in st) act(() => void fireEvent.change(el, { target: { value: st.value } }));
         else act(() => void fireEvent.click(el));
       }
-      const frame = container.querySelector("#preview")!;
-      expect(frame.tagName, c.name).toBe("IFRAME");
-      expect(frame.getAttribute("sandbox"), c.name).not.toMatch(/allow-scripts/);
-      expect(frame.getAttribute("srcdoc"), c.name).toContain("<body>" + html + "</body>");
+      const box = container.querySelector("#preview")!;
+      expect(box.tagName, c.name).toBe("DIV");
+      expect(box.innerHTML, c.name).toBe(sanitizeHtml(html));
+      expect(box.querySelector("script,iframe,[onerror],[onclick]"), c.name).toBeNull();
       unmount();
     }
     textParity({

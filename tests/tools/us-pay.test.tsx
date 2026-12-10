@@ -28,6 +28,7 @@ import {
   yearContributions,
   type K401Input,
 } from "@/formulas/retirement-401k";
+import { STATE_CODES, STATE_RULES, stateRule } from "@/formulas/us-state-tax";
 
 const close = (a: number, b: number, digits = 6) => expect(a).toBeCloseTo(b, digits);
 
@@ -175,6 +176,140 @@ describe("paycheck", () => {
   });
 });
 
+/* ------------------------------------------------- state income tax */
+
+// Expected values worked by hand from each state's published 2026 rate and
+// deduction (sources in src/formulas/us-state-tax.ts).
+describe("state income tax, stage 1", () => {
+  const d75 = { ...base, retirementPct: 5 }; // $75,000 single, 5% 401(k): wages for income tax $71,250
+
+  it("lists all 50 states and DC; only modeled states have rules", () => {
+    expect(STATE_CODES.length).toBe(51);
+    expect(Object.keys(STATE_RULES).sort()).toEqual(["AK", "CA", "FL", "GA", "IA", "IL", "KY", "NC", "NH", "NV", "NY", "PA", "SD", "TN", "TX", "WA", "WY"]);
+    expect(stateRule("NJ")).toBeNull();
+    expect(stateRule("")).toBeNull();
+  });
+
+  it("no-tax states charge nothing and ignore the entered rate", () => {
+    for (const st of ["TX", "FL", "WA", "NH", "TN"] as const) {
+      const r = paycheck({ ...d75, state: st, stateRatePct: 4 });
+      expect(r.annual.state).toBe(0);
+      close(r.annual.net, 75000 - 3750 - 6845 - 4650 - 1087.5); // 58,667.50
+      close(r.marginalCombinedPct, 22 + 7.65);
+      expect(r.stateModeled).toBe(true);
+    }
+  });
+
+  it("North Carolina: 3.99% after a $12,750 / $25,500 / $19,125 standard deduction", () => {
+    close(paycheck({ ...d75, state: "NC" }).annual.state, (71250 - 12750) * 0.0399); // 2,334.15
+    close(paycheck({ ...base, state: "NC", status: "mfj" }).annual.state, (75000 - 25500) * 0.0399);
+    close(paycheck({ ...base, state: "NC", status: "hoh" }).annual.state, (75000 - 19125) * 0.0399);
+    close(paycheck({ ...d75, state: "NC" }).marginalCombinedPct, 22 + 7.65 + 3.99);
+  });
+
+  it("Pennsylvania: 3.07% with no deduction, 401(k) taxed, Section 125 not", () => {
+    close(paycheck({ ...d75, state: "PA" }).annual.state, 75000 * 0.0307); // 2,302.50
+    close(paycheck({ ...base, state: "PA", otherPreTaxPerPeriod: 100 }).annual.state, (75000 - 2600) * 0.0307);
+  });
+
+  it("Georgia: 4.99% after $15,000 ($30,000 joint)", () => {
+    close(paycheck({ ...base, annualGross: 100000, status: "mfj", state: "GA" }).annual.state, 70000 * 0.0499); // 3,493
+    close(paycheck({ ...base, annualGross: 60000, status: "hoh", state: "GA" }).annual.state, 45000 * 0.0499);
+  });
+
+  it("Illinois: 4.95% after $2,925 per person, lost above $250,000 ($500,000 joint)", () => {
+    close(paycheck({ ...base, annualGross: 60000, state: "IL" }).annual.state, 57075 * 0.0495);
+    close(paycheck({ ...base, annualGross: 300000, state: "IL" }).annual.state, 300000 * 0.0495);
+    close(paycheck({ ...base, annualGross: 300000, status: "mfj", state: "IL" }).annual.state, (300000 - 5850) * 0.0495);
+  });
+
+  it("Iowa: 3.8% of federal taxable income less a $40 / $80 credit, never below zero", () => {
+    // $60,000 single: federal taxable 60,000 - 16,100 = 43,900.
+    close(paycheck({ ...base, annualGross: 60000, state: "IA" }).annual.state, 43900 * 0.038 - 40); // 1,628.20
+    close(paycheck({ ...base, annualGross: 60000, status: "mfj", state: "IA" }).annual.state, (60000 - 32200) * 0.038 - 80);
+    expect(paycheck({ ...base, annualGross: 16500, state: "IA" }).annual.state).toBe(0); // 400 x 3.8% = 15.20 < 40
+    expect(paycheck({ ...base, annualGross: 16500, state: "IA" }).marginalStatePct).toBe(0);
+  });
+
+  it("Kentucky: 3.5% after $3,360, plus a local rate on the same wages", () => {
+    // $50,000 head of household, $100 a paycheck Section 125: wages 47,400.
+    close(paycheck({ ...base, annualGross: 50000, status: "hoh", otherPreTaxPerPeriod: 100, state: "KY" }).annual.state, 44040 * 0.035);
+    const r = paycheck({ ...d75, state: "KY", localRatePct: 2.25 });
+    close(r.annual.state, (71250 - 3360) * 0.035); // 2,376.15
+    close(r.annual.local, 71250 * 0.0225); // 1,603.125
+    close(r.annual.net, 58667.5 - 2376.15 - 1603.125);
+    close(r.marginalCombinedPct, 22 + 7.65 + 3.5 + 2.25);
+  });
+
+  it("states not modeled yet use the entered rate; validation follows the state", () => {
+    const nj = paycheck({ ...d75, state: "NJ", stateRatePct: 4 });
+    expect(nj.stateModeled).toBe(false);
+    close(nj.annual.state, 2850);
+    expect(paycheckProblem({ ...base, state: "TX", stateRatePct: 30 })).toBeNull();
+    expect(paycheckProblem({ ...base, state: "CA", stateRatePct: 30 })).toBeNull();
+    expect(paycheckProblem({ ...base, state: "NJ", stateRatePct: 30 })).toMatch(/state/);
+    expect(paycheckProblem({ ...base, localRatePct: 11 })).toMatch(/local/);
+  });
+});
+
+// Stage 2 bracket states. Expected values worked by hand from the published
+// 2026 rate schedules (base amount + rate x excess), sources in us-state-tax.ts.
+describe("state income tax, stage 2 brackets", () => {
+  it("California: schedule X after $5,900, less the $158 credit", () => {
+    // $75,000 single, 5% 401(k): CA taxable 71,250 - 5,900 = 65,350 (8% band from 59,498).
+    const r = paycheck({ ...base, retirementPct: 5, state: "CA" });
+    close(r.stateTaxable, 65350);
+    close(r.annual.state, 2054.96 + 0.08 * (65350 - 59498) - 158); // 2,365.12
+    close(r.marginalStatePct, 8);
+    // $150,000 joint: 138,200 taxable in the 8% band of schedule Y, less $316.
+    close(paycheck({ ...base, annualGross: 150000, status: "mfj", state: "CA" }).annual.state, 4109.92 + 0.08 * (138200 - 118996) - 316);
+    // Head of household uses schedule Z with the $11,800 deduction and $158 credit.
+    close(paycheck({ ...base, annualGross: 60000, status: "hoh", state: "CA" }).annual.state, 229.27 + 0.02 * (48200 - 22927) - 158);
+    // Low income: the credit cannot take the tax below zero.
+    expect(paycheck({ ...base, annualGross: 15000, state: "CA" }).annual.state).toBe(0); // taxable 9,100: 1% = 91 < 158
+    expect(paycheck({ ...base, annualGross: 15000, state: "CA" }).marginalStatePct).toBe(0);
+  });
+
+  it("California: 1% Behavioral Health Services Tax over $1 million of taxable income", () => {
+    const r = paycheck({ ...base, annualGross: 1205900, frequency: "annual", state: "CA" }); // taxable 1,200,000
+    close(r.annual.state, 74675.27 + 0.123 * (1200000 - 768213) - 158 + 0.01 * 200000);
+    close(r.marginalStatePct, 13.3);
+  });
+
+  it("New York: table below $107,650 of AGI", () => {
+    // $60,000 single: taxable 52,000 in the 5.4% band from 13,900.
+    close(paycheck({ ...base, annualGross: 60000, state: "NY" }).annual.state, 586 + 0.054 * (52000 - 13900)); // 2,643.40
+    close(paycheck({ ...base, annualGross: 60000, status: "mfj", state: "NY" }).annual.state, 1174 + 0.054 * (43950 - 27900));
+    close(paycheck({ ...base, annualGross: 60000, status: "hoh", state: "NY" }).annual.state, 879 + 0.054 * (48800 - 20900));
+    close(paycheck({ ...base, annualGross: 60000, state: "NY" }).marginalStatePct, 5.4);
+  });
+
+  it("New York: worksheet 7 phases in a flat 5.9% between $107,650 and $157,650 of AGI", () => {
+    // $150,000 single: AGI 150,000, taxable 142,000. Table 4,191 + 5.9% x 61,350 = 7,810.65;
+    // flat 5.9% x 142,000 = 8,378; phase-in (150,000 - 107,650) / 50,000 = 0.847.
+    close(paycheck({ ...base, annualGross: 150000, state: "NY" }).annual.state, 7810.65 + (8378 - 7810.65) * 0.847); // 8,291.20
+    // From $157,650 of AGI the whole taxable income is at 5.9%.
+    close(paycheck({ ...base, annualGross: 200000, state: "NY" }).annual.state, 192000 * 0.059);
+  });
+
+  it("New York: worksheet 8 adds the recapture base and benefit above $215,400", () => {
+    // $250,000 single: taxable 242,000. Table 12,141 + 6.85% x 26,600; + 567 + 2,047 x 0.692.
+    const r = paycheck({ ...base, annualGross: 250000, state: "NY" });
+    close(r.annual.state, 12141 + 0.0685 * 26600 + 567 + 2047 * 0.692); // 15,946.62
+    // Fully phased in: about 6.85% of all taxable income (the published amounts are rounded).
+    close(paycheck({ ...base, annualGross: 300000, state: "NY" }).annual.state, 12141 + 0.0685 * 76600 + 567 + 2047); // 20,002.10
+    // Joint worksheet 2: $200,000 MFJ, taxable 183,950, AGI over 161,550 by 38,450.
+    close(
+      paycheck({ ...base, annualGross: 200000, status: "mfj", state: "NY" }).annual.state,
+      8391 + 0.059 * (183950 - 161550) + 333 + 807 * 0.769,
+    );
+  });
+
+  it("New York: 10.9% of all taxable income above $25 million of AGI", () => {
+    close(paycheck({ ...base, annualGross: 30000000, frequency: "annual", state: "NY" }).annual.state, (30000000 - 8000) * 0.109);
+  });
+});
+
 /* ---------------------------------------------------- retirement-401k */
 
 const K: K401Input = {
@@ -302,6 +437,34 @@ describe("PaycheckCalculator", () => {
     d.set("#state-rate", "30");
     expect(d.q("#problem")?.getAttribute("role")).toBe("alert");
     expect(d.text("#net-value")).toBe("-");
+  });
+
+  it("picks a state: exact tax for modeled states, a rate box for the rest", () => {
+    const d = mount(PaycheckCalculator);
+    d.set("#us-state", "TX");
+    expect(d.q("#state-rate")).toBeNull();
+    expect(d.text("#state-rule")).toMatch(/Texas has no state income tax/);
+    expect(d.text("#net-value")).toBe("$2,256.44");
+    d.set("#us-state", "NC");
+    expect(d.text("#state-rule")).toMatch(/3.99%/);
+    expect(d.text('[data-annual="state"]')).toBe("-$2,334.15");
+    expect(d.text("#net-value")).toBe("$2,166.67");
+    d.set("#us-state", "CA");
+    expect(d.q("#state-rate")).toBeNull();
+    expect(d.text("#state-rule")).toMatch(/12.3%/);
+    expect(d.text('[data-annual="state"]')).toBe("-$2,365.12");
+    expect(d.text("#net-value")).toBe("$2,165.48");
+    d.set("#us-state", "NY");
+    expect(d.text('[data-annual="state"]')).toBe("-$3,250.90");
+    expect(d.text("#net-value")).toBe("$2,131.41");
+    d.set("#us-state", "NJ");
+    expect(d.q("#state-rate")).not.toBeNull();
+    expect(d.text(".calc-form")).toMatch(/Exact tables for New Jersey are coming; enter your rate/);
+    expect(d.text("#net-value")).toBe("$2,146.83");
+    d.set("#us-state", "KY");
+    d.set("#local-rate", "2.25");
+    expect(d.text('[data-annual="local"]')).toBe("-$1,603.13");
+    expect(d.text("#net-value")).toBe("$2,103.39");
   });
 });
 

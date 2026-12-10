@@ -362,7 +362,7 @@
     var keys=Array.from(new Set(data.flatMap(function(r){return Object.keys(r||{});})));
     var rows=[];if(document.getElementById('hdr').value==='1')rows.push(keys.map(function(k){return esc(k,sep);}).join(sep));
     data.forEach(function(r){rows.push(keys.map(function(k){return esc(r&&r[k],sep);}).join(sep));});
-    out.value=rows.join('\n');st.textContent='✓ Converted '+data.length+' rows';st.style.color='var(--success)';
+    out.value=rows.join('\n');st.textContent='✓ Converted '+data.length+(data.length===1?' row':' rows');st.style.color='var(--success)';
   }catch(e){out.value='';st.textContent='✗ '+e.message;st.style.color='var(--danger)';}}
   ['in','sep','hdr'].forEach(function(i){document.getElementById(i).addEventListener('input',conv);document.getElementById(i).addEventListener('change',conv);});
   document.getElementById('copy').addEventListener('click',function(){calchubCopy(out.value,this);});

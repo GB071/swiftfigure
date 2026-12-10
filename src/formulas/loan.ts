@@ -57,3 +57,40 @@ export function amortizationSchedule(principal: number, annualRatePct: number, y
   }
   return rows;
 }
+
+/**
+ * Year-by-year schedule for any term that is a whole number of months (a
+ * 2.5-year term ends with a 6-month year). Each year's principal and interest
+ * come from the same monthly loop as amortizationSchedule; the final year
+ * closes the loan, so its principal is what was still owed and its interest
+ * is the rest of that year's payments. The rows therefore add up to the
+ * amount borrowed and to amortizingLoan's total interest, and the last
+ * balance is exactly 0. Returns [] when there is nothing to repay or the term
+ * is not a whole number of months.
+ */
+export function loanYearByYear(principal: number, annualRatePct: number, years: number): AmortizationYear[] {
+  const { payment, months } = amortizingLoan(principal, annualRatePct, years);
+  const n = Math.round(months);
+  if (!(principal > 0) || n <= 0 || Math.abs(months - n) > 1e-9) return [];
+  const r = annualRatePct / 12 / 100;
+  const rows: AmortizationYear[] = [];
+  let balance = principal;
+  for (let start = 0, year = 1; start < n; start += 12, year++) {
+    const count = Math.min(12, n - start);
+    if (start + count === n) {
+      rows.push({ year, principalPaid: balance, interestPaid: payment * count - balance, balance: 0 });
+      break;
+    }
+    let principalPaid = 0;
+    let interestPaid = 0;
+    for (let m = 0; m < count; m++) {
+      const interest = balance * r;
+      const princ = payment - interest;
+      balance -= princ;
+      principalPaid += princ;
+      interestPaid += interest;
+    }
+    rows.push({ year, principalPaid, interestPaid, balance });
+  }
+  return rows;
+}

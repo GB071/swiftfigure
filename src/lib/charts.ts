@@ -92,3 +92,30 @@ export function drawGauge(
   ctx.textAlign = "center";
   ctx.fillText(options.valueLabel ?? value.toFixed(1), mx, barY + barH + 24);
 }
+
+/**
+ * Round axis maximum and step for an over-time chart: about `ticks` steps of
+ * 1, 2, 2.5 or 5 times a power of ten, so labels read 0, 25k, 50k, ...
+ */
+export function niceScale(max: number, ticks = 4): { max: number; step: number } {
+  if (!(max > 0) || !Number.isFinite(max)) return { max: 1, step: 0.25 };
+  const raw = max / ticks;
+  const pow = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * pow).find((s) => s >= raw)!;
+  return { max: Math.ceil(max / step - 1e-9) * step, step };
+}
+
+/** Which of `n` x-axis labels to show so at most `room` appear, always the first and last. */
+export function labelEvery(n: number, room: number): number {
+  return n <= room ? 1 : Math.ceil((n - 1) / Math.max(1, room - 1));
+}
+
+/** Short axis numbers: 950, 12.5k, 1.2M. */
+export function compactNumber(v: number): string {
+  const a = Math.abs(v);
+  const fmt = (x: number, unit: string) => `${Number(x.toFixed(x < 10 ? 1 : 0))}${unit}`;
+  if (a >= 1e9) return (v < 0 ? "-" : "") + fmt(a / 1e9, "B");
+  if (a >= 1e6) return (v < 0 ? "-" : "") + fmt(a / 1e6, "M");
+  if (a >= 1e3) return (v < 0 ? "-" : "") + fmt(a / 1e3, "k");
+  return String(Math.round(v));
+}

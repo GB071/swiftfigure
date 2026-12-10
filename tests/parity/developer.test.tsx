@@ -426,7 +426,7 @@ describe("developer parity", { timeout: 120000 }, () => {
   it("csv to json keeps a __proto__ column", async () => {
     // Fixed: the old page assigned o["__proto__"], which hit the prototype setter and dropped the column.
     const steps: Step[] = [{ set: "in", value: "__proto__,constructor,x\nfoo,bar,baz" }, { set: "sep", value: "," }, { set: "hdr", value: "1" }, { set: "indent", value: "0" }];
-    expect(await reactRun(CsvToJson, steps, ["out", "status"])).toEqual(['[{"__proto__":"foo","constructor":"bar","x":"baz"}]', "Converted 1 rows"]);
+    expect(await reactRun(CsvToJson, steps, ["out", "status"])).toEqual(['[{"__proto__":"foo","constructor":"bar","x":"baz"}]', "Converted 1 row"]);
   });
 
   it("json to csv matches json-to-csv.html", async () => {

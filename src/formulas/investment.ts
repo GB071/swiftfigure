@@ -1,6 +1,8 @@
 // Investment growth maths, shared by the investment calculator and any script
 // that generates article figures.
 
+import { yearPoints, type GrowthYear } from "./savings";
+
 /** Number of monthly contributions in a term: round(years x 12), never negative. */
 export function contributionMonths(years: number): number {
   return Math.max(0, Math.round(years * 12));
@@ -42,4 +44,25 @@ export function totalContributed(monthly: number, years: number, stepUpPct = 0):
 /** A single sum compounded once a year. */
 export function lumpSumFV(amount: number, annualRatePct: number, years: number): number {
   return amount * Math.pow(1 + annualRatePct / 100, years);
+}
+
+/**
+ * monthlyContributionFV and totalContributed at the end of each year (the
+ * value after y years of contributions is the same formula with term y). The
+ * last row uses the page's own inputs, so it equals the displayed result.
+ */
+export function monthlyContributionByYear(monthly: number, annualRatePct: number, years: number, stepUpPct = 0): GrowthYear[] {
+  return yearPoints(years).map((year) => {
+    const value = monthlyContributionFV(monthly, annualRatePct, year, stepUpPct);
+    const paidIn = totalContributed(monthly, year, stepUpPct);
+    return { year, paidIn, growth: value - paidIn, value };
+  });
+}
+
+/** lumpSumFV at the end of each year; the last row is lumpSumFV itself. */
+export function lumpSumByYear(amount: number, annualRatePct: number, years: number): GrowthYear[] {
+  return yearPoints(years).map((year) => {
+    const value = lumpSumFV(amount, annualRatePct, year);
+    return { year, paidIn: amount, growth: value - amount, value };
+  });
 }

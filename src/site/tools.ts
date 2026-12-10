@@ -985,6 +985,204 @@ export const TOOLS: Tool[] = [
     "color": "blue"
   },
   {
+    "id": "business/break-even-calculator",
+    "category": "business",
+    "name": "Break-Even Calculator",
+    "short": "Break-Even",
+    "desc": "Units and sales needed to cover your costs",
+    "icon": "Scale",
+    "color": "orange"
+  },
+  {
+    "id": "financial/rent-vs-buy-calculator",
+    "category": "financial",
+    "name": "Rent vs Buy Calculator",
+    "short": "Rent vs Buy",
+    "desc": "Is renting or buying cheaper over your stay?",
+    "icon": "Scale",
+    "color": "blue"
+  },
+  {
+    "id": "business/business-loan-calculator",
+    "category": "business",
+    "name": "Business Loan Calculator",
+    "short": "Business Loan",
+    "desc": "Payments, total cost and APR with fees",
+    "icon": "Landmark",
+    "color": "orange"
+  },
+  {
+    "id": "financial/solar-payback-calculator",
+    "category": "financial",
+    "name": "Solar Panel Payback Calculator",
+    "short": "Solar Payback",
+    "desc": "Payback year and 25-year savings from solar panels",
+    "icon": "Sun",
+    "color": "blue"
+  },
+  {
+    "id": "financial/uk-mortgage-calculator",
+    "category": "financial",
+    "name": "UK Mortgage Calculator",
+    "short": "UK Mortgage",
+    "desc": "Monthly repayments in pounds, fixed deal and after it",
+    "icon": "House",
+    "color": "blue"
+  },
+  {
+    "id": "financial/ev-vs-petrol-calculator",
+    "category": "financial",
+    "name": "EV vs Petrol Cost Calculator",
+    "short": "EV vs Petrol",
+    "desc": "Electric car charging cost vs petrol or diesel",
+    "icon": "Car",
+    "color": "blue"
+  },
+  {
+    "id": "financial/capital-gains-tax-calculator",
+    "category": "financial",
+    "name": "Capital Gains Tax Calculator (US)",
+    "short": "Capital Gains",
+    "desc": "Federal tax on selling stocks, funds or property",
+    "icon": "Receipt",
+    "color": "blue"
+  },
+  {
+    "id": "business/runway-calculator",
+    "category": "business",
+    "name": "Runway and Burn Rate Calculator",
+    "short": "Runway",
+    "desc": "Burn rate, months of cash left and run-out date",
+    "icon": "Hourglass",
+    "color": "orange"
+  },
+  {
+    "id": "financial/heat-pump-calculator",
+    "category": "financial",
+    "name": "Heat Pump vs Gas Boiler Calculator",
+    "short": "Heat Pump",
+    "desc": "Running costs of a heat pump vs a gas boiler",
+    "icon": "Flame",
+    "color": "blue"
+  },
+  {
+    "id": "financial/debt-payoff-calculator",
+    "category": "financial",
+    "name": "Debt Payoff Calculator",
+    "short": "Debt Payoff",
+    "desc": "Snowball vs avalanche: debt-free date and interest",
+    "icon": "HandCoins",
+    "color": "blue"
+  },
+  {
+    "id": "financial/home-affordability-calculator",
+    "category": "financial",
+    "name": "Home Affordability Calculator",
+    "short": "Affordability",
+    "desc": "How much house you can afford from income and debts",
+    "icon": "Landmark",
+    "color": "blue"
+  },
+  {
+    "id": "financial/uk-student-loan-calculator",
+    "category": "financial",
+    "name": "UK Student Loan Repayment Calculator",
+    "short": "Student Loan",
+    "desc": "Monthly repayment, payoff or write-off for UK loans",
+    "icon": "GraduationCap",
+    "color": "blue"
+  },
+  {
+    "id": "financial/uk-capital-gains-tax-calculator",
+    "category": "financial",
+    "name": "UK Capital Gains Tax Calculator",
+    "short": "UK Capital Gains",
+    "desc": "CGT on shares and property, 2026/27 rates",
+    "icon": "Receipt",
+    "color": "blue"
+  },
+  {
+    "id": "financial/mortgage-payoff-calculator",
+    "category": "financial",
+    "name": "Mortgage Payoff Calculator",
+    "short": "Mortgage Payoff",
+    "desc": "Payoff date and interest saved by paying extra",
+    "icon": "CalendarCheck",
+    "color": "blue"
+  },
+  {
+    "id": "financial/uk-mortgage-overpayment-calculator",
+    "category": "financial",
+    "name": "UK Mortgage Overpayment Calculator",
+    "short": "Overpayment",
+    "desc": "Overpay monthly or a lump sum; check ERC charges",
+    "icon": "PiggyBank",
+    "color": "blue"
+  },
+  {
+    "id": "financial/closing-costs-calculator",
+    "category": "financial",
+    "name": "Closing Costs Calculator",
+    "short": "Closing Costs",
+    "desc": "Fees, prepaids and cash needed to close on a home",
+    "icon": "Receipt",
+    "color": "blue"
+  },
+  {
+    "id": "financial/canada-take-home-pay-calculator",
+    "category": "financial",
+    "name": "Canada Take-Home Pay Calculator",
+    "short": "Canada Take-Home",
+    "desc": "Canadian salary after income tax, CPP and EI",
+    "icon": "Coins",
+    "color": "purple"
+  },
+  {
+    "id": "financial/ireland-take-home-pay-calculator",
+    "category": "financial",
+    "name": "Ireland Take-Home Pay Calculator",
+    "short": "Ireland Take-Home",
+    "desc": "Irish salary after income tax, USC and PRSI",
+    "icon": "Coins",
+    "color": "purple"
+  },
+  {
+    "id": "financial/germany-net-salary-calculator",
+    "category": "financial",
+    "name": "Germany Net Salary Calculator",
+    "short": "Germany Net Salary",
+    "desc": "German salary after tax and social insurance",
+    "icon": "Banknote",
+    "color": "purple"
+  },
+  {
+    "id": "financial/france-net-salary-calculator",
+    "category": "financial",
+    "name": "France Net Salary Calculator",
+    "short": "France Net Salary",
+    "desc": "French gross salary to net, before and after tax",
+    "icon": "Banknote",
+    "color": "purple"
+  },
+  {
+    "id": "financial/netherlands-net-salary-calculator",
+    "category": "financial",
+    "name": "Netherlands Net Salary Calculator",
+    "short": "Dutch Net Salary",
+    "desc": "Dutch salary after income tax and tax credits",
+    "icon": "Coins",
+    "color": "purple"
+  },
+  {
+    "id": "financial/australia-take-home-pay-calculator",
+    "category": "financial",
+    "name": "Australia Take-Home Pay Calculator",
+    "short": "Australia Take-Home",
+    "desc": "Australian salary after income tax and Medicare",
+    "icon": "Coins",
+    "color": "purple"
+  },
+  {
     "id": "math/square-footage-calculator",
     "category": "math",
     "name": "Square Footage Calculator",

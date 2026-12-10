@@ -51,6 +51,7 @@ their parity cases replaced by direct assertions of the correct behavior.
 | Freelance rate | Tax must be 0 to below 100%, with a notice |
 | Counters | Fixed en-US number grouping, so pre-rendered and live numbers match |
 | Markdown, case converter, reverse text | Output always reflects the current input |
+| CSV to JSON, JSON to CSV | "Converted 1 row" instead of "Converted 1 rows" (2026-12-10) |
 
 ## Known minor issues
 

@@ -37,3 +37,21 @@ console.log("\nPost-retirement return");
 for (const postReturnPct of [3, 4, 5, 6]) console.log(postReturnPct, show({ postReturnPct }));
 console.log("\nExpenses $2,000 after pension income vs $3,000", show({ monthlyExpense: 2000 }));
 console.log("\nMonthly at start 50 / start 25:", (retirementPlan({ ...base, age: 50 }).monthly / retirementPlan({ ...base, age: 25 }).monthly).toFixed(2));
+
+// ------------------------------------------------------------ Drawdown
+import { retirementDrawdown, type DrawdownInput } from "../../src/formulas/savings.ts";
+const dd = (x: Partial<DrawdownInput>) => {
+  const d = retirementDrawdown({ ...base, monthlySaving: null, yearlyWithdrawal: null, ...x });
+  return { monthly: f(d.monthly), pot: f(d.pot), lastsTo: d.lastsToAge ?? "past 100", sustainable: f(d.sustainable), withdrawalToday: f(d.withdrawalToday) };
+};
+console.log("\nDrawdown at defaults (blank saving and withdrawal)", dd({}));
+const d0 = retirementDrawdown({ ...base, monthlySaving: null, yearlyWithdrawal: null });
+const r65 = d0.rows.filter((r) => r.phase === "drawing");
+console.log("First retirement year (age 66) withdrawal:", f(r65[0].withdrawal), "growth:", f(r65[0].growth), "end:", f(r65[0].end));
+console.log("Last retirement year (age 85) withdrawal:", f(r65.at(-1)!.withdrawal));
+console.log("\nMonthly saving instead of the required amount");
+for (const monthlySaving of [500, 750, 1000, 1250, 1500]) console.log(monthlySaving, dd({ monthlySaving }));
+console.log("\nYearly withdrawal (today's money) with the required saving");
+for (const yearlyWithdrawal of [30000, 33000, 36000, 40000, 45000]) console.log(yearlyWithdrawal, dd({ yearlyWithdrawal }));
+console.log("\nReturn during retirement, required saving at 5%, fixed $920/month");
+for (const postReturnPct of [3, 4, 5, 6]) console.log(postReturnPct, dd({ postReturnPct, monthlySaving: 920 }));

@@ -18,6 +18,7 @@ Read these first. They hold the decisions that are not visible in the code.
 | [project/decisions.md](project/decisions.md) | Decision log and open questions |
 | [project/privacy-compliance.md](project/privacy-compliance.md) | Cookies, consent and privacy: current state and steps before ads |
 | [project/search-status.md](project/search-status.md) | Google and Bing indexing requests, Search Console findings, what to do next |
+| [project/in-progress.md](project/in-progress.md) | Current unfinished batch of work and its queue (temporary) |
 | [project/directory-listings.md](project/directory-listings.md) | Paste-ready AlternativeTo and SaaSHub listings; where to submit later |
 
 ## Building the site

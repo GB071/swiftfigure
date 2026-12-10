@@ -17,6 +17,7 @@ import {
   type PaycheckInput,
 } from "../../src/formulas/us-tax.ts";
 import { fmtNum } from "../../src/lib/format.ts";
+import { STATE_NAMES, STATE_RULES, type StateCode } from "../../src/formulas/us-state-tax.ts";
 
 const m = (x: number, d = 2) => "$" + fmtNum(x, d);
 const pct = (x: number) => `${+x.toFixed(2)}%`;
@@ -24,8 +25,8 @@ const show = (label: string, i: Partial<PaycheckInput> & { annualGross: number }
   const full: PaycheckInput = { frequency: "biweekly", status: "single", retirementPct: 0, otherPreTaxPerPeriod: 0, stateRatePct: 0, ...i };
   const r = paycheck(full);
   const line = (k: string, a: typeof r.annual) =>
-    `${k}: gross ${m(a.gross)} | 401k ${m(a.retirement)} | other ${m(a.otherPreTax)} | fed ${m(a.federal)} | SS ${m(a.socialSecurity)} | Medicare ${m(a.medicare)} (addl ${m(a.additionalMedicare)}) | state ${m(a.state)} | net ${m(a.net)}`;
-  console.log(`-- ${label} [${full.status}, ${full.frequency}, 401k ${full.retirementPct}%, other/period ${full.otherPreTaxPerPeriod}, state ${full.stateRatePct}%]`);
+    `${k}: gross ${m(a.gross)} | 401k ${m(a.retirement)} | other ${m(a.otherPreTax)} | fed ${m(a.federal)} | SS ${m(a.socialSecurity)} | Medicare ${m(a.medicare)} (addl ${m(a.additionalMedicare)}) | state ${m(a.state)} | local ${m(a.local)} | net ${m(a.net)}`;
+  console.log(`-- ${label} [${full.status}, ${full.frequency}, 401k ${full.retirementPct}%, other/period ${full.otherPreTaxPerPeriod}, state ${full.state || full.stateRatePct + "%"}${full.localRatePct ? `, local ${full.localRatePct}%` : ""}]`);
   console.log("  " + line("year", r.annual));
   if (r.periods > 1) console.log("  " + line("period", r.perPeriod));
   console.log(
@@ -103,3 +104,55 @@ for (const w of [184500, 200000, 250000, 400000]) {
 const wk = paycheck({ annualGross: 60000, frequency: "biweekly", status: "single", retirementPct: 6, otherPreTaxPerPeriod: 100, stateRatePct: 5 });
 console.log(`worked: 12% band amount ${m(wk.taxableIncome - 12400)}; state base ${m(wk.incomeTaxWages)}`);
 console.log(`15% of $200,000 = ${m(0.15 * 200000)}`);
+
+console.log("\n== State income tax (stage 1 states, src/formulas/us-state-tax.ts)");
+const covered = Object.keys(STATE_RULES) as StateCode[];
+console.log("no tax: " + covered.filter((c) => STATE_RULES[c]!.kind === "none").map((c) => STATE_NAMES[c]).join(", "));
+console.log("\n-- Table: $60,000 salary, single, biweekly, no 401(k), no other deductions");
+for (const c of covered) {
+  const rule = STATE_RULES[c]!;
+  if (rule.kind !== "flat") continue;
+  const r = paycheck({ annualGross: 60000, frequency: "biweekly", status: "single", retirementPct: 0, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: c });
+  const d = rule.deduction;
+  console.log(
+    `${STATE_NAMES[c]} | rate ${+(rule.rate * 100).toFixed(2)}% | deduction single ${m(d.single, 0)} mfj ${m(d.mfj, 0)} hoh ${m(d.hoh, 0)}${rule.credit ? ` | credit ${m(rule.credit.single, 0)}/${m(rule.credit.mfj, 0)}` : ""} | state tax ${m(r.annual.state)} (taxable ${m(r.stateTaxable)}) | take-home/paycheck ${m(r.perPeriod.net)}`,
+  );
+}
+const tx60 = paycheck({ annualGross: 60000, frequency: "biweekly", status: "single", retirementPct: 0, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: "TX" });
+console.log(`No-tax state: state tax ${m(tx60.annual.state)} take-home/paycheck ${m(tx60.perPeriod.net)}`);
+
+console.log("\n-- Worked: default inputs ($75,000, single, biweekly, 5% 401(k)) in TX, NC, PA");
+for (const c of ["TX", "NC", "PA"] as StateCode[]) show(`default in ${c}`, { annualGross: 75000, retirementPct: 5, state: c });
+for (const c of ["TX", "NC", "PA"] as StateCode[]) {
+  const r = paycheck({ annualGross: 75000, frequency: "biweekly", status: "single", retirementPct: 5, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: c });
+  console.log(`${c}: state taxable ${m(r.stateTaxable)} state ${m(r.annual.state)} net/yr ${m(r.annual.net)} net/paycheck ${m(r.perPeriod.net)} marginal state ${pct(r.marginalStatePct)} combined ${pct(r.marginalCombinedPct)} effective ${pct(r.effectiveRatePct)}`);
+}
+
+console.log("\n-- Bracket states (stage 2): state tax by salary, single / mfj / hoh, biweekly, no 401(k)");
+for (const c of covered) {
+  const rule = STATE_RULES[c]!;
+  if (rule.kind !== "brackets") continue;
+  for (const g of [40000, 60000, 75000, 100000, 150000, 250000, 500000]) {
+    const cells = (["single", "mfj", "hoh"] as const).map((s) => {
+      const r = paycheck({ annualGross: g, frequency: "biweekly", status: s, retirementPct: 0, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: c });
+      return `${s} ${m(r.annual.state)} (marg ${pct(r.marginalStatePct)})`;
+    });
+    console.log(`${STATE_NAMES[c]} ${m(g, 0)}: ${cells.join(" | ")}`);
+  }
+}
+for (const c of ["CA", "NY"] as StateCode[]) {
+  const r = paycheck({ annualGross: 75000, frequency: "biweekly", status: "single", retirementPct: 5, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: c });
+  const r60 = paycheck({ annualGross: 60000, frequency: "biweekly", status: "single", retirementPct: 0, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: c });
+  console.log(`$60,000 single in ${c}: state ${m(r60.annual.state)} take-home/paycheck ${m(r60.perPeriod.net)}`);
+  console.log(`default in ${c}: state taxable ${m(r.stateTaxable)} state ${m(r.annual.state)} net/yr ${m(r.annual.net)} net/paycheck ${m(r.perPeriod.net)} marginal state ${pct(r.marginalStatePct)} combined ${pct(r.marginalCombinedPct)}`);
+}
+
+console.log("\n-- Kentucky with a 2.25% local tax, $75,000 single, biweekly, 5% 401(k)");
+const ky = paycheck({ annualGross: 75000, frequency: "biweekly", status: "single", retirementPct: 5, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: "KY", localRatePct: 2.25 });
+console.log(`KY state ${m(ky.annual.state)} local ${m(ky.annual.local)} net/yr ${m(ky.annual.net)} net/paycheck ${m(ky.perPeriod.net)}`);
+
+console.log("\n-- Illinois exemption limit: $250,000 vs $250,001 income-tax wages, single");
+for (const g of [250000, 250001]) {
+  const r = paycheck({ annualGross: g, frequency: "annual", status: "single", retirementPct: 0, otherPreTaxPerPeriod: 0, stateRatePct: 0, state: "IL" });
+  console.log(`IL ${m(g, 0)}: state ${m(r.annual.state)}`);
+}

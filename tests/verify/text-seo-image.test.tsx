@@ -483,7 +483,7 @@ describe("markdown-html", () => {
   // and image alt text was put into an attribute unescaped. Now all input is
   // HTML-escaped, link/image URLs are checked (javascript:, vbscript:, data:
   // refused; data:image/png etc. allowed for images), attribute values are
-  // escaped, and the preview is a sandboxed iframe without allow-scripts.
+  // escaped, and the preview shows only sanitizeHtml output (allowlist).
   const PAYLOADS = [
     "<img src=x onerror=alert(1)>",
     "<script>alert(1)</script>",
@@ -513,7 +513,9 @@ describe("markdown-html", () => {
     for (const el of Array.from(doc.body.querySelectorAll("*"))) {
       if (!["P", "H1", "H2", "H3", "H4", "H5", "H6", "STRONG", "EM", "CODE", "PRE", "A", "IMG", "UL", "OL", "LI", "BLOCKQUOTE", "HR", "BR"].includes(el.tagName)) found.push("tag " + el.tagName);
       for (const a of Array.from(el.attributes)) {
-        if (!["href", "src", "alt", "title"].includes(a.name)) found.push("attr " + a.name);
+        // target/rel are added by sanitizeHtml to preview links; only their safe values are allowed.
+        const safeLinkAttr = el.tagName === "A" && ((a.name === "target" && a.value === "_blank") || (a.name === "rel" && /(^| )noopener( |$)/.test(a.value)));
+        if (!["href", "src", "alt", "title"].includes(a.name) && !safeLinkAttr) found.push("attr " + a.name);
         if ((a.name === "href" || a.name === "src") && /^\s*(?:javascript|vbscript|data):/i.test(a.value.replace(/[\u0000- ]/g, "")) && !/^data:image\/(?:png|jpe?g|gif|webp|avif|bmp);/i.test(a.value)) found.push("url " + a.value);
       }
     }
@@ -529,20 +531,23 @@ describe("markdown-html", () => {
     expect(markdownToHtml("![d](data:image/png;base64,AA)")).toBe('<p><img alt="d" src="data:image/png;base64,AA"></p>');
     expect(markdownToHtml('[y](https://e.com/a_b?x=1&y=2 "T")')).toBe('<p><a href="https://e.com/a_b?x=1&amp;y=2" title="T">y</a></p>');
   });
-  it("rendered: the preview is a sandboxed iframe without allow-scripts, and the copied HTML is the safe output", () => {
+  it("rendered: the preview is drawn in the page from sanitized HTML, and the copied HTML is the safe output", () => {
+    // Was a sandboxed iframe until 2026-12-10; company browser policies blocked it.
     const u = setup(MarkdownHtml);
     u.type("#in", "hello <img src=x onerror=alert(1)> [x](javascript:alert(1))");
     u.click('[data-m="preview"]');
-    const frame = u.q("#preview") as HTMLIFrameElement;
-    expect(frame.tagName).toBe("IFRAME");
-    expect(frame.getAttribute("sandbox")).not.toBeNull();
-    expect(frame.getAttribute("sandbox")).not.toMatch(/allow-scripts|allow-same-origin/);
-    expect(frame.getAttribute("title")).toBe("Markdown preview");
-    const doc = frame.getAttribute("srcdoc") ?? "";
-    expect(doc).toContain("&lt;img src=x onerror=alert(1)&gt;");
-    expect(dangers(new DOMParser().parseFromString(doc, "text/html").body.innerHTML)).toEqual([]);
+    const box = u.q("#preview") as HTMLElement;
+    expect(box.tagName).toBe("DIV");
+    expect(box.getAttribute("aria-label")).toBe("Markdown preview");
+    expect(box.textContent).toContain("<img src=x onerror=alert(1)>");
+    expect(box.querySelector("img, script, iframe, svg")).toBeNull();
+    expect(dangers(box.innerHTML)).toEqual([]);
     expect(u.val("#out")).toBe(markdownToHtml("hello <img src=x onerror=alert(1)> [x](javascript:alert(1))"));
     expect(dangers(u.val("#out"))).toEqual([]);
+    for (const p of PAYLOADS) {
+      u.type("#in", p);
+      expect(dangers((u.q("#preview") as HTMLElement).innerHTML), p).toEqual([]);
+    }
   });
   it("rendered: HTML box", () => {
     const u = setup(MarkdownHtml);

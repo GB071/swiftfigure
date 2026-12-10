@@ -1,26 +1,32 @@
 // Written for US readers on 2026-11-30, tax year 2026. Every figure comes from
 // tools/figures/paycheck-calculator.mts; official parameters and their sources
-// are in src/formulas/us-tax.ts.
+// are in src/formulas/us-tax.ts. State income tax (stage 1: no-tax and
+// flat-rate states; stage 2: California and New York brackets) added
+// 2026-12-10 from src/formulas/us-state-tax.ts.
 import type { ToolContent } from "@/site/types";
 import { US_TAX_SOURCES } from "@/formulas/us-tax";
+import { STATE_TAX_SOURCES } from "@/formulas/us-state-tax";
 
 const content: ToolContent = {
   h1: "Paycheck Calculator",
   intro: "Estimate your US take-home pay per paycheck and per year after federal income tax, Social Security, Medicare, 401(k) and state tax.",
   title: "Paycheck Calculator 2026 - US Take-Home Pay After Taxes",
   description:
-    "Free 2026 US paycheck calculator. Enter a salary or hourly wage to see federal tax, Social Security, Medicare, 401(k) and take-home pay.",
+    "Free 2026 US paycheck calculator with state tax. Enter a salary or hourly wage to see federal and state tax, Social Security, Medicare and take-home pay.",
   keywords:
     "paycheck calculator, take home pay calculator, salary after tax calculator, net pay calculator, hourly paycheck calculator, 2026 tax brackets, biweekly paycheck calculator, FICA calculator",
   features:
-    "2026 federal brackets and standard deductions, single, married filing jointly and head of household, Social Security wage base, Additional Medicare Tax, 401(k) and Section 125 pre-tax deductions, flat state tax estimate, weekly to annual pay periods, effective and marginal rates",
+    "2026 federal brackets and standard deductions, single, married filing jointly and head of household, Social Security wage base, Additional Medicare Tax, 401(k) and Section 125 pre-tax deductions, 2026 state income tax for the no-tax and flat-tax states, California and New York, a flat estimate for other states, optional local tax, weekly to annual pay periods, effective and marginal rates",
   appCategory: "FinanceApplication",
   howto: [
     { name: "Enter your pay", text: "Choose Annual salary or Hourly. For hourly pay, enter your rate and the hours you work in a typical week." },
     { name: "Pick your pay frequency and filing status", text: "Choose how often you are paid and whether you file as single, married filing jointly or head of household." },
     { name: "Add your 401(k) contribution", text: "Enter the percentage of gross pay you put into a 401(k) or 403(b), and your age band so the right contribution limit applies." },
     { name: "Add other pre-tax deductions", text: "Enter health, dental or vision premiums and HSA or FSA contributions taken from each paycheck before tax." },
-    { name: "Enter a state and local tax rate", text: "Type one flat percentage as an estimate of your state and local income tax, or 0 if your state has none." },
+    {
+      name: "Choose your state",
+      text: "Pick the state you live in. States with no income tax, flat-rate states, California and New York are worked out from their 2026 rules; for other states, type your estimated state tax rate. Add a city or county tax under More options.",
+    },
     { name: "Read your take-home pay", text: "The result shows net pay per paycheck and a line-by-line breakdown per paycheck and per year, with your effective and marginal tax rates." },
   ],
   body: [
@@ -49,23 +55,57 @@ const content: ToolContent = {
         "<strong>Choose your filing status.</strong> Single, married filing jointly or head of household. This sets the standard deduction and the bracket thresholds.",
         "<strong>Enter your 401(k) or 403(b) percentage</strong> and your age band. Contributions above the 2026 limit for your age are capped, and a notice tells you when that happens.",
         "<strong>Enter other pre-tax deductions per paycheck.</strong> Health, dental and vision premiums and HSA or FSA contributions run through a cafeteria plan come out before tax.",
-        "<strong>Enter a state and local tax rate.</strong> A single flat percentage of your taxable wages. Use 0 if you live in a state without an income tax.",
+        "<strong>Choose your state.</strong> For the nine states with no tax on wages, the flat-tax states listed below, California and New York, the calculator applies the state's own 2026 rates and deductions. For any other state, enter one flat percentage of your taxable wages as an estimate. If your city or county taxes income, add its rate under More options.",
       ],
     },
 
     { h2: "How take-home pay is calculated", id: "formula" },
     {
       formula:
-        "Federal taxable income = Gross - 401(k) - Section 125 deductions - Standard deduction<br><br>FICA wages = Gross - Section 125 deductions<br><br>Net pay = Gross - 401(k) - Section 125 - Federal tax - Social Security - Medicare - State tax",
+        "Federal taxable income = Gross - 401(k) - Section 125 deductions - Standard deduction<br><br>FICA wages = Gross - Section 125 deductions<br><br>Net pay = Gross - 401(k) - Section 125 - Federal tax - Social Security - Medicare - State tax - Local tax",
       where: [
         "Federal tax = the 2026 brackets applied to federal taxable income",
         "Social Security = 6.2% x FICA wages, up to $184,500 of wages",
         "Medicare = 1.45% x FICA wages, plus 0.9% x FICA wages above $200,000",
-        "State tax = your flat rate x (Gross - 401(k) - Section 125 deductions)",
+        "State tax = the state's rate or brackets applied to (wages - the state's deduction) for the states covered, otherwise your flat rate x (Gross - 401(k) - Section 125 deductions)",
+        "Local tax = your local rate x (Gross - 401(k) - Section 125 deductions)",
       ],
     },
     {
       p: "Everything is worked out on a full year and then divided by the number of paychecks. That gives a steady paycheck all year. In practice, if you earn more than the Social Security wage base, your employer stops withholding Social Security once your year-to-date pay passes $184,500, so your last paychecks of the year are larger; the calculator spreads that saving evenly instead.",
+    },
+
+    { h2: "How state income tax is handled", id: "state-tax" },
+    {
+      p: "Choose your state and the calculator applies that state's own 2026 rules where it has them. Nine states do not tax wages at all: <strong>Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming</strong>. Six states with one flat rate are worked out exactly from their revenue departments' published 2026 rates and deductions: Georgia, Illinois, Iowa, Kentucky, North Carolina and Pennsylvania.",
+    },
+    {
+      p: "California and New York use their published 2026 tax brackets. California taxes income from 1% to 12.3% after a $5,900 standard deduction ($11,800 joint or head of household), takes off a $158 exemption credit ($316 joint) and adds 1% on taxable income over $1 million. New York State taxes from 3.9% to 10.9% after an $8,000 standard deduction ($16,050 joint, $11,200 head of household), and once income passes $107,650 it phases out the benefit of the lower brackets, so the rate on the next dollar can be higher than the bracket rate for a while. A single filer on $60,000 pays <strong>$1,573.08</strong> in California, taking home $1,877.57 per paycheck, and <strong>$2,643.40</strong> in New York, taking home $1,836.41. New York City and Yonkers tax are not included; add them as a local rate under More options.",
+    },
+    {
+      p: "Every other state either has several tax brackets not added yet or has rules we have not yet checked for 2026. For those, the calculator asks for one flat rate as an estimate, applied to wages after 401(k) and Section 125 deductions. Exact tables for more bracket states are being added.",
+    },
+    {
+      table: {
+        head: ["State", "2026 rate", "Deduction (single / joint / head of household)", "State tax on $60,000", "Take-home per paycheck"],
+        num: [1, 3, 4],
+        rows: [
+          ["Georgia", "4.99%", "$15,000 / $30,000 / $15,000 standard deduction", "$2,245.50", "$1,851.71"],
+          ["Illinois", "4.95%", "$2,925 / $5,850 / $2,925 exemption", "$2,825.21", "$1,829.41"],
+          ["Iowa", "3.8%", "Federal standard deduction, then a $40 / $80 / $80 credit", "$1,628.20", "$1,875.45"],
+          ["Kentucky", "3.5%", "$3,360 standard deduction for every status", "$1,982.40", "$1,861.83"],
+          ["North Carolina", "3.99%", "$12,750 / $25,500 / $19,125 standard deduction", "$1,885.27", "$1,865.57"],
+          ["Pennsylvania", "3.07%", "None; 401(k) contributions are also taxed", "$1,842.00", "$1,867.23"],
+          ["No tax on wages (9 states)", "0%", "-", "$0.00", "$1,938.08"],
+        ],
+        note: "Single filer, $60,000 salary, paid every two weeks, no 401(k) or other deductions, no local tax. Illinois allows no exemption once income passes $250,000 ($500,000 joint). Dependent exemptions and state credits are not included.",
+      },
+    },
+    {
+      p: "With the default inputs ($75,000 a year, single, paid every two weeks, 5% to a 401(k)), take-home pay is <strong>$2,256.44</strong> per paycheck in Texas, which has no income tax. In North Carolina, state tax is 3.99% x ($71,250 - $12,750) = <strong>$2,334.15</strong> a year, leaving <strong>$2,166.67</strong> per paycheck. Pennsylvania's rate is lower at 3.07%, but it has no deduction and taxes the 401(k) contribution too, so it charges 3.07% x $75,000 = <strong>$2,302.50</strong> and take-home pay is <strong>$2,167.88</strong>, almost the same as North Carolina.",
+    },
+    {
+      p: "Some cities and counties also tax income. Enter that rate under More options and it is applied to the same wages as federal income tax. As an example, the same $75,000 earner in Kentucky with a local rate of 2.25% pays $2,376.15 in state tax and $1,603.13 in local tax, and takes home $2,103.39 per paycheck.",
     },
 
     { h2: "2026 federal tax brackets and standard deductions", id: "brackets" },
@@ -166,7 +206,7 @@ const content: ToolContent = {
       p: "Health, dental and vision premiums, HSA contributions and FSA contributions paid through an employer's cafeteria plan (Section 125) go further: they also reduce the wages that Social Security and Medicare are charged on. The same $75,000 earner paying $200 per paycheck in premiums pays $5,200 a year but loses only $3,658.20 of take-home pay, a tax saving of $1,541.80.",
     },
     {
-      p: "The calculator treats all other pre-tax deductions this way. A few states do not allow every pre-tax deduction, so the flat state estimate is applied to wages after both kinds of deduction. Roth 401(k) contributions are taken after tax; leave them out of the 401(k) box and subtract them from the take-home figure yourself.",
+      p: "The calculator treats all other pre-tax deductions this way. Pennsylvania taxes 401(k) contributions, and the calculator includes them in Pennsylvania wages. For states entered as a flat rate, the estimate is applied to wages after both kinds of deduction. Roth 401(k) contributions are taken after tax; leave them out of the 401(k) box and subtract them from the take-home figure yourself.",
     },
 
     { h2: "2026 401(k) contribution limits", id: "limits" },
@@ -192,17 +232,24 @@ const content: ToolContent = {
         "<strong>Tax credits</strong> such as the Child Tax Credit, which reduce the tax on your return and, if you claim them on your W-4, your withholding.",
         "<strong>Itemized deductions</strong>: the standard deduction is always used.",
         "<strong>The new temporary deductions</strong> for tips, overtime pay, car loan interest and people aged 65 and over, introduced from the 2025 tax year. They are claimed on the tax return and are not included.",
-        "<strong>Individual state rules.</strong> State brackets, credits and local taxes vary widely; the flat rate is a rough estimate. Some states also have payroll taxes for disability or family leave. Pennsylvania and New Jersey tax traditional 401(k) contributions, so for those states the estimate here is slightly low.",
+        "<strong>Graduated state brackets.</strong> Apart from California and New York, states with several brackets are not modeled yet; the flat rate you enter is a rough estimate. New Jersey also taxes traditional 401(k) contributions, so an estimate there is slightly low. California's exemption credit shrinks at high incomes (above $252,203 of federal AGI for a single filer in 2025; the 2026 limit is not yet published), which is not included. State credits beyond the personal ones, dependent exemptions and state payroll taxes for disability or family leave (such as California SDI and New York paid family leave) are not included for any state.",
         "<strong>A second job or a working spouse.</strong> Married filing jointly uses the full joint brackets for this one salary. If both spouses work, combined income may fall into higher brackets.",
         "<strong>Bonuses and other income</strong>, which employers often withhold at a flat supplemental rate rather than through your regular paycheck.",
       ],
     },
   ],
-  sources: US_TAX_SOURCES,
+  sources: {
+    note: `${US_TAX_SOURCES.note} ${STATE_TAX_SOURCES.note}`,
+    links: [...US_TAX_SOURCES.links, ...STATE_TAX_SOURCES.links],
+  },
   faq: [
     {
       q: "How much is $75,000 a year after taxes?",
       a: "For a single filer in 2026 with no 401(k), no other deductions and no state tax, federal income tax is $7,670, Social Security $4,650 and Medicare $1,087.50, leaving $61,592.50 a year, or $2,368.94 per paycheck if paid every two weeks. State and local income tax would come off that.",
+    },
+    {
+      q: "Which states have no income tax on wages?",
+      a: "Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Choose one of them and the calculator charges no state income tax. Washington has a separate tax on capital gains, which does not affect wages.",
     },
     {
       q: "What are the 2026 federal tax brackets?",

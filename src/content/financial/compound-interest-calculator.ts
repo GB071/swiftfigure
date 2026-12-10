@@ -10,14 +10,15 @@ const content: ToolContent = {
   ogTitle: "Compound Interest Calculator - Daily to Yearly",
   description: "Free compound interest calculator with daily, monthly, quarterly and yearly compounding. See total interest, final balance and the effect of monthly additions.",
   keywords: "compound interest calculator, compound interest formula, daily compound interest calculator, monthly compounding calculator, APY calculator, AER calculator, interest calculator",
-  features: "Yearly, half-yearly, quarterly, monthly and daily compounding, optional monthly contributions, interest and balance breakdown, multi-currency",
+  features: "Yearly, half-yearly, quarterly, monthly and daily compounding, optional monthly contributions, dividend reinvestment, year-by-year table and chart, multi-currency",
   appCategory: "FinanceApplication",
   howto: [
     { name: "Choose the deposit type", text: "Pick Lump sum only for a single starting amount, or Lump sum + monthly to add a regular contribution at the start of each month." },
     { name: "Enter the amounts", text: "Type the starting principal and, if you chose the second tab, the monthly contribution." },
     { name: "Set the rate and period", text: "Enter the annual interest rate and the number of years." },
     { name: "Pick the compounding frequency", text: "Choose yearly, half-yearly, quarterly, monthly or daily to match how the account adds interest." },
-    { name: "Read the result", text: "The panel shows the total deposited, the compound interest earned and the final amount." },
+    { name: "Add dividends if needed", text: "For shares or funds, open More options, enter the dividend yield and choose whether to reinvest the dividends or take them as cash." },
+    { name: "Read the result", text: "The panel shows the total deposited, the compound interest earned and the final amount, with a year-by-year chart and table below." },
   ],
   body: [
     { h2: "What compound interest is", id: "what" },
@@ -144,6 +145,23 @@ const content: ToolContent = {
     {
       p: "On its own, the $10,000 would have grown to $27,126 over the same period. The monthly additions account for the other $82,549. Regular saving usually matters more than the size of the starting sum.",
     },
+    { h2: "Dividend reinvestment", id: "dividends" },
+    {
+      p: "Shares and funds can pay dividends as well as growing in price. Open More options to enter a dividend yield, the yearly dividend as a percentage of the balance, and choose what happens to it. With Reinvest dividends, each dividend buys more of the investment, so it compounds with the balance and the yield is added to the growth rate. With Take as cash, the balance grows at the interest rate alone and the dividends are shown separately as Dividends received; each month pays one twelfth of the yearly yield on the balance at the start of that month.",
+    },
+    {
+      p: "Example: $10,000 growing at 5% a year with a 3% dividend yield, compounded monthly for 20 years. These rates are examples, not forecasts:",
+    },
+    {
+      ul: [
+        "Dividends reinvested: final amount <strong>$49,268</strong>",
+        "Dividends taken as cash: balance $27,126 plus <strong>$10,276</strong> of dividends received, <strong>$37,402</strong> in all",
+        "Reinvesting is worth <strong>$11,866</strong> more, because every dividend goes on to earn growth and dividends of its own",
+      ],
+    },
+    {
+      p: "Cash dividends grow as the balance grows: $307 in the first year and $792 in the twentieth. The calculator does not include tax on dividends, fund fees or changes in the yield, and real dividends are not guaranteed.",
+    },
     { h2: "The rule of 72", id: "rule-of-72" },
     {
       p: "A quick mental shortcut: divide 72 by the annual rate to estimate how many years it takes money to double. With yearly compounding in this calculator, the rule holds up well in the common range:",
@@ -209,6 +227,10 @@ const content: ToolContent = {
     {
       q: "How long does it take to double money with compound interest?",
       a: "Divide 72 by the annual rate for a quick estimate. At 6% that gives 12 years, and the calculator confirms $10,000 becomes 2.012 times as much after 12 years of yearly compounding.",
+    },
+    {
+      q: "Should I reinvest dividends?",
+      a: "Reinvesting lets dividends compound. In the example of $10,000 growing at 5% with a 3% dividend yield for 20 years, reinvesting gives $49,268, against $37,402 from the balance plus dividends taken as cash. Taking the cash can still suit someone who needs the income.",
     },
     {
       q: "Does the result include tax or inflation?",

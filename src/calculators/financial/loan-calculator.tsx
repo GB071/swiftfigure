@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Donut } from "@/components/charts";
+import { Donut, OverTimeChart } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, Money, SliderField } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
+import { useCurrency, useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
-import { amortizingLoan } from "@/formulas/loan";
+import { amortizingLoan, loanYearByYear } from "@/formulas/loan";
 import { useShareInputs } from "@/lib/share-inputs";
 
 export default function Calculator() {
@@ -25,8 +26,15 @@ export default function Calculator() {
   // rather than a $0 payment or a negative interest figure.
   const valid = P > 0 && num(term) > 0;
   const dash = <>-</>;
+  const f = useFormat();
+  const { symbol } = useCurrency();
+  // Same loan maths as the result; empty for a term that is not whole months.
+  const yearly = valid ? loanYearByYear(P, num(rate), num(term)) : [];
+  const sumPrincipal = yearly.reduce((s, y) => s + y.principalPaid, 0);
+  const sumInterest = yearly.reduce((s, y) => s + y.interestPaid, 0);
 
   return (
+    <>
     <div className="calc-layout">
       <div className="calc-form">
         <CurrencyPicker />
@@ -120,5 +128,53 @@ export default function Calculator() {
         </div>
       </aside>
     </div>
+
+    {yearly.length > 0 && (
+      <section className="calc-extra embed-hide">
+        <h2>Year-by-year repayments</h2>
+        <OverTimeChart
+          title="Principal and interest paid each year, and the balance owed"
+          labels={yearly.map((y) => String(y.year))}
+          bars={[
+            { label: "Principal paid", color: CHART_COLORS.invested, values: yearly.map((y) => y.principalPaid) },
+            { label: "Interest paid", color: CHART_COLORS.returns, values: yearly.map((y) => y.interestPaid) },
+          ]}
+          line={{ label: "Balance", color: CHART_COLORS.third, values: yearly.map((y) => y.balance) }}
+          start={{ line: P }}
+          prefix={symbol}
+        />
+        <div className="table-scroll">
+          <table className="data-table" id="schedule">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th className="num">Principal paid</th>
+                <th className="num">Interest paid</th>
+                <th className="num">Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {yearly.map((row) => (
+                <tr key={row.year}>
+                  <td>{row.year}</td>
+                  <td className="num">{f.money(row.principalPaid, 2)}</td>
+                  <td className="num">{f.money(row.interestPaid, 2)}</td>
+                  <td className="num">{f.money(Math.max(0, row.balance), 2)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total</th>
+                <td className="num" id="schedule-principal">{f.money(sumPrincipal, 2)}</td>
+                <td className="num" id="schedule-interest">{f.money(sumInterest, 2)}</td>
+                <td className="num"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    )}
+    </>
   );
 }

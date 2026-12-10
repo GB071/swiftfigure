@@ -387,7 +387,7 @@ line two",2</td><td>Two fields, one with a newline</td><td>Two broken rows</td><
       var headers=hasHeader?rows.shift():rows[0].map(function(_,i){return 'col'+i;});
       var data=rows.map(function(r){var o={};headers.forEach(function(h,i){o[h]=maybeNum(r[i]);});return o;});
       out.value=ind===0?JSON.stringify(data):JSON.stringify(data,null,ind);
-      st.textContent='✓ Converted '+data.length+' rows';st.style.color='var(--success)';
+      st.textContent='✓ Converted '+data.length+(data.length===1?' row':' rows');st.style.color='var(--success)';
     }catch(e){out.value='';st.textContent='✗ '+e.message;st.style.color='var(--danger)';}}
   ['in','sep','hdr','indent'].forEach(function(i){document.getElementById(i).addEventListener('input',conv);document.getElementById(i).addEventListener('change',conv);});
   document.getElementById('copy').addEventListener('click',function(){calchubCopy(document.getElementById('out').value,this);});

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { drawGauge, type DonutSegment, type GaugeRange } from "@/lib/charts";
+import { compactNumber, drawGauge, labelEvery, niceScale, type DonutSegment, type GaugeRange } from "@/lib/charts";
 
 /** Redraw after every render and on window resize. */
 function useCanvas(draw: (c: HTMLCanvasElement) => void) {
@@ -89,5 +89,108 @@ export function Gauge({
     <div className="gauge-wrap">
       <canvas id={id} ref={ref} />
     </div>
+  );
+}
+
+export type ChartSeries = { label: string; color: string; values: number[] };
+
+/**
+ * Stacked bars over time (one bar per year or period), with an optional line
+ * on top (a balance, say). Plain SVG, so it renders with the page and needs no
+ * chart library. Shared by every money tool (roadmap 3d, "charts and tables
+ * on every money tool"); pair it with the year-by-year table, which holds the
+ * exact figures. Values below zero are drawn as zero.
+ */
+export function OverTimeChart({
+  labels,
+  bars,
+  line,
+  prefix = "",
+  title,
+  id = "over-time-chart",
+  start,
+}: {
+  /** Optional starting point for the line at period 0 (label defaults to "0"). */
+  start?: { line: number; label?: string; bars?: number[] };
+  /** One per bar, e.g. "1", "2", ... or "2027". */
+  labels: string[];
+  /** Stacked from the bottom, in this order. */
+  bars: ChartSeries[];
+  line?: ChartSeries;
+  /** Put before axis numbers, e.g. the currency symbol. */
+  prefix?: string;
+  /** Short description for screen readers. */
+  title: string;
+  id?: string;
+}) {
+  const W = 640, H = 300, L = 56, R = 12, T = 14, B = 34;
+  // `start` adds a period-0 point (e.g. the amount borrowed) so the line begins
+  // where the user's money begins, not at the end of year 1. No bars are drawn there.
+  if (start) {
+    labels = [start.label ?? "0", ...labels];
+    bars = bars.map((b, k) => ({ ...b, values: [start.bars?.[k] ?? 0, ...b.values] }));
+    if (line) line = { ...line, values: [start.line, ...line.values] };
+  }
+  const n = labels.length;
+  const totals = labels.map((_, i) => bars.reduce((s, b) => s + Math.max(0, b.values[i] ?? 0), 0));
+  const top = Math.max(...totals, ...(line ? line.values.map((v) => Math.max(0, v)) : [0]), 0);
+  const { max, step } = niceScale(top);
+  const plotW = W - L - R, plotH = H - T - B;
+  const slot = plotW / Math.max(1, n);
+  const barW = Math.max(2, Math.min(36, slot * 0.7));
+  const y = (v: number) => T + plotH - (Math.max(0, v) / max) * plotH;
+  const x = (i: number) => L + slot * i + slot / 2;
+  const every = labelEvery(n, 12);
+  const grid: number[] = [];
+  for (let v = 0; v <= max + step / 2; v += step) grid.push(v);
+  const all = line ? [...bars, line] : bars;
+  return (
+    <figure className="over-time-chart">
+      <svg id={id} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ display: "block", width: "100%", height: "auto" }}>
+        {grid.map((v) => (
+          <g key={v}>
+            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#E8E8EC" strokeWidth={1} />
+            <text x={L - 8} y={y(v)} textAnchor="end" dominantBaseline="central" fontSize={12} fill="#71717A">
+              {prefix + compactNumber(v)}
+            </text>
+          </g>
+        ))}
+        {labels.map((lab, i) => {
+          let base = 0;
+          return (
+            <g key={i}>
+              {bars.map((b, k) => {
+                const v = Math.max(0, b.values[i] ?? 0);
+                const y0 = y(base), y1 = y(base + v);
+                base += v;
+                return v > 0 ? <rect key={k} x={x(i) - barW / 2} y={y1} width={barW} height={Math.max(0, y0 - y1)} fill={b.color} rx={k === bars.length - 1 ? 2 : 0} /> : null;
+              })}
+              {((i % every === 0 && n - 1 - i >= every / 2) || i === n - 1) && (
+                <text x={x(i)} y={H - B + 18} textAnchor="middle" fontSize={12} fill="#71717A">
+                  {lab}
+                </text>
+              )}
+            </g>
+          );
+        })}
+        {line && n > 0 && (
+          <>
+            {/* Clip to the plot area so the stroke never draws below the x axis when the line ends at 0. */}
+            <clipPath id={`${id}-clip`}>
+              <rect x={L} y={0} width={plotW} height={T + plotH} />
+            </clipPath>
+            <polyline clipPath={`url(#${id}-clip)`} points={line.values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke={line.color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
+          </>
+        )}
+      </svg>
+      <figcaption className="chart-legend">
+        {all.map((s) => (
+          <span key={s.label} className="chart-legend-item">
+            <span className={s === line ? "chart-swatch line" : "chart-swatch"} style={{ background: s.color }} aria-hidden="true" />
+            {s.label}
+          </span>
+        ))}
+      </figcaption>
+    </figure>
   );
 }

@@ -1,6 +1,6 @@
 // Figures for src/content/financial/compound-interest-calculator.ts.
 // Uses the page's own formula; rounding matches the calculator display.
-import { compoundInterest } from "../../src/formulas/savings.ts";
+import { compoundInterest, compoundSchedule, compoundWithDividends } from "../../src/formulas/savings.ts";
 
 const f = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 const c = (mode: "lumpsum" | "both", p: number, mo: number, rate: number, years: number, freq: number) => {
@@ -41,3 +41,15 @@ console.log("Both mode: contributions part = total - lump-only:", f(both.total -
 console.log("Default effective annual rate 8% quarterly:", ((Math.pow(1.02, 4) - 1) * 100).toFixed(2) + "%");
 const at = (y: number) => compoundInterest("lumpsum", 10000, 0, 5, y, 12).total;
 console.log("Interest in years 21-30:", f(at(30) - at(20)), " years 1-10:", f(at(10) - 10000), " year-1 compound minus simple:", f(at(1) - 10500));
+
+// Dividend reinvestment section (compoundWithDividends, as the calculator).
+const div = (dividendPct: number, reinvest: boolean) =>
+  compoundWithDividends({ mode: "lumpsum", principal: 10000, monthly: 0, ratePct: 5, years: 20, freq: 12, dividendPct, reinvest });
+const re = div(3, true), out = div(3, false), none = div(0, true);
+console.log("\nDividends: $10,000, 5% growth, 3% dividend yield, monthly, 20y");
+console.log("Reinvested: total", f(re.total), "growth", f(re.interest));
+console.log("Paid out: balance", f(out.total), "growth", f(out.interest), "dividends received", f(out.dividends), "balance + dividends", f(out.total + out.dividends));
+console.log("No dividends:", f(none.total));
+console.log("Reinvested minus (balance + cash dividends):", f(re.total - out.total - out.dividends));
+const sch = compoundSchedule({ mode: "lumpsum", principal: 10000, monthly: 0, ratePct: 5, years: 20, freq: 12, dividendPct: 3, reinvest: false });
+console.log("Paid-out dividends in year 1:", f(sch[0].dividends), " year 20:", f(sch[19].dividends));

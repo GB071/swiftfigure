@@ -1,11 +1,12 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 // Worked examples and tables switched to US/UK-scale dollar figures on
 // 2026-11-30; every figure comes from tools/figures/freelance-rate.mts.
+// Rate to salary section added 2026-12-10, figures from the same script.
 import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "Freelance Hourly Rate",
-  "intro": "Reverse-calculate the hourly rate you need to charge to hit your take-home target.",
+  "intro": "Reverse-calculate the hourly rate you need to charge to hit your take-home target, or turn a day or hourly rate into a yearly salary.",
   "title": "Freelance Rate Calculator - Set Your Hourly Rate",
   "ogTitle": "Freelance Rate Calculator - Set Your Hourly Rate",
   "description": "Free freelance hourly rate calculator. Work backwards from your target take-home pay, expenses, tax and billable hours to the rate you must charge.",
@@ -32,6 +33,10 @@ const content: ToolContent = {
     {
       "name": "Read your rate",
       "text": "The calculator shows the hourly, daily and project rate you need to charge."
+    },
+    {
+      "name": "Or go from rate to salary",
+      "text": "Switch to the Rate to salary tab to see what a day or hourly rate is worth as a yearly salary before tax."
     }
   ],
   "body": [
@@ -84,6 +89,29 @@ const content: ToolContent = {
     },
     {
       "p": "Compare that with the naive calculation: $75,000 ÷ 2,080 = $36 an hour. The correct rate is nearly three times higher - and the naive figure would leave this freelancer badly short."
+    },
+    {
+      "h2": "Rate to salary: what a rate is worth",
+      "id": "rate-to-salary"
+    },
+    {
+      "p": "The <strong>Rate to salary</strong> tab works the other way round. Enter a day rate or an hourly rate, how many days or hours you expect to bill in a year, and your yearly business costs. It shows the yearly salary that rate is equal to, before tax, so you can compare a contract offer with a salaried job."
+    },
+    {
+      "formula": "Yearly billings = Rate × Billable days (or hours) per year<br><br>Equivalent salary before tax = Yearly billings - Yearly business costs"
+    },
+    {
+      "p": "Example: a day rate of $550, 180 billable days a year and $9,000 of business costs:"
+    },
+    {
+      "ul": [
+        "Yearly billings = $550 × 180 = <strong>$99,000</strong>",
+        "Equivalent salary = $99,000 - $9,000 = <strong>$90,000</strong> before tax ($7,500 a month)",
+        "Hourly equivalent (8-hour day) = <strong>$68.75</strong>, over 1,440 billable hours"
+      ]
+    },
+    {
+      "p": "The two tabs use the same formula. Put $90,000 as the take-home, $9,000 of expenses and a 0% tax rate into the Salary to rate tab with 1,440 billable hours, and it gives back $68.75 an hour, or $550 a day."
     },
     {
       "h2": "The billable hours problem",
@@ -271,6 +299,10 @@ const content: ToolContent = {
     }
   ],
   "faq": [
+    {
+      "q": "What salary is my day rate equal to?",
+      "a": "Multiply the day rate by the days you will actually bill in a year, then subtract your business costs. A $550 day rate over 180 billable days with $9,000 of costs is $90,000 a year before tax. The Rate to salary tab does this for a day or an hourly rate."
+    },
     {
       "q": "How do I calculate my freelance hourly rate?",
       "a": "Add your target take-home pay to your annual business expenses, divide by one minus your tax rate to gross it up, then divide by your realistic annual billable hours. The billable hours figure is the one people get wrong most often."

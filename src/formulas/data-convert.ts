@@ -85,7 +85,7 @@ export function csvToJson(t: string, sep: string, hasHeader: boolean, ind: numbe
       return o;
     });
     const out = ind === 0 ? JSON.stringify(data) : JSON.stringify(data, null, ind);
-    return { out, status: { ok: true, text: "Converted " + data.length + " rows" } };
+    return { out, status: { ok: true, text: "Converted " + data.length + (data.length === 1 ? " row" : " rows") } };
   } catch (e) {
     return { out: "", status: { ok: false, text: (e as Error).message } };
   }
@@ -115,7 +115,7 @@ export function jsonToCsv(input: string, sep: string, header: boolean): { out: s
     data.forEach((r: any) => {
       rows.push(keys.map((k) => csvEsc(r && (Object.hasOwn(Object(r), k) ? r[k] : undefined), sep)).join(sep));
     });
-    return { out: rows.join("\n"), status: { ok: true, text: "Converted " + data.length + " rows" } };
+    return { out: rows.join("\n"), status: { ok: true, text: "Converted " + data.length + (data.length === 1 ? " row" : " rows") } };
   } catch (e) {
     return { out: "", status: { ok: false, text: (e as Error).message } };
   }

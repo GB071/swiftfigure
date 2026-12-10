@@ -1,7 +1,9 @@
 // US paycheck maths for the 2026 tax year: federal income tax (standard
 // deduction and the seven brackets), Social Security, Medicare and the
-// Additional Medicare Tax, plus a flat state/local estimate. Shared by the
-// paycheck calculator and tools/figures/paycheck-calculator.mts.
+// Additional Medicare Tax, plus state income tax (exact for the states in
+// us-state-tax.ts, otherwise a flat rate the user enters) and an optional
+// local rate. Shared by the paycheck calculator and
+// tools/figures/paycheck-calculator.mts.
 //
 // Sources, all for tax year 2026 (checked 2026-11-30):
 // - Brackets (Tables 1-3, section 4.01) and standard deductions (section 4.14):
@@ -16,6 +18,7 @@
 // - 401(k)/403(b) elective deferral limits: see src/formulas/retirement-401k.ts.
 
 import { deferralLimit, type CatchUpAge } from "./retirement-401k.ts";
+import { stateIncomeTax, stateRule, type StateCode } from "./us-state-tax.ts";
 
 export const TAX_YEAR = 2026;
 
@@ -139,8 +142,12 @@ export type PaycheckInput = {
   catchUp?: CatchUpAge;
   /** Section 125 deductions (health, dental, vision premiums, HSA/FSA) per pay period. */
   otherPreTaxPerPeriod: number;
-  /** Flat combined state and local income tax rate, %. An estimate only. */
+  /** Flat state income tax rate, %, used when `state` is unset or not modeled yet. An estimate only. */
   stateRatePct: number;
+  /** State of residence; a stage 1 state (us-state-tax.ts) replaces `stateRatePct` with its own rules. */
+  state?: StateCode | "";
+  /** Flat local (city or county) income tax rate, %, on the same wages as federal income tax. */
+  localRatePct?: number;
 };
 
 export type Amounts = {
@@ -153,6 +160,7 @@ export type Amounts = {
   /** Additional Medicare Tax part of `medicare`. */
   additionalMedicare: number;
   state: number;
+  local: number;
   net: number;
 };
 
@@ -172,13 +180,19 @@ export type PaycheckResult = {
   ficaWages: number;
   standardDeduction: number;
   taxableIncome: number;
-  /** Federal, FICA and state tax as % of gross. */
+  /** True when the state tax comes from the state's own rules rather than the rate entered. */
+  stateModeled: boolean;
+  /** Income the state rate applied to, after any state deduction. */
+  stateTaxable: number;
+  /** State rate on the next dollar, %. */
+  marginalStatePct: number;
+  /** Federal, FICA, state and local tax as % of gross. */
   effectiveRatePct: number;
   /** Federal income tax as % of gross. */
   effectiveFederalPct: number;
   /** Federal bracket rate on the next dollar, %. 0 while income is under the standard deduction. */
   marginalFederalPct: number;
-  /** Federal + FICA + state on the next dollar of gross pay (ignoring any 401(k) % change), %. */
+  /** Federal + FICA + state + local on the next dollar of gross pay (ignoring any 401(k) % change), %. */
   marginalCombinedPct: number;
 };
 
@@ -188,8 +202,10 @@ export function paycheckProblem(i: PaycheckInput): string | null {
   if (!Number.isFinite(i.retirementPct) || i.retirementPct < 0 || i.retirementPct > 100)
     return "The 401(k) contribution must be between 0% and 100% of pay.";
   if (!Number.isFinite(i.otherPreTaxPerPeriod) || i.otherPreTaxPerPeriod < 0) return "Other pre-tax deductions must be zero or more.";
-  if (!Number.isFinite(i.stateRatePct) || i.stateRatePct < 0 || i.stateRatePct > 20)
-    return "Enter a state and local tax rate between 0% and 20%.";
+  if (!stateRule(i.state) && (!Number.isFinite(i.stateRatePct) || i.stateRatePct < 0 || i.stateRatePct > 20))
+    return "Enter a state income tax rate between 0% and 20%.";
+  const local = i.localRatePct ?? 0;
+  if (!Number.isFinite(local) || local < 0 || local > 10) return "Enter a local income tax rate between 0% and 10%.";
   return null;
 }
 
@@ -217,8 +233,14 @@ export function paycheck(i: PaycheckInput): PaycheckResult {
   const socialSecurity = socialSecurityTax(ficaWages);
   const med = medicareTax(ficaWages);
   const medicare = med.base + med.additional;
-  const state = (incomeTaxWages * i.stateRatePct) / 100;
-  const net = gross - retirement - otherPreTax - federal - socialSecurity - medicare - state;
+  const rule = stateRule(i.state);
+  const st = rule
+    ? stateIncomeTax(rule, { status: i.status, incomeTaxWages, ficaWages, federalTaxable: taxableIncome })
+    : { tax: (incomeTaxWages * i.stateRatePct) / 100, taxable: incomeTaxWages, marginalPct: i.stateRatePct };
+  const state = st.tax;
+  const localRatePct = i.localRatePct ?? 0;
+  const local = (incomeTaxWages * localRatePct) / 100;
+  const net = gross - retirement - otherPreTax - federal - socialSecurity - medicare - state - local;
 
   const annual: Amounts = {
     gross,
@@ -229,11 +251,12 @@ export function paycheck(i: PaycheckInput): PaycheckResult {
     medicare,
     additionalMedicare: med.additional,
     state,
+    local,
     net,
   };
   const perPeriod = Object.fromEntries(Object.entries(annual).map(([k, v]) => [k, v / periods])) as Amounts;
 
-  const taxes = federal + socialSecurity + medicare + state;
+  const taxes = federal + socialSecurity + medicare + state + local;
   const marginalFederalPct = incomeTaxWages < standardDeduction ? 0 : bracketRate(taxableIncome, i.status) * 100;
   const marginalFicaPct =
     (ficaWages < SOCIAL_SECURITY_WAGE_BASE ? SOCIAL_SECURITY_RATE * 100 : 0) +
@@ -251,10 +274,13 @@ export function paycheck(i: PaycheckInput): PaycheckResult {
     ficaWages,
     standardDeduction,
     taxableIncome,
+    stateModeled: rule !== null,
+    stateTaxable: st.taxable,
+    marginalStatePct: st.marginalPct,
     effectiveRatePct: gross ? (taxes / gross) * 100 : 0,
     effectiveFederalPct: gross ? (federal / gross) * 100 : 0,
     marginalFederalPct,
-    marginalCombinedPct: marginalFederalPct + marginalFicaPct + i.stateRatePct,
+    marginalCombinedPct: marginalFederalPct + marginalFicaPct + st.marginalPct + localRatePct,
   };
 }
 
