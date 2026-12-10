@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { DateInput } from "@/components/date-input";
 import { Notice } from "@/components/notice";
+import { useFormat } from "@/lib/currency";
 import { parseDay, shiftDay, todayValue } from "@/formulas/dates";
 import { BIZ_ADD_MAX, bizAdd, bizCount, fmtBizDate } from "@/formulas/time";
 
@@ -12,6 +13,7 @@ type CountOut = { bd: string; td: string; wd: string; ww: string };
 const GRID = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 } as const;
 
 export default function Calculator() {
+  const { dateLocale } = useFormat();
   const [mode, setMode] = useState<Mode>("count");
   // Dates start empty and are filled after mount, so pre-rendered markup does
   // not depend on the build date.
@@ -22,7 +24,8 @@ export default function Calculator() {
   // Results are kept, not derived: an invalid input leaves the previous
   // result on screen, with a notice saying what to fix.
   const [count, setCount] = useState<CountOut>({ bd: "0", td: "0", wd: "0", ww: "0" });
-  const [rDate, setRDate] = useState("-");
+  // The date, not its text, so it is shown in the visitor's locale once known.
+  const [rDate, setRDate] = useState<Date | null>(null);
   const [countProblem, setCountProblem] = useState<string | null>(null);
   const [addProblem, setAddProblem] = useState<string | null>(null);
 
@@ -53,7 +56,7 @@ export default function Calculator() {
       return;
     }
     setAddProblem(null);
-    setRDate(fmtBizDate(bizAdd(s, k)));
+    setRDate(bizAdd(s, k));
   };
 
   useEffect(() => {
@@ -198,7 +201,7 @@ export default function Calculator() {
           <div className="result-summary">
             <div className="label">Resulting date</div>
             <div className="value" id="rDate">
-              {rDate}
+              {rDate ? fmtBizDate(rDate, dateLocale) : "-"}
             </div>
           </div>
         </aside>

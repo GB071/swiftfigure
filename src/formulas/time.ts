@@ -42,8 +42,9 @@ export function bizAdd(start: Date, n: number): Date {
   return d;
 }
 
-export function fmtBizDate(d: Date): string {
-  return d.toLocaleDateString("en-US", { weekday: "short", year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+/** A day Date with its weekday, in `locale` (components pass the visitor's). */
+export function fmtBizDate(d: Date, locale = "en-US"): string {
+  return d.toLocaleDateString(locale, { weekday: "short", year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 /* -------------------------------------------------------------- Countdown */
@@ -249,8 +250,9 @@ export function zonedToUtc(wallMs: number, tz: string): { ms: number; kind: Wall
   return { ms: Math.min(...candidates), kind: "ambiguous" };
 }
 
-export function fmtZoned(d: Date, tz: string): string {
-  return d.toLocaleString("en-US", {
+/** Date and time in zone `tz`, in `locale` (12- or 24-hour clock as the locale uses). */
+export function fmtZoned(d: Date, tz: string, locale = "en-US"): string {
+  return d.toLocaleString(locale, {
     timeZone: tz,
     year: "numeric",
     month: "short",
@@ -262,11 +264,11 @@ export function fmtZoned(d: Date, tz: string): string {
 }
 
 /** Read "YYYY-MM-DDTHH:mm" as wall time in `fromTz`: the time in `toTz`, and whether the wall time was skipped or repeated. */
-export function convertZonedInfo(value: string, fromTz: string, toTz: string): { text: string; kind: WallKind } {
+export function convertZonedInfo(value: string, fromTz: string, toTz: string, locale = "en-US"): { text: string; kind: WallKind } {
   const parts = value.split(/[-T:]/);
   const wall = Date.UTC(+parts[0], +parts[1] - 1, +parts[2], +parts[3], +parts[4]);
   const r = zonedToUtc(wall, fromTz);
-  return { text: fmtZoned(new Date(r.ms), toTz), kind: r.kind };
+  return { text: fmtZoned(new Date(r.ms), toTz, locale), kind: r.kind };
 }
 
 /** Read "YYYY-MM-DDTHH:mm" as wall time in `fromTz` and format it in `toTz`. */
@@ -287,16 +289,21 @@ export function zoneCity(z: string): string {
   return (z.split("/").pop() as string).replace("_", " ");
 }
 
-export function clockHHMM(now: Date, tz: string): string {
-  return now.toLocaleTimeString("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false });
+/** Hours and minutes in zone `tz`. Without a locale: 24-hour "15:45" (the
+ * old page's format); with one, the locale's own clock ("3:45 PM" in en-US). */
+export function clockHHMM(now: Date, tz: string, locale?: string): string {
+  if (!locale) return now.toLocaleTimeString("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false });
+  return now.toLocaleTimeString(locale, { timeZone: tz, hour: "2-digit", minute: "2-digit" });
 }
 
-export function clockHHMMSS(now: Date, tz: string): string {
-  return now.toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit" });
+/** Hours, minutes and seconds in zone `tz`, 24-hour by default, else as `locale` writes them. */
+export function clockHHMMSS(now: Date, tz: string, locale = "en-GB"): string {
+  return now.toLocaleTimeString(locale, { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit" });
 }
 
-export function clockDate(now: Date, tz: string): string {
-  return now.toLocaleDateString("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric" });
+/** Weekday, month and day in zone `tz`, in `locale`. */
+export function clockDate(now: Date, tz: string, locale = "en-US"): string {
+  return now.toLocaleDateString(locale, { timeZone: tz, weekday: "short", month: "short", day: "numeric" });
 }
 
 /* -------------------------------------------------------------- Unix time */

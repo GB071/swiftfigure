@@ -94,6 +94,7 @@ export function closingProblem(i: ClosingInput): string | null {
 
 /** Checked 10 December 2026 on consumerfinance.gov. */
 export const CLOSING_COSTS_SOURCES = {
+  review: { checked: "2026-12-10", by: "2027-12-10" },
   note: "Loan Estimate and Closing Disclosure rules and the list of closing fees, checked on consumerfinance.gov on 10 December 2026. The cost amounts in the calculator are examples you replace with your own quotes.",
   links: [
     { label: "What is a Loan Estimate?", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-estimate-en-1995/" },

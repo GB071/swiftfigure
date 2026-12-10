@@ -312,6 +312,8 @@ export function markdownToHtml(md: string): string {
   html = html.replace(/^(#{1,6})\s+(.+)$/gm, (_: string, h: string, t: string) => "<h" + h.length + ">" + t + "</h" + h.length + ">");
   html = html.replace(/\*\*([^\*]+)\*\*/g, "<strong>$1</strong>").replace(/__([^_]+)__/g, "<strong>$1</strong>");
   html = html.replace(/\*([^\*\n]+)\*/g, "<em>$1</em>").replace(/_([^_\n]+)_/g, "<em>$1</em>");
+  // Strikethrough (GitHub-flavored Markdown), added 2026-12-10.
+  html = html.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
   html = html.replace(/^&gt;\s?(.+)$/gm, "<blockquote>$1</blockquote>");
   html = html.replace(/(?:^[-*]\s.+\n?)+/gm, (block: string) => {
     const items = block

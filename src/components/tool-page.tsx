@@ -7,6 +7,7 @@ import { AdSlot } from "./ad-slot";
 import { RecentTracker, ResultBar } from "./app-shell";
 import { ToolActions } from "./share";
 import { Article } from "./article";
+import { LocalDates } from "./local-dates";
 import { ToolIcon } from "./tool-icon";
 import { absUrl, CATEGORIES, fullTitle, plain, POPULAR, SITE, decode } from "@/site/config";
 import { getTool, toolPath, toolsInCategory } from "@/site/registry";
@@ -116,6 +117,14 @@ export const DISCLAIMERS: Partial<Record<CategoryId, string>> = {
 };
 
 /** The full tool page: breadcrumb, header, calculator, article and sidebar. */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "2026-12-10" as "10 December 2026", the same in every browser. */
+function longDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
 export function ToolPage({ id, content, children }: { id: string; content: ToolContent; children: ReactNode }) {
   const tool = getTool(id);
   const cat = CATEGORIES[tool.category];
@@ -139,12 +148,23 @@ export function ToolPage({ id, content, children }: { id: string; content: ToolC
           <p dangerouslySetInnerHTML={{ __html: content.intro }} />
         </header>
         {children}
+        {content.sources?.review.rates && (
+          <p className="tool-disclaimer rates-note">
+            Uses {content.sources.review.rates}. Checked{" "}
+            <time dateTime={content.sources.review.checked} data-d="long">
+              {longDate(content.sources.review.checked)}
+            </time>{" "}
+            against{" "}
+            <a href="#sources">official sources</a>.
+          </p>
+        )}
         {DISCLAIMERS[tool.category] && (
           <p className="tool-disclaimer">
             {DISCLAIMERS[tool.category]} <Link href="/terms">Terms of use</Link>
           </p>
         )}
         <ResultBar />
+        <LocalDates />
         <RecentTracker id={id} />
         <AdSlot placement="tool-below-calculator" />
         <div className="page-body">

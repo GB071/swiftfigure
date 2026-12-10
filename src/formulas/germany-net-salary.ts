@@ -236,6 +236,7 @@ export function germanyNet(input: GermanyInput): GermanyNet {
 
 // Shown on the page as the article's Sources section.
 export const GERMANY_NET_SOURCES = {
+  review: { checked: "2026-12-10", by: "2026-12-31", rates: "German tax and social insurance rates for 2026" },
   note: "German income tax, solidarity surcharge, church tax and employee social insurance rates and ceilings for 2026, checked 10 December 2026.",
   links: [
     { label: "Section 32a EStG: income tax tariff from 2026", publisher: "gesetze-im-internet.de (Federal Ministry of Justice)", url: "https://www.gesetze-im-internet.de/estg/__32a.html" },

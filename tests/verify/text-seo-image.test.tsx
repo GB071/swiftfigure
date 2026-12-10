@@ -511,7 +511,7 @@ describe("markdown-html", () => {
     const doc = new DOMParser().parseFromString("<body>" + html + "</body>", "text/html");
     const found: string[] = [];
     for (const el of Array.from(doc.body.querySelectorAll("*"))) {
-      if (!["P", "H1", "H2", "H3", "H4", "H5", "H6", "STRONG", "EM", "CODE", "PRE", "A", "IMG", "UL", "OL", "LI", "BLOCKQUOTE", "HR", "BR"].includes(el.tagName)) found.push("tag " + el.tagName);
+      if (!["P", "H1", "H2", "H3", "H4", "H5", "H6", "STRONG", "EM", "CODE", "PRE", "A", "IMG", "UL", "OL", "LI", "BLOCKQUOTE", "HR", "BR", "DEL"].includes(el.tagName)) found.push("tag " + el.tagName);
       for (const a of Array.from(el.attributes)) {
         // target/rel are added by sanitizeHtml to preview links; only their safe values are allowed.
         const safeLinkAttr = el.tagName === "A" && ((a.name === "target" && a.value === "_blank") || (a.name === "rel" && /(^| )noopener( |$)/.test(a.value)));
@@ -523,6 +523,18 @@ describe("markdown-html", () => {
   };
   it("no payload produces a script element, event handler or script URL", () => {
     for (const p of PAYLOADS) expect(dangers(markdownToHtml(p)), p).toEqual([]);
+  });
+  it("strikethrough: ~~text~~ becomes <del>, also inside other formatting, and the preview keeps it", () => {
+    expect(markdownToHtml("~~deleted~~")).toBe("<p><del>deleted</del></p>");
+    expect(markdownToHtml("keep ~~old price~~ new")).toBe("<p>keep <del>old price</del> new</p>");
+    expect(markdownToHtml("**~~both~~**")).toBe("<p><strong><del>both</del></strong></p>");
+    expect(markdownToHtml("`~~code~~`")).toBe("<p><code>~~code~~</code></p>");
+    expect(markdownToHtml("~single~ and ~~unclosed")).toBe("<p>~single~ and ~~unclosed</p>");
+    expect(dangers(markdownToHtml("~~<img src=x onerror=alert(1)>~~"))).toEqual([]);
+    const u = setup(MarkdownHtml);
+    u.type("#in", "a ~~b~~ c");
+    u.click('[data-m="preview"]');
+    expect((u.q("#preview") as HTMLElement).innerHTML).toBe("<p>a <del>b</del> c</p>");
   });
   it("raw HTML is shown as text; attribute values are escaped", () => {
     expect(markdownToHtml("<b>x</b>")).toBe("<p>&lt;b&gt;x&lt;/b&gt;</p>");

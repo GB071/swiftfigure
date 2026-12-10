@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit --incremental false",
     "test": "vitest run",
     "validate": "node tools/validate-out.mjs",
-    "check": "npm run typecheck && npm test && npm run build && npm run validate && npm run seo",
+    "check": "npm run typecheck && npm test && node tools/dev/rates-due.mjs && npm run build && npm run validate && npm run seo",
     "seo": "node tools/seo-audit.mjs"
   },
   "dependencies": {

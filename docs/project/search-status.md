@@ -22,7 +22,7 @@ The owner requests indexing by hand (URL Inspection > Request indexing, about
 
 - **2026-12-10: 22 new pages live (commit a37c982), all pending.** Request in
   this order, about 10 a day; tick them off here as they are done.
-  - Day 1:
+  - Day 1 (requested in Google 2026-12-10, done):
     - https://swiftfigure.com/financial/uk-mortgage-calculator
     - https://swiftfigure.com/financial/home-affordability-calculator
     - https://swiftfigure.com/financial/mortgage-payoff-calculator
@@ -53,8 +53,9 @@ The owner requests indexing by hand (URL Inspection > Request indexing, about
     - https://swiftfigure.com/financial/compound-interest-calculator
     - https://swiftfigure.com/financial/loan-calculator
     - https://swiftfigure.com/text/markdown-html
-  - Bing: submit all 22 at once in Bing Webmaster Tools > URL Submission
-    (higher daily quota), or rely on the sitemap.
+  - Bing: all 22 submitted by the owner via URL Submission on 2026-12-10.
+    Check 3-4 of them with URL Inspection around 2026-12-15; look into any
+    still not indexed after about two weeks.
 
 **What to do:**
 

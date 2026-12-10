@@ -222,6 +222,7 @@ export function studentLoanProblem(i: StudentLoanInput): string | null {
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const STUDENT_LOAN_SOURCES = {
+  review: { checked: "2026-12-10", by: "2027-04-05", rates: "UK student loan thresholds for 2026/27 and interest rates to 31 August 2027" },
   note: "Repayment thresholds for the 2026/27 tax year, interest rates for 1 September 2026 to 31 August 2027 and write-off rules, checked 10 December 2026.",
   links: [
     { label: "Repaying your student loan: what you pay", publisher: "GOV.UK", url: "https://www.gov.uk/repaying-your-student-loan/what-you-pay" },

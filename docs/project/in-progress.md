@@ -39,8 +39,8 @@ yet. Run ONE task at a time: parallel agents and builds restarted the owner's PC
 
 All 10 tasks above finished. 21 new pages registered; `npm run check` passes
 (1,500 tests, 167 pages, validator and SEO audit clean). Not committed.
-Still open: chart axis labels small on phones,
-loan-table Total row styling, EV US-mpg default, remaining state brackets.
+Done 2026-12-10 (later): chart labels drawn at real width (readable on phones), loan-table Total row styled, EV page opens in US units for USD visitors and metric for EUR, dates/times in the browser locale, pop-ups never clipped (audit: 138 pop-ups, 85 pages, phone and tablet), Markdown strikethrough.
+Still open: remaining US bracket states and Canadian provinces. Plan: build them as 2027 figures in the year-end refresh (late December), together with federal 2027, rather than 2026 figures that expire on 31 December.
 
 ## Owner issue list (swiftfigure issues.pdf, 2026-12-10)
 

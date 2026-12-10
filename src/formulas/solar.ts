@@ -25,6 +25,7 @@
 //   31 January 2024).
 
 export const SOLAR_SOURCES = {
+  review: { checked: "2026-12-10", by: "2027-03-31" },
   note: "Incentive rules checked 10 December 2026. The calculator does not apply any incentive itself; enter grants or credits you qualify for in More options.",
   links: [
     { label: "Residential Clean Energy Credit", publisher: "IRS", url: "https://www.irs.gov/credits-deductions/residential-clean-energy-credit" },

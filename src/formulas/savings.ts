@@ -365,6 +365,7 @@ export function retirementDrawdown(x: DrawdownInput) {
 
 /** Official pages behind the facts quoted in the retirement article. */
 export const RETIREMENT_SOURCES = {
+  review: { checked: "2026-12-10", by: "2027-04-05" },
   note: "Facts on Roth IRAs, UK personal pensions (including SIPPs) and the UK new State Pension quoted in the article, checked 10 December 2026. The calculator itself applies no tax or pension rules.",
   links: [
     { label: "Roth IRAs", publisher: "IRS", url: "https://www.irs.gov/retirement-plans/roth-iras" },

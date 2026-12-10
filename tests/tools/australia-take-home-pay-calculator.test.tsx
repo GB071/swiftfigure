@@ -119,11 +119,11 @@ function mount() {
 describe("AustraliaTakeHomeCalculator", () => {
   it("shows the default result in Australian dollars", () => {
     const d = mount();
-    expect(d.text("#net-year")).toBe("A$63,880.00");
-    expect(d.text("#net-month")).toBe("A$5,323.33"); // 63,880 / 12
-    expect(d.text("#net-fortnight")).toBe("A$2,456.92"); // 63,880 / 26
-    expect(d.text("#net-week")).toBe("A$1,228.46"); // 63,880 / 52
-    expect(d.text("#super-year")).toBe("A$9,600.00");
+    expect(d.text("#net-year")).toBe("$63,880.00");
+    expect(d.text("#net-month")).toBe("$5,323.33"); // 63,880 / 12
+    expect(d.text("#net-fortnight")).toBe("$2,456.92"); // 63,880 / 26
+    expect(d.text("#net-week")).toBe("$1,228.46"); // 63,880 / 52
+    expect(d.text("#super-year")).toBe("$9,600.00");
     expect(d.text("#effective-rate")).toBe("20.2%"); // 16,120 / 80,000
     expect(d.text("#marginal-rate")).toBe("32%");
     expect(d.q("#row-mls")).toBeNull();
@@ -133,12 +133,12 @@ describe("AustraliaTakeHomeCalculator", () => {
     const d = mount();
     d.set("#super-mode", "includes");
     d.set("#salary", "112000");
-    expect(d.text("#row-salary")).toContain("A$100,000.00");
-    expect(d.text("#net-year")).toBe("A$77,480.00"); // 100,000 - 20,520 - 2,000
+    expect(d.text("#row-salary")).toContain("$100,000.00");
+    expect(d.text("#net-year")).toBe("$77,480.00"); // 100,000 - 20,520 - 2,000
     d.set("#super-mode", "excludes");
     d.set("#salary", "110000");
     d.click("#mls");
-    expect(d.text("#row-mls")).toContain("A$1,100.00");
+    expect(d.text("#row-mls")).toContain("$1,100.00");
     expect(d.text("#mls-rate")).toBe("1%");
   });
 

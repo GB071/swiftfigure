@@ -292,6 +292,7 @@ export function annualFromHourly(rate: number, hoursPerWeek: number): number {
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const US_TAX_SOURCES = {
+  review: { checked: "2026-11-30", by: "2026-12-31" },
   note: "Federal income tax, Social Security and Medicare figures for the 2026 tax year, checked 30 November 2026.",
   links: [
     { label: "Revenue Procedure 2025-32 (2026 tax brackets and standard deductions)", publisher: "IRS", url: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" },

@@ -8,8 +8,11 @@ import { getTool, toolPath } from "@/site/registry";
 import { ToolIcon } from "./tool-icon";
 import { Toc } from "./toc";
 import { AdSlot } from "./ad-slot";
+import { markDates } from "@/lib/article-dates";
 
-const html = (s: string) => ({ __html: s });
+// Full dates are marked so LocalDates can show them in the visitor's locale.
+const html = (s: string) => ({ __html: markDates(s) });
+const escText = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 function BlockView({ b }: { b: Block }) {
   if (typeof b === "string") return <p dangerouslySetInnerHTML={html(b)} />;
@@ -139,7 +142,7 @@ export function Article({ content }: { content: ToolContent }) {
       {content.sources && (
         <>
           <h2 id="sources">Sources</h2>
-          <p>{content.sources.note}</p>
+          <p dangerouslySetInnerHTML={html(escText(content.sources.note))} />
           <ul className="sources-list">
             {content.sources.links.map((l) => (
               <li key={l.url}>

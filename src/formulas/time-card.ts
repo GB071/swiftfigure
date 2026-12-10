@@ -114,6 +114,7 @@ export function decodeDays(s: string): DayStrings[] | null {
 
 /** Official source for the general US overtime rule mentioned in the article (checked 2026-12-05). */
 export const TIME_CARD_SOURCES = {
+  review: { checked: "2026-12-05", by: "2027-12-05" },
   note: "The US overtime rule is summarized in general terms; exemptions and state laws can change what applies to you. Checked 2026-12-05.",
   links: [{ label: "Overtime Pay", publisher: "U.S. Department of Labor, Wage and Hour Division", url: "https://www.dol.gov/agencies/whd/overtime" }],
 } as const;

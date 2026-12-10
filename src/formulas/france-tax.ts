@@ -319,6 +319,7 @@ export function franceNetSalary(input: NetSalaryInput): NetSalary {
 // notes at the top of this file when the rates are refreshed (URSSAF and
 // AGIRC-ARRCO each January; the barème after each loi de finances).
 export const FRANCE_TAX_SOURCES = {
+  review: { checked: "2026-12-10", by: "2026-12-31", rates: "French contribution rates for 2026 pay and the income tax scale in force in 2026" },
   note: "Employee contribution rates and the Social Security ceiling for 2026 pay, and the income tax barème, family quotient cap, décote and 10% deduction for 2025 income (the rules in force in 2026). Checked 10 December 2026.",
   links: [
     { label: "Taux de cotisations - Secteur privé (2026)", publisher: "URSSAF", url: "https://www.urssaf.fr/accueil/outils-documentation/taux-baremes/taux-cotisations-secteur-prive.html" },

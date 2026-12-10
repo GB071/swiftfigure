@@ -46,9 +46,11 @@ export function shiftDay(value: string, days: number): string {
   return d ? dayValue(new Date(d.getTime() + days * DAY)) : value;
 }
 
-/** The short date format ("15 Jan 2026") of a day Date. */
-export function fmtShortDate(d: Date): string {
-  return d.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+/** A day Date as a short date in `locale`: "15 Jan 2026" (en-GB, the default
+ * used by article figures), "Jan 15, 2026" (en-US), "15. Jan. 2026" (de-DE).
+ * Components pass the visitor's locale from useFormat(). */
+export function fmtShortDate(d: Date, locale = "en-GB"): string {
+  return d.toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 export type AgeResult = {

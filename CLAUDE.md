@@ -175,9 +175,21 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
   display in the browser locale (`1.234 €` in de-DE): components use
   `useFormat()` / `<Money>` from `src/lib/currency.tsx`, never `fmtNum`.
   Article text and figure scripts keep `fmtNum` (fixed US format).
-- Tax tools (paycheck, 401k, UK take-home, stamp duty) hold dated official
-  rates with source URLs in `src/formulas/`; refresh them every tax year
-  (US January, UK 6 April). All articles are in US spelling.
+- Dates and times follow the browser locale too (2026-12-10). Components pass
+  `useFormat().dateLocale` to the date formatters; it is undefined until the
+  locale is known, so pre-rendered HTML and parity tests keep the old fixed
+  formats. Full dates in article text ("6 April 2026") are marked by
+  `markDates` (`src/lib/article-dates.ts`) and rewritten in the browser by
+  `<LocalDates>`. Write them out in full so they get marked. Machine formats (ISO
+  dates, sitemap and schema output) stay fixed.
+- Pop-up panels (Select dropdown, date picker) render into `document.body`
+  and are placed by `usePopover` (`src/components/popover.ts`), so no card
+  can clip them on phones. Keep any new pop-up on the same hook.
+- Tax and rate tools hold dated official rates with source URLs in
+  `src/formulas/`, each `*_SOURCES` with `review: { checked, by, rates }`.
+  The test fails after `by`; `node tools/dev/rates-due.mjs` lists what is due.
+  Calendar and refresh steps: [docs/project/rate-calendar.md](docs/project/rate-calendar.md).
+  All articles are in US spelling.
 - Image & PDF category (`/image`) runs entirely in the browser with WASM
   encoders; its benchmark is `tools/dev/image-bench.mts`, with private
   reference samples in the gitignored `.bench/`. Results must match

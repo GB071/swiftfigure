@@ -215,6 +215,7 @@ export function propertyTax(price: number, nation: Nation, buyer: BuyerType, non
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const PROPERTY_TAX_UK_SOURCES = {
+  review: { checked: "2026-11-30", by: "2027-03-31", rates: "stamp duty rates for England, Northern Ireland, Scotland and Wales in force since April 2025" },
   note: "Stamp Duty Land Tax, Land and Buildings Transaction Tax and Land Transaction Tax rates, checked 30 November 2026.",
   links: [
     { label: "Stamp Duty Land Tax: residential property rates", publisher: "GOV.UK", url: "https://www.gov.uk/stamp-duty-land-tax/residential-property-rates" },

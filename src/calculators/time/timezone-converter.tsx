@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Select } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { DateInput } from "@/components/date-input";
+import { useFormat } from "@/lib/currency";
 import { CONVERTER_ZONES, PICKER_ZONES, clockHHMM, convertZonedInfo, isValidZone, nowInZone, zoneCity, zoneLabel, type WallKind } from "@/formulas/time";
 import { ArrowLeftRight } from "lucide-react";
 
@@ -11,11 +12,14 @@ const BASE_OPTIONS = PICKER_ZONES.map((z) => ({ value: z, label: zoneLabel(z) })
 const FIELD = { textAlign: "left", padding: 14, fontSize: 16 } as const;
 
 export default function Calculator() {
+  const { dateLocale } = useFormat();
   const [tz1, setTz1] = useState("UTC");
   const [tz2, setTz2] = useState("Europe/London");
   const [dt1, setDt1] = useState("");
   // Kept, not derived: an empty date leaves the last result (old behaviour).
-  const [dt2, setDt2] = useState("");
+  // The inputs, not the text, so the result is shown in the visitor's locale once known.
+  const [conv, setConv] = useState<{ v: string; a: string; b: string } | null>(null);
+  const dt2 = conv ? convertZonedInfo(conv.v, conv.a, conv.b, dateLocale).text : "";
   // Whether the entered wall time was skipped or repeated by a clock change.
   const [kind, setKind] = useState<WallKind>("ok");
   // Clock time; null until mounted so pre-rendered markup has no clock.
@@ -26,7 +30,7 @@ export default function Calculator() {
   const calc = (v: string, a: string, b: string) => {
     if (!v) return;
     const r = convertZonedInfo(v, a, b);
-    setDt2(r.text);
+    setConv({ v, a, b });
     setKind(r.kind);
   };
   const setToNow = (a: string, b: string) => {
@@ -139,7 +143,7 @@ export default function Calculator() {
             <div className="tool-stat" key={z}>
               <div style={{ fontSize: 13, color: "var(--text-muted)", textAlign: "left" }}>{zoneCity(z)}</div>
               <div className="num" style={{ fontSize: 18, textAlign: "left" }}>
-                {clockDate ? clockHHMM(clockDate, z) : "--:--"}
+                {clockDate ? clockHHMM(clockDate, z, dateLocale) : "--:--"}
               </div>
             </div>
           ))}

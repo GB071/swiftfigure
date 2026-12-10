@@ -8,7 +8,7 @@ import { ageBetween, fmtShortDate, parseDay, todayValue } from "@/formulas/dates
 import { useLastValid } from "../health/fields";
 
 export default function Calculator() {
-  const { num: fmtNum } = useFormat();
+  const { num: fmtNum, dateLocale } = useFormat();
   const [dob, setDob] = useState("");
   const [ref, setRef] = useState("");
   const [ready, setReady] = useState(false);
@@ -85,7 +85,7 @@ export default function Calculator() {
           <div className="result-row total">
             <div className="key">Next birthday</div>
             <div className="value" id="next">
-              {a ? fmtShortDate(a.nextBirthday) + " (" + a.daysToNext + "d)" : "-"}
+              {a ? fmtShortDate(a.nextBirthday, dateLocale) + " (" + a.daysToNext + "d)" : "-"}
             </div>
           </div>
         </div>

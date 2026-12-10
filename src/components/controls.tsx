@@ -4,6 +4,8 @@
 // the ported stylesheet applies unchanged.
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { usePopover } from "./popover";
 import { Check, Copy } from "lucide-react";
 import { CURRENCIES, useCurrency, useFormat, type CurrencyCode } from "@/lib/currency";
 
@@ -36,6 +38,8 @@ export function Select({
   const wrapRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
 
   const q = query.trim().toLowerCase();
@@ -47,7 +51,8 @@ export function Select({
   useEffect(() => {
     if (!open) return;
     const onDoc = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+      const t = e.target as Node;
+      if (wrapRef.current && !wrapRef.current.contains(t) && !panelRef.current?.contains(t)) setOpen(false);
     };
     document.addEventListener("click", onDoc);
     const t = setTimeout(() => (searchRef.current ?? listRef.current)?.focus(), 50);
@@ -57,6 +62,10 @@ export function Select({
       clearTimeout(t);
     };
   }, [open]);
+
+  // The open panel is rendered into document.body and placed by usePopover,
+  // so nothing around the dropdown can clip it.
+  usePopover(open, btnRef, panelRef, { shrink: true, deps: [shown.length] });
 
   useEffect(() => {
     if (active >= 0) listRef.current?.querySelectorAll(".chsel-opt")[active]?.scrollIntoView({ block: "nearest" });
@@ -87,6 +96,7 @@ export function Select({
     <div className="chsel" ref={wrapRef}>
       <button
         type="button"
+        ref={btnRef}
         className="chsel-btn"
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -101,43 +111,47 @@ export function Select({
       >
         <span className="chsel-label">{current?.label ?? ""}</span>
       </button>
-      <div className={"chsel-panel" + (open ? " open" : "")}>
-        {showSearch && (
-          <div className="chsel-search">
-            <input
-              ref={searchRef}
-              type="text"
-              placeholder="Search..."
-              autoComplete="off"
-              aria-label="Search options"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setActive(-1);
-              }}
-              onKeyDown={onKey}
-            />
-          </div>
-        )}
-        <div className="chsel-list" role="listbox" id={listId} ref={listRef} tabIndex={-1} onKeyDown={showSearch ? undefined : onKey}>
-          {shown.length ? (
-            shown.map((o, i) => (
-              <div
-                key={o.value}
-                role="option"
-                aria-selected={o.value === value}
-                aria-disabled={o.disabled || undefined}
-                className={"chsel-opt" + (o.value === value ? " selected" : "") + (i === active ? " active" : "")}
-                onClick={() => !o.disabled && choose(o.value)}
-              >
-                {o.label}
+      {open &&
+        createPortal(
+          <div ref={panelRef} className="chsel-panel open">
+            {showSearch && (
+              <div className="chsel-search">
+                <input
+                  ref={searchRef}
+                  type="text"
+                  placeholder="Search..."
+                  autoComplete="off"
+                  aria-label="Search options"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setActive(-1);
+                  }}
+                  onKeyDown={onKey}
+                />
               </div>
-            ))
-          ) : (
-            <div className="chsel-empty">No matches</div>
-          )}
-        </div>
-      </div>
+            )}
+            <div className="chsel-list" role="listbox" id={listId} ref={listRef} tabIndex={-1} onKeyDown={showSearch ? undefined : onKey}>
+              {shown.length ? (
+                shown.map((o, i) => (
+                  <div
+                    key={o.value}
+                    role="option"
+                    aria-selected={o.value === value}
+                    aria-disabled={o.disabled || undefined}
+                    className={"chsel-opt" + (o.value === value ? " selected" : "") + (i === active ? " active" : "")}
+                    onClick={() => !o.disabled && choose(o.value)}
+                  >
+                    {o.label}
+                  </div>
+                ))
+              ) : (
+                <div className="chsel-empty">No matches</div>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)} style={{ display: "none" }} aria-hidden tabIndex={-1}>
         {options.map((o) => (
           <option key={o.value} value={o.value} disabled={o.disabled}>
@@ -235,15 +249,7 @@ export function SliderField({
       </label>
       <div className="input-wrap">
         {prefix != null && <span className="prefix">{prefix === "currency" ? <CurrencySymbol /> : prefix}</span>}
-        <input
-          type="number"
-          id={id}
-          value={value}
-          min={inputMin ?? min}
-          max={inputMax}
-          step={step}
-          onChange={(e) => onChange(e.target.value)}
-        />
+        <input type="number" id={id} value={value} min={inputMin ?? min} max={inputMax} step={step} onChange={(e) => onChange(e.target.value)} />
         {suffix != null && <span className="suffix">{suffix}</span>}
       </div>
       <div className="slider-wrap">

@@ -11,7 +11,7 @@ import { useLastValid } from "../health/fields";
 const H2 = { fontSize: 18, fontWeight: 700, marginBottom: 16 } as const;
 
 export default function Calculator() {
-  const { num: fmtNum } = useFormat();
+  const { num: fmtNum, dateLocale } = useFormat();
   const [d1, setD1] = useState("");
   const [d2, setD2] = useState("");
   const [d3, setD3] = useState("");
@@ -37,7 +37,7 @@ export default function Calculator() {
   const resOk = resDate !== null && !isNaN(resDate.getTime());
   const shownDiff = useLastValid(diff);
   const shownRes = useLastValid(
-    resOk ? resDate.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", weekday: "short", timeZone: "UTC" }) : null,
+    resOk ? resDate.toLocaleDateString(dateLocale ?? "en-GB", { day: "numeric", month: "short", year: "numeric", weekday: "short", timeZone: "UTC" }) : null,
   );
   const diffProblem = ready && diff === null ? "Pick both dates to see the time between them." : null;
   const addProblem = !ready || resOk ? null : resDate === null ? "Pick a start date to see the resulting date." : "That many days goes past the supported date range. Try a smaller number.";

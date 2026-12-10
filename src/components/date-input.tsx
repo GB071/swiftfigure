@@ -6,10 +6,36 @@
 // "YYYY-MM-DD", or "YYYY-MM-DDTHH:mm" with `withTime`.
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { usePopover } from "./popover";
+import { useFormat } from "@/lib/currency";
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+// Month and weekday names, the week's first day and the date and time shown
+// on the button follow the visitor's locale (useFormat), so a German visitor
+// sees "Do., 10. Dez. 2026 | 15:45" and a calendar starting on Monday.
+
+/** Month names in `locale` ("January", "Januar"). */
+function monthNames(locale: string): string[] {
+  return Array.from({ length: 12 }, (_, i) => new Date(2026, i, 1).toLocaleDateString(locale, { month: "long" }));
+}
+
+/** First day of the week in `locale`: 0 Sunday, 1 Monday (Sunday where the browser cannot tell). */
+function weekStart(locale: string): number {
+  try {
+    const l = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
+    const first = (l.getWeekInfo?.() ?? l.weekInfo)?.firstDay;
+    if (first) return first % 7;
+  } catch {
+    /* old browser or odd tag */
+  }
+  return 0;
+}
+
+/** Short weekday names in `locale`, starting from `start` (4 January 2026 was a Sunday). */
+function dayNames(locale: string, start: number): string[] {
+  return Array.from({ length: 7 }, (_, i) => new Date(2026, 0, 4 + ((start + i) % 7)).toLocaleDateString(locale, { weekday: "short" }));
+}
 const pad = (n: number) => (n < 10 ? "0" + n : String(n));
 
 function parse(value: string, withTime: boolean): Date | null {
@@ -28,12 +54,11 @@ function toValue(d: Date, withTime: boolean) {
   return withTime ? `${ymd}T${pad(d.getHours())}:${pad(d.getMinutes())}` : ymd;
 }
 
-function display(d: Date | null, withTime: boolean) {
+function display(d: Date | null, withTime: boolean, locale: string) {
   if (!d) return withTime ? "Pick date & time" : "Pick date";
-  const date = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  const date = d.toLocaleDateString(locale, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   if (!withTime) return date;
-  const h = d.getHours();
-  return `${date} | ${h % 12 || 12}:${pad(d.getMinutes())} ${h >= 12 ? "PM" : "AM"}`;
+  return `${date} | ${d.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" })}`;
 }
 
 export function DateInput({
@@ -49,17 +74,25 @@ export function DateInput({
   withTime?: boolean;
   ariaLabel?: string;
 }) {
+  // Until the browser locale is known (pre-rendering, tests) the old fixed US format.
+  const locale = useFormat().dateLocale ?? "en-US";
   const selected = parse(value, withTime);
   const [open, setOpen] = useState(false);
   const [view, setView] = useState(() => selected ?? new Date());
   // Pending pick while the panel is open (time mode commits on Done).
   const [draft, setDraft] = useState<Date | null>(selected);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  // Rendered into document.body and placed by usePopover, so the calendar is
+  // never clipped and stays on screen on phones.
+  usePopover(open, btnRef, panelRef, { minWidth: 300 });
 
   useEffect(() => {
     if (!open) return;
     const onDoc = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+      const t = e.target as Node;
+      if (wrapRef.current && !wrapRef.current.contains(t) && !panelRef.current?.contains(t)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("click", onDoc);
@@ -83,7 +116,9 @@ export function DateInput({
 
   const year = view.getFullYear();
   const month = view.getMonth();
-  const startWeekday = new Date(year, month, 1).getDay();
+  const start = weekStart(locale);
+  // Blank days before the 1st, counted from the locale's first weekday.
+  const startWeekday = (new Date(year, month, 1).getDay() - start + 7) % 7;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const prevDays = new Date(year, month, 0).getDate();
   const trailing = (7 - ((startWeekday + daysInMonth) % 7)) % 7;
@@ -101,30 +136,31 @@ export function DateInput({
   return (
     <div className="chdate-wrap" ref={wrapRef}>
       <button
+        ref={btnRef}
         type="button"
         className={"chdate-btn" + (selected ? "" : " empty")}
         aria-haspopup="dialog"
         aria-expanded={open}
         // The name must contain the visible date (WCAG 2.5.3, label in name).
-        aria-label={ariaLabel ? `${ariaLabel}: ${display(selected, withTime)}` : undefined}
+        aria-label={ariaLabel ? `${ariaLabel}: ${display(selected, withTime, locale)}` : undefined}
         onClick={(e) => {
           e.stopPropagation();
           if (open) setOpen(false);
           else openPanel();
         }}
       >
-        <span className="chdate-text">{display(selected, withTime)}</span>
+        <span className="chdate-text">{display(selected, withTime, locale)}</span>
       </button>
-      <div className={"chdate-panel" + (open ? " open" : "")}>
-        {open && (
-          <>
+      {open &&
+        createPortal(
+          <div ref={panelRef} className="chdate-panel open" role="dialog" aria-label={ariaLabel ?? "Choose a date"}>
             <div className="chdate-head">
               <button type="button" className="chdate-nav" aria-label="Previous month" onClick={() => shiftMonth(-1)}>
                 <ChevronLeft size={18} aria-hidden="true" />
               </button>
               <div style={{ display: "flex", gap: 6, flex: 1, justifyContent: "center" }}>
                 <select className="chdate-month" aria-label="Month" value={month} onChange={(e) => setView(new Date(year, +e.target.value, 1))}>
-                  {MONTHS.map((m, i) => (
+                  {monthNames(locale).map((m, i) => (
                     <option key={m} value={i}>
                       {m}
                     </option>
@@ -143,7 +179,7 @@ export function DateInput({
               </button>
             </div>
             <div className="chdate-grid">
-              {DAY_NAMES.map((d) => (
+              {dayNames(locale, start).map((d) => (
                 <div key={d} className="chdate-dn">
                   {d}
                 </div>
@@ -181,9 +217,25 @@ export function DateInput({
             {withTime && (
               <div className="chdate-time">
                 <span className="chdate-time-label">Time</span>
-                <input type="number" className="chdate-hh" min={0} max={23} aria-label="Hour" value={pad(hh)} onChange={(e) => setTime(+e.target.value || 0, mm)} />
+                <input
+                  type="number"
+                  className="chdate-hh"
+                  min={0}
+                  max={23}
+                  aria-label="Hour"
+                  value={pad(hh)}
+                  onChange={(e) => setTime(+e.target.value || 0, mm)}
+                />
                 <span>:</span>
-                <input type="number" className="chdate-mm" min={0} max={59} aria-label="Minute" value={pad(mm)} onChange={(e) => setTime(hh, +e.target.value || 0)} />
+                <input
+                  type="number"
+                  className="chdate-mm"
+                  min={0}
+                  max={59}
+                  aria-label="Minute"
+                  value={pad(mm)}
+                  onChange={(e) => setTime(hh, +e.target.value || 0)}
+                />
               </div>
             )}
             <div className="chdate-actions">
@@ -203,9 +255,9 @@ export function DateInput({
                 Done
               </button>
             </div>
-          </>
+          </div>,
+          document.body,
         )}
-      </div>
       <input
         type={withTime ? "datetime-local" : "date"}
         id={id}

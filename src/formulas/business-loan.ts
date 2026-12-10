@@ -144,6 +144,7 @@ export function businessLoanProblem(i: BusinessLoanInput): string | null {
 // enough to publish, and the 504 page gives two different maximums.
 export const SBA_7A_MAX = 5_000_000;
 export const BUSINESS_LOAN_SOURCES = {
+  review: { checked: "2026-12-10", by: "2027-12-10" },
   note: "US Small Business Administration loan program pages, checked 10 December 2026. The calculator itself works for any lender and currency.",
   links: [
     { label: "7(a) loans", publisher: "U.S. Small Business Administration", url: "https://www.sba.gov/funding-programs/loans/7a-loans" },

@@ -200,6 +200,7 @@ export function auTakeHome(input: AuTakeHomeInput): AuTakeHome {
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const AU_TAX_SOURCES = {
+  review: { checked: "2026-12-10", by: "2027-06-30", rates: "Australian tax rates for 2026-27 (1 July 2026 to 30 June 2027)" },
   note: "Australian resident tax rates, low income tax offset, Medicare levy surcharge and super guarantee for the 2026-27 income year (1 July 2026 to 30 June 2027), checked 10 December 2026. The Medicare levy low-income thresholds are the 2025-26 figures, the latest the ATO had published on that date.",
   links: [
     { label: "Tax rates - Australian residents", publisher: "Australian Taxation Office", url: "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents" },

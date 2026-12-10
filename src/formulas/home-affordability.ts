@@ -169,6 +169,7 @@ export function affordProblem(i: AffordInput): string | null {
 
 // Shown on the page as the article's Sources section.
 export const HOME_AFFORDABILITY_SOURCES = {
+  review: { checked: "2026-12-10", by: "2027-12-10" },
   note: "Debt-to-income definition from the Consumer Financial Protection Bureau, checked 10 December 2026. The 28% and 36% limits are a common rule of thumb, not a law or an official guideline; lenders set their own limits. The payment uses the standard loan amortization formula.",
   links: [
     {

@@ -6,10 +6,12 @@ import { DateInput } from "@/components/date-input";
 import { num } from "@/lib/format";
 import { cycleProblem, pregnancy } from "@/formulas/health";
 import { Notice } from "@/components/notice";
+import { useFormat } from "@/lib/currency";
 import { fmtShortDate, shiftDay, todayValue } from "@/formulas/dates";
 import { NumberField, useLastValid } from "./fields";
 
 export default function Calculator() {
+  const { dateLocale } = useFormat();
   const [method, setMethod] = useState("lmp");
   const [date, setDate] = useState("");
   const [cycle, setCycle] = useState("28");
@@ -85,14 +87,14 @@ export default function Calculator() {
         <div className="result-summary">
           <div className="label">Estimated due date</div>
           <div className="value" id="due">
-            {r ? fmtShortDate(r.due) : "-"}
+            {r ? fmtShortDate(r.due, dateLocale) : "-"}
           </div>
         </div>
         <div className="result-breakdown">
           <div className="result-row principal">
             <div className="key">Conception (estimated)</div>
             <div className="value" id="conc">
-              {r ? fmtShortDate(r.conc) : "-"}
+              {r ? fmtShortDate(r.conc, dateLocale) : "-"}
             </div>
           </div>
           <div className="result-row interest">

@@ -132,6 +132,10 @@ type CurrencyCtx = {
   symbol: string;
   /** Locale for number display: grouping, decimal mark, symbol position. */
   locale: string;
+  /** The browser locale for dates and times, or undefined until it is known
+   * (pre-rendering, tests). Date formatters fall back to their fixed default
+   * format when it is undefined, so pre-rendered markup does not change. */
+  dateLocale?: string;
   setCode: (c: CurrencyCode) => void;
 };
 
@@ -150,12 +154,15 @@ const Ctx = createContext<CurrencyCtx>({
 export function CurrencyProvider({ children }: { children: React.ReactNode }) {
   const [code, setState] = useState<CurrencyCode>(DEFAULT_CURRENCY);
   const [locale, setLocale] = useState(DEFAULT_LOCALE);
+  const [dateLocale, setDateLocale] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     // localStorage and navigator only exist in the browser, after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(readInitial());
-    setLocale(pickLocale(browserLanguages()));
+    const picked = pickLocale(browserLanguages());
+    setLocale(picked);
+    setDateLocale(picked);
   }, []);
 
   const setCode = useCallback((c: CurrencyCode) => {
@@ -167,7 +174,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ code, symbol: CURRENCIES[code].symbol, locale, setCode }), [code, locale, setCode]);
+  const value = useMemo(() => ({ code, symbol: CURRENCIES[code].symbol, locale, dateLocale, setCode }), [code, locale, dateLocale, setCode]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
@@ -181,13 +188,15 @@ export function useCurrency() {
  * Article text and figure scripts keep fmtNum/fmtMoney (fixed US format).
  */
 export function useFormat() {
-  const { code, symbol, locale } = useContext(Ctx);
+  const { code, symbol, locale, dateLocale } = useContext(Ctx);
   return useMemo(
     () => ({
       locale,
+      /** For dates and times: undefined until the browser locale is known (see CurrencyCtx). */
+      dateLocale,
       money: (n: number, decimals = 0) => fmtMoneyIn(n, symbol, code, decimals, locale),
       num: (n: number, decimals = 0) => fmtNumIn(n, decimals, locale),
     }),
-    [code, symbol, locale],
+    [code, symbol, locale, dateLocale],
   );
 }

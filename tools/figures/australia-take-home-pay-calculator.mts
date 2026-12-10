@@ -4,7 +4,7 @@
 import { auIncomeTax, auTakeHome, lowIncomeOffset, medicareLevy, mlsRate, salaryFromPackage } from "../../src/formulas/au-tax.ts";
 import { fmtNum } from "../../src/lib/format.ts";
 
-const m = (x: number, d = 0) => "A$" + fmtNum(x, d);
+const m = (x: number, d = 0) => "$" + fmtNum(x, d);
 const p = (x: number) => `${+x.toFixed(1)}%`;
 
 const run = (amount: number, includesSuper = false, surcharge = false) => auTakeHome({ amount, includesSuper, surcharge });

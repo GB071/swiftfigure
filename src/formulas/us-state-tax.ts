@@ -467,6 +467,7 @@ export function stateIncomeTax(rule: StateRule, i: StateTaxInput): StateTaxResul
 // Added to the federal sources on the paycheck page. Keep in step with the
 // notes at the top of this file.
 export const STATE_TAX_SOURCES = {
+  review: { checked: "2026-12-10", by: "2026-12-31" },
   note: "State income tax rules for the 2026 tax year, checked 10 December 2026.",
   links: [
     { label: "Income tax in Nevada", publisher: "Nevada Department of Taxation", url: "https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/" },

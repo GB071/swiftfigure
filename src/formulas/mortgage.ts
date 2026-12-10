@@ -222,6 +222,7 @@ export function yearsMonths(months: number): { years: number; months: number } {
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const MORTGAGE_SOURCES = {
+  review: { checked: "2026-11-30", by: "2027-11-30" },
   note: "PMI cancellation and automatic termination rules from the US Homeowners Protection Act of 1998, checked 30 November 2026. The payment itself uses the standard loan amortization formula.",
   links: [
     { label: "12 U.S. Code 4901, Definitions (Homeowners Protection Act)", publisher: "Cornell Law School LII", url: "https://www.law.cornell.edu/uscode/text/12/4901" },

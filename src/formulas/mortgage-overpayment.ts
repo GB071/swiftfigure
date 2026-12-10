@@ -235,6 +235,7 @@ export function monthsFrom(year: number, month0: number, months: number): { year
 
 // Shown as the US article's Sources section.
 export const US_PREPAYMENT_SOURCES = {
+  review: { checked: "2026-12-10", by: "2027-12-10" },
   note: "Federal limits on prepayment penalties from Regulation Z, 12 CFR 1026.43(g), checked 10 December 2026. The payoff figures use the standard loan amortization formula.",
   links: [
     { label: "12 CFR 1026.43, Minimum standards for transactions secured by a dwelling", publisher: "Cornell Law School LII", url: "https://www.law.cornell.edu/cfr/text/12/1026.43" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { compactNumber, drawGauge, labelEvery, niceScale, type DonutSegment, type GaugeRange } from "@/lib/charts";
 
 /** Redraw after every render and on window resize. */
@@ -123,7 +123,22 @@ export function OverTimeChart({
   title: string;
   id?: string;
 }) {
-  const W = 640, H = 300, L = 56, R = 12, T = 14, B = 34;
+  // Drawn at the figure's real width (measured after mount; 640 before), so the
+  // 12px labels stay 12px on phones instead of shrinking with a scaled
+  // 640-wide drawing (they read at about 6px on a 360px screen before 2026-12-10).
+  const figRef = useRef<HTMLElement>(null);
+  const [width, setWidth] = useState(640);
+  useEffect(() => {
+    const el = figRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([e]) => {
+      const w = Math.round(e.contentRect.width);
+      if (w > 0) setWidth(Math.max(280, Math.min(960, w)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const W = width, H = width < 480 ? 240 : 300, L = 56, R = 12, T = 14, B = 34;
   // `start` adds a period-0 point (e.g. the amount borrowed) so the line begins
   // where the user's money begins, not at the end of year 1. No bars are drawn there.
   if (start) {
@@ -140,12 +155,13 @@ export function OverTimeChart({
   const barW = Math.max(2, Math.min(36, slot * 0.7));
   const y = (v: number) => T + plotH - (Math.max(0, v) / max) * plotH;
   const x = (i: number) => L + slot * i + slot / 2;
-  const every = labelEvery(n, 12);
+  // About one year label per 44px, so short screens show fewer.
+  const every = labelEvery(n, Math.max(4, Math.min(12, Math.floor(plotW / 44))));
   const grid: number[] = [];
   for (let v = 0; v <= max + step / 2; v += step) grid.push(v);
   const all = line ? [...bars, line] : bars;
   return (
-    <figure className="over-time-chart">
+    <figure className="over-time-chart" ref={figRef}>
       <svg id={id} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ display: "block", width: "100%", height: "auto" }}>
         {grid.map((v) => (
           <g key={v}>

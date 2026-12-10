@@ -241,6 +241,11 @@ const content: ToolContent = {
   sources: {
     note: `${US_TAX_SOURCES.note} ${STATE_TAX_SOURCES.note}`,
     links: [...US_TAX_SOURCES.links, ...STATE_TAX_SOURCES.links],
+    review: {
+      checked: US_TAX_SOURCES.review.checked < STATE_TAX_SOURCES.review.checked ? US_TAX_SOURCES.review.checked : STATE_TAX_SOURCES.review.checked,
+      by: US_TAX_SOURCES.review.by < STATE_TAX_SOURCES.review.by ? US_TAX_SOURCES.review.by : STATE_TAX_SOURCES.review.by,
+      rates: "US federal and state tax rates for the 2026 tax year",
+    },
   },
   faq: [
     {

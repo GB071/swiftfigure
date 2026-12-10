@@ -40,6 +40,7 @@ export const OFGEM_CAP_PREVIOUS = {
 export const BUS_GRANT = { airOrGroundSource: 7500, airToAir: 2500, offGasExtraUntilMarch2027: 1500 } as const;
 
 export const HEAT_PUMP_SOURCES = {
+  review: { checked: "2026-12-10", by: "2027-03-31", rates: "the Ofgem energy price cap for 1 January to 31 March 2027" },
   note: "Energy price cap rates for 1 January to 31 March 2027 (and 1 October to 31 December 2026), and Boiler Upgrade Scheme grants and eligibility, checked 10 December 2026.",
   links: [
     {

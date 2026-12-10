@@ -831,11 +831,11 @@ section { padding: 40px 0; }
 .chsel-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
 
 .chsel-panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  /* At least as wide as the button, wider when an option needs it ("Comma (,)" plus the tick). */
-  min-width: 100%;
+  /* Fixed and placed by Select (controls.tsx) from the button's position, so a
+     parent with overflow: hidden cannot clip it. min-width (the button's
+     width), top/bottom, left and max-height are set there. Wider than the
+     button when an option needs it ("Comma (,)" plus the tick). */
+  position: fixed;
   width: max-content;
   max-width: min(360px, calc(100vw - 32px));
   background: var(--bg);
@@ -1000,10 +1000,9 @@ input[type="date"], input[type="datetime-local"] {
 .chdate-btn .chdate-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .chdate-panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
+  /* Fixed and placed by usePopover (popover.ts): top/bottom, left, widths. */
+  position: fixed;
+  overflow-y: auto;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -1015,7 +1014,7 @@ input[type="date"], input[type="datetime-local"] {
   transform-origin: top center;
   max-width: 100vw;
 }
-@media (min-width: 480px) { .chdate-panel { right: auto; min-width: 320px; padding: 16px; } }
+@media (min-width: 480px) { .chdate-panel { padding: 16px; } }
 .chdate-panel.open { display: block; }
 .chdate-wrap { position: relative; }
 
@@ -1360,6 +1359,17 @@ input[type="date"], input[type="datetime-local"] {
    are not stretched apart by an over-wide first column. */
 .data-table th:first-child, .data-table td:first-child { width: 1%; white-space: nowrap; }
 .data-table td:first-child { font-weight: 500; }
+/* Totals row: reads as the sum of the rows above, not as another header. */
+.data-table tfoot th, .data-table tfoot td {
+  background: var(--surface-1);
+  border-top: 2px solid var(--border);
+  border-bottom: 0;
+  font-size: inherit;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text);
+}
 .table-scroll { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border-soft); }
 .table-scroll .data-table { margin: 0; }
 

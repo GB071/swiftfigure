@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Select } from "@/components/controls";
+import { useFormat } from "@/lib/currency";
 import { PICKER_ZONES, WORLD_CLOCK_DEFAULT, clockDate, clockHHMMSS, zoneLabel } from "@/formulas/time";
 
 const KEY = "worldclock";
@@ -25,6 +26,7 @@ function safe(fn: () => string, fallback: string) {
 }
 
 export default function Calculator() {
+  const { dateLocale } = useFormat();
   const [picked, setPicked] = useState<string[]>(WORLD_CLOCK_DEFAULT);
   const [addTz, setAddTz] = useState(PICKER_ZONES[0]);
   // null until mounted: the pre-rendered page shows the old placeholders.
@@ -87,10 +89,10 @@ export default function Calculator() {
             </button>
             <div style={{ fontSize: 13, color: "var(--text-muted)", marginBottom: 4 }}>{z}</div>
             <div className="ctime" data-tz={z} style={{ fontFamily: "monospace", fontSize: 28, fontWeight: 700, color: "var(--primary)", letterSpacing: -1 }}>
-              {t ? safe(() => clockHHMMSS(t, z), "--:--:--") : "--:--:--"}
+              {t ? safe(() => clockHHMMSS(t, z, dateLocale), "--:--:--") : "--:--:--"}
             </div>
             <div className="cdate" data-tz={z} style={{ fontSize: 12, color: "var(--text-muted)", marginTop: 4 }}>
-              {t ? safe(() => clockDate(t, z), "--") : "--"}
+              {t ? safe(() => clockDate(t, z, dateLocale), "--") : "--"}
             </div>
           </div>
         ))}

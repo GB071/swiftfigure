@@ -11,8 +11,8 @@ import { AU_INCOME_YEAR, MAX_CONTRIBUTION_BASE, SUPER_GUARANTEE, auTakeHome, auT
 import { flag, useShareInputs } from "@/lib/share-inputs";
 
 // Australian tax rules only apply in Australian dollars, so this page uses a
-// fixed A$ symbol instead of the site-wide currency picker.
-const AUD = "A$";
+// fixed amount (shown with the local "$" sign) instead of the site-wide currency picker.
+const AUD = "$";
 
 const SUPER_OPTIONS: Option[] = [
   { value: "excludes", label: "Salary excludes super (super paid on top)" },
@@ -67,7 +67,7 @@ export default function Calculator() {
             step={500}
             inputMax={100000000}
             prefix={AUD}
-            bounds={["A$0", "A$300K"]}
+            bounds={["$0", "$300K"]}
           />
 
           <MoreOptions changed={superMode !== "excludes" || noCover}>

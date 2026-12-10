@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CopyButton, Select } from "@/components/controls";
 import { DateInput } from "@/components/date-input";
 import { Notice } from "@/components/notice";
+import { useFormat } from "@/lib/currency";
 import { localDateTime, relTime } from "@/formulas/time";
 
 const MONO = { fontFamily: "monospace", fontSize: 13 } as const;
@@ -12,10 +13,12 @@ const UNITS = [
   { value: "ms", label: "Milliseconds" },
 ];
 
-type FromTs = { utc: string; local: string; iso: string; rel: string };
+// `ms` is kept so the local time is written in the visitor's locale once known.
+type FromTs = { utc: string; local: string; iso: string; rel: string; ms?: number };
 const DASHES: FromTs = { utc: "-", local: "-", iso: "-", rel: "-" };
 
 export default function Calculator() {
+  const { dateLocale } = useFormat();
   const [nowTs, setNowTs] = useState<number | null>(null);
   const [ts, setTs] = useState("");
   const [unit, setUnit] = useState("s");
@@ -44,7 +47,7 @@ export default function Calculator() {
       return;
     }
     setTsProblem(false);
-    setOut({ utc: d.toUTCString(), local: d.toLocaleString(), iso: d.toISOString(), rel: relTime(d, Date.now()) });
+    setOut({ utc: d.toUTCString(), local: d.toLocaleString(), ms: d.getTime(), iso: d.toISOString(), rel: relTime(d, Date.now()) });
   };
   // An empty or invalid date keeps the last timestamp, with a notice.
   const fromDt = (v: string) => {
@@ -133,7 +136,7 @@ export default function Calculator() {
             <div className="result-row interest">
               <div className="key">Local</div>
               <div className="value" id="local" style={MONO}>
-                {out.local}
+                {out.ms === undefined ? out.local : new Date(out.ms).toLocaleString(dateLocale)}
               </div>
             </div>
             <div className="result-row tax">

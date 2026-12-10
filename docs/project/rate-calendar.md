@@ -1,0 +1,77 @@
+# Rate calendar and refresh steps
+
+How the site keeps tax rates, price caps and limits current. Set up
+2026-12-10.
+
+## How it works
+
+- Each page's rates live once, in `src/formulas/<file>.ts`, with an
+  `*_SOURCES` object: a note, the official links, and
+  `review: { checked, by, rates? }`.
+- `rates` is shown under the calculator: "Uses UK tax rates for 2026/27 (...).
+  Checked 30 November 2026 against official sources." The link goes to the
+  Sources section at the end of the article.
+- `node tools/dev/rates-due.mjs` lists the reviews due in the next 30 days.
+  `npm run check` runs it. Pass a number for a longer window, such as `90`.
+- `tests/rates-review.test.ts` **fails once a `by` date has passed**. Stale
+  figures then cannot go unnoticed. The Cloudflare build does not run tests,
+  so an overdue review never blocks other deploys.
+- `by` is the end of the tax year or price-cap period. For rules with no fixed
+  period (laws, definitions), it is a year after `checked`.
+
+## Calendar
+
+| Rates | Formula file | New figures usually published | Take effect | `by` now |
+| --- | --- | --- | --- | --- |
+| US federal tax, FICA (paycheck, capital gains) | us-tax, capital-gains-us | IRS, Oct-Nov (Social Security wage base mid-Oct) | 1 January | 2026-12-31 |
+| US state income tax | us-state-tax | Each state's revenue site, Nov-Jan (some late) | 1 January | 2026-12-31 |
+| 401(k) limits | retirement-401k | IRS, Oct-Nov | 1 January | 2026-12-31 |
+| Canada federal and provincial, CPP, EI | canada-tax | CRA indexation in Nov; CPP/EI in Nov | 1 January | 2026-12-31 |
+| Germany tax and social insurance | germany-net-salary | Oct-Nov (Bundesgesetzblatt, BMF) | 1 January | 2026-12-31 |
+| France contributions and income tax scale | france-tax | Finance law Dec-Feb (it can be late) | 1 January | 2026-12-31 |
+| Netherlands box 1 and credits | nl-tax | Prinsjesdag, Sept; final in Dec | 1 January | 2026-12-31 |
+| Ireland income tax, USC, PRSI | ie-tax | Budget, early Oct | 1 January | 2027-12-31 (2027 rates in use) |
+| Ofgem energy price cap | heat-pump | About 5 weeks before each quarter (late Feb, May, Aug, Nov) | 1 Jan, Apr, Jul, Oct | 2027-03-31 |
+| UK stamp duty, LBTT, LTT | property-tax-uk | UK Budget (autumn) and Scottish/Welsh budgets | Usually 1 April, sometimes at once | 2027-03-31 |
+| UK solar VAT relief | solar | GOV.UK | Zero rate ends 31 March 2027 | 2027-03-31 |
+| UK income tax, NI, student loan thresholds | uk-tax, uk-student-loan | UK Budget (autumn); thresholds Jan-Mar | 6 April (loan interest 1 September) | 2027-04-05 |
+| UK Capital Gains Tax | uk-cgt | UK Budget (autumn) | 6 April | 2027-04-05 |
+| UK State Pension, Roth IRA facts (retirement article) | savings | Nov-Jan | 6 April / 1 January | 2027-04-05 |
+| Australia tax, Medicare, super | au-tax | Federal Budget in May; ATO pages in June | 1 July | 2027-06-30 |
+| UK VAT rates | vat | Only changes at a Budget | Any | 2027-11-30 |
+| Laws and definitions (PMI, prepayment, closing costs, DTI, SBA, overtime) | mortgage, mortgage-overpayment, closing-costs, home-affordability, business-loan, time-card | Rarely | Any | a year after the check |
+
+Busy months: **December and January** (US, Canada, EU), **March** (UK, and
+the Ofgem cap for April), **June** (Australia), and each quarter for Ofgem.
+
+## Refresh steps (one rate set)
+
+1. Open each official link in the formula's `*_SOURCES`. If a site blocks
+   automated fetches (ato.gov.au, some US state sites), the owner saves the
+   pages as PDFs in Downloads.
+2. Update the numbers and the dated header comment in `src/formulas/<file>.ts`.
+   Never type a number that was not read on an official page.
+3. Update `review.checked`, `review.by` and `review.rates`, and the year in
+   the `note`.
+4. Run the figure script (`node tools/figures/<slug>.mts`) and paste its new
+   output into the article. Update any year in the title, description and FAQ.
+5. Update the hand-worked test cases in `tests/tools/<slug>.test.tsx`.
+6. Run `npm run check` (vitest with `--maxWorkers=2` on this PC).
+7. Add the refresh to `docs/project/decisions.md` with the date.
+
+## Mid-year changes
+
+Governments sometimes change rates outside the usual dates (emergency
+budgets, court rulings, new laws). To catch them:
+
+- Subscribe to the IRS and HMRC email updates, and set Google Alerts for
+  "tax rates" with each covered country.
+- Visitors can report a wrong figure through the contact form.
+- When a change is announced, treat it as an overdue review: follow the
+  steps above, and set `by` to the date the change takes effect.
+
+## Adding a new rate set
+
+Every new state, country or capped figure is one more yearly refresh. Add one
+only when the traffic justifies it, and give its `*_SOURCES` a `review` entry
+plus a row in the table above.

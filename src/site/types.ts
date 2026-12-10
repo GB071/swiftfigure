@@ -61,7 +61,24 @@ export type Block =
 export type SidebarBox = { title: string; links: string[] };
 
 /** Official sources behind a page's rates or rules, shown after the article. */
-export type Sources = { note: string; links: readonly { label: string; publisher: string; url: string }[] };
+export type Sources = {
+  note: string;
+  links: readonly { label: string; publisher: string; url: string }[];
+  /** When the figures were checked and when they must be checked again.
+   * tests/rates-review.test.ts warns 30 days before `by` and fails after it.
+   * Refresh calendar: docs/project/rate-calendar.md. */
+  review: {
+    /** ISO date the figures were last checked against the sources. */
+    checked: string;
+    /** ISO date by which they must be checked again: the end of the tax
+     * year or price-cap period, or a year after `checked` for rules that
+     * have no fixed period. */
+    by: string;
+    /** For pages whose maths uses dated rates: what they are, shown under
+     * the calculator ("Uses <rates>. Checked <date>."). */
+    rates?: string;
+  };
+};
 
 export type ToolContent = {
   h1: string;

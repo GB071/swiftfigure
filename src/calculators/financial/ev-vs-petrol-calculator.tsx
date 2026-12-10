@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { OverTimeChart } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, ModeTabs, Money, MoreOptions, SliderField } from "@/components/controls";
 import { Notice } from "@/components/notice";
@@ -58,10 +58,14 @@ export default function Calculator() {
     loss: { value: loss, set: setLoss },
   });
   const f = useFormat();
-  const { symbol } = useCurrency();
+  const { symbol, code } = useCurrency();
+  // Set once the visitor (or a shared link) has chosen units, so the
+  // automatic choice below never overrides them.
+  const unitsChosen = useRef(false);
 
   // Switching units converts the entered car and prices, so the result stays the same car.
   const switchUnits = (to: UnitSystem) => {
+    unitsChosen.current = true;
     if (to === units) return;
     setDistance(round(fromKm(toKm(num(distance), units), to), 0));
     setFuelEff(round(fuelFromLPer100(fuelToLPer100(num(fuelEff), units), to), 1));
@@ -69,6 +73,18 @@ export default function Calculator() {
     setEvEff(round(evFromKWhPer100(evToKWhPer100(num(evEff), units), to), 1));
     setUnits(to);
   };
+
+  // The page opens in UK units; US-dollar visitors get US miles and US mpg,
+  // euro visitors kilometers and liters (2026-12-10). Once, after the
+  // currency is known, and not when a shared link set the inputs.
+  useEffect(() => {
+    // dateLocale is set together with the real currency; before that the code is only the default.
+    if (!f.dateLocale || unitsChosen.current || window.location.search.length > 1) return;
+    const to: UnitSystem | null = code === "USD" ? "us" : code === "EUR" ? "metric" : null;
+    if (!to) return;
+    switchUnits(to);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code, f.dateLocale]);
 
   const input: EvInput = {
     units,
