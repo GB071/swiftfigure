@@ -55,7 +55,7 @@ export const UK_CGT_SOURCES = {
     {
       label: "Capital Gains Tax rates and allowances",
       publisher: "HM Revenue & Customs",
-      url: "https://www.gov.uk/government/publications/rates-and-allowances-capital-gains-tax/capital-gains-tax-rates-and-annual-tax-free-allowances",
+      url: "https://www.gov.uk/guidance/capital-gains-tax-rates-and-allowances",
     },
     { label: "Capital Gains Tax: if you make a loss", publisher: "GOV.UK", url: "https://www.gov.uk/capital-gains-tax/losses" },
     { label: "Capital Gains Tax: what you pay it on", publisher: "GOV.UK", url: "https://www.gov.uk/capital-gains-tax/what-you-pay-it-on" },

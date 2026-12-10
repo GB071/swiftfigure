@@ -212,6 +212,6 @@ export const NL_TAX_SOURCES = {
     { label: "Tabel algemene heffingskorting 2026 (general tax credit)", publisher: "Belastingdienst", url: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026" },
     { label: "Tabel arbeidskorting 2026 (labour tax credit)", publisher: "Belastingdienst", url: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026" },
     { label: "Can I apply for the Expat Scheme (30% facility)?", publisher: "Belastingdienst", url: "https://www.belastingdienst.nl/wps/wcm/connect/en/individuals/content/coming-to-work-in-the-netherlands-30-percent-facility" },
-    { label: "Hoe hoog is mijn vakantiegeld? (holiday allowance)", publisher: "Rijksoverheid", url: "https://www.rijksoverheid.nl/onderwerpen/vakantiedagen-en-vakantiegeld/vraag-en-antwoord/hoe-hoog-is-mijn-vakantiegeld" },
+    { label: "Hoe hoog is mijn vakantiegeld? (holiday allowance)", publisher: "Rijksoverheid", url: "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld" },
   ],
 };

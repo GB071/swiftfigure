@@ -800,7 +800,7 @@ export const STATE_TAX_SOURCES = {
     {
       label: "Personal income tax",
       publisher: "Pennsylvania Department of Revenue",
-      url: "https://www.pa.gov/en/agencies/revenue/resources/tax-types-and-information/personal-income-tax.html",
+      url: "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax",
     },
     {
       label: "PA personal income tax guide: gross compensation",
@@ -823,7 +823,7 @@ export const STATE_TAX_SOURCES = {
       publisher: "Virginia General Assembly",
       url: "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.03/",
     },
-    { label: "New Virginia tax laws (2026 standard deduction)", publisher: "Virginia Department of Taxation", url: "https://tax.virginia.gov/news/new-virginia-tax-laws" },
+    { label: "New Virginia tax laws (2026 standard deduction)", publisher: "Virginia Department of Taxation", url: "https://www.tax.virginia.gov/news/new-virginia-tax-laws" },
     {
       label: "Tax year 2026 inflation-adjusted amounts (brackets, standard deduction, phase-out thresholds)",
       publisher: "Minnesota Department of Revenue",

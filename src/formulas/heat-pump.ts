@@ -46,7 +46,7 @@ export const HEAT_PUMP_SOURCES = {
     {
       label: "Energy price cap unit rates and standing charges",
       publisher: "Ofgem",
-      url: "https://www.ofgem.gov.uk/information-consumers/energy-advice-households/get-energy-price-cap-standing-charges-and-unit-rates-region",
+      url: "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges",
     },
     { label: "Apply for the Boiler Upgrade Scheme: what you can get", publisher: "GOV.UK", url: "https://www.gov.uk/apply-boiler-upgrade-scheme/what-you-can-get" },
     { label: "Apply for the Boiler Upgrade Scheme: check if you're eligible", publisher: "GOV.UK", url: "https://www.gov.uk/apply-boiler-upgrade-scheme/check-if-youre-eligible" },
