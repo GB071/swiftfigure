@@ -232,9 +232,15 @@ export default function Calculator() {
                   </div>
                 </div>
                 <div className="result-row">
-                  <div className="key">Effective yearly rate with the fee (APR)</div>
+                  <div className="key">Effective yearly rate with the fee (US APR method)</div>
                   <div className="value" id="effective-rate">
                     {f.num(r.effectiveRatePct, 2)}%
+                  </div>
+                </div>
+                <div className="result-row">
+                  <div className="key">Effective yearly rate with the fee (UK and EU APR method)</div>
+                  <div className="value" id="effective-rate-uk">
+                    {f.num(r.effectiveAnnualPct, 2)}%
                   </div>
                 </div>
               </>

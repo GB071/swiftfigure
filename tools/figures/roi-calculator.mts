@@ -10,3 +10,5 @@ console.log("== Same 100% total over different periods");
 for (const y of [1, 3, 5, 10, 20]) console.log(`${y}y: ROI ${roi(10000, 20000, y).roi.toFixed(0)}% CAGR ${roi(10000, 20000, y).cagr.toFixed(2)}%`);
 const loss = roi(10000, 7000, 1);
 console.log(`== Loss: 10,000 -> 7,000: gain ${m(loss.gain)} ROI ${loss.roi.toFixed(0)}%`);
+console.log("== Nominal vs real return (real = (1 + nominal) / (1 + inflation) - 1)");
+for (const n of [12, 8, 6, 4]) console.log(`${n}% nominal, 6% inflation: real ${(((1 + n / 100) / 1.06 - 1) * 100).toFixed(2)}%`);

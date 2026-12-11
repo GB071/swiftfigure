@@ -96,8 +96,8 @@ export function macros(cal: number): { carbs: number; protein: number; fat: numb
 /* -------------------------------------------------------------- Body fat */
 
 /**
- * US Navy (Hodgdon-Beckett) body fat % from centimetre measurements,
- * clamped to 0..60. Hip is used for women only.
+ * US Navy body fat % from centimeter measurements, clamped to 0..60. Hip is
+ * used for women only.
  */
 export function navyBodyFat(sex: string, heightCm: number, neck: number, waist: number, hip: number): number {
   let bf = navyBodyFatRaw(sex, heightCm, neck, waist, hip);
@@ -106,17 +106,21 @@ export function navyBodyFat(sex: string, heightCm: number, neck: number, waist: 
   return bf;
 }
 
-/** The unclamped US Navy estimate (nonsense for impossible measurements; see bodyFatProblem). */
+/**
+ * The unclamped US Navy estimate (nonsense for impossible measurements; see
+ * bodyFatProblem). This is the inch form the Navy uses: rounded, it
+ * reproduces every cell of Tables 2 and 3 in Navy Guide 4 (April 2021),
+ * checked 2026-12-11. The widely copied metric "body density" form
+ * (495 / (1.0324 - ...) - 450) is a different fit and misses up to about 1.5
+ * points, so it is not used.
+ */
 export function navyBodyFatRaw(sex: string, heightCm: number, neck: number, waist: number, hip: number): number {
-  let bf: number;
+  const IN = 2.54;
+  const heightIn = Math.max(1, heightCm) / IN;
   if (sex === "male") {
-    const d = 1.0324 - 0.19077 * Math.log10(Math.max(1, waist - neck)) + 0.15456 * Math.log10(Math.max(1, heightCm));
-    bf = 495 / d - 450;
-  } else {
-    const d = 1.29579 - 0.35004 * Math.log10(Math.max(1, waist + hip - neck)) + 0.221 * Math.log10(Math.max(1, heightCm));
-    bf = 495 / d - 450;
+    return 86.01 * Math.log10(Math.max(1, waist - neck) / IN) - 70.041 * Math.log10(heightIn) + 36.76;
   }
-  return bf;
+  return 163.205 * Math.log10(Math.max(1, waist + hip - neck) / IN) - 97.684 * Math.log10(heightIn) - 78.387;
 }
 
 /**
@@ -268,6 +272,18 @@ const MIFFLIN_1990 = {
   publisher: "American Journal of Clinical Nutrition, via PubMed",
   url: "https://pubmed.ncbi.nlm.nih.gov/2305711/",
 };
+
+export const BODY_FAT_SOURCES = {
+  review: HEALTH_REVIEW,
+  note: "The US Navy circumference equations, checked against the body fat tables in the Navy's own assessment guide.",
+  links: [
+    {
+      label: "Guide 4: Body Composition Assessment (April 2021), Tables 2 and 3",
+      publisher: "US Navy (Navy Reserve)",
+      url: "https://www.navyreserve.navy.mil/Portals/35/SSO%20Documents/Guide%2004-Body%20Composition%20Assessment-BCA-APR%202021.pdf",
+    },
+  ],
+} as const;
 
 export const BMI_SOURCES = {
   review: HEALTH_REVIEW,

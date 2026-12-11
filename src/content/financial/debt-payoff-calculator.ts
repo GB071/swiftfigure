@@ -2,8 +2,10 @@
 // tools/figures/debt-payoff-calculator.mts. The debts in the examples are
 // labelled as examples, not typical rates. General information, no advice.
 import type { ToolContent } from "@/site/types";
+import { DEBT_PAYOFF_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: DEBT_PAYOFF_SOURCES,
   h1: "Debt Payoff Calculator: Snowball vs Avalanche",
   intro: "List your debts and an extra monthly payment to see when you could be debt-free with the snowball and avalanche methods, and which costs less interest.",
   title: "Debt Payoff Calculator - Snowball vs Avalanche",

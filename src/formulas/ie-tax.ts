@@ -60,6 +60,15 @@ export const BAND = { single: 46500, married: 55500, maxIncrease: 37500 } as con
 
 export const CREDITS = { personal: 2125, married: 4250, employee: 2125 } as const;
 
+/**
+ * Employee Tax Credit for one earner: the full credit, or 20% of their PAYE
+ * income if that is less (Revenue: "If your PAYE income is below €10,000,
+ * then the amount of the credit is capped at 20% of this income", 2026
+ * credit €2,000; the cap scales with the credit). Added 2026-12-11.
+ */
+export const EMPLOYEE_CREDIT_CAP_PCT = 20;
+export const employeeCredit = (paye: number) => Math.max(0, Math.min(CREDITS.employee, (paye * EMPLOYEE_CREDIT_CAP_PCT) / 100));
+
 export const USC_EXEMPT_LIMIT = 13000;
 /** USC: `rate` applies to income above `from` up to the next band's `from`. */
 export const USC_BANDS: { from: number; rate: number }[] = [
@@ -200,13 +209,13 @@ export function ieTakeHome(input: IeInput): IeResult {
   let credits: number;
   if (status === "single") {
     band = BAND.single;
-    credits = CREDITS.personal + CREDITS.employee;
+    credits = CREDITS.personal + employeeCredit(earners[0]);
   } else if (status === "married1") {
     band = BAND.married;
-    credits = CREDITS.married + CREDITS.employee;
+    credits = CREDITS.married + employeeCredit(earners[0]);
   } else {
     band = BAND.married + Math.min(BAND.maxIncrease, Math.min(incomes[0], incomes[1]));
-    credits = CREDITS.married + (incomes[0] > 0 ? CREDITS.employee : 0) + (incomes[1] > 0 ? CREDITS.employee : 0);
+    credits = CREDITS.married + employeeCredit(earners[0]) + employeeCredit(earners[1]);
   }
   const grossTax = (Math.min(taxable, band) * RATES.standard + Math.max(0, taxable - band) * RATES.higher) / 100;
   const incomeTax = Math.max(0, grossTax - credits);
@@ -222,6 +231,8 @@ export function ieTakeHome(input: IeInput): IeResult {
   if (grossTax >= credits) {
     let r: number = taxable >= band ? RATES.higher : RATES.standard;
     if (status === "married2" && r === RATES.higher && incomes[0] < incomes[1] && incomes[0] < BAND.maxIncrease) r = RATES.standard;
+    // Below the cap, each extra euro of your pay also raises your Employee Tax Credit by 20c.
+    if (employeeCredit(earners[0]) < CREDITS.employee) r = Math.max(0, r - EMPLOYEE_CREDIT_CAP_PCT);
     marginalTax = r;
   }
   const marginalTotal = marginalTax + marginalUsc(input.gross) + marginalPrsi(input.gross);

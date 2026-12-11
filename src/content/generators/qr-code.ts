@@ -259,7 +259,7 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "Are these QR codes free to use commercially?",
-      "a": "Yes. The codes are generated in your browser, contain no tracking, never expire and carry no usage restrictions. QR code technology itself is patent-free for standard use."
+      "a": "Yes. The codes are generated in your browser, contain no tracking, never expire and carry no usage restrictions. QR codes themselves are free to use: Denso Wave, which invented them, chose not to enforce its patent."
     },
     {
       "q": "Do the QR codes expire?",

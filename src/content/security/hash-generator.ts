@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { HASH_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: HASH_SOURCES,
   "h1": "Hash Generator",
   "intro": "Hash text or a file with MD5, SHA-1, SHA-256, SHA-384 and SHA-512, add a key for HMAC, and check a published checksum.",
   "title": "Hash Generator - MD5, SHA-1, SHA-256 &amp; SHA-512",
@@ -17,7 +19,7 @@ const content: ToolContent = {
     },
     {
       "name": "Read the hashes",
-      "text": "MD5, SHA-1, SHA-256 and SHA-512 are all generated at once."
+      "text": "MD5, SHA-1, SHA-256, SHA-384 and SHA-512 are all generated at once."
     },
     {
       "name": "Copy what you need",

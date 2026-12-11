@@ -40,7 +40,7 @@ const content: ToolContent = {
     {
       "takeaways": [
         "Margin = profit ÷ selling price. Markup = profit ÷ cost.",
-        "Markup is always the larger number for the same transaction.",
+        "When there is a profit, markup is always the larger number for the same transaction.",
         "A 50% markup is a 33.3% margin; a 50% margin needs a 100% markup.",
         "Accountants and investors talk in margin; suppliers and buyers often talk in markup.",
         "Discounting eats margin far faster than most people expect."
@@ -169,7 +169,7 @@ const content: ToolContent = {
             "What is left after everything, including tax and interest"
           ]
         ],
-        "note": "This calculator computes gross margin. Operating and net margins subtract progressively more cost from the same revenue figure, so they are always lower."
+        "note": "This calculator computes gross margin. Operating and net margins subtract progressively more cost from the same revenue figure, so they are usually lower (net margin can be higher than operating margin when there is non-operating income or a tax credit)."
       }
     },
     {
@@ -215,7 +215,7 @@ const content: ToolContent = {
             "Marginal cost of another customer is near zero"
           ]
         ],
-        "note": "Broad industry ranges for orientation only. Gross margin says nothing about whether a business is profitable overall - a 70% gross margin can still lose money."
+        "note": "Rough industry ranges for orientation only, not official statistics. Gross margin says nothing about whether a business is profitable overall - a 70% gross margin can still lose money."
       }
     },
     {
@@ -308,7 +308,7 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "What is the difference between margin and markup?",
-      "a": "Margin is profit as a percentage of the selling price; markup is profit as a percentage of the cost. Buying at $100 and selling at $150 is a 50 percent markup but a 33.3 percent margin. Markup is always the larger figure for the same transaction."
+      "a": "Margin is profit as a percentage of the selling price; markup is profit as a percentage of the cost. Buying at $100 and selling at $150 is a 50 percent markup but a 33.3 percent margin. When there is a profit, markup is always the larger figure for the same transaction."
     },
     {
       "q": "How do I calculate profit margin?",
@@ -328,7 +328,7 @@ const content: ToolContent = {
     },
     {
       "q": "What is the difference between gross, operating and net margin?",
-      "a": "Gross margin subtracts only the direct cost of goods. Operating margin also subtracts running costs such as rent and salaries. Net margin subtracts everything, including interest and tax. Each one is lower than the last, and net margin is what actually reaches the owner."
+      "a": "Gross margin subtracts only the direct cost of goods. Operating margin also subtracts running costs such as rent and salaries. Net margin subtracts everything, including interest and tax. Each one is usually lower than the last, and net margin is what actually reaches the owner."
     },
     {
       "q": "Why does a small discount hurt profit so much?",
@@ -336,7 +336,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can margin be more than 100 percent?",
-      "a": "No. Margin is profit divided by selling price, and profit can never exceed the selling price, so margin approaches but never reaches 100 percent. Markup, however, has no upper limit - an item costing $10 and selling for $100 has a 900 percent markup."
+      "a": "No. Margin is profit divided by selling price, and profit can never exceed the selling price, so margin can reach 100 percent only when the cost is zero. Markup, however, has no upper limit - an item costing $10 and selling for $100 has a 900 percent markup."
     }
   ],
   "related": [

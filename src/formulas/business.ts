@@ -14,13 +14,17 @@ export function taxRateProblem(taxPct: number): string | null {
 
 /**
  * Hourly rate needed to take home `target` after `expenses` and tax.
- * Gross = (target + expenses) / (1 - tax). Callers pass weeks and hours
+ * Gross = target / (1 - tax) + expenses: tax is charged on profit after
+ * allowable business expenses (GOV.UK "Expenses if you're self-employed";
+ * IRS self-employment tax is on net earnings), so expenses are not grossed
+ * up. Changed 2026-12-11 from (target + expenses) / (1 - tax), the old page's
+ * formula, which taxed the expenses too. Callers pass weeks and hours
  * already defaulted to 1 when empty, as the old page did, and check the tax
  * rate with taxRateProblem first.
  */
 export function freelanceRate(target: number, expenses: number, taxPct: number, weeks: number, hours: number) {
   const tx = taxPct / 100;
-  const gross = (target + expenses) / (1 - tx);
+  const gross = target / (1 - tx) + expenses;
   const billableHours = weeks * hours;
   const rate = billableHours ? gross / billableHours : 0;
   return { gross, billableHours, rate, daily: rate * 8, project: rate * 40 };

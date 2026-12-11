@@ -1,8 +1,10 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 // Article figures come from tools/figures/savings-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { SAVINGS_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: SAVINGS_SOURCES,
   "h1": "Savings Calculator",
   "intro": "See how regular monthly deposits grow, and how much of the final balance is interest.",
   "title": "Savings Calculator - Regular Monthly Deposits",
@@ -18,7 +20,7 @@ const content: ToolContent = {
     },
     {
       "name": "Enter the interest rate",
-      "text": "Use the annual interest rate on the account you are saving into."
+      "text": "Use the annual interest rate on the account you are saving into. Interest is compounded monthly, so use the stated interest rate rather than the APY (US) or AER (UK), which already include compounding."
     },
     {
       "name": "Set the time period",
@@ -246,7 +248,7 @@ const content: ToolContent = {
     },
     {
       "q": "What interest rate should I enter?",
-      "a": "Enter the annual rate on the account you are using. Rates change, so check the current figure with your bank. If the account rate is variable, try a few values to see the range of possible outcomes rather than relying on a single figure."
+      "a": "Enter the annual interest rate on the account you are using, not the APY or AER, because the calculator applies monthly compounding itself. Rates change, so check the current figure with your bank. If the account rate is variable, try a few values to see the range of possible outcomes rather than relying on a single figure."
     }
   ],
   "related": [

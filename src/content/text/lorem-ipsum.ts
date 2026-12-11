@@ -30,7 +30,7 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "Lorem Ipsum is scrambled Latin used as placeholder text in design and publishing. It has been the standard dummy text since the 1500s, and it remains standard for one very practical reason: it looks like natural language without being readable, so nobody starts reading it instead of looking at the design."
+      "lead": "Lorem Ipsum is scrambled Latin used as placeholder text in design and publishing. It has been the standard dummy text for generations, and it remains standard for one very practical reason: it looks like natural language without being readable, so nobody starts reading it instead of looking at the design."
     },
     {
       "p": "The text derives from Cicero's <em>De finibus bonorum et malorum</em>, written in 45 BC. An unknown typesetter scrambled a passage from section 1.10.32 to make a type specimen, and the resulting nonsense has outlived its source in popular awareness by a considerable margin."
@@ -156,7 +156,7 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "What is Lorem Ipsum?",
-      "a": "Scrambled Latin used as placeholder text in design and publishing since the 1500s. It derives from a passage in Cicero's De finibus bonorum et malorum, written in 45 BC, which a typesetter garbled to create a type specimen."
+      "a": "Scrambled Latin used as placeholder text in design and publishing. It derives from a passage in Cicero's De finibus bonorum et malorum, written in 45 BC, which a typesetter garbled to create a type specimen."
     },
     {
       "q": "Why do designers use Lorem Ipsum instead of real text?",

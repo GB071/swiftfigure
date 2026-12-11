@@ -2,8 +2,10 @@
 // Rewritten for US/UK/EU readers on 2026-11-30. Every figure comes from
 // tools/figures/personal-loan-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { PERSONAL_LOAN_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: PERSONAL_LOAN_SOURCES,
   "h1": "Personal Loan Calculator",
   "intro": "Calculate your monthly personal loan payment and the total cost.",
   "title": "Personal Loan Calculator - Monthly Payment &amp; Cost",
@@ -195,13 +197,13 @@ const content: ToolContent = {
     {
       "ul": [
         "Fee: <strong>$500</strong>. If it is deducted from the loan, you receive $9,500 but repay the full $10,000 plus interest.",
-        "Interest: <strong>$1,957</strong>, so interest plus fee is <strong>$2,457</strong>. The APR is <strong>15.61%</strong>: the rate at which the payments are worth the $9,500 you receive.",
-        "If the fee is added to the loan instead, you receive the full $10,000, repay $10,500 plus interest, and the APR is <strong>15.43%</strong>.",
-        "A fee-free loan of $10,000 at 15% over 3 years costs <strong>$2,480</strong> in interest, with an APR of exactly 15% - about the same cost, and you would receive the full $10,000."
+        "Interest: <strong>$1,957</strong>, so interest plus fee is <strong>$2,457</strong>. The APR is <strong>15.61%</strong> worked out the US way (<strong>16.77%</strong> the UK and EU way): the rate at which the payments are worth the $9,500 you receive.",
+        "If the fee is added to the loan instead, you receive the full $10,000, repay $10,500 plus interest, and the APR is <strong>15.43%</strong> (UK and EU: <strong>16.57%</strong>).",
+        "A fee-free loan of $10,000 at 15% over 3 years costs <strong>$2,480</strong> in interest, with a US APR of exactly 15% (16.08% the UK and EU way) - about the same cost, and you would receive the full $10,000."
       ]
     },
     {
-      "p": "This is what the APR is for: it combines the interest rate and certain fees into one yearly figure, so loans with different fee structures can be compared fairly. When comparing offers, look at the APR and the total repaid. The APR here is worked out from the fee you enter; a lender's APR can also include other charges."
+      "p": "This is what the APR is for: it combines the interest rate and certain fees into one yearly figure, so loans with different fee structures can be compared fairly. When comparing offers, look at the APR and the total repaid. The APR here is worked out from the fee you enter; a lender's APR can also include other charges. The US and the UK/EU state APR differently. A US APR is the rate per payment times the number of payments in a year. A UK or EU APR compounds that rate over the year, so it is higher for the same loan: a fee-free loan at 12% is 12.00% APR in the US and 12.68% APR in the UK. The calculator shows both. Compare offers using the same method."
     },
     {
       "h2": "What the calculator does not include",

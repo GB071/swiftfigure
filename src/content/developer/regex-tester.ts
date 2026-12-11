@@ -127,7 +127,7 @@ const content: ToolContent = {
           [
             "?",
             "Zero or one",
-            "colou?r matches color and color"
+            "colou?r matches color and colour"
           ],
           [
             "{n}",
@@ -183,7 +183,7 @@ const content: ToolContent = {
             "Backreference to the first captured group"
           ],
           [
-            "$1 or \\1",
+            "$1 (\\1 works only inside the pattern)",
             "Reference to a group in the replacement string"
           ],
           [
@@ -283,7 +283,7 @@ const content: ToolContent = {
       "id": "performance"
     },
     {
-      "callout": "<strong>A badly constructed regex can hang your application.</strong> Patterns with nested quantifiers over overlapping character sets - <code>(a+)+b</code> is the textbook example - can take exponential time on input that nearly matches but ultimately does not. A 30-character string can take years to evaluate. This is a real denial-of-service vector known as ReDoS, and it has taken down production systems.",
+      "callout": "<strong>A badly constructed regex can hang your application.</strong> Patterns with nested quantifiers over overlapping character sets - <code>(a+)+b</code> is the textbook example - can take exponential time on input that nearly matches but ultimately does not. Each extra character can double the time, so a string of 30 or so characters can take seconds to minutes and longer inputs far more. This is a real denial-of-service vector known as ReDoS, and it has taken down production systems.",
       "warn": true
     },
     {
@@ -339,7 +339,7 @@ const content: ToolContent = {
     },
     {
       "q": "What is catastrophic backtracking?",
-      "a": "A performance failure where a pattern with nested quantifiers over overlapping character sets takes exponential time on input that nearly matches. A 30-character string can take effectively forever. It is a genuine denial-of-service vector called ReDoS and has brought down production systems."
+      "a": "A performance failure where a pattern with nested quantifiers over overlapping character sets takes exponential time on input that nearly matches. The time doubles with each extra character, so short strings can already take seconds and longer ones effectively forever. It is a genuine denial-of-service vector called ReDoS and has brought down production systems."
     },
     {
       "q": "How should I validate an email address?",

@@ -2,8 +2,10 @@
 // Worked examples and tables switched to US/UK-scale dollar figures on
 // 2026-11-30; every figure comes from tools/figures/tip-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { TIP_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: TIP_SOURCES,
   "h1": "Tip Calculator",
   "intro": "Calculate tip and split the bill between people.",
   "title": "Tip Calculator - Split the Bill &amp; Work Out Gratuity",
@@ -112,7 +114,7 @@ const content: ToolContent = {
           [
             "United States",
             "18-22%",
-            "Effectively obligatory; servers rely on tips for income"
+            "Expected in practice; servers usually rely on tips for much of their income"
           ],
           [
             "Canada",
@@ -132,7 +134,7 @@ const content: ToolContent = {
           [
             "Japan",
             "None",
-            "Tipping can cause genuine offense"
+            "Not expected; if you do tip, do it discreetly"
           ],
           [
             "China",
@@ -147,7 +149,7 @@ const content: ToolContent = {
           [
             "Middle East",
             "10-15%",
-            "Service charge is common but often does not reach staff"
+            "Service charge is common; check whether it reaches staff"
           ]
         ],
         "note": "Customs change and vary by establishment and city. When traveling, a quick check for current local practice is worthwhile - over-tipping in Japan is as awkward as under-tipping in New York."
@@ -178,7 +180,7 @@ const content: ToolContent = {
         "<strong>Tipping on the pre-tax amount</strong> is technically correct, since tax is not part of the service.",
         "<strong>Tipping on the total including tax</strong> is simpler and slightly more generous. Either is perfectly acceptable.",
         "<strong>Large groups</strong> frequently have a mandatory gratuity applied - usually stated on the menu.",
-        "<strong>A service charge does not always reach staff.</strong> If you want to be sure, leave cash directly."
+        "<strong>Check where a service charge goes.</strong> In the UK, the law has required employers to pass all tips and service charges to workers in full since 1 October 2024. In the US, a compulsory service charge is not a tip, and the employer can keep it. Elsewhere, leave cash if you want to be sure it reaches staff."
       ]
     },
     {
@@ -240,7 +242,7 @@ const content: ToolContent = {
     },
     {
       "q": "How much should I tip at a restaurant?",
-      "a": "It depends entirely on the country. In the United States 18 to 22 percent is standard and effectively expected. In the UK 10 to 15 percent is normal, in most of Europe 5 to 10 percent or simply rounding up, and in Japan tipping is not practiced at all."
+      "a": "It depends entirely on the country. In the United States 18 to 22 percent is standard and effectively expected. In the UK 10 to 15 percent is normal, in most of Europe 5 to 10 percent or simply rounding up, and in Japan tipping is not expected."
     },
     {
       "q": "How do I work out 15 percent in my head?",
@@ -252,7 +254,7 @@ const content: ToolContent = {
     },
     {
       "q": "Do I still tip if a service charge is included?",
-      "a": "Usually not, or only a small additional amount for exceptional service. Many restaurants add 10 percent automatically, so check the bill before adding more. Be aware that a service charge does not always reach the staff - leaving cash directly is more reliable if that matters to you."
+      "a": "Usually not, or only a small additional amount for exceptional service. Many restaurants add a service charge automatically, so check the bill before adding more. In the UK, the law requires employers to pass service charges to staff in full. In the US, a compulsory service charge is not legally a tip and may not reach the server, so a separate tip is more reliable if that matters to you."
     },
     {
       "q": "How do I split a bill when people ordered different amounts?",
@@ -260,7 +262,7 @@ const content: ToolContent = {
     },
     {
       "q": "Is it rude not to tip?",
-      "a": "In the United States, yes - servers are frequently paid a reduced base wage on the assumption that tips make up the difference. In Japan, offering a tip can cause genuine offense. In most of Europe and Australia it is appreciated but entirely optional."
+      "a": "In the United States, yes - servers are frequently paid a reduced base wage on the assumption that tips make up the difference. In Japan, tips are not expected; if you do tip, do it discreetly. In most of Europe and Australia it is appreciated but entirely optional."
     },
     {
       "q": "What should I do about an awkward remainder when splitting?",

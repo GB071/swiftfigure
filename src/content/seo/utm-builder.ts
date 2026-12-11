@@ -43,7 +43,7 @@ const content: ToolContent = {
         "Source, medium and campaign are the three essential parameters.",
         "Values are case-sensitive: Facebook and facebook become two separate sources.",
         "Use lowercase and underscores consistently, always.",
-        "Never use UTM tags on internal links - they restart the session and destroy attribution.",
+        "Never use UTM tags on internal links - they overwrite the visit's original source and corrupt attribution.",
         "Document your conventions somewhere the whole team can see them."
       ]
     },
@@ -193,7 +193,7 @@ const content: ToolContent = {
       "id": "internal"
     },
     {
-      "callout": "<strong>Putting UTM parameters on links within your own site corrupts your analytics.</strong> The analytics tag treats a new campaign source as the start of a new session, so a visitor clicking an internal tagged link is recorded as a fresh session from that source. Their original acquisition channel is lost, sessions are inflated, and conversions are attributed to an internal link rather than to whatever actually brought them in.",
+      "callout": "<strong>Putting UTM parameters on links within your own site corrupts your analytics.</strong> The analytics tag picks up the new campaign values, so a visitor clicking an internal tagged link is credited to that internal campaign (older Universal Analytics also started a new session). Their original acquisition channel is lost, and conversions are attributed to an internal link rather than to whatever actually brought them in.",
       "warn": true
     },
     {
@@ -232,7 +232,7 @@ const content: ToolContent = {
     },
     {
       "q": "Should I use UTM tags on internal links?",
-      "a": "No, never. The analytics tag treats a new campaign source as a new session, so an internal tagged link starts a fresh session and discards the visitor's original acquisition channel. Use event tracking for internal navigation instead."
+      "a": "No, never. The analytics tag picks up the new campaign values, so an internal tagged link overwrites the visitor's original acquisition channel (older Universal Analytics also started a new session). Use event tracking for internal navigation instead."
     },
     {
       "q": "What is the difference between source and medium?",

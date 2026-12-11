@@ -180,7 +180,7 @@ const content: ToolContent = {
         "<strong>Volatility.</strong> Real returns arrive unevenly. The same average return can produce different results depending on the order of good and bad years, especially near the end.",
         "<strong>Fees.</strong> Fund charges and platform fees come out of returns. To approximate them, lower the return you enter by the total annual fee.",
         "<strong>Tax.</strong> Depending on the account and where you live, growth may be taxed each year, on withdrawal, or not at all. Tax rules change and are not modeled here.",
-        "<strong>Inflation.</strong> The result is in future money. To think in today's money, subtract an assumed inflation rate from the return you enter.",
+        "<strong>Inflation.</strong> The result is in future money. To think roughly in today's money, subtract an assumed inflation rate from the return you enter (7% minus 3% gives 4%; the exact real return is slightly lower, about 3.9%).",
       ],
     },
     {

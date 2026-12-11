@@ -63,7 +63,7 @@ for (const b of [0, 30, 60]) {
 }
 
 console.log("\n== Worked weekly example (mixed week)");
-const mixed = [W("08:45", "17:15", 30), W("09:00", "17:30", 45), W("08:30", "16:50", 30), W("09:10", "18:05", 60), W("08:00", "14:20", 20), OFF, OFF];
+const mixed = [W("08:45", "17:15", 30), W("09:00", "17:30", 45), W("08:30", "16:50", 30), W("09:10", "18:05", 60), W("08:00", "14:30", 30), OFF, OFF];
 show("mixed, no pay", mixed, noPay);
 show("mixed at $20", mixed, { ...noPay, rate: 20 });
 

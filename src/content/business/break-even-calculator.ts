@@ -2,8 +2,10 @@
 // tools/figures/break-even-calculator.mts. All costs and prices in the
 // examples are made-up examples, not typical or average figures.
 import type { ToolContent } from "@/site/types";
+import { BREAK_EVEN_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: BREAK_EVEN_SOURCES,
   h1: "Break-Even Calculator",
   intro: "Find how many units you need to sell each month to cover your costs, and how much more for the profit you want.",
   title: "Break-Even Calculator - Units and Sales to Cover Costs",
@@ -41,7 +43,7 @@ const content: ToolContent = {
     { h2: "How to use the calculator", id: "how-to-use" },
     {
       steps: [
-        "<strong>Fixed costs per month.</strong> Costs that stay the same whether you sell nothing or a lot: rent, salaries, insurance, subscriptions, equipment leases and loan payments. Use a monthly figure; divide yearly bills by 12.",
+        "<strong>Fixed costs per month.</strong> Costs that stay the same whether you sell nothing or a lot: rent, salaries, insurance, subscriptions, equipment leases and loan payments (strictly only the interest is a cost, but the whole payment matters for cash). Use a monthly figure; divide yearly bills by 12.",
         "<strong>Price per unit.</strong> What the customer pays for one unit. A unit can be a product, a cup, an order, a booking or an hour of work. Leave out sales tax or VAT you pass on to the government.",
         "<strong>Cost per unit.</strong> Costs that rise with each sale: materials, stock, packaging, postage, card and marketplace fees, sales commission.",
         "<strong>More options.</strong> Enter the profit you want each month to see the units needed for it, or the units you expect to sell to see your profit or loss and margin of safety.",
@@ -164,7 +166,7 @@ const content: ToolContent = {
     },
     {
       q: "How is break-even different from profit margin?",
-      a: "Profit margin is the share of the price you keep on a sale. Break-even uses that margin, together with your fixed costs, to tell you how many sales you need before the business makes any profit at all.",
+      a: "Profit margin is the share of the price you keep on a sale. Break-even uses the contribution margin instead (the price minus the variable cost of each sale), together with your fixed costs, to tell you how many sales you need before the business makes any profit at all.",
     },
   ],
   related: [

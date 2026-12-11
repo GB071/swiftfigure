@@ -74,7 +74,7 @@ const content: ToolContent = {
       p: "A heat pump moves heat from the outside air (or the ground) into your home, so it delivers more heat than the electricity it uses. The <strong>coefficient of performance</strong> (COP) is the heat it gives out divided by the electricity it takes in at one moment. It changes with the weather and with how hot the water in your radiators has to be: colder days and hotter radiators mean a lower COP.",
     },
     {
-      p: "The <strong>seasonal</strong> coefficient of performance (SCOP) averages this over a whole heating season, which is why it is the right number for a yearly cost. A SCOP of 3 means 3 kWh of heat for every 1 kWh of electricity across the year. Installers estimate it for your home from the heat pump model and the radiator temperature it is designed for, so ask for it in your quote.",
+      p: "The <strong>seasonal</strong> coefficient of performance (SCOP) is a standard estimate (EN 14825) of the average over a whole heating season, which is why it is the right number for a yearly cost. What a home actually achieves over a year, the seasonal performance factor, can be lower. A SCOP of 3 means 3 kWh of heat for every 1 kWh of electricity across the year. Installers estimate it for your home from the heat pump model and the radiator temperature it is designed for, so ask for it in your quote.",
     },
     {
       table: {
@@ -172,7 +172,7 @@ const content: ToolContent = {
     },
     {
       q: "What is SCOP?",
-      a: "The seasonal coefficient of performance: the heat a heat pump delivers over a year divided by the electricity it uses. A SCOP of 3 means 3 kWh of heat for each kWh of electricity. Ask your installer for the figure for your home.",
+      a: "The seasonal coefficient of performance: a standard estimate (EN 14825) of the heat a heat pump delivers over a year divided by the electricity it uses. Real homes can do somewhat worse. A SCOP of 3 means 3 kWh of heat for each kWh of electricity. Ask your installer for the figure for your home.",
     },
     {
       q: "Where do I find my gas use in kWh?",

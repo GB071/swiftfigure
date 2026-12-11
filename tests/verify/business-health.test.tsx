@@ -298,13 +298,15 @@ describe("salary conversion", () => {
 });
 
 describe("freelance rate", () => {
-  it("article example: (75,000 + 12,000) / 0.75 over 46 x 25 h", () => {
+  it("article example: 75,000 / 0.75 + 12,000 over 46 x 25 h (tax on profit, not expenses)", () => {
+    // Tax is charged on profit after allowable expenses (GOV.UK, IRS), so
+    // only the take-home target is grossed up: 100,000 + 12,000 = 112,000.
     const r = freelanceRate(75000, 12000, 25, 46, 25);
-    expect(r.gross).toBeCloseTo(116000, 6);
+    expect(r.gross).toBeCloseTo(112000, 6);
     expect(r.billableHours).toBe(1150);
-    expect(r.rate).toBeCloseTo(116000 / 1150, 9); // 100.87
-    expect(r.daily).toBeCloseTo((116000 / 1150) * 8, 9);
-    expect(r.project).toBeCloseTo((116000 / 1150) * 40, 9);
+    expect(r.rate).toBeCloseTo(112000 / 1150, 9); // 97.39
+    expect(r.daily).toBeCloseTo((112000 / 1150) * 8, 9);
+    expect(r.project).toBeCloseTo((112000 / 1150) * 40, 9);
   });
 
   it("tax rate limits", () => {
@@ -316,12 +318,12 @@ describe("freelance rate", () => {
 
   it("renders the default and a 100% tax notice", () => {
     const d = mount(Freelance);
-    // (80,000 + 6,000) / 0.75 = 114,666.67 over 48 x 25 = 1,200 h = 95.56/h
-    expect(d.text("#rate")).toBe("$95.56/h");
-    expect(d.text("#gross")).toBe("$114,666.67");
+    // 80,000 / 0.75 + 6,000 = 112,666.67 over 48 x 25 = 1,200 h = 93.89/h
+    expect(d.text("#rate")).toBe("$93.89/h");
+    expect(d.text("#gross")).toBe("$112,666.67");
     expect(d.text("#bh")).toBe("1200 hrs");
-    expect(d.text("#daily")).toBe("$764.44");
-    expect(d.text("#proj")).toBe("$3,822.22");
+    expect(d.text("#daily")).toBe("$751.11");
+    expect(d.text("#proj")).toBe("$3,755.56");
     d.set("#taxPct", "100");
     expect(d.q("#problem")).not.toBeNull();
     expect(d.text("#rate")).toBe("-");
@@ -338,7 +340,7 @@ describe("freelance rate", () => {
     expect(d.q("#time-problem")).not.toBeNull();
     d.set("#weeks", "48");
     expect(d.q("#time-problem")).toBeNull();
-    expect(d.text("#rate")).toBe("$95.56/h");
+    expect(d.text("#rate")).toBe("$93.89/h");
   });
 });
 
@@ -575,7 +577,29 @@ describe("calorie calculator", () => {
 });
 
 describe("body fat (US Navy, Hodgdon-Beckett)", () => {
-  it("male matches the published density equation and the DoD inch form within 0.5", () => {
+  // Cells from Navy Guide 4 (April 2021), Tables 2 and 3, in inches. Chosen
+  // where the metric density form rounds differently from the Navy table.
+  it("reproduces Navy Guide 4 table cells, including ones the density form gets wrong", () => {
+    const IN = 2.54;
+    for (const [cv, h, want] of [
+      [13.5, 60, 9],
+      [14, 63, 9],
+      [14.5, 63.5, 10],
+    ]) {
+      expect(Math.round(navyBodyFat("male", h * IN, 15 * IN, (15 + cv) * IN, 0)), `men CV ${cv} h ${h}`).toBe(want);
+      expect(Math.round(refNavyMale(h * IN, 15 * IN, (15 + cv) * IN))).not.toBe(want);
+    }
+    for (const [cv, h, want] of [
+      [50.5, 60.5, 26],
+      [50.5, 62, 25],
+      [50.5, 65, 23],
+    ]) {
+      expect(Math.round(navyBodyFat("female", h * IN, 13 * IN, 28.5 * IN, (cv - 15.5) * IN)), `women CV ${cv} h ${h}`).toBe(want);
+      expect(Math.round(refNavyFemale(h * IN, 13 * IN, 28.5 * IN, (cv - 15.5) * IN))).not.toBe(want);
+    }
+  });
+
+  it("male uses the Navy inch form (the density form differs slightly)", () => {
     for (const [h, n, w] of [
       [170, 38, 85],
       [178, 38, 90],
@@ -583,20 +607,20 @@ describe("body fat (US Navy, Hodgdon-Beckett)", () => {
       [175, 37, 80],
     ]) {
       const ours = navyBodyFat("male", h, n, w, 0);
-      expect(ours).toBeCloseTo(refNavyMale(h, n, w), 9);
-      expect(Math.abs(ours - dodMaleIn(h, n, w))).toBeLessThan(0.5);
+      expect(ours).toBeCloseTo(dodMaleIn(h, n, w), 9);
+      expect(Math.abs(ours - refNavyMale(h, n, w))).toBeLessThan(1.5);
     }
   });
 
-  it("female matches the published density equation and the DoD inch form within 0.5", () => {
+  it("female uses the Navy inch form (the density form differs slightly)", () => {
     for (const [h, n, w, hip] of [
       [170, 38, 85, 95],
       [165, 33, 75, 95],
       [160, 32, 80, 100],
     ]) {
       const ours = navyBodyFat("female", h, n, w, hip);
-      expect(ours).toBeCloseTo(refNavyFemale(h, n, w, hip), 9);
-      expect(Math.abs(ours - dodFemaleIn(h, n, w, hip))).toBeLessThan(0.5);
+      expect(ours).toBeCloseTo(dodFemaleIn(h, n, w, hip), 9);
+      expect(Math.abs(ours - refNavyFemale(h, n, w, hip))).toBeLessThan(1.5);
     }
   });
 
@@ -617,12 +641,12 @@ describe("body fat (US Navy, Hodgdon-Beckett)", () => {
 
   it("renders male default and female", () => {
     const d = mount(BodyFat);
-    expect(d.text("#bf")).toBe("17.8%"); // 17.797
+    expect(d.text("#bf")).toBe("17.9%"); // 17.890 (Navy inch form)
     expect(d.text("#cat")).toBe("Fitness");
-    expect(d.text("#fm")).toBe("12.5 kg"); // 70 x 17.797%
+    expect(d.text("#fm")).toBe("12.5 kg"); // 70 x 17.890%
     expect(d.text("#lm")).toBe("57.5 kg");
     d.set("#gender", "female");
-    expect(d.text("#bf")).toBe("28.1%"); // 28.107
+    expect(d.text("#bf")).toBe("28.5%"); // 28.473
     expect(d.text("#cat")).toBe("Average");
   });
 
@@ -640,7 +664,7 @@ describe("body fat (US Navy, Hodgdon-Beckett)", () => {
     expect(d.text("#bf")).toBe("-");
     d.set("#neck", "38");
     expect(d.q("#problem")).toBeNull();
-    expect(d.text("#bf")).toBe("28.1%");
+    expect(d.text("#bf")).toBe("28.5%");
   });
 });
 

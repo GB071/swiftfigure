@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { COLOR_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: COLOR_SOURCES,
   "h1": "Color Picker",
   "intro": "Interactive visual color picker. Drag the marker to choose saturation and brightness, use the hue slider for color.",
   "title": "Color Picker - HEX, RGB, HSL &amp; CSS Variables",
@@ -89,7 +91,7 @@ const content: ToolContent = {
           ],
           [
             "OKLCH",
-            "oklch(62% 0.21 275)",
+            "oklch(58.5% 0.204 277)",
             "Perceptually uniform",
             "Newer browser support"
           ]
@@ -162,7 +164,7 @@ const content: ToolContent = {
       "id": "colour-blindness"
     },
     {
-      "p": "Around 8% of men and 0.5% of women have some form of color vision deficiency. The most common forms affect red-green discrimination."
+      "p": "About 1 in 12 men (around 8%) have some form of color vision deficiency, and far fewer women, according to the US National Eye Institute. The most common forms affect red-green discrimination."
     },
     {
       "ul": [

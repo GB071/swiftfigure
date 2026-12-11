@@ -6,7 +6,7 @@ import { DateInput } from "@/components/date-input";
 import { Notice } from "@/components/notice";
 import { useFormat } from "@/lib/currency";
 import { parseDay, shiftDay, todayValue } from "@/formulas/dates";
-import { HOLIDAY_REGIONS, type HolidayRegion, holidayMap } from "@/formulas/holidays";
+import { HOLIDAY_REGIONS, type HolidayRegion, holidayCoverageStart, holidayMap } from "@/formulas/holidays";
 import { BIZ_ADD_MAX, bizAdd, bizCount, fmtBizDate } from "@/formulas/time";
 
 type Mode = "count" | "add";
@@ -103,6 +103,11 @@ export default function Calculator() {
     const step = k >= 0 ? 1 : -1;
     setAddSkipped(k === 0 ? [] : skippedDays(new Date(s.getTime() + step * 86400000), r, off));
   };
+  // Earliest year in use for the open mode (the add result can reach back).
+  const inUse = (mode === "add" ? [d3] : [d1, d2]).map((v) => parseDay(v)).filter((d): d is Date => !!d);
+  if (mode === "add" && rDate) inUse.push(rDate);
+  const coverage = inUse.length ? holidayCoverageStart(region, Math.min(...inUse.map((d) => d.getUTCFullYear()))) : null;
+
   /** Recalculate both modes after the holiday settings change. */
   const recalc = (reg: HolidayRegion, extra: string[]) => {
     if (d1 && d2) calcCount(d1, d2, reg, extra);
@@ -189,6 +194,11 @@ export default function Calculator() {
             Holidays
           </label>
           <Select id="region" value={region} onChange={pickRegion} options={REGION_OPTIONS} ariaLabel="Holidays" searchable={false} />
+          {coverage !== null && (
+            <Notice id="holiday-coverage">
+              Holidays are counted from {coverage}, when today&apos;s rules were in place. Earlier dates skip weekends only.
+            </Notice>
+          )}
         </div>
         <div className="form-group">
           <label className="form-label" htmlFor="offDate">

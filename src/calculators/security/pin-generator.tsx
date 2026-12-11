@@ -48,8 +48,7 @@ export default function Calculator() {
       </div>
       <div style={{ textAlign: "center", marginTop: 20 }}>
         <label style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <input type="checkbox" id="avoidWeak" checked={avoid} onChange={(e) => setAvoid(e.target.checked)} /> Avoid weak patterns (1234, 0000,
-          1111)
+          <input type="checkbox" id="avoidWeak" checked={avoid} onChange={(e) => setAvoid(e.target.checked)} /> Avoid weak patterns (1234, 0000, years, 2580)
         </label>
       </div>
       {problem && (

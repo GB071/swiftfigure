@@ -614,11 +614,13 @@ describe("retirement plan", () => {
     expect(Math.round(p.needed)).toBe(1665734);
   });
 
-  it("monthly investment is an annuity due at pre/12 that fills the shortfall", () => {
+  it("monthly investment is an annuity due at the monthly rate equivalent to 7% a year", () => {
+    // (1.07)^(1/12) - 1, so deposits grow at the same 7% a year as existing
+    // savings (until 2026-12-11 this was 0.07 / 12, an effective 7.23%).
     const p = retirementPlan({ ...x, saved: 50000 });
     const shortfall = p.needed - 50000 * 1.07 ** 35;
-    expect(p.monthly * fvDue(0.07 / 12, 420)).toBeCloseTo(shortfall, 4);
-    expect(Math.round(p.monthly)).toBe(625);
+    expect(p.monthly * fvDue(1.07 ** (1 / 12) - 1, 420)).toBeCloseTo(shortfall, 4);
+    expect(Math.round(p.monthly)).toBe(658);
   });
 
   it("no shortfall gives 0 a month", () => {
@@ -648,7 +650,7 @@ describe("retirement plan", () => {
     expect(money(d.text("#futureExp"))).toBeCloseTo(3000 * 1.03 ** 35, 2);
     expect(d.text("#retYears")).toBe("20");
     expect(d.text("#toRet")).toBe("35");
-    expect(money(d.text("#sip"))).toBe(919.5);
+    expect(money(d.text("#sip"))).toBe(967.84);
   });
 });
 

@@ -18,7 +18,7 @@ const content: ToolContent = {
     "Monday to Sunday time card; start and end times with unpaid break minutes; overnight shifts past midnight; hours per day in h:mm and decimal; weekly total in hours and minutes and decimal hours; optional hourly rate with weekly pay; overtime after a set number of weekly hours at a chosen multiple; works in dollars, pounds, euros and other currencies",
   appCategory: "BusinessApplication",
   howto: [
-    { name: "Enter each day", text: "Type the start and end time for each day you worked and the minutes of unpaid break. Leave a day empty for a day off." },
+    { name: "Enter each day", text: "Type the start and end time for each day you worked and the minutes of unpaid break. Under US federal rules, short rest breaks of up to about 20 minutes count as paid work time, so only enter longer meal breaks as unpaid. Leave a day empty for a day off." },
     { name: "Check the daily hours", text: "Each day shows its hours as h:mm and as decimal hours. A shift that ends after midnight is marked overnight." },
     { name: "Read the weekly total", text: "See the week's hours in hours and minutes and in decimal hours." },
     { name: "Add pay if you want it", text: "Open More options, enter the hourly rate and, if overtime applies, the weekly hours after which it starts and its rate." },
@@ -100,7 +100,7 @@ const content: ToolContent = {
       ],
     },
     {
-      p: "Enter an overnight shift on the day it started. A Friday night shift that ends on Saturday morning goes in the Friday row, so the week's total is right. If your employer splits night shifts at midnight between two days, the weekly total is the same either way.",
+      p: "Enter an overnight shift on the day it started. A Friday night shift that ends on Saturday morning goes in the Friday row, so the week's total is right. If your employer splits night shifts at midnight between two days, the weekly total is the same either way, unless the shift crosses the start of your workweek: under US overtime rules the hours after that point belong to the next week.",
     },
     {
       callout: "A start and end at exactly the same time is treated as a mistake rather than a 24 hour shift. Clear both times for a day off.",
@@ -137,7 +137,7 @@ const content: ToolContent = {
           ["Tuesday", "09:00", "17:30", "45 min", "7:45", "7.75"],
           ["Wednesday", "08:30", "16:50", "30 min", "7:50", "7.83"],
           ["Thursday", "09:10", "18:05", "60 min", "7:55", "7.92"],
-          ["Friday", "08:00", "14:20", "20 min", "6:00", "6.00"],
+          ["Friday", "08:00", "14:30", "30 min", "6:00", "6.00"],
           ["Week", "", "", "", "37:30", "37.50"],
         ],
         num: [4, 5],

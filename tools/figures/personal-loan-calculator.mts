@@ -53,8 +53,10 @@ console.log("\n== Origination fee and APR (businessLoan, as the page uses, 2026-
   const { businessLoan } = await import("../../src/formulas/business-loan.ts");
   for (const feePaid of ["upfront", "financed"] as const) {
     const r = businessLoan({ amount: 10000, ratePct: 12, years: 3, frequency: "monthly", fee: 5, feeType: "percent", feePaid });
-    console.log(`5% fee ${feePaid}: fee ${r.fee.toFixed(2)} received ${r.received.toFixed(2)} payment ${r.payment.toFixed(2)} interest ${r.interest.toFixed(2)} APR ${r.effectiveRatePct.toFixed(2)}%`);
+    console.log(`5% fee ${feePaid}: fee ${r.fee.toFixed(2)} received ${r.received.toFixed(2)} payment ${r.payment.toFixed(2)} interest ${r.interest.toFixed(2)} APR ${r.effectiveRatePct.toFixed(2)}% UK/EU APR ${r.effectiveAnnualPct.toFixed(2)}%`);
   }
   const nf = businessLoan({ amount: 10000, ratePct: 15, years: 3, frequency: "monthly", fee: 0, feeType: "percent", feePaid: "upfront" });
-  console.log(`no fee at 15%: payment ${nf.payment.toFixed(2)} interest ${nf.interest.toFixed(2)} APR ${nf.effectiveRatePct.toFixed(2)}%`);
+  console.log(`no fee at 15%: payment ${nf.payment.toFixed(2)} interest ${nf.interest.toFixed(2)} APR ${nf.effectiveRatePct.toFixed(2)}% UK/EU APR ${nf.effectiveAnnualPct.toFixed(2)}%`);
+  const n12 = businessLoan({ amount: 10000, ratePct: 12, years: 3, frequency: "monthly", fee: 0, feeType: "percent", feePaid: "upfront" });
+  console.log(`no fee at 12%: US APR ${n12.effectiveRatePct.toFixed(2)}% UK/EU APR ${n12.effectiveAnnualPct.toFixed(2)}%`);
 }

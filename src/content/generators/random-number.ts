@@ -37,12 +37,12 @@ const content: ToolContent = {
       "lead": "This tool picks numbers at random within a range you define. Every value in the range has an equal chance of being chosen, which makes it suitable for draws, sampling, games and any situation where you want an unbiased choice."
     },
     {
-      "p": "It runs entirely in your browser using the JavaScript random number generator, so nothing is transmitted anywhere and no record of the results is kept."
+      "p": "It runs entirely in your browser using the browser's cryptographically secure random number generator (crypto.getRandomValues), so nothing is transmitted anywhere and no record of the results is kept."
     },
     {
       "takeaways": [
         "Every number in your range is equally likely to be picked.",
-        "This is a pseudo-random generator - deterministic underneath, but statistically random in output.",
+        "It uses the browser's cryptographically secure generator, the same source used for keys and passwords.",
         "Choose unique mode for draws where the same entry must not win twice.",
         "For security purposes such as passwords or keys, use a cryptographically secure generator instead.",
         "Random sequences look clumpier than people expect - runs and repeats are normal."
@@ -95,11 +95,11 @@ const content: ToolContent = {
             "High-volume use - it is slow"
           ]
         ],
-        "note": "This page uses a standard pseudo-random generator, which is entirely appropriate for draws, games and sampling."
+        "note": "This page uses the browser's cryptographically secure generator, which is more than enough for draws, games and sampling."
       }
     },
     {
-      "callout": "<strong>Do not use this for passwords or keys.</strong> A standard pseudo-random generator is predictable to anyone who can observe enough of its output, which is fine for a raffle and unacceptable for security. Use the <a href=\"/security/password-generator\">password generator</a>, which uses a cryptographically secure source.",
+      "callout": "<strong>For passwords, use the password generator.</strong> The numbers here come from a cryptographically secure source, but a password needs letters, symbols and enough length too. The <a href=\"/security/password-generator\">password generator</a> builds one properly.",
       "warn": true
     },
     {
@@ -197,7 +197,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can I use this for passwords?",
-      "a": "No. Standard pseudo-random generators are predictable to anyone who can observe enough output, which makes them unsuitable for anything security-related. Use the password generator instead, which draws on a cryptographically secure source."
+      "a": "The numbers come from the browser's cryptographically secure generator, so they are not predictable. For a password, though, use the password generator, which also mixes letters and symbols and makes it long enough."
     },
     {
       "q": "How do I generate numbers without duplicates?",

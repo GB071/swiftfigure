@@ -84,7 +84,7 @@ const content: ToolContent = {
           [
             "html lang",
             "Declares the language",
-            "Helps search engines and screen readers"
+            "Helps screen readers and browsers (Google ignores it for language)"
           ]
         ],
         "note": "The meta keywords tag is obsolete. Google confirmed it ignores the tag entirely, and it has no effect on ranking anywhere that matters."
@@ -115,7 +115,7 @@ const content: ToolContent = {
           ],
           [
             "og:description",
-            "Yes",
+            "Recommended",
             "Two to four lines is usually shown"
           ],
           [

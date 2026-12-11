@@ -226,6 +226,7 @@ export const MORTGAGE_SOURCES = {
   note: "PMI cancellation and automatic termination rules from the US Homeowners Protection Act of 1998, checked 30 November 2026. The payment itself uses the standard loan amortization formula.",
   links: [
     { label: "12 U.S. Code 4901, Definitions (Homeowners Protection Act)", publisher: "Cornell Law School LII", url: "https://www.law.cornell.edu/uscode/text/12/4901" },
+    { label: "12 U.S. Code 4902, Termination of private mortgage insurance (high-risk exception)", publisher: "Cornell Law School LII", url: "https://www.law.cornell.edu/uscode/text/12/4902" },
     { label: "When can I remove private mortgage insurance (PMI) from my loan?", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/" },
   ],
 };

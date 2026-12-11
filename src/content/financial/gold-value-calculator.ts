@@ -3,8 +3,10 @@
 // ($3,800 and GBP 2,800 per troy ounce) are labelled as examples, never as
 // current prices; readers enter today's price themselves.
 import type { ToolContent } from "@/site/types";
+import { GOLD_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: GOLD_SOURCES,
   h1: "Gold Value Calculator",
   intro: "Work out what your gold jewelry, coins or scrap gold are worth from the weight, the karat or hallmark and today's gold price.",
   title: "Gold Value Calculator - Scrap Gold Melt Value by Karat",

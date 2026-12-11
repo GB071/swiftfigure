@@ -344,10 +344,16 @@ const WEAK_PINS = ["0000", "1111", "2222", "3333", "4444", "5555", "6666", "7777
 /**
  * Common or patterned PINs: the most-used 4-digit PINs, one digit repeated
  * (0000, 666666), a block repeated (1212, 123123, 12341234) and straight
- * ascending or descending runs of any length (1234, 123456, 9876).
+ * ascending or descending runs of any length (1234, 123456, 9876), and for
+ * 4 digits: likely birth years (1930-2029) and keypad lines and corners
+ * (2580, 1470, 1397). Added 2026-12-11 at the owner's request.
  */
+const KEYPAD_PINS = ["2580", "0852", "1470", "0741", "3690", "0963", "1397", "3971", "9713", "7139", "1793", "7931", "9317", "3179"];
+
 export function isWeakPin(pin: string): boolean {
   if (WEAK_PINS.indexOf(pin) >= 0) return true;
+  if (pin.length === 4 && /^\d{4}$/.test(pin) && +pin >= 1930 && +pin <= 2029) return true;
+  if (KEYPAD_PINS.indexOf(pin) >= 0) return true;
   if (/^(\d+)\1+$/.test(pin)) return true;
   if ("01234567890".includes(pin) || "09876543210".includes(pin)) return true;
   return false;

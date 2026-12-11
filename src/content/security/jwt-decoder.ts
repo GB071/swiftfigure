@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { JWT_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: JWT_SOURCES,
   "h1": "JWT Decoder",
   "intro": "Decode the header and payload of a JSON Web Token. Inspect claims, expiry and algorithm.",
   "title": "JWT Decoder - Inspect JSON Web Token Claims",

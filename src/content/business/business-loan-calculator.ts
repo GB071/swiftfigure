@@ -70,7 +70,7 @@ const content: ToolContent = {
     },
     { h3: "The effective rate with a fee" },
     {
-      p: "With a fee, you receive less than you repay. The effective rate is the yearly rate at which your payments, discounted back to today, equal the money you actually receive. There is no direct formula for it, so the calculator finds it by trial: it tries rates until the two sides match to a tiny fraction of a cent. It is quoted the same way as the loan rate (rate per payment × payments per year), which is how a US APR on a fixed loan is worked out.",
+      p: "With a fee, you receive less than you repay. The effective rate is the yearly rate at which your payments, discounted back to today, equal the money you actually receive. There is no direct formula for it, so the calculator finds it by trial: it tries rates until the two sides match to a tiny fraction of a cent. It is quoted the same way as the loan rate (rate per payment × payments per year), which is how US Regulation Z defines APR for consumer loans (business loans do not have to quote one). A UK or EU APR compounds the rate over the year instead, so it comes out higher for the same loan.",
     },
 
     { h2: "Year-by-year repayment", id: "schedule" },
@@ -178,7 +178,7 @@ const content: ToolContent = {
     },
     { h3: "A UK loan with an arrangement fee" },
     {
-      p: "£75,000 over 4 years at 8% with a 1.5% arrangement fee (£1,125) paid upfront: 48 payments of <strong>£1,830.97</strong>, £12,886.52 of interest and a total cost of <strong>£89,011.52</strong>. The effective rate is <strong>8.79%</strong>.",
+      p: "£75,000 over 4 years at 8% with a 1.5% arrangement fee (£1,125) paid upfront: 48 payments of <strong>£1,830.97</strong>, £12,886.52 of interest and a total cost of <strong>£89,011.52</strong>. The effective rate is <strong>8.79%</strong> the US way, or <strong>9.15%</strong> as a UK APR, which compounds the rate over the year.",
     },
     { h3: "A euro loan with no fee" },
     {
@@ -220,7 +220,7 @@ const content: ToolContent = {
     },
     {
       q: "What is the effective rate or APR?",
-      a: "The yearly rate at which your payments equal the money you actually receive, so it includes the upfront fee. Use it to compare loans with different fees. Without a fee it equals the quoted rate.",
+      a: "The yearly rate at which your payments equal the money you actually receive, so it includes the upfront fee. Use it to compare loans with different fees. The calculator shows it two ways: the US method (rate per payment × payments a year), which equals the quoted rate when there is no fee, and the UK and EU method, which compounds over the year and is higher: 10.31% and 10.81% for a 3% fee on a 5-year loan at 9%. Compare offers using the same method.",
     },
     {
       q: "Do weekly payments save money?",

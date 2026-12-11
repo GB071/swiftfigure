@@ -137,6 +137,8 @@ describe("business loan calculator component", () => {
     expect(d.text("#fee-amount")).toBe("$3,000.00");
     expect(d.text("#total-cost")).toBe("$127,550.13");
     expect(d.text("#effective-rate")).toBe("10.31%");
+    // UK/EU APR: the same rate per payment compounded over 12 months.
+    expect(d.text("#effective-rate-uk")).toBe(`${(((1 + 10.31 / 1200) ** 12 - 1) * 100).toFixed(2)}%`); // 10.81%
   });
 
   it("switching to months keeps the term", () => {

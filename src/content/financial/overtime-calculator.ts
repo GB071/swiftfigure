@@ -6,8 +6,10 @@
 //   https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay
 //   https://www.gov.uk/overtime-your-rights
 import type { ToolContent } from "@/site/types";
+import { OVERTIME_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: OVERTIME_SOURCES,
   h1: "Overtime Calculator",
   intro: "Work out your overtime rate and your total pay for the week from your hourly pay, regular hours and overtime hours.",
   title: "Overtime Calculator - Time and a Half and Double Time Pay",
@@ -131,7 +133,7 @@ const content: ToolContent = {
 
     { h2: "Overtime rules in the US, UK and Europe", id: "rules" },
     {
-      p: "<strong>United States.</strong> Under the Fair Labor Standards Act (FLSA), employees who are covered and not exempt must be paid at least one and one-half times their regular rate for hours worked over 40 in a workweek, according to the US Department of Labor. A workweek is a fixed, regularly recurring period of 168 hours (seven consecutive 24-hour periods), and hours cannot be averaged over two or more weeks. The FLSA does not require overtime pay for working on Saturdays, Sundays or holidays as such. Some states have their own overtime laws, and where both apply the employee is entitled to the higher standard. Source: <a href=\"https://www.dol.gov/agencies/whd/overtime\" rel=\"noopener\">US Department of Labor, Overtime Pay</a>.",
+      p: "<strong>United States.</strong> Under the Fair Labor Standards Act (FLSA), employees who are covered and not exempt must be paid at least one and one-half times their regular rate for hours worked over 40 in a workweek, according to the US Department of Labor. A workweek is a fixed, regularly recurring period of 168 hours (seven consecutive 24-hour periods), and hours cannot be averaged over two or more weeks. The FLSA does not require overtime pay for working on Saturdays, Sundays or holidays as such. Source: <a href=\"https://www.dol.gov/agencies/whd/overtime\" rel=\"noopener\">US Department of Labor, Overtime Pay</a>. The FLSA does not override a state law that sets a stricter standard (29 U.S.C. 218(a)), so where a state requires more, the state rule applies. The FLSA multiplier applies to the <em>regular rate</em>, which includes nondiscretionary bonuses and commissions as well as hourly pay, so if you earn those your overtime rate can be higher than 1.5 times your base hourly pay.",
     },
     {
       p: "<strong>United Kingdom.</strong> GOV.UK says employers do not have to pay workers for overtime, and that the employment contract will usually include details of any overtime pay rates and how they are worked out. Your average pay for the total hours you work must not fall below the National Minimum Wage. Source: <a href=\"https://www.gov.uk/overtime-your-rights\" rel=\"noopener\">GOV.UK, Overtime: your rights</a>.",
@@ -155,7 +157,7 @@ const content: ToolContent = {
     },
     {
       q: "Is overtime required by law in the US?",
-      a: "For most covered, non-exempt employees, yes: the FLSA requires at least time and a half for hours worked over 40 in a workweek. Some states have their own overtime laws, and the higher standard applies.",
+      a: "For most covered, non-exempt employees, yes: the FLSA requires at least time and a half for hours worked over 40 in a workweek. Where a state law sets a stricter standard, the FLSA does not override it.",
     },
     {
       q: "Do UK employers have to pay overtime?",

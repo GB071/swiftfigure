@@ -3,8 +3,10 @@
 // examples are examples, not averages; the page states no average-raise or
 // inflation figures.
 import type { ToolContent } from "@/site/types";
+import { PAY_RAISE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: PAY_RAISE_SOURCES,
   h1: "Pay Raise Calculator",
   intro: "See your new salary or hourly rate after a raise, what the raise is worth per month, week and hour, and the raise as a percentage.",
   title: "Pay Raise Calculator - New Salary After a Raise",
@@ -132,7 +134,7 @@ const content: ToolContent = {
       p: "The figures here are gross pay, before tax. The extra pay is taxed like the rest of your income: in the US with federal and often state income tax and payroll taxes, and in the UK with Income Tax and National Insurance. Pension contributions taken as a percentage of pay also rise with it. So your take-home pay rises by less than the gross raise.",
     },
     {
-      p: 'In the US federal and UK income tax systems, a higher rate applies only to the part of income above each threshold, so a raise that crosses into a higher band does not raise the tax on the income you already had. To see what a raise does to your take-home pay, enter the new salary in the <a href="/financial/paycheck-calculator">paycheck calculator</a> (US) or the <a href="/financial/uk-take-home-pay-calculator">UK take-home pay calculator</a>.',
+      p: 'Income tax bands are marginal: a higher rate applies only to the part of income above each threshold. There are exceptions, though. In the UK the Personal Allowance goes down by £1 for every £2 of income above £100,000 and is gone at £125,140, so in that range a raise does increase the tax on income you already had, and in the US some credits and deductions phase out as income rises. To see what a raise does to your take-home pay, enter the new salary in the <a href="/financial/paycheck-calculator">paycheck calculator</a> (US) or the <a href="/financial/uk-take-home-pay-calculator">UK take-home pay calculator</a>.',
     },
 
     { h2: "Asking for a raise", id: "asking" },

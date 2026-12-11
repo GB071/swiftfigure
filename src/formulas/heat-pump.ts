@@ -49,6 +49,8 @@ export const HEAT_PUMP_SOURCES = {
       url: "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges",
     },
     { label: "Apply for the Boiler Upgrade Scheme: what you can get", publisher: "GOV.UK", url: "https://www.gov.uk/apply-boiler-upgrade-scheme/what-you-can-get" },
+    { label: "Apply for the Boiler Upgrade Scheme (England and Wales only)", publisher: "GOV.UK", url: "https://www.gov.uk/apply-boiler-upgrade-scheme" },
+    { label: "Heat pumps technology guide (SCOP and seasonal performance)", publisher: "Sustainable Energy Authority of Ireland", url: "https://www.seai.ie/sites/default/files/publications/Heat-Pump-Technology-Guide.pdf" },
     { label: "Apply for the Boiler Upgrade Scheme: check if you're eligible", publisher: "GOV.UK", url: "https://www.gov.uk/apply-boiler-upgrade-scheme/check-if-youre-eligible" },
     { label: "Apply for the Boiler Upgrade Scheme: how to apply", publisher: "GOV.UK", url: "https://www.gov.uk/apply-boiler-upgrade-scheme/how-to-apply" },
   ],

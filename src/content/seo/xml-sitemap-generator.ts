@@ -1,4 +1,5 @@
 import type { ToolContent } from "@/site/types";
+import { SITEMAP_SOURCES } from "@/formulas/tool-sources";
 
 /** Show a file in a formula box: escaped, line breaks and indentation kept. */
 const code = (s: string) =>
@@ -13,6 +14,7 @@ const code = (s: string) =>
 
 // Examples below are output of tools/figures/xml-sitemap-generator.mts.
 const content: ToolContent = {
+  sources: SITEMAP_SOURCES,
   h1: "XML Sitemap Generator",
   intro: "Paste a list of URLs and get a valid sitemap.xml, with duplicates removed and invalid lines flagged.",
   title: "XML Sitemap Generator - Create sitemap.xml from URLs",

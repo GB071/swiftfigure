@@ -70,7 +70,7 @@ const content: ToolContent = {
       p: "Each year's contributions are paid in 12 equal monthly amounts at the end of each month, as they would be from monthly paychecks, and the balance compounds monthly. The monthly rate is chosen so that a full year with no contributions grows by exactly the annual return: at 7%, $25,000 left alone for a year becomes $26,750. The age used for the catch-up is your current age plus the number of years elapsed, treated as your age at the end of that year.",
     },
     {
-      p: "Limits are held at their 2026 amounts for every future year. In reality the IRS raises the base limit and the age 50 catch-up with inflation most years, so a projection for someone who maxes out their 401(k) is conservative. The calculator also applies two less familiar limits: employee and employer contributions together (catch-ups excluded) cannot exceed $72,000 a year, and pay above $360,000 is ignored when working out percentages.",
+      p: "Limits are held at their 2026 amounts for every future year. In reality the IRS raises the base limit and the catch-up limits with inflation most years, so a projection for someone who maxes out their 401(k) is conservative. The calculator also applies two less familiar limits: employee and employer contributions together (catch-ups excluded) cannot exceed $72,000 a year, and pay above $360,000 is ignored when working out percentages.",
     },
 
     { h2: "Worked example", id: "example" },

@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { JSON_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: JSON_SOURCES,
   "h1": "JSON Validator",
   "intro": "Paste your JSON and instantly see whether it's valid. Errors include line numbers when possible.",
   "title": "JSON Validator - Find Syntax Errors With Line Numbers",
@@ -56,7 +58,7 @@ const content: ToolContent = {
         ],
         "rows": [
           [
-            "Unexpected token } in JSON",
+            "Expected double-quoted property name (older browsers: Unexpected token })",
             "A trailing comma before the closing brace"
           ],
           [
@@ -64,7 +66,7 @@ const content: ToolContent = {
             "A bracket or brace was never closed"
           ],
           [
-            "Unexpected token ' in JSON",
+            "Expected property name or '}' (older browsers: Unexpected token ')",
             "Single quotes used instead of double"
           ],
           [

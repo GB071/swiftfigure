@@ -2,8 +2,10 @@
 // tools/figures/inflation-calculator.mts. No historical inflation figures are
 // quoted; readers are pointed to BLS, ONS and Eurostat instead.
 import type { ToolContent } from "@/site/types";
+import { INFLATION_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: INFLATION_SOURCES,
   h1: "Inflation Calculator",
   intro: "See what something will cost in the future, or what your money will be worth, at an inflation rate you choose.",
   title: "Inflation Calculator - Future Cost and Purchasing Power",
@@ -143,7 +145,7 @@ const content: ToolContent = {
         "To plan a savings target in future money, work out the future cost here first, then use the savings goal calculator to find the monthly amount needed to reach it.",
     },
 
-    { h2: "Where to find actual inflation rates", id: "sources" },
+    { h2: "Where to find actual inflation rates", id: "inflation-data" },
     {
       p: "Past inflation varies a great deal between countries and over time, and a single long-run average can hide years of much higher or lower inflation. For actual figures, use your country's official statistics agency:",
     },

@@ -1,8 +1,10 @@
 // Written for US/UK/EU readers on 2026-11-30. Every figure comes from
 // tools/figures/discount-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { DISCOUNT_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: DISCOUNT_SOURCES,
   h1: "Discount Calculator",
   intro: "Find the sale price, how much you save, and the final price after an extra discount and sales tax or VAT.",
   title: "Discount Calculator - Sale Price, Savings and Stacked Discounts",
@@ -39,7 +41,7 @@ const content: ToolContent = {
         "Sale price = original price × (1 - discount / 100).",
         "Two discounts multiply rather than add: 20% off and then an extra 10% off is 28% off, not 30%.",
         "50% off followed by another 50% off is 75% off, not free.",
-        "Sales tax is charged on the discounted price, so a discount also cuts the tax you pay.",
+        "For a store discount, sales tax is charged on the discounted price, so the discount also cuts the tax you pay.",
         "Applying tax before or after the discount gives the same final price.",
       ],
     },
@@ -148,7 +150,7 @@ const content: ToolContent = {
 
     { h2: "Discounts with sales tax or VAT", id: "tax" },
     {
-      p: "In most of the US, prices on the shelf exclude sales tax, which is added at the register. Tax is charged on what you actually pay, so it is calculated on the discounted price. A $250 jacket at 30% off costs $175.00 before tax; with 8.25% sales tax the final price is <strong>$189.44</strong>, of which $14.44 is tax.",
+      p: "In most of the US, prices on the shelf exclude sales tax, which is added at the register. For a store discount, tax is charged on what you actually pay, so it is calculated on the discounted price. Manufacturer coupons can be different: in New York, for example, sales tax is due on the full price before a manufacturer coupon. A $250 jacket at 30% off costs $175.00 before tax; with 8.25% sales tax the final price is <strong>$189.44</strong>, of which $14.44 is tax.",
     },
     {
       p: "It makes no difference whether the tax or the discount is applied first. $250 plus 8.25% tax, then 30% off, also comes to $189.44, because both steps are multiplications. What does matter is that the tax is not charged on the full price: a discount saves you the tax on the amount taken off as well.",
@@ -175,7 +177,7 @@ const content: ToolContent = {
     {
       ul: [
         "<strong>Adding stacked discounts.</strong> 30% plus an extra 20% is 44% off, not 50%.",
-        "<strong>Working out tax on the original price.</strong> Tax applies to the reduced price, so it falls when the price does.",
+        "<strong>Working out tax on the original price.</strong> For a store discount, tax applies to the reduced price, so it falls when the price does.",
         '<strong>Trusting the "was" price.</strong> A discount is only as real as the original price it is taken from. If an item has rarely sold at its "was" price, the saving is mostly marketing.',
         "<strong>Comparing percent off with money off by feel.</strong> $20 off is better than 15% off on anything under about $133 and worse above it. Run both through the calculator.",
         "<strong>Forgetting shipping and fees.</strong> A bigger discount from a seller that charges more for delivery can still cost you more in total.",
@@ -197,7 +199,7 @@ const content: ToolContent = {
     },
     {
       q: "Is sales tax charged before or after the discount?",
-      a: "Sales tax is charged on the price you actually pay, which is the discounted price. Mathematically, applying the tax first and the discount second gives the same final total, because both are multiplications.",
+      a: "For a store discount, sales tax is charged on the price you actually pay, which is the discounted price. A manufacturer coupon often does not reduce the taxable price. Mathematically, applying the tax first and the discount second gives the same final total, because both are multiplications.",
     },
     {
       q: "Should I add VAT in the UK or Europe?",

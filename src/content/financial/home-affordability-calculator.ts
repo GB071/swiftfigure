@@ -56,7 +56,7 @@ const content: ToolContent = {
 
     { h2: "Debt-to-income ratio explained", id: "dti" },
     {
-      p: "The Consumer Financial Protection Bureau defines your debt-to-income ratio (DTI) as all your monthly debt payments divided by your gross monthly income. In its example, $2,000 of monthly debts on a gross monthly income of $6,000 is a DTI of 33%. Lenders use two versions:",
+      p: "The Consumer Financial Protection Bureau defines your debt-to-income ratio (DTI) as all your monthly debt payments divided by your gross monthly income. In its example, $2,000 of monthly debts on a gross monthly income of $6,000 is a DTI of 33%. Some lenders and loan programs look at two versions:",
     },
     {
       ul: [
@@ -165,7 +165,7 @@ const content: ToolContent = {
     },
     {
       q: "Which debts count in the debt-to-income ratio?",
-      a: "Monthly payments on debts such as car loans, student loans, personal loans and credit card minimums, plus the new housing payment. Everyday bills such as utilities, phone and groceries are not debts and are not included.",
+      a: "Monthly payments on debts such as car loans, student loans, personal loans and credit card minimums, plus the new housing payment. Everyday bills such as utilities, phone and groceries are not usually counted.",
     },
     {
       q: "Is income before or after tax?",

@@ -3,7 +3,7 @@ import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "Meta Description Checker",
-  "intro": "Check meta description length against Google's display limit (~155-160 characters).",
+  "intro": "Check meta description length against the common 155-160 character guideline. Google has no fixed limit; it truncates to fit the screen.",
   "title": "Meta Description Checker - Length &amp; Truncation",
   "ogTitle": "Meta Description Checker - Length &amp; Truncation",
   "description": "Free meta description length checker. See whether your description will be truncated in Google results, with guidance on writing better snippets.",

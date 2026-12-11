@@ -3,8 +3,8 @@
 // UTC midnight, like ./dates.ts.
 //
 // US federal holidays: 5 U.S.C. 6103(a). When a holiday falls on a Saturday
-// the Friday before is the day off; on a Sunday, the Monday after (Executive
-// Order 11582, as applied by OPM). Juneteenth since 2021. Inauguration Day
+// the Friday before is the day off (5 U.S.C. 6103(b)); on a Sunday, the
+// Monday after (Executive Order 11582 section 3(a)), as OPM applies them. Juneteenth since 2021. Inauguration Day
 // (Washington DC area only) is not included.
 //
 // UK bank holidays: the Banking and Financial Dealings Act 1971 and the
@@ -159,9 +159,26 @@ function ukHolidays(y: number, region: HolidayRegion): Holiday[] {
   return list;
 }
 
-/** Public holidays of `region` in year `y`, sorted by date. */
+/**
+ * First year each calendar's rules are complete (2026-12-11). Before it the
+ * rules differ (US: Monday holidays from 1971, Veterans Day back on 11
+ * November from 1978, Martin Luther King Jr. Day from 1986, 5 U.S.C. 6103
+ * notes; UK: the special days list starts in 1995 and Scotland's St Andrew's
+ * Day holiday dates from 2007), so earlier years skip weekends only.
+ */
+export const HOLIDAY_FIRST_YEAR: Record<Exclude<HolidayRegion, "none">, number> = { us: 1986, "uk-ew": 1995, "uk-ni": 1995, "uk-sco": 2007 };
+
+/** First holiday year when a date before it is in use, else null. */
+export function holidayCoverageStart(region: HolidayRegion, earliestYear: number): number | null {
+  if (region === "none") return null;
+  const first = HOLIDAY_FIRST_YEAR[region];
+  return earliestYear < first ? first : null;
+}
+
+/** Public holidays of `region` in year `y`, sorted by date (none before HOLIDAY_FIRST_YEAR). */
 export function holidaysInYear(region: HolidayRegion, y: number): Holiday[] {
   if (region === "none") return [];
+  if (y < HOLIDAY_FIRST_YEAR[region]) return [];
   const list = region === "us" ? usHolidays(y) : ukHolidays(y, region);
   return list.sort((a, b) => a.date.getTime() - b.date.getTime());
 }

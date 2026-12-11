@@ -2,8 +2,10 @@
 // tools/figures/stock-average-calculator.mts. Share prices in the examples
 // are made up and labelled as examples.
 import type { ToolContent } from "@/site/types";
+import { STOCK_AVERAGE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: STOCK_AVERAGE_SOURCES,
   h1: "Stock Average Calculator",
   intro: "Work out the average price you paid per share after buying the same stock, ETF or fund several times, and your gain or loss today.",
   title: "Stock Average Calculator - Average Price Per Share",

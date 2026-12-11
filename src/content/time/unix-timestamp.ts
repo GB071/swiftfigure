@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { UNIX_TIME_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: UNIX_TIME_SOURCES,
   "h1": "Unix Timestamp Converter",
   "intro": "Convert Unix epoch timestamps to dates and back.",
   "title": "Unix Timestamp Converter - Epoch to Date &amp; Back",
@@ -17,7 +19,7 @@ const content: ToolContent = {
     },
     {
       "name": "Check the unit",
-      "text": "Seconds and milliseconds are both supported and auto-detected."
+      "text": "Choose seconds or milliseconds. A 13-digit value entered as seconds shows a hint to switch."
     },
     {
       "name": "Read both forms",
@@ -163,19 +165,19 @@ const content: ToolContent = {
         "rows": [
           [
             "UTC",
-            "2026-09-09 12:26:40"
+            "2026-09-10 00:26:40"
           ],
           [
             "London (BST)",
-            "2026-09-09 13:26:40"
+            "2026-09-10 01:26:40"
           ],
           [
             "New York (EDT)",
-            "2026-09-09 08:26:40"
+            "2026-09-09 20:26:40"
           ],
           [
             "Tokyo (JST)",
-            "2026-09-09 21:26:40"
+            "2026-09-10 09:26:40"
           ]
         ],
         "note": "One instant, five ways of writing it. This is exactly why storing timestamps rather than formatted date strings avoids so many bugs."
@@ -192,7 +194,7 @@ const content: ToolContent = {
       "ul": [
         "This means Unix time is not strictly a count of elapsed SI seconds since the epoch.",
         "During a leap second, the same timestamp value is used twice or a value is skipped, depending on the implementation.",
-        "Most systems handle this by \"smearing\" the extra second across a longer period.",
+        "Some large providers, such as Google, instead \"smear\" the extra second across a longer period, so no value repeats.",
         "For almost all applications this is entirely irrelevant; for high-precision timing it is not."
       ]
     },

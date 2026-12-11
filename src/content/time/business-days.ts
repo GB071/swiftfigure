@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { BUSINESS_DAYS_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: BUSINESS_DAYS_SOURCES,
   "h1": "Business Days Calculator",
   "intro": "Count business days between two dates, or add/subtract business days. Weekends, US or UK public holidays and your own days off are skipped.",
   "title": "Business Days Calculator - Working Days Between Dates",
@@ -149,7 +151,8 @@ const content: ToolContent = {
         "<strong>Some move each year.</strong> Easter is the obvious case, and many countries observe holidays on the following Monday when they fall at a weekend.",
         "<strong>Religious holidays follow different calendars,</strong> so their Gregorian dates shift annually.",
         "<strong>Industries differ.</strong> Banking holidays are not the same as retail closures, and international shipping observes yet another set.",
-        "<strong>One-off holidays are announced late.</strong> Jubilees, a coronation and Scotland's World Cup holiday on 15 June 2026 were all proclaimed a few months ahead. They are added here when proclaimed."
+        "<strong>One-off holidays are announced late.</strong> Jubilees, a coronation and Scotland's World Cup holiday on 15 June 2026 were all proclaimed a few months ahead. They are added here when proclaimed.",
+        "<strong>Older dates.</strong> Holidays are counted from the year today's rules were complete: 1986 for US federal holidays (Martin Luther King Jr. Day), 1995 for England, Wales and Northern Ireland, and 2007 for Scotland (St Andrew's Day). Before then the calculator skips weekends only and says so."
       ]
     },
     {

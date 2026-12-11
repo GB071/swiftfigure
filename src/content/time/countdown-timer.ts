@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { COUNTDOWN_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: COUNTDOWN_SOURCES,
   "h1": "Countdown Timer",
   "intro": "Set a target date and time, watch a live countdown.",
   "title": "Countdown Timer - Live Countdown to Any Date",
@@ -40,7 +42,7 @@ const content: ToolContent = {
         "The countdown is calculated from your device's clock and time zone.",
         "It updates every second while the tab is open.",
         "Background tabs are throttled by browsers, but the elapsed time remains correct.",
-        "Daylight saving transitions can make a countdown appear to jump an hour.",
+        "Across a daylight saving change, the time left differs by an hour from the gap on the wall clock.",
         "For an event with attendees across time zones, always state the zone explicitly."
       ]
     },
@@ -65,7 +67,7 @@ const content: ToolContent = {
       "ul": [
         "<strong>A target of \"9pm\" means 9pm where the viewer is,</strong> unless you specify a zone.",
         "<strong>For a global event,</strong> set the target as an absolute moment and state the zone in the label - \"8pm GMT\" leaves no ambiguity.",
-        "<strong>Daylight saving shifts</strong> can make a countdown appear to gain or lose an hour when the transition occurs between now and the target.",
+        "<strong>Daylight saving shifts</strong> between now and the target make the time left an hour more or less than the wall-clock difference suggests. The countdown itself runs smoothly.",
         "<strong>An incorrect device clock</strong> produces an incorrect countdown, and there is nothing the page can do about it."
       ]
     },
@@ -94,7 +96,7 @@ const content: ToolContent = {
       "p": "Countdowns work because deadlines change behavior. Scarcity and time pressure demonstrably increase conversion, which is why they are used so heavily in e-commerce."
     },
     {
-      "callout": "<strong>A fake countdown is a dark pattern, and increasingly an illegal one.</strong> A timer that resets on refresh, or restarts for every visitor, misrepresents a deadline that does not exist. Consumer protection regulators in the EU, UK and US have taken enforcement action over exactly this. If the deadline is real, a countdown is legitimate and effective. If it is not, do not fabricate one.",
+      "callout": "<strong>A fake countdown is a dark pattern, and increasingly an illegal one.</strong> A timer that resets on refresh, or restarts for every visitor, misrepresents a deadline that does not exist. Regulators have acted on exactly this: the Netherlands consumer authority (ACM) told dozens of online stores in 2023 to stop using misleading countdown timers, and in the UK the CMA took Emma Sleep to court, which admitted in 2026 that its countdown timers broke consumer law. The US FTC lists fake countdown timers as a deceptive dark pattern. If the deadline is real, a countdown is legitimate and effective. If it is not, do not fabricate one.",
       "warn": true
     },
     {
@@ -132,7 +134,7 @@ const content: ToolContent = {
     },
     {
       "q": "What happens during a daylight saving change?",
-      "a": "If the transition falls between now and the target, the countdown may appear to gain or lose an hour, because the number of actual hours between the two moments changes. This is correct behavior, though it can look surprising."
+      "a": "If the transition falls between now and the target, the countdown shows one hour more or less than the clock-time difference suggests, because the clocks move but real time does not. This is correct behavior, though it can look surprising."
     },
     {
       "q": "Can I count down to a past date?",
@@ -140,7 +142,7 @@ const content: ToolContent = {
     },
     {
       "q": "Are countdown timers on shopping sites genuine?",
-      "a": "Often not. A timer that resets when you refresh, or restarts for every visitor, is manufacturing urgency for a deadline that does not exist. Regulators in the EU, UK and US have taken enforcement action over this practice."
+      "a": "Often not. A timer that resets when you refresh, or restarts for every visitor, is manufacturing urgency for a deadline that does not exist. Regulators in the Netherlands and the UK have taken enforcement action over this practice, and the US FTC lists it as a deceptive dark pattern."
     },
     {
       "q": "Why is my countdown showing the wrong time?",

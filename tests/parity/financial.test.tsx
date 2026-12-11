@@ -408,7 +408,9 @@ describe("financial parity: deposits and growth", { timeout: 120_000 }, () => {
   });
 
   it("retirement calculator matches retirement-calculator.html", () => {
-    const outputs = ["corpus", "futureExp", "retYears", "toRet", "sip"];
+    // "sip" (the monthly amount) left out: since 2026-12-11 monthly saving
+    // compounds at (1 + r)^(1/12) - 1, not r / 12 (deliberate-change test below).
+    const outputs = ["corpus", "futureExp", "retYears", "toRet"];
     const base = { age: "30", rage: "60", life: "85", expense: "3000", savings: "0", infl: "6", prerate: "12", postrate: "7" };
     const steps = (v: typeof base) => (Object.keys(base) as (keyof typeof base)[]).map((id) => ({ set: id, value: v[id] }));
     const cases: Case[] = [];
@@ -429,6 +431,14 @@ describe("financial parity: deposits and growth", { timeout: 120_000 }, () => {
     edge("savings cover it", { savings: "5000000" });
     edge("fractional ages", { age: "33.5", rage: "61.25", life: "88.75" });
     expectParity({ legacy: "financial/retirement-calculator.html", Component: RetirementCalculator, outputs, cases });
+  });
+
+  it("retirement calculator: monthly amount compounds at the rate equivalent to the yearly return (deliberate change 2026-12-11)", () => {
+    // Old page: r / 12 for deposits (7% acted as 7.23%) but r for existing
+    // savings. Now both grow at exactly r: the default needs 967.84, not 919.50.
+    const d = reactDriver(RetirementCalculator);
+    expect(d.text("sip")).toBe("$967.84");
+    cleanup();
   });
 
   // The old page showed "$0" a month (or $0 needed) when there were no years

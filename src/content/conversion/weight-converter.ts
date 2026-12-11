@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { WEIGHT_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: WEIGHT_SOURCES,
   "h1": "Weight Converter",
   "intro": "Convert between metric and imperial weight units.",
   "title": "Weight Converter - kg, lb, g, oz, stone, ton",
@@ -364,7 +366,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why do cup measurements differ by ingredient?",
-      "a": "Because a cup measures volume, not mass, and ingredients have different densities. A cup of flour is about 120 g while a cup of sugar is about 200 g. This is exactly why baking by weight gives far more consistent results than baking by cups."
+      "a": "Because a cup measures volume, not mass, and ingredients have different densities. A cup of flour is typically about 120 g while a cup of sugar is about 200 g, and flour varies with how it is scooped. This is exactly why baking by weight gives far more consistent results than baking by cups."
     }
   ],
   "related": [

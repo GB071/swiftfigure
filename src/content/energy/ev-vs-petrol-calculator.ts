@@ -1,10 +1,12 @@
 // Written for US/UK/EU readers on 2026-12-10. Every figure comes from
 // tools/figures/ev-vs-petrol-calculator.mts. All fuel and electricity prices
 // in the examples are labelled as examples, never as current market prices;
-// readers enter their own. No official rates are used, so no sources block.
+// readers enter their own. No official rates are used; the sources cover unit definitions and charging losses.
 import type { ToolContent } from "@/site/types";
+import { EV_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: EV_SOURCES,
   h1: "EV vs Petrol Cost Calculator",
   intro: "Compare what a year of driving costs in petrol or diesel with what an electric car costs to charge, at home or at public chargers.",
   title: "EV vs Petrol Cost Calculator - Charging Cost vs Fuel Cost",
@@ -147,7 +149,7 @@ const content: ToolContent = {
 
     { h2: "Charging losses", id: "losses" },
     {
-      p: "Some of the electricity you pay for is turned into heat in the charger, cable and battery and never moves the car. The calculator starts at 10%, which is an assumption you can change, not a measured figure. It depends on the car, the charger, the weather and how fast you charge. If your car's economy figure comes from your electricity meter or your charger's app, it already includes the losses, so set them to 0%.",
+      p: "Some of the electricity you pay for is turned into heat in the charger, cable and battery and never moves the car. The calculator starts at 10%, which is an assumption you can change, not a measured figure. It depends on the car, the charger, the weather and how fast you charge. If your car's economy figure comes from your electricity meter or your charger's app, it already includes the losses, so set them to 0%. Official ratings such as the US EPA figures are measured at the wall outlet and also include charging losses, so set 0% if you use one. Trip-computer figures do not include them.",
     },
     {
       p: "In the default example, charging costs £571.43 a year with no losses, £601.50 at 5%, £634.92 at 10%, £672.27 at 15% and £714.29 at 20%.",
@@ -183,7 +185,7 @@ const content: ToolContent = {
     },
     {
       q: "Why does the calculator add charging losses?",
-      a: "Not all the electricity you pay for reaches the battery. The calculator starts at 10% as an adjustable assumption. Set it to 0% if your economy figure was measured at the plug.",
+      a: "Not all the electricity you pay for reaches the battery. The calculator starts at 10% as an adjustable assumption. Set it to 0% if your economy figure was measured at the plug, which includes official US EPA ratings.",
     },
     {
       q: "Does the calculator know today's fuel and electricity prices?",

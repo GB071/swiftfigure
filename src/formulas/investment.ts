@@ -1,7 +1,7 @@
 // Investment growth maths, shared by the investment calculator and any script
 // that generates article figures.
 
-import { yearPoints, type GrowthYear } from "./savings";
+import { yearPoints, type GrowthYear } from "./savings.ts";
 
 /** Number of monthly contributions in a term: round(years x 12), never negative. */
 export function contributionMonths(years: number): number {

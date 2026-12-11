@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { CSV_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: CSV_SOURCES,
   "h1": "CSV to JSON",
   "intro": "Convert CSV data to a JSON array of objects. First row is treated as the header.",
   "title": "CSV to JSON Converter - Handles Quoted Fields",

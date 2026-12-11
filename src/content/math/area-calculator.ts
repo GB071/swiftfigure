@@ -82,7 +82,7 @@ const content: ToolContent = {
             "Base and perpendicular height"
           ],
           [
-            "Trapezium",
+            "Trapezoid",
             "A = ½ × (a + b) × h",
             "Both parallel sides and the height"
           ],
@@ -117,7 +117,7 @@ const content: ToolContent = {
         "<strong>Rectangle</strong> 5 m × 3 m: A = 15 m²",
         "<strong>Circle</strong> radius 4 m: A = π × 16 ≈ <strong>50.27 m²</strong>",
         "<strong>Triangle</strong> base 6 m, height 4 m: A = ½ × 6 × 4 = <strong>12 m²</strong>",
-        "<strong>Trapezium</strong> parallel sides 8 m and 5 m, height 4 m: A = ½ × 13 × 4 = <strong>26 m²</strong>",
+        "<strong>Trapezoid</strong> parallel sides 8 m and 5 m, height 4 m: A = ½ × 13 × 4 = <strong>26 m²</strong>",
         "<strong>Triangle with sides 3, 4, 5:</strong> s = 6, A = √(6 × 3 × 2 × 1) = √36 = <strong>6</strong>"
       ]
     },

@@ -4,8 +4,10 @@
 // examples, never as market rates. No lending rules (income multiples,
 // affordability tests) are stated: none were verified at an official source.
 import type { ToolContent } from "@/site/types";
+import { UK_MORTGAGE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: UK_MORTGAGE_SOURCES,
   h1: "UK Mortgage Calculator",
   intro: "Work out your monthly mortgage payments in pounds during a fixed-rate deal and after it ends, with your deposit, loan-to-value and total interest.",
   title: "UK Mortgage Calculator - Repayments, Fixed Deals and LTV",

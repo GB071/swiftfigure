@@ -91,7 +91,7 @@ const content: ToolContent = {
       ],
     },
     {
-      p: "The effective rate is income tax plus Medicare levy (and surcharge) divided by salary. The marginal rate is what they take from the next dollar of salary. It is highest relative to the bracket rate where the offset is being withdrawn: between $37,500 and $45,000 the 15% rate becomes 22% with the 5c offset withdrawal and the Medicare levy, and between $45,000 and $66,667 the 30% rate becomes 33.5%.",
+      p: "The effective rate is income tax plus Medicare levy (and surcharge) divided by salary. The marginal rate is what they take from the next dollar of salary. It is highest relative to the bracket rate where the Medicare levy is being phased in: between $28,011 and $35,013 the levy takes 10c of each extra dollar, so the 15% rate becomes 25%. Where the offset is being withdrawn it is also raised: between $37,500 and $45,000 the 15% rate becomes 22% with the 5c offset withdrawal and the Medicare levy, and between $45,000 and $66,667 the 30% rate becomes 33.5%.",
     },
 
     { h2: "Worked example: a package that includes super", id: "example" },

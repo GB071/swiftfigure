@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { EMAIL_HARVEST_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: EMAIL_HARVEST_SOURCES,
   "h1": "Email Extractor",
   "intro": "Paste any text and get all email addresses. Optionally deduplicate and sort.",
   "title": "Email Extractor - Pull Email Addresses From Text",
@@ -120,7 +122,7 @@ const content: ToolContent = {
       "id": "legal"
     },
     {
-      "callout": "<strong>Extracting addresses from a web page and emailing them is unlawful in most of the world.</strong> GDPR requires a lawful basis for processing personal data, and an email address is personal data. CAN-SPAM in the US specifically prohibits address harvesting. Similar rules apply under PECR in the UK, CASL in Canada and the Privacy Act in Australia. Penalties are substantial and enforcement is real.",
+      "callout": "<strong>Extracting addresses from a web page and emailing them is unlawful in most of the world.</strong> GDPR requires a lawful basis for processing personal data, and an email address is personal data. CAN-SPAM in the US adds aggravated penalties when unlawful commercial email is sent to harvested addresses. Similar rules apply under PECR in the UK, CASL in Canada and the Privacy Act in Australia. Penalties are substantial and enforcement is real.",
       "warn": true
     },
     {
@@ -144,7 +146,7 @@ const content: ToolContent = {
           [
             "United States",
             "CAN-SPAM",
-            "Harvesting is expressly prohibited; aggravated penalties apply"
+            "Aggravated penalties when unlawful email goes to harvested addresses"
           ],
           [
             "Canada",
@@ -197,7 +199,7 @@ const content: ToolContent = {
     },
     {
       "q": "Is it legal to extract email addresses from a website?",
-      "a": "Extracting them may be, but emailing them generally is not. GDPR requires a lawful basis for processing personal data, CAN-SPAM expressly prohibits address harvesting, and CASL and the Australian Spam Act take similar positions. Penalties are significant."
+      "a": "Extracting them may be, but emailing them generally is not. GDPR requires a lawful basis for processing personal data, CAN-SPAM adds aggravated penalties for emailing harvested addresses, and CASL and the Australian Spam Act take similar positions. Penalties are significant."
     },
     {
       "q": "Can I use this to build a marketing list?",

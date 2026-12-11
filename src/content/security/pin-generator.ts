@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { PIN_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: PIN_SOURCES,
   "h1": "PIN Generator",
   "intro": "Generate cryptographically random PIN codes. Avoids weak patterns like 0000, 1234, 1111.",
   "title": "PIN Generator - Secure Random 4, 6 or 8 Digit PINs",
@@ -97,7 +99,7 @@ const content: ToolContent = {
             "Common in date formats"
           ]
         ],
-        "note": "Every PIN in this table would be among an attacker's first attempts. A generated random PIN avoids all of them."
+        "note": "Every PIN in this table would be among an attacker's first attempts. A random PIN is very unlikely to be one of them, and with Avoid weak patterns on, the generator never produces the most common ones: sequences such as 1234, repeated digits such as 0000, years from 1930 to 2029, and keypad lines and corners such as 2580."
       }
     },
     {
@@ -172,7 +174,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "callout": "<strong>Never write a PIN on the card or keep it in the same wallet.</strong> Doing so voids the fraud protection offered by most banks, because it constitutes negligence under the card terms. If a card is stolen along with its PIN, you may be liable for the losses.",
+      "callout": "<strong>Never write a PIN on the card or keep it in the same wallet.</strong> In the UK and EU, a bank can treat that as gross negligence and refuse to refund losses. In the US, Regulation E caps debit card liability at $50 or $500 even if the PIN was written down, but it still makes theft far easier.",
       "warn": true
     },
     {
@@ -200,7 +202,7 @@ const content: ToolContent = {
     },
     {
       "q": "Is this PIN generator random?",
-      "a": "Yes. It uses the browser's cryptographically secure random source rather than an ordinary pseudo-random function, and it avoids generating known weak patterns such as sequences and repeated digits."
+      "a": "Yes. It uses the browser's cryptographically secure random source rather than an ordinary pseudo-random function, and it avoids generating known weak patterns such as sequences, repeated digits, likely birth years and keypad lines."
     },
     {
       "q": "How many combinations does a PIN have?",
@@ -220,7 +222,7 @@ const content: ToolContent = {
     },
     {
       "q": "Can I write my PIN down?",
-      "a": "Not with the card, and not anywhere in the same wallet or bag. Most bank terms treat that as negligence and it can void your fraud protection, leaving you liable. A password manager is a reasonable place to record it if you genuinely cannot memorize it."
+      "a": "Not with the card, and not anywhere in the same wallet or bag. UK and EU banks can treat that as gross negligence and refuse a refund (US rules cap liability regardless, but theft becomes easy). A password manager is a reasonable place to record it if you genuinely cannot memorize it."
     },
     {
       "q": "Should I use the same PIN for all my cards?",

@@ -1,8 +1,10 @@
 // Written for US/UK/EU readers on 2026-11-30. Every figure comes from
 // tools/figures/savings-goal-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { SAVINGS_GOAL_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: SAVINGS_GOAL_SOURCES,
   h1: "Savings Goal Calculator",
   intro: "Find how much to save each month to reach a target by a set date, counting what you have saved and the interest you earn.",
   title: "Savings Goal Calculator - Monthly Savings Needed",
@@ -16,7 +18,7 @@ const content: ToolContent = {
   howto: [
     { name: "Enter your target", text: "Type the amount you want to have saved." },
     { name: "Enter what you have already", text: "Type your current savings toward this goal, or 0." },
-    { name: "Enter the interest rate", text: "Type the yearly rate your savings account pays. Interest is compounded monthly." },
+    { name: "Enter the interest rate", text: "Type the yearly interest rate your savings account pays. Interest is compounded monthly, so use the stated interest rate rather than the APY (US) or AER (UK), which already include compounding." },
     { name: "Set the time", text: "Choose the years and extra months until you need the money." },
     { name: "Read the monthly amount", text: "The calculator shows the monthly deposit needed, the total you put in, the interest earned and a progress table." },
   ],

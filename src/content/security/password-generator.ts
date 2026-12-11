@@ -1,8 +1,10 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 // Entropy and crack-time figures are output of tools/figures/password-strength.mts.
 import type { ToolContent } from "@/site/types";
+import { PASSWORD_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: PASSWORD_SOURCES,
   "h1": "Password Generator",
   "intro": "Generate strong, cryptographically random passwords. Everything happens in your browser - no password ever leaves your device.",
   "title": "Password Generator - Strong Random Passwords",
@@ -134,7 +136,7 @@ const content: ToolContent = {
           [
             "8 random chars, all four sets",
             "~52 bits",
-            "About 2 days"
+            "About 2.5 days"
           ],
           [
             "12 random chars, all four sets",
@@ -223,7 +225,7 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "How long should a password be?",
-      "a": "At least 16 characters for important accounts, and 12 as an absolute minimum elsewhere. Length contributes more to strength than complexity - a 20-character lowercase password is far stronger than a 10-character one using every symbol available."
+      "a": "At least 16 characters for important accounts, and no fewer than 15 for any password used on its own, the minimum in current US government guidance (NIST SP 800-63B). Length contributes more to strength than complexity - a 20-character lowercase password is far stronger than a 10-character one using every symbol available."
     },
     {
       "q": "Are the generated passwords really random?",

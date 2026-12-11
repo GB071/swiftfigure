@@ -66,7 +66,7 @@ const content: ToolContent = {
         head: ["Plan", "Who is on it", "Threshold a year", "You repay", "Interest", "Written off after"],
         rows: [
           ["Plan 1", "England or Wales before September 2012, Northern Ireland", "£26,900", "9%", "4.1%", "25 years"],
-          ["Plan 2", "England or Wales, September 2012 to July 2023", "£29,385", "9%", "4.1% to 6%", "30 years"],
+          ["Plan 2", "England, September 2012 to July 2023, or Wales from September 2012", "£29,385", "9%", "4.1% to 6%", "30 years"],
           ["Plan 4", "Scotland", "£33,795", "9%", "4.1%", "30 years"],
           ["Plan 5", "England, courses from August 2023", "£25,000", "9%", "4.1%", "40 years"],
           ["Postgraduate Loan", "Master's or doctoral loan, England or Wales", "£21,000", "6%", "6%", "30 years"],
@@ -106,7 +106,7 @@ const content: ToolContent = {
           ["£60,000", "£248.25", "£229.61", "£196.54", "£262.50", "£195.00"],
         ],
         num: [0, 1, 2, 3, 4, 5],
-        note: "2026/27 thresholds, yearly salary divided by 12. Payroll uses a monthly threshold (for example £2,448 for Plan 2), so a payslip can differ by a few pence. If you have a Postgraduate Loan and another plan, you repay both.",
+        note: "2026/27 thresholds, yearly salary divided by 12. Payroll uses a monthly threshold (£2,448.75 for Plan 2) and rounds each deduction down to a whole pound, so the deduction on a payslip can be up to £1 a month less than this figure. If you have a Postgraduate Loan and another plan, you repay both.",
       },
     },
 

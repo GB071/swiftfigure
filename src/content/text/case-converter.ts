@@ -8,7 +8,7 @@ const content: ToolContent = {
   "ogTitle": "Case Converter - Upper, Lower, Title, camelCase",
   "description": "Free text case converter. Switch between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and kebab-case instantly.",
   "keywords": "case converter, uppercase to lowercase, title case converter, camelCase converter, snake case, kebab case, text case",
-  "features": "Seven case styles including programming conventions, instant conversion",
+  "features": "Ten case styles including programming conventions, instant conversion",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
@@ -30,7 +30,7 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "Changing the capitalization of text by hand is tedious and error-prone, particularly for anything longer than a line. This converter applies seven common case styles instantly, including the naming conventions used in programming."
+      "lead": "Changing the capitalization of text by hand is tedious and error-prone, particularly for anything longer than a line. This converter applies ten case styles instantly, including the naming conventions used in programming."
     },
     {
       "takeaways": [

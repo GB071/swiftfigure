@@ -10,7 +10,8 @@ const base = {
   age: 30, retireAge: 65, lifeExpectancy: 85, monthlyExpense: 3000, saved: 0,
   inflationPct: 3, preReturnPct: 7, postReturnPct: 5, monthlySaving: null, yearlyWithdrawal: null,
 };
-const r = 0.07 / 12;
+// The monthly rate that compounds to 7% a year (one convention since 2026-12-11).
+const r = 1.07 ** (1 / 12) - 1;
 /** Monthly saving at the start of each month for 35 years, compounding monthly. */
 const fvSaving = (m: number) => m * ((Math.pow(1 + r, 420) - 1) / r) * (1 + r);
 /** Present value at 65 of withdrawals at the end of years 1..k, W today's money rising at 3% from age 30. */

@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { TIME_ZONE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: TIME_ZONE_SOURCES,
   "h1": "World Clock",
   "intro": "Live time in major cities. Add any IANA time zone. Choices persist locally.",
   "title": "World Clock - Live Time in Cities Worldwide",
@@ -218,7 +220,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why do cities in the same country show different times?",
-      "a": "Because large countries span multiple time zones - the United States has six and Russia eleven. Others take the opposite approach: China spans five geographic zones but uses a single official time throughout."
+      "a": "Because large countries span multiple time zones - the 50 US states use six and Russia eleven. Others take the opposite approach: China spans five geographic zones but uses a single official time throughout."
     },
     {
       "q": "Why does the difference between two cities change during the year?",
@@ -234,7 +236,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why is it a different day in some cities?",
-      "a": "Because the world spans more than 24 hours of offsets once daylight saving is included. Friday evening in Los Angeles is already Saturday afternoon in Sydney, which is a common source of scheduling confusion."
+      "a": "Because official offsets run from 12 hours behind UTC to 14 hours ahead, a spread of 26 hours. Friday evening in Los Angeles is already Saturday afternoon in Sydney, which is a common source of scheduling confusion."
     },
     {
       "q": "Is the time accurate?",

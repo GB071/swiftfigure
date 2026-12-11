@@ -178,7 +178,7 @@ const content: ToolContent = {
         "<strong>Salary only.</strong> No box 2 (substantial shareholding) or box 3 (savings and investments) income, no partner, and no other income in box 1.",
         "<strong>No deductions.</strong> Mortgage interest, pension contributions withheld by your employer and other deductions would lower taxable income; they are not included.",
         "<strong>Two credits only.</strong> Other credits, such as those for parents or for people over state pension age, are not included. Credits are capped at the tax and national insurance due; the rules that sometimes pay out unused credit are not modelled.",
-        "<strong>Health insurance.</strong> The premium you pay to your health insurer, and the income-related health insurance contribution, are not deducted.",
+        "<strong>Health insurance.</strong> The premium you pay to your health insurer is not deducted. The income-related health insurance contribution (Zvw) is paid by the employer for employees, so it does not come off your salary.",
         "<strong>Annual calculation.</strong> Payroll works month by month, so individual payslips, especially the month holiday allowance is paid, differ from the average. Your final tax is settled through the annual tax return.",
         "<strong>Tax year 2026.</strong> Rates and credits change every 1 January; this page will be updated for 2027 once the new figures are final.",
       ],

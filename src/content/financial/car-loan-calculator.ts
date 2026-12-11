@@ -2,8 +2,10 @@
 // Rewritten for US/UK/EU readers on 2026-11-30. Every figure comes from
 // tools/figures/car-loan-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { CAR_LOAN_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: CAR_LOAN_SOURCES,
   "h1": "Car Loan Calculator",
   "intro": "Calculate your monthly car loan payment and the total cost of borrowing.",
   "title": "Car Loan Calculator - Monthly Car Payment",

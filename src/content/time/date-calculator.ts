@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { CALENDAR_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: CALENDAR_SOURCES,
   "h1": "Date Calculator",
   "intro": "Find the duration between two dates or add/subtract days to find a date.",
   "title": "Date Calculator - Days Between Dates &amp; Add Days",

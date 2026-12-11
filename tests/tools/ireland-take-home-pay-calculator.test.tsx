@@ -71,6 +71,22 @@ describe("Ireland tax formula (2027)", () => {
   });
 });
 
+describe("Employee Tax Credit cap (Revenue: capped at 20% of PAYE income below the threshold)", () => {
+  const couple = (partnerGross: number) =>
+    ieTakeHome({ status: "married2", gross: 60000, partnerGross, pensionPct: 0, age: "40" });
+  it("a partner on 5,000 gets a 1,000 credit, not 2,125", () => {
+    // Band 55,500 + 5,000 = 60,500; taxable 65,000: 60,500 x 20% + 4,500 x 40% = 13,900.
+    // Credits: married 4,250 + 2,125 + 5,000 x 20% = 7,375, so tax 6,525.
+    expect(couple(5000).incomeTax).toBeCloseTo(6525, 6);
+  });
+  it("the full credit from 10,625 (2,125 / 20%)", () => {
+    // Band 66,125; taxable 70,625: 13,225 + 1,800 = 15,025 - (4,250 + 4,250) = 6,525.
+    expect(couple(10625).incomeTax).toBeCloseTo(6525, 6);
+    // 20,000: band 75,500; taxable 80,000: 15,100 + 1,800 = 16,900 - 8,500 = 8,400.
+    expect(couple(20000).incomeTax).toBeCloseTo(8400, 6);
+  });
+});
+
 describe("Ireland take-home component", () => {
   function mount() {
     const { container } = render(<Calculator />);

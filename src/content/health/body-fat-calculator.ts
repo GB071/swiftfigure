@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { BODY_FAT_SOURCES } from "@/formulas/health";
 
 const content: ToolContent = {
+  sources: BODY_FAT_SOURCES,
   "h1": "Body Fat Calculator",
   "intro": "Estimate body fat percentage using the US Navy circumference method.",
   "title": "Body Fat Calculator - US Navy Tape Method",
@@ -64,10 +66,10 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "<strong>Neck.</strong> Just below the larynx, with the tape sloping slightly downward at the front. Do not flare the shoulders.",
+        "<strong>Neck.</strong> Just below the larynx (Adam's apple), with the tape as level as possible. Look straight ahead with relaxed shoulders.",
         "<strong>Waist (men).</strong> At the navel, at the end of a normal exhale. Do not suck in.",
         "<strong>Waist (women).</strong> At the narrowest point of the torso, usually above the navel.",
-        "<strong>Hips (women).</strong> At the widest point of the buttocks, feet together.",
+        "<strong>Hips (women).</strong> Over the greatest protrusion of the buttocks, seen from the side, with the tape level.",
         "<strong>Height.</strong> Without shoes, standing straight against a wall."
       ]
     },
@@ -82,16 +84,16 @@ const content: ToolContent = {
       "h3": "For men"
     },
     {
-      "formula": "%BF = 495 / [1.0324 - 0.19077 × log<sub>10</sub>(waist - neck) + 0.15456 × log<sub>10</sub>(height)] - 450"
+      "formula": "%BF = 86.010 × log<sub>10</sub>(waist - neck) - 70.041 × log<sub>10</sub>(height) + 36.76"
     },
     {
       "h3": "For women"
     },
     {
-      "formula": "%BF = 495 / [1.29579 - 0.35004 × log<sub>10</sub>(waist + hip - neck) + 0.22100 × log<sub>10</sub>(height)] - 450"
+      "formula": "%BF = 163.205 × log<sub>10</sub>(waist + hip - neck) - 97.684 × log<sub>10</sub>(height) - 78.387"
     },
     {
-      "p": "All measurements are in centimeters. Fat mass is then body fat percentage multiplied by weight, and lean mass is whatever remains. The female formula includes hip circumference because women store proportionally more fat around the hips and thighs, which the male formula would otherwise miss entirely."
+      "p": "All measurements are in inches; the calculator converts centimeters for you. These are the equations the US Navy uses: rounded to a whole number, they give every figure in the body fat tables of the Navy's assessment guide. A metric version based on body density is also widely copied online, but it is a slightly different fit and can give a result up to about 1.5 points away. Fat mass is then body fat percentage multiplied by weight, and lean mass is whatever remains. The female formula includes hip circumference because women store proportionally more fat around the hips and thighs, which the male formula would otherwise miss entirely."
     },
     {
       "h2": "Body fat categories",

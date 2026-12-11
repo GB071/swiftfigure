@@ -91,6 +91,11 @@ describe("car and personal loan pages", () => {
     expect(Math.abs(pv - 9500)).toBeLessThan(2); // APR shown to 2 decimals
     expect(apr).toBeGreaterThan(15);
     expect(apr).toBeLessThan(16);
+    // UK/EU APR: the same rate per payment compounded over 12 months
+    // (independent of our formula: (1 + i)^12 - 1 from the US figure).
+    const uk = parseFloat(read(c, "apr-uk")!);
+    expect(Math.abs(uk - ((1 + apr / 1200) ** 12 - 1) * 100)).toBeLessThan(0.01);
+    expect(read(c, "apr-uk")).toBe("16.77%");
     unmount();
   });
 });

@@ -36,7 +36,7 @@ const content: ToolContent = {
     {
       takeaways: [
         "A single person pays 20% income tax on the first €46,500 and 40% above that; married couples and civil partners get a €55,500 band, more with two incomes.",
-        "Tax credits come off the tax bill: €2,125 personal credit (€4,250 for a married couple) and €2,125 employee credit for each earner.",
+        "Tax credits come off the tax bill: €2,125 personal credit (€4,250 for a married couple) and €2,125 employee credit for each earner (20% of their pay if they earn under €10,625).",
         "USC is 0.5%, 2%, 3% and 8% in bands, but nothing at all if your income is €13,000 or less.",
         "Employee PRSI is 4.35% of all pay until 30 September 2027 and 4.5% from 1 October 2027, with nothing to pay on €352 a week or less.",
         "Pension contributions get income tax relief at your highest rate, but no relief from USC or PRSI.",
@@ -47,7 +47,7 @@ const content: ToolContent = {
     {
       steps: [
         "<strong>Enter your gross salary.</strong> Use your yearly pay before tax and before any pension contribution.",
-        "<strong>Choose your tax status.</strong> Single covers single, widowed and surviving civil partners. Married couples and civil partners are taxed together here (joint assessment), with one income or two.",
+        "<strong>Choose your tax status.</strong> Single uses the single person's rate band and credit; widowed people and surviving civil partners get a higher credit, which is not included. Married couples and civil partners are taxed together here (joint assessment), with one income or two.",
         "<strong>For two incomes, enter your partner's salary.</strong> The results are then for both of you together.",
         "<strong>Add a pension contribution if you pay one.</strong> Open More options and enter it as a percentage of salary, with your age band, which sets how much gets tax relief.",
         "<strong>Read the breakdown.</strong> The table below the calculator shows each deduction per year, per month and per week, plus take-home pay at other salaries.",
@@ -210,7 +210,7 @@ const content: ToolContent = {
         "<strong>Budget 2027 rates.</strong> The income tax bands, credits and USC bands are those announced in Budget 2027 for 2027. They take effect once the Finance Act is passed; the calculator will be updated if anything changes.",
         "<strong>Annual calculation.</strong> Payroll works per pay period with cumulative tax credits and cut-off points. With steady pay the totals match closely; PRSI here uses yearly pay divided by 52.",
         "<strong>PAYE employee, Class A PRSI.</strong> No self-employed income, no Earned Income Credit, no rental or investment income, and no public servants on other PRSI classes.",
-        "<strong>Only the credits shown.</strong> The Single Person Child Carer Credit, Home Carer Credit, rent credit, medical expenses and other reliefs are not included, so your tax may be lower.",
+        "<strong>Only the credits shown.</strong> The Single Person Child Carer Credit, the higher credit for widowed people and surviving civil partners, Home Carer Credit, rent credit, medical expenses and other reliefs are not included, so your tax may be lower.",
         "<strong>Standard USC rates.</strong> Some people, such as medical card holders and people aged 70 or over, can pay reduced USC rates, which are not modelled.",
         "<strong>Joint assessment.</strong> Couples are taxed together here; other ways of being assessed are not modelled.",
       ],

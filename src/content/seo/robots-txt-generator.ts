@@ -1,10 +1,12 @@
 import type { ToolContent } from "@/site/types";
+import { ROBOTS_SOURCES } from "@/formulas/tool-sources";
 
 /** Show a file in a formula box: escaped, line breaks kept. */
 const code = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").trimEnd().split("\n").join("<br>");
 
 // Examples below are output of tools/figures/robots-txt-generator.mts.
 const content: ToolContent = {
+  sources: ROBOTS_SOURCES,
   h1: "Robots.txt Generator",
   intro: "Build a valid robots.txt file with rules per crawler, Allow and Disallow paths, crawl-delay and sitemap links.",
   title: "Robots.txt Generator - Create a robots.txt File Free",

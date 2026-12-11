@@ -17,11 +17,13 @@ describe("business parity", { timeout: 120_000 }, () => {
   it("freelance rate matches freelance-rate.html", () => {
     const cases: Case[] = [];
     for (const target of ["0", "50000", "80000", "250000.5"])
-      for (const expenses of ["0", "6000"])
+      // Expenses 0 only: with expenses the formula changed on purpose (see the
+      // next test), so the old page is no longer the reference.
+      for (const expenses of ["0"])
         for (const taxPct of ["0", "25", "42.5"])
           for (const [weeks, hours] of [["48", "25"], ["52", "40"], ["30", "12"]])
             cases.push(setAll({ target, expenses, taxPct, weeks, hours }));
-    const base = { target: "80000", expenses: "6000", taxPct: "25", weeks: "48", hours: "25" };
+    const base = { target: "80000", expenses: "0", taxPct: "25", weeks: "48", hours: "25" };
     cases.push(
       setAll({ ...base, target: "" }, "empty target"),
       setAll({ ...base, expenses: "" }, "empty expenses"),
@@ -46,9 +48,18 @@ describe("business parity", { timeout: 120_000 }, () => {
     };
     const MSG = "Tax rate must be at least 0% and below 100%.";
     for (const t of ["100", "120", "-5"]) expect(read(t), t).toEqual({ notice: MSG, out: ["-", "-", "1200 hrs", "-", "-"] });
-    // Just below 100% is allowed: (80000 + 6000) / 0.01 = 8,600,000 gross, / 1200 h = 7,166.67/h.
-    expect(read("99")).toEqual({ notice: null, out: ["$7,166.67/h", "$8,600,000.00", "1200 hrs", "$57,333.33", "$286,666.67"] });
+    // Just below 100% is allowed: 80000 / 0.01 + 6000 = 8,006,000 gross, / 1200 h = 6,671.67/h.
+    expect(read("99")).toEqual({ notice: null, out: ["$6,671.67/h", "$8,006,000.00", "1200 hrs", "$53,373.33", "$266,866.67"] });
     expect(read("25").notice).toBeNull();
+  });
+
+  it("freelance rate taxes profit, not expenses (deliberate change 2026-12-11)", () => {
+    // The old page grossed tax up on expenses too: (80,000 + 6,000) / 0.75 = 114,666.67.
+    // Tax is charged on profit after expenses: 80,000 / 0.75 + 6,000 = 112,666.67.
+    const d = reactDriver(FreelanceRate);
+    for (const [id, v] of Object.entries({ target: "80000", expenses: "6000", taxPct: "25", weeks: "48", hours: "25" })) d.set(id, v);
+    expect(["rate", "gross", "daily", "proj"].map((id) => d.text(id))).toEqual(["$93.89/h", "$112,666.67", "$751.11", "$3,755.56"]);
+    cleanup();
   });
 
   it("profit margin matches profit-margin.html", () => {

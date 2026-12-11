@@ -2,8 +2,10 @@
 // Worked examples and tables switched to US/UK-scale dollar figures on
 // 2026-11-30; every figure comes from tools/figures/salary-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { SALARY_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: SALARY_SOURCES,
   "h1": "Salary Calculator",
   "intro": "Convert salary between hourly, daily, weekly, monthly and annual.",
   "title": "Salary Calculator - Hourly, Daily, Monthly, Yearly",
@@ -44,7 +46,7 @@ const content: ToolContent = {
     {
       "takeaways": [
         "Annual pay = hourly rate × hours per week × weeks per year.",
-        "The standard full-time assumption is 40 hours × 52 weeks = 2,080 hours a year.",
+        "The standard full-time assumption is 40 hours × 52 weeks = 2,080 hours a year. US federal pay rules divide an annual salary by 2,087 hours instead.",
         "Monthly pay is annual ÷ 12, not weekly × 4 - there are about 4.33 weeks in a month.",
         "These are gross figures; tax and deductions come out separately.",
         "Always compare offers on hourly rate, since that is the only measure that accounts for hours worked."
@@ -55,7 +57,7 @@ const content: ToolContent = {
       "id": "formulas"
     },
     {
-      "formula": "Annual = Hourly × Hours per week × Weeks per year<br><br>Hourly = Annual ÷ (Hours per week × Weeks per year)<br><br>Monthly = Annual ÷ 12<br><br>Weekly = Annual ÷ Weeks per year<br><br>Daily = Hourly × Hours per day"
+      "formula": "Annual = Hourly × Hours per week × Weeks per year<br><br>Hourly = Annual ÷ (Hours per week × Weeks per year)<br><br>Monthly = Annual ÷ 12<br><br>Weekly = Annual ÷ Weeks per year<br><br>Daily = Weekly ÷ 5 (the calculator assumes a five-day week)"
     },
     {
       "callout": "<strong>A month is not four weeks.</strong> There are 52 weeks in a year and 12 months, so the average month is about 4.33 weeks. Multiplying weekly pay by 4 understates monthly pay by roughly 8%, which over a year is nearly a month's salary.",

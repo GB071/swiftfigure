@@ -48,5 +48,8 @@ export function vatFractionOfGross(ratePct: number): number {
 export const VAT_SOURCES = {
   review: { checked: "2026-11-30", by: "2027-11-30", rates: "UK VAT rates (20%, 5% and 0%)" },
   note: "UK VAT rates used for the 20%, 5% and 0% presets, checked 30 November 2026. Rates for other countries are entered by hand.",
-  links: [{ label: "VAT rates", publisher: "GOV.UK", url: "https://www.gov.uk/vat-rates" }],
+  links: [
+    { label: "VAT rates", publisher: "GOV.UK", url: "https://www.gov.uk/vat-rates" },
+    { label: "VAT rates (EU VAT Directive)", publisher: "European Commission", url: "https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/vat-rates_en" },
+  ],
 };

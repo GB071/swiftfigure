@@ -38,7 +38,7 @@ const content: ToolContent = {
     {
       "takeaways": [
         "Use lowercase letters, numbers and hyphens only.",
-        "Hyphens separate words for search engines; underscores do not.",
+        "Google recommends hyphens rather than underscores to separate words.",
         "Keep slugs short - three to five meaningful words is usually enough.",
         "Remove stop words unless they change the meaning.",
         "Never change a published slug without setting up a 301 redirect."

@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { LENGTH_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: LENGTH_SOURCES,
   "h1": "Length Converter",
   "intro": "Convert between metric and imperial length units.",
   "title": "Length Converter - m, cm, km, ft, in, mi, yd",
@@ -274,7 +276,7 @@ const content: ToolContent = {
         "<strong>Micron (micrometer)</strong> - one millionth of a meter, used for filtration and machining tolerances.",
         "<strong>Nanometer</strong> - one billionth of a meter, used for wavelengths and semiconductors.",
         "<strong>Light-year</strong> - the distance light travels in a year, about 9.46 trillion km.",
-        "<strong>Astronomical unit</strong> - the mean Earth-Sun distance, about 149.6 million km.",
+        "<strong>Astronomical unit</strong> - roughly the average Earth-Sun distance, fixed since 2012 at exactly 149,597,870,700 m (about 149.6 million km).",
         "<strong>Hand</strong> - 4 inches, still standard for measuring horses."
       ]
     },

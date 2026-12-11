@@ -3,7 +3,7 @@ import type { ToolContent } from "@/site/types";
 
 const content: ToolContent = {
   "h1": "Keyword Density Checker",
-  "intro": "Find the most-used words and phrases in your content. Aim for 1-2% on primary keyword.",
+  "intro": "Find the most-used words and phrases in your content, and spot accidental repetition. There is no target percentage to aim for.",
   "title": "Keyword Density Checker - Words, 2-Grams &amp; 3-Grams",
   "ogTitle": "Keyword Density Checker",
   "description": "Free keyword density checker. Analyze the most frequent words and phrases in your content, with honest guidance on what density actually means.",

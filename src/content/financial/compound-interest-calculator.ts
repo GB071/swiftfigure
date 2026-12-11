@@ -2,8 +2,10 @@
 // Rewritten for US/UK/EU readers 2026-11-30. Every figure comes from
 // tools/figures/compound-interest-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { COMPOUND_INTEREST_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: COMPOUND_INTEREST_SOURCES,
   h1: "Compound Interest Calculator",
   intro: "See how your money grows with compound interest at any frequency, with or without monthly additions.",
   title: "Compound Interest Calculator - Daily to Yearly",

@@ -120,7 +120,7 @@ const content: ToolContent = {
     { h2: "Before you pay extra", id: "before" },
     {
       ul: [
-        "<strong>Check for a prepayment penalty.</strong> Your loan documents and Closing Disclosure say whether the loan has one. Under federal rules (Regulation Z), a penalty is allowed only on a fixed-rate qualified mortgage that is not a higher-priced loan, never after the first three years, and at most 2% of the amount prepaid in the first two years and 1% in the third. On a $10,000 prepayment that is at most $200, then $100.",
+        "<strong>Check for a prepayment penalty.</strong> Your loan documents and Closing Disclosure say whether the loan has one. For loans applied for on or after 10 January 2014, federal rules (Regulation Z) allow a penalty only on a fixed-rate qualified mortgage that is not a higher-priced loan, never after the first three years, and at most 2% of the amount prepaid in the first two years and 1% in the third. On a $10,000 prepayment that is at most $200, then $100.",
         "<strong>Mark extra payments as principal.</strong> Ask your servicer how to make sure extra money reduces principal rather than being held for the next payment.",
         "<strong>Keep an emergency fund first.</strong> Money paid into a mortgage is hard to get back out without selling or borrowing again.",
         "<strong>Compare with other debts.</strong> Credit card or other debt at a higher rate usually costs more than the mortgage, so paying it first saves more.",
@@ -144,7 +144,7 @@ const content: ToolContent = {
     },
     {
       q: "Is there a penalty for paying off a mortgage early?",
-      a: "Most loans have none, but check yours. Federal rules allow a prepayment penalty only on certain fixed-rate qualified mortgages, only in the first three years, and at most 2% of the amount prepaid in years one and two and 1% in year three.",
+      a: "Not all mortgages have one, so check yours. For loans applied for since 10 January 2014, federal rules allow a prepayment penalty only on certain fixed-rate qualified mortgages, only in the first three years, and at most 2% of the amount prepaid in years one and two and 1% in year three.",
     },
     {
       q: "Does the calculator include taxes and insurance?",

@@ -109,6 +109,12 @@ export type RetirementInput = {
  * annuity at the real post-retirement rate) and the monthly investment
  * (annuity due at the pre-retirement rate) that covers the shortfall after
  * existing savings grow.
+ *
+ * One convention for the pre-retirement return: it is an annual rate, and
+ * monthly saving compounds at the equivalent monthly rate (1 + r)^(1/12) - 1,
+ * so savings and monthly deposits both grow by exactly r a year (as on the
+ * 401(k) page). Until 2026-12-11 monthly saving used r / 12, which made 7%
+ * act as 7.23% for deposits but 7% for existing savings.
  */
 export function retirementPlan(x: RetirementInput) {
   const infl = x.inflationPct / 100;
@@ -124,7 +130,7 @@ export function retirementPlan(x: RetirementInput) {
       : (futureExpense * 12 * (1 - Math.pow(1 + realRate, -yearsInRetirement))) / realRate;
   const savedAtRetirement = x.saved * Math.pow(1 + pre, yearsToRetire);
   const shortfall = Math.max(0, needed - savedAtRetirement);
-  const r = pre / 12;
+  const r = Math.pow(1 + pre, 1 / 12) - 1;
   const n = yearsToRetire * 12;
   let monthly = r === 0 ? (n ? shortfall / n : 0) : (shortfall * r) / ((Math.pow(1 + r, n) - 1) * (1 + r));
   if (!isFinite(monthly)) monthly = 0;
@@ -322,7 +328,7 @@ export function retirementDrawdown(x: DrawdownInput) {
 
   let lump = x.saved;
   let added = 0;
-  const r = pre / 12;
+  const r = Math.pow(1 + pre, 1 / 12) - 1; // the same monthly rate as retirementPlan
   for (let y = 1; y <= yearsToRetire; y++) {
     const start = lump + added;
     lump *= 1 + pre;
@@ -370,6 +376,7 @@ export const RETIREMENT_SOURCES = {
   links: [
     { label: "Roth IRAs", publisher: "IRS", url: "https://www.irs.gov/retirement-plans/roth-iras" },
     { label: "Personal pensions: how you can take your pension", publisher: "GOV.UK", url: "https://www.gov.uk/personal-pensions-your-rights/how-you-can-take-pension" },
+    { label: "Pensions Tax Manual PTM028000: normal minimum pension age", publisher: "HMRC", url: "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm028000" },
     { label: "The new State Pension: what you'll get", publisher: "GOV.UK", url: "https://www.gov.uk/new-state-pension/what-youll-get" },
     { label: "The new State Pension", publisher: "GOV.UK", url: "https://www.gov.uk/new-state-pension" },
   ],

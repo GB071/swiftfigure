@@ -51,7 +51,7 @@ const content: ToolContent = {
         "<strong>Sale price.</strong> What you received, after commissions and selling costs.",
         "<strong>How long you owned it.</strong> Count from the day after you bought it to the day you sold it. More than one year is long-term.",
         "<strong>Filing status and other income.</strong> Enter your wages, pension, interest and other income for the year before deductions. The calculator subtracts the standard deduction, or your itemized deductions if you enter a larger figure under More options.",
-        "<strong>Net Investment Income Tax.</strong> Tick it under More options if your income plus the gain is over $200,000 (single or head of household) or $250,000 (married filing jointly).",
+        "<strong>Net Investment Income Tax.</strong> Tick it under More options if your income plus the gain is over $200,000 (single or head of household) or $250,000 (married filing jointly or qualifying surviving spouse).",
       ],
     },
 
@@ -72,7 +72,7 @@ const content: ToolContent = {
       },
     },
     {
-      p: "Because the standard deduction comes off first, a single filer with no itemized deductions pays 0% on long-term gains as long as total income including the gain stays at or below <strong>$65,550</strong>. For a married couple filing jointly the figure is <strong>$131,100</strong>, and for head of household <strong>$90,350</strong>.",
+      p: "Because the standard deduction comes off first, a single filer with no itemized deductions pays 0% on long-term gains as long as total income including the gain stays at or below <strong>$65,550</strong>. For a married couple filing jointly the figure is <strong>$131,100</strong>, and for head of household <strong>$90,350</strong>. These use the basic standard deduction; people aged 65 or over or blind get a larger one, so their limit is higher (enter the larger deduction in the Itemized deductions box).",
     },
     {
       p: "Short-term gains are added to your other income and taxed at the ordinary 2026 rates of 10%, 12%, 22%, 24%, 32%, 35% and 37%.",
@@ -141,7 +141,7 @@ const content: ToolContent = {
     {
       ul: [
         "<strong>State tax.</strong> Not included. Check your state's rules.",
-        "<strong>Special rates.</strong> Gains on collectibles (coins, art, precious metals) are taxed at up to 28%, and the part of a real estate gain from depreciation (unrecaptured section 1250 gain) at up to 25%. This calculator uses the ordinary long-term rates.",
+        "<strong>Special rates.</strong> Gains on collectibles (coins, art, precious metals) and the taxable part of a gain on qualified small business stock (section 1202) are taxed at up to 28%, and the part of a real estate gain from depreciation (unrecaptured section 1250 gain) at up to 25%. This calculator uses the ordinary long-term rates.",
         "<strong>Home sales.</strong> Gains on your main home can be partly excluded if you qualify; enter only the taxable part of the gain.",
         "<strong>Other gains and losses.</strong> The calculator treats this as your only sale in the year. If you have other gains or losses, net them first.",
         "<strong>Married filing separately</strong> is not offered.",
@@ -165,11 +165,11 @@ const content: ToolContent = {
     },
     {
       q: "Can I pay 0% capital gains tax?",
-      a: "Yes, if your taxable income including the gain stays within the 0% band: $49,450 for single filers, $98,900 for married couples filing jointly and $66,200 for heads of household in 2026. With the standard deduction that is total income of up to $65,550, $131,100 and $90,350.",
+      a: "Yes, if your taxable income including the gain stays within the 0% band: $49,450 for single filers, $98,900 for married couples filing jointly and $66,200 for heads of household in 2026. With the basic standard deduction (under 65 and not blind) that is total income of up to $65,550, $131,100 and $90,350; older or blind filers have a higher limit.",
     },
     {
       q: "What is the Net Investment Income Tax?",
-      a: "An extra 3.8% on investment income, including capital gains, when your modified adjusted gross income is over $200,000 (single or head of household) or $250,000 (married filing jointly). It applies to the smaller of your investment income and the amount over the threshold.",
+      a: "An extra 3.8% on investment income, including capital gains, when your modified adjusted gross income is over $200,000 (single or head of household) or $250,000 (married filing jointly or qualifying surviving spouse). It applies to the smaller of your investment income and the amount over the threshold.",
     },
     {
       q: "What if I sold at a loss?",

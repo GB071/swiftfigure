@@ -53,5 +53,6 @@ console.log("\nMonthly saving instead of the required amount");
 for (const monthlySaving of [500, 750, 1000, 1250, 1500]) console.log(monthlySaving, dd({ monthlySaving }));
 console.log("\nYearly withdrawal (today's money) with the required saving");
 for (const yearlyWithdrawal of [30000, 33000, 36000, 40000, 45000]) console.log(yearlyWithdrawal, dd({ yearlyWithdrawal }));
-console.log("\nReturn during retirement, required saving at 5%, fixed $920/month");
-for (const postReturnPct of [3, 4, 5, 6]) console.log(postReturnPct, dd({ postReturnPct, monthlySaving: 920 }));
+const required = retirementPlan(base).monthly;
+console.log(`\nReturn during retirement, fixed at the required saving for 5% (${f(required)}/month)`);
+for (const postReturnPct of [3, 4, 5, 6]) console.log(postReturnPct, dd({ postReturnPct, monthlySaving: required }));

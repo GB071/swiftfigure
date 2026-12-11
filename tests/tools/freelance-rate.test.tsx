@@ -77,7 +77,7 @@ describe("rate to salary tab", () => {
 
   it("opens on Salary to rate, unchanged", () => {
     const d = mount();
-    expect(d.text("#rate")).toBe("$95.56/h");
+    expect(d.text("#rate")).toBe("$93.89/h");
     expect(d.q("#salary")).toBeNull();
     expect(shareUrl()).toBe(window.location.origin + "/");
   });

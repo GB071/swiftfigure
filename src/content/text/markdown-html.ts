@@ -79,7 +79,7 @@ const content: ToolContent = {
           [
             "Bold italic",
             "***text***",
-            "&lt;strong&gt;&lt;em&gt;text&lt;/em&gt;&lt;/strong&gt;"
+            "&lt;em&gt;&lt;strong&gt;text&lt;/strong&gt;&lt;/em&gt;"
           ],
           [
             "Link",
@@ -165,7 +165,7 @@ const content: ToolContent = {
             "Text[^1] with [^1]: the note below"
           ]
         ],
-        "note": "These are extensions, not part of the original Markdown or of CommonMark. Support varies by renderer, so check before relying on them outside GitHub. This converter follows CommonMark and supports all of these GitHub extras: tables, task lists, strikethrough and automatic links. As in CommonMark, a single line break inside a paragraph is a soft wrap; end the line with two spaces or a backslash for a &lt;br&gt;."
+        "note": "These are extensions, not part of the original Markdown or of CommonMark. Support varies by renderer, so check before relying on them outside GitHub. This converter follows CommonMark and supports these GitHub extras: tables, task lists, strikethrough and automatic links. Footnotes are not converted. As in CommonMark, a single line break inside a paragraph is a soft wrap; end the line with two spaces or a backslash for a &lt;br&gt;."
       }
     },
     {

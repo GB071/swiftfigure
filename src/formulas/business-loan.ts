@@ -12,7 +12,10 @@
 // Effective rate: the yearly rate at which the payments, discounted back to
 // today, equal the money the borrower actually receives (the loan amount
 // minus a fee paid upfront). It is quoted the same way as the loan rate
-// (rate per payment × payments per year), like a US APR. Found by bisection.
+// (rate per payment × payments per year), like a US APR (Regulation Z,
+// Appendix J). Found by bisection. The UK and EU quote APR as an annual
+// effective rate instead (the same rate per payment compounded over a year:
+// (1 + i)^payments per year - 1), so the same loan has a higher UK/EU APR.
 
 import { amortizingLoan } from "./loan.ts";
 
@@ -96,8 +99,12 @@ export function businessLoan(i: BusinessLoanInput) {
   const totalCost = totalPaid + (financed ? 0 : fee);
   /** Interest plus fee: what borrowing costs beyond the amount borrowed. */
   const costOfBorrowing = totalCost - i.amount;
-  const effectiveRatePct = solveRatePerPeriod(received, payment, n) * perYear * 100;
-  return { n, perYear, fee, principal, received, payment, totalPaid, interest, totalCost, costOfBorrowing, effectiveRatePct };
+  const ratePerPayment = solveRatePerPeriod(received, payment, n);
+  /** APR the US way: rate per payment × payments per year. */
+  const effectiveRatePct = ratePerPayment * perYear * 100;
+  /** APR the UK and EU way: rate per payment compounded over a year. */
+  const effectiveAnnualPct = (Math.pow(1 + ratePerPayment, perYear) - 1) * 100;
+  return { n, perYear, fee, principal, received, payment, totalPaid, interest, totalCost, costOfBorrowing, effectiveRatePct, effectiveAnnualPct };
 }
 
 export type BusinessLoanYear = { year: number; principalPaid: number; interestPaid: number; balance: number };

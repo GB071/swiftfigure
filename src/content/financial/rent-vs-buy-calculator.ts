@@ -181,7 +181,7 @@ const content: ToolContent = {
     },
     {
       q: "What are yearly owner costs?",
-      a: "Costs a renter usually does not pay: upkeep and repairs, homeowners or buildings insurance and property tax. The calculator takes them together as one percentage of the home's value each year.",
+      a: "Costs a renter usually does not pay: upkeep and repairs, homeowners or buildings insurance and, in the US, property tax. In the UK, council tax is paid by whoever lives in the home, renter or owner, so leave it out. The calculator takes them together as one percentage of the home's value each year.",
     },
     {
       q: "Does the calculator include tax?",

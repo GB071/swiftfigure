@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { TEMPERATURE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: TEMPERATURE_SOURCES,
   "h1": "Temperature Converter",
   "intro": "Convert between °C, °F, K and °R.",
   "title": "Temperature Converter - Celsius, Fahrenheit, Kelvin",
@@ -255,8 +257,8 @@ const content: ToolContent = {
         "<strong>Normal body temperature</strong> is about 37°C / 98.6°F, though healthy readings range roughly 36.1-37.2°C.",
         "<strong>Fever</strong> is generally taken as above 38°C / 100.4°F.",
         "<strong>Comfortable room temperature</strong> is around 20-22°C / 68-72°F.",
-        "<strong>Refrigerators</strong> should sit at or below 4°C / 40°F, freezers at about -18°C / 0°F (0°F is exactly -17.78°C).",
-        "<strong>Baking</strong> commonly runs 180-200°C / 350-400°F.",
+        "<strong>Refrigerators</strong> should sit at or below 40°F (4°C), as the US FDA puts it, freezers at about -18°C / 0°F (0°F is exactly -17.78°C).",
+        "<strong>Baking</strong> commonly runs 180-200°C, about 350-400°F (exactly 356-392°F).",
         "<strong>Water boils at 100°C at sea level,</strong> but lower as altitude increases - around 93°C at 2,000 m."
       ]
     }
@@ -284,7 +286,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why does Kelvin not use a degree symbol?",
-      "a": "Because it is an absolute scale rather than a relative one. The correct form is 300 K, not 300 °K. This was formalized when the kelvin was defined as an SI base unit."
+      "a": "Because the international units conference (CGPM) renamed the unit in 1967: it had been the degree Kelvin (°K) and became the kelvin, symbol K. The correct form is 300 K, not 300 °K."
     },
     {
       "q": "What is absolute zero?",

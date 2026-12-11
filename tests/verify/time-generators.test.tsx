@@ -30,7 +30,7 @@ import TodoList from "@/calculators/productivity/todo-list";
 import ProsCons from "@/calculators/productivity/pros-cons";
 
 import { parseDay } from "@/formulas/dates";
-import { easterSunday, holidayMap, holidaysInYear } from "@/formulas/holidays";
+import { easterSunday, holidayCoverageStart, holidayMap, holidaysInYear } from "@/formulas/holidays";
 import { bizAdd, bizCount, clockDate, clockHHMM, clockHHMMSS, convertZoned, convertZonedInfo, countdownParts, fmtZoned, isValidZone, PICKER_ZONES, relTime, tzOffset, zonedToUtc, zoneLabel } from "@/formulas/time";
 import { decimalHours, durationBetween, formatDuration, formatTime12, formatTime24, parseTime, readDuration, shiftTime } from "@/formulas/duration";
 import { QRErrorCorrectLevel, QRTooLongError, drawQR, makeQR, qrMatrix, qrPayload, type ECName, type QRFields } from "@/formulas/qrcode";
@@ -235,6 +235,18 @@ describe("business days: holiday rules", () => {
       for (let y = 2021; y <= 2029; y++) got.push(...holidaysInYear(r, y).map((h) => iso(h.date)));
       expect(got.sort(), k).toEqual([...feed[k]].sort());
     }
+  });
+
+  it("holiday calendars start when today's rules were complete (added 2026-12-11)", () => {
+    // MLK Day was first observed in 1986 (5 U.S.C. 6103 notes); St Andrew's
+    // Day became a Scottish bank holiday in 2007.
+    expect(holidaysInYear("us", 1985)).toEqual([]);
+    expect(holidaysInYear("us", 1986).map((h) => iso(h.date))).toContain("1986-01-20");
+    expect(holidaysInYear("uk-sco", 2006)).toEqual([]);
+    expect(holidaysInYear("uk-ew", 1995).length).toBeGreaterThan(0);
+    expect(holidayCoverageStart("us", 1985)).toBe(1986);
+    expect(holidayCoverageStart("us", 1986)).toBeNull();
+    expect(holidayCoverageStart("none", 1900)).toBeNull();
   });
 
   it("US federal holidays follow 5 U.S.C. 6103 and the weekend rule", () => {

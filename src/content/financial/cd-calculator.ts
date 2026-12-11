@@ -1,8 +1,10 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 // Article figures come from tools/figures/cd-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { CD_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: CD_SOURCES,
   "h1": "CD Calculator",
   "intro": "Find the maturity value and interest earned on a certificate of deposit, fixed-rate savings bond or term deposit.",
   "title": "CD Calculator - Certificate of Deposit Maturity Value",

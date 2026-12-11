@@ -3,8 +3,10 @@
 // times, example ratings) are output of tools/figures/password-strength.mts,
 // which uses the checker's own functions.
 import type { ToolContent } from "@/site/types";
+import { PASSWORD_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: PASSWORD_SOURCES,
   "h1": "Password Strength Checker",
   "intro": "Test how guessable your password is. Checked entirely in your browser - your password is never sent anywhere.",
   "title": "Password Strength Checker - How Guessable Is It?",

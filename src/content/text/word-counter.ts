@@ -186,13 +186,13 @@ const content: ToolContent = {
           ],
           [
             "LinkedIn post",
-            "1,300 characters",
-            "Truncated with a \"see more\" link earlier"
+            "3,000 characters",
+            "Collapsed behind a \"see more\" link after about 210"
           ],
           [
             "Blog post",
             "800-2,000 words",
-            "Longer pieces tend to rank better"
+            "Length should fit the topic; Google has no preferred word count"
           ],
           [
             "News article",

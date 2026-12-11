@@ -77,14 +77,9 @@ const content: ToolContent = {
             "Line 1 ⏎ Line 2"
           ],
           [
-            "Join broken lines",
-            "a sentence bro[newline]ken up",
+            "Join lines",
+            "a sentence[newline]broken up",
             "a sentence broken up"
-          ],
-          [
-            "Space before punctuation",
-            "Hello , world !",
-            "Hello, world!"
           ]
         ]
       }
@@ -137,7 +132,7 @@ const content: ToolContent = {
           [
             "Line separator",
             "U+2028",
-            "Breaks JavaScript string literals"
+            "Broke JavaScript string literals before ES2019; still trips some older tools"
           ],
           [
             "Ideographic space",
@@ -176,7 +171,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why does text copied from a PDF look broken?",
-      "a": "Because PDFs store text positioned on a page rather than as flowing paragraphs. Copying preserves the layout line breaks as real line breaks, so sentences arrive chopped up mid-word. Joining broken lines while preserving genuine paragraph breaks fixes it."
+      "a": "Because PDFs store text positioned on a page rather than as flowing paragraphs. Copying preserves the layout line breaks as real line breaks, so sentences arrive chopped up mid-word. Joining the lines turns each line break into a space, which repairs the sentences. It also joins paragraphs, so run it one paragraph at a time if you need to keep them."
     },
     {
       "q": "Should I use one space or two after a full stop?",

@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { AGE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: AGE_SOURCES,
   "h1": "Age Calculator",
   "intro": "Calculate your exact age in years, months and days, your age in total months, weeks and days, and the time to your next birthday.",
   "title": "Age Calculator - Exact Age in Years, Months, Days",
@@ -33,7 +35,7 @@ const content: ToolContent = {
       "lead": "Calculating an exact age sounds trivial and is surprisingly fiddly. Subtracting the birth year from the current year gives an answer that is wrong for roughly half the year, and months contain different numbers of days, so \"one month later\" is not a fixed quantity."
     },
     {
-      "p": "This calculator does it properly. It counts complete years first, then complete months from the last birthday, then the remaining days - which is the same convention used on official forms and in most legal contexts."
+      "p": "This calculator does it properly. It counts complete years first, then complete months from the last birthday, then the remaining days - the everyday convention. Some legal rules differ: US Social Security, for example, treats an age as reached the day before the birthday."
     },
     {
       "takeaways": [
@@ -153,7 +155,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "p": "So 1900 was not a leap year, but 2000 was. The rule keeps the calendar aligned with the solar year, which is about 365.2425 days."
+      "p": "So 1900 was not a leap year, but 2000 was. The rule makes the average calendar year 365.2425 days, within about half a minute of the solar year (about 365.2422 days)."
     },
     {
       "callout": "<strong>Birthdays on 29 February.</strong> People born on a leap day - sometimes called leaplings - have a real birthday only once every four years. In common years the birthday is conventionally observed on 28 February or 1 March (this calculator uses 28 February, for both the age and the next birthday), and different jurisdictions take different views for legal purposes such as reaching the age of majority."

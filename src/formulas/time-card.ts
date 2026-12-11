@@ -116,5 +116,9 @@ export function decodeDays(s: string): DayStrings[] | null {
 export const TIME_CARD_SOURCES = {
   review: { checked: "2026-12-05", by: "2027-12-05" },
   note: "The US overtime rule is summarized in general terms; exemptions and state laws can change what applies to you. Checked 2026-12-05.",
-  links: [{ label: "Overtime Pay", publisher: "U.S. Department of Labor, Wage and Hour Division", url: "https://www.dol.gov/agencies/whd/overtime" }],
+  links: [
+    { label: "Overtime Pay", publisher: "U.S. Department of Labor, Wage and Hour Division", url: "https://www.dol.gov/agencies/whd/overtime" },
+    { label: "29 CFR 785.18: rest periods", publisher: "US Code of Federal Regulations, via Cornell LII", url: "https://www.law.cornell.edu/cfr/text/29/785.18" },
+    { label: "29 CFR 778.105: determining the workweek", publisher: "US Code of Federal Regulations, via Cornell LII", url: "https://www.law.cornell.edu/cfr/text/29/778.105" },
+  ],
 } as const;

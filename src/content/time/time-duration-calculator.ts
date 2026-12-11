@@ -1,8 +1,10 @@
 // Written for US/UK/EU readers on 2026-11-30. Every figure comes from
 // tools/figures/time-duration-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { TIME_DURATION_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: TIME_DURATION_SOURCES,
   h1: "Time Duration Calculator",
   intro: "Work out the hours and minutes between two times, add or subtract time, and total up a timesheet.",
   title: "Time Duration Calculator - Hours Between Two Times",
@@ -139,7 +141,7 @@ const content: ToolContent = {
     {
       ul: [
         "<strong>Same start and end time.</strong> On the same day this is 0 h 0 min. With \"Ends the next day\" ticked it is exactly 24 h 0 min.",
-        "<strong>Midnight is 00:00.</strong> On a 12-hour clock it is 12:00 AM, and noon is 12:00 PM. The full day from 00:00 to 23:59 is 23 h 59 min.",
+        "<strong>Midnight is 00:00.</strong> On a 12-hour clock it is usually written 12:00 AM, and noon 12:00 PM, though NIST notes these are ambiguous; 24-hour time avoids the problem. The full day from 00:00 to 23:59 is 23 h 59 min.",
         "<strong>Periods longer than a day.</strong> The duration mode covers up to 24 hours. For longer spans, add or subtract whole days with the add mode, or use the <a href=\"/time/date-calculator\">date calculator</a>.",
         "<strong>Daylight saving changes.</strong> On the night the clocks change, a shift that crosses the change is an hour longer or shorter than the clock times suggest. The calculator uses clock times and does not adjust for this.",
         "<strong>Adding many hours.</strong> 30 hours after 18:00 is 00:00 two days later, and the calculator labels it \"+2 days\".",

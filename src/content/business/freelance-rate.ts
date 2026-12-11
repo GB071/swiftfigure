@@ -3,8 +3,10 @@
 // 2026-11-30; every figure comes from tools/figures/freelance-rate.mts.
 // Rate to salary section added 2026-12-10, figures from the same script.
 import type { ToolContent } from "@/site/types";
+import { FREELANCE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: FREELANCE_SOURCES,
   "h1": "Freelance Hourly Rate",
   "intro": "Reverse-calculate the hourly rate you need to charge to hit your take-home target, or turn a day or hourly rate into a yearly salary.",
   "title": "Freelance Rate Calculator - Set Your Hourly Rate",
@@ -45,7 +47,7 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "The most common mistake in freelance pricing is taking a former salary, dividing by 2,080 hours, and quoting that as an hourly rate. It produces a number that is roughly half of what is actually needed - and it is the single biggest reason capable freelancers struggle financially."
+      "lead": "The most common mistake in freelance pricing is taking a former salary, dividing by 2,080 hours, and quoting that as an hourly rate. It produces a number that is often a third to a half of what is actually needed - and it is the single biggest reason capable freelancers struggle financially."
     },
     {
       "p": "Three things break that calculation. You pay your own business expenses. You pay tax that an employer previously handled, often at a higher effective rate. And crucially, you cannot bill for anywhere near every hour you work - sales, admin, invoicing, learning and unpaid proposals all consume time that no client pays for."
@@ -55,9 +57,9 @@ const content: ToolContent = {
     },
     {
       "takeaways": [
-        "Rate = (target take-home + expenses) ÷ (1 - tax rate) ÷ billable hours.",
-        "Billable hours are typically 50-60% of working hours, not 100%.",
-        "A former salary divided by 2,080 hours is roughly half the rate you need.",
+        "Rate = (target take-home ÷ (1 - tax rate) + expenses) ÷ billable hours.",
+        "Billable hours are often only 50-75% of working hours, not 100% (a rough working assumption).",
+        "A former salary divided by 2,080 hours is often a third to a half of the rate you need.",
         "Every unbilled hour must be paid for by the hours you do bill.",
         "Raising your rate is almost always easier than finding more hours."
       ]
@@ -67,10 +69,10 @@ const content: ToolContent = {
       "id": "formula"
     },
     {
-      "formula": "Gross needed = (Target take-home + Annual expenses) ÷ (1 - Tax rate)<br><br>Billable hours = Working weeks × Billable hours per week<br><br>Hourly rate = Gross needed ÷ Billable hours"
+      "formula": "Gross needed = Target take-home ÷ (1 - Tax rate) + Annual expenses<br><br>Billable hours = Working weeks × Billable hours per week<br><br>Hourly rate = Gross needed ÷ Billable hours"
     },
     {
-      "p": "Note the order. Expenses are added before tax is applied, because you must earn enough to cover both. Dividing by (1 - tax rate) grosses the figure up so that what remains after tax is what you actually wanted."
+      "p": "Note the order. Tax is charged on your profit after allowable business expenses, so only the take-home target is grossed up: dividing it by (1 - tax rate) gives the profit you need before tax, and the expenses are then added on top. Use an effective tax rate on profit, including self-employment contributions."
     },
     {
       "h2": "Worked example",
@@ -81,14 +83,14 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "Gross needed = ($75,000 + $12,000) ÷ 0.75 = <strong>$116,000</strong>",
+        "Gross needed = $75,000 ÷ 0.75 + $12,000 = $100,000 + $12,000 = <strong>$112,000</strong>",
         "Billable hours = 46 × 25 = <strong>1,150 hours</strong>",
-        "Hourly rate = $116,000 ÷ 1,150 ≈ <strong>$101 per hour</strong> ($100.87)",
-        "Day rate (8 hours) ≈ <strong>$807</strong>"
+        "Hourly rate = $112,000 ÷ 1,150 ≈ <strong>$97 per hour</strong> ($97.39)",
+        "Day rate (8 hours) ≈ <strong>$779</strong>"
       ]
     },
     {
-      "p": "Compare that with the naive calculation: $75,000 ÷ 2,080 = $36 an hour. The correct rate is nearly three times higher - and the naive figure would leave this freelancer badly short."
+      "p": "Compare that with the naive calculation: $75,000 ÷ 2,080 = $36 an hour. The correct rate is about 2.7 times higher - and the naive figure would leave this freelancer badly short."
     },
     {
       "h2": "Rate to salary: what a rate is worth",
@@ -162,7 +164,7 @@ const content: ToolContent = {
             "No"
           ]
         ],
-        "note": "That is 40 hours worked and 25 billed - a 62.5% utilization rate, which is a healthy figure for an established freelancer. New freelancers are often below 50%."
+        "note": "That is 40 hours worked and 25 billed - a 62.5% utilization rate, a reasonable working assumption for an established freelancer. New freelancers are often lower."
       }
     },
     {
@@ -203,7 +205,7 @@ const content: ToolContent = {
         "rows": [
           [
             "Paid holiday",
-            "4-6 weeks",
+            "At least 5.6 weeks in the UK; none required by US law",
             "Unpaid time off - build it into working weeks"
           ],
           [
@@ -213,7 +215,7 @@ const content: ToolContent = {
           ],
           [
             "Employer pension contribution",
-            "5-12% of salary",
+            "At least 3% of qualifying earnings in the UK; often more",
             "Fund your own retirement"
           ],
           [
@@ -305,7 +307,7 @@ const content: ToolContent = {
     },
     {
       "q": "How do I calculate my freelance hourly rate?",
-      "a": "Add your target take-home pay to your annual business expenses, divide by one minus your tax rate to gross it up, then divide by your realistic annual billable hours. The billable hours figure is the one people get wrong most often."
+      "a": "Divide your target take-home pay by one minus your tax rate to gross it up (tax is charged on profit after expenses), add your annual business expenses, then divide by your realistic annual billable hours. The billable hours figure is the one people get wrong most often."
     },
     {
       "q": "Why can I not just divide my old salary by 2,080?",
@@ -313,7 +315,7 @@ const content: ToolContent = {
     },
     {
       "q": "How many hours a week can I actually bill?",
-      "a": "Most established freelancers bill 25 to 30 hours out of a 40-hour week, a utilization rate of about 60 to 75 percent. New freelancers are frequently below 50 percent because sales and marketing consume more time. Sales, admin, invoicing and learning are all unbillable but unavoidable."
+      "a": "As a rough working assumption, an established freelancer might bill 25 to 30 hours out of a 40-hour week, a utilization rate of about 60 to 75 percent. New freelancers are frequently below 50 percent because sales and marketing consume more time. Sales, admin, invoicing and learning are all unbillable but unavoidable."
     },
     {
       "q": "How many weeks a year should I plan to work?",

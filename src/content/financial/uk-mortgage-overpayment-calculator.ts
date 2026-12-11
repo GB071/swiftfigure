@@ -7,8 +7,10 @@
 // official source (FCA, MoneyHelper) could be fetched on 2026-12-10 to cite
 // a general rule, so the article says to check the mortgage offer.
 import type { ToolContent } from "@/site/types";
+import { UK_OVERPAYMENT_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: UK_OVERPAYMENT_SOURCES,
   h1: "UK Mortgage Overpayment Calculator",
   intro: "See how much interest and time you could save by overpaying your mortgage each month or with a lump sum, and whether you would pay an early repayment charge.",
   title: "Mortgage Overpayment Calculator UK - Allowance and ERC",

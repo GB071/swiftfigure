@@ -49,7 +49,7 @@ const content: ToolContent = {
       "p": "The pattern looks for a scheme, followed by a host, followed by an optional path, query and fragment:"
     },
     {
-      "formula": "https?:\\/\\/[^\\s\"'&lt;&gt;)]+"
+      "formula": "\\b(?:https?:\\/\\/|www\\.)[^\\s\"'&lt;&gt;]+"
     },
     {
       "table": {
@@ -81,8 +81,8 @@ const content: ToolContent = {
           ],
           [
             "www.example.com",
-            "Not matched",
-            "No scheme"
+            "Matched",
+            "Starts with www."
           ],
           [
             "ftp://files.example.com",
@@ -245,7 +245,7 @@ const content: ToolContent = {
     },
     {
       "q": "Will it find URLs without http or https?",
-      "a": "No. Bare hostnames such as www.example.com are not matched, because requiring a scheme avoids enormous numbers of false positives from ordinary text containing dots. Add the scheme first if you need those included."
+      "a": "Links starting with www. are matched, such as www.example.com. Other bare hostnames such as example.com are not, because matching every word with a dot would pick up enormous numbers of false positives from ordinary text."
     },
     {
       "q": "Does it check whether the links work?",

@@ -522,6 +522,9 @@ describe("security/pin-generator", () => {
   it("weak-pattern list catches the documented 4-digit PINs and any all-same-digit PIN", () => {
     for (const p of ["1234", "0000", "1111", "1212", "4321", "2000", "666666", "88888888"]) expect(isWeakPin(p), p).toBe(true);
     expect(isWeakPin("8341")).toBe(false);
+    // Added 2026-12-11: likely birth years and keypad lines and corners.
+    for (const p of ["1930", "1987", "2029", "2580", "0852", "1470", "3690", "1397", "3179"]) expect(isWeakPin(p), p).toBe(true);
+    for (const p of ["1929", "2030", "2581", "198700"]) expect(isWeakPin(p), p).toBe(false);
   });
   it("re-draws when 'avoid weak' is on and the draw is weak", () => {
     const seq = [1, 2, 3, 4, 8, 3, 4, 1];

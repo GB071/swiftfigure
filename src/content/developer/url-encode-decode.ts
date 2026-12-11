@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { URL_ENCODE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: URL_ENCODE_SOURCES,
   "h1": "URL Encoder / Decoder",
   "intro": "Convert special characters to percent-encoding (e.g., space becomes %20) and back.",
   "title": "URL Encoder &amp; Decoder - Percent Encoding",

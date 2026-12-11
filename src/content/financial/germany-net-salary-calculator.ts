@@ -187,7 +187,7 @@ const content: ToolContent = {
     { h2: "Assumptions and how payroll differs", id: "assumptions" },
     {
       ul: [
-        "<strong>Annual income tax, tax class I.</strong> The calculator works out the income tax for the year for a single person, as in a tax assessment. Monthly payroll uses the wage tax procedure, which estimates deductions with a flat allowance (Vorsorgepauschale) instead of your actual contributions, so a payslip can differ. Tax classes III, IV and V for married couples are not covered.",
+        "<strong>Annual income tax, tax class I.</strong> The calculator works out the income tax for the year for a single person, as in a tax assessment. Monthly payroll uses the wage tax procedure, which estimates deductions with an allowance (Vorsorgepauschale) worked out from your pay and standard contribution rates instead of your actual contributions, so a payslip can differ. Tax classes III, IV and V for married couples are not covered.",
         "<strong>No child allowances in the tax.</strong> Children change long-term care insurance only. Child benefit (Kindergeld) is not added, and child allowances, which can lower the solidarity surcharge and church tax, are not applied.",
         "<strong>Statutory health insurance.</strong> It assumes you are in the public system (GKV) with a right to sick pay. Above €77,400 a year you may be able to choose private insurance, which works differently.",
         "<strong>Full contributions.</strong> Pay of €2,000 a month or less falls in the transition band (Ubergangsbereich) with lower employee contributions, and minijobs have their own rules. Neither is modeled, so low salaries show contributions that are too high.",
@@ -220,7 +220,7 @@ const content: ToolContent = {
     },
     {
       q: "Why is my payslip different from the calculator?",
-      a: "Payroll uses the monthly wage tax procedure for your tax class, which estimates your deductions with a flat allowance, and it may use a different additional health rate. The calculator works out the annual income tax for tax class I. Any difference in income tax is settled when you file a tax return.",
+      a: "Payroll uses the monthly wage tax procedure for your tax class, which estimates your deductions with an allowance worked out from your pay and standard contribution rates, and it may use a different additional health rate. The calculator works out the annual income tax for tax class I. Any difference in income tax is settled when you file a tax return.",
     },
     {
       q: "Does the calculator cover tax classes III, IV and V?",

@@ -138,7 +138,7 @@ const content: ToolContent = {
             "20 years",
             "100%",
             "3.53%",
-            "Poor - likely below inflation"
+            "Weak - little above inflation"
           ]
         ],
         "note": "Any advertised return quoted without a time period should be treated with suspicion. It is the single easiest way to make an ordinary result look remarkable."
@@ -170,7 +170,7 @@ const content: ToolContent = {
       "p": "Inflation quietly erodes returns, and the effect over long periods is large."
     },
     {
-      "formula": "Real return ≈ [(1 + nominal) ÷ (1 + inflation)] - 1"
+      "formula": "Real return = [(1 + nominal) ÷ (1 + inflation)] - 1"
     },
     {
       "table": {
@@ -237,7 +237,7 @@ const content: ToolContent = {
     },
     {
       "q": "What is a good ROI?",
-      "a": "It depends entirely on the timeframe and the risk taken. As a rough benchmark, long-run equity market returns have averaged around 10 to 12 percent a year, so a CAGR meaningfully above that involved either significant risk or considerable luck. Always compare annualized figures, not total returns."
+      "a": "It depends entirely on the timeframe and the risk taken. Compare it with what a low-risk alternative, such as a savings account, would have paid over the same period, and with inflation: a high return usually came with high risk. Always compare annualized figures, not total returns."
     },
     {
       "q": "Can ROI be negative?",

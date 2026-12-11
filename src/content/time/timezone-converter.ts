@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { TIME_ZONE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: TIME_ZONE_SOURCES,
   "h1": "Time Zone Converter",
   "intro": "Convert any time between time zones. DST is handled automatically.",
   "title": "Time Zone Converter - Compare Times Across Zones",
@@ -152,11 +154,11 @@ const content: ToolContent = {
             "-"
           ]
         ],
-        "note": "The EU and US change on different dates, so for a few weeks each spring and autumn the difference between London and New York is four hours rather than the usual five."
+        "note": "The UK and EU change on different dates from the US, so for two or three weeks each spring and one week each autumn the difference between London and New York is four hours rather than the usual five."
       }
     },
     {
-      "callout": "<strong>The three-week window that catches everyone out.</strong> The US moves to daylight saving in early March; the EU in late March. During that gap the London-to-New York difference is four hours instead of five, and recurring calendar invites created before the change land an hour out. Naming the zone rather than the offset is what prevents this.",
+      "callout": "<strong>The spring window that catches everyone out.</strong> The US moves to daylight saving on the second Sunday in March; the UK and EU on the last Sunday in March, two or three weeks later. During that gap the London-to-New York difference is four hours instead of five, and recurring calendar invites created before the change land an hour out. Naming the zone rather than the offset is what prevents this.",
       "warn": true
     },
     {
@@ -233,7 +235,7 @@ const content: ToolContent = {
     },
     {
       "q": "Why does the difference between London and New York change?",
-      "a": "Because the US and EU switch to daylight saving on different dates. The US changes in early March and the EU in late March, so for roughly three weeks each spring the difference is four hours instead of the usual five."
+      "a": "Because the US and the UK and EU switch on different dates. The US changes on the second Sunday in March and the UK and EU on the last Sunday in March, so for two or three weeks each spring (and one week each autumn) the difference is four hours instead of the usual five."
     },
     {
       "q": "Should I use time zone abbreviations?",

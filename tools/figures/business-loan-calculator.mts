@@ -15,7 +15,7 @@ const base: BusinessLoanInput = { amount: 100000, ratePct: 9, years: 5, frequenc
 const show = (label: string, i: BusinessLoanInput, s = "$") => {
   const r = businessLoan(i);
   console.log(
-    `${label}: ${m(i.amount, s)} at ${i.ratePct}% for ${fmtNum(i.years, 2)} y, ${i.frequency}, fee ${i.fee}${i.feeType === "percent" ? "%" : ""} ${i.feePaid} -> n ${r.n} | payment ${m(r.payment, s)} | fee ${m(r.fee, s)} | principal ${m(r.principal, s)} | received ${m(r.received, s)} | interest ${m(r.interest, s)} | total paid ${m(r.totalPaid, s)} | TOTAL COST ${m(r.totalCost, s)} | cost of borrowing ${m(r.costOfBorrowing, s)} | effective ${fmtNum(r.effectiveRatePct, 2)}%`,
+    `${label}: ${m(i.amount, s)} at ${i.ratePct}% for ${fmtNum(i.years, 2)} y, ${i.frequency}, fee ${i.fee}${i.feeType === "percent" ? "%" : ""} ${i.feePaid} -> n ${r.n} | payment ${m(r.payment, s)} | fee ${m(r.fee, s)} | principal ${m(r.principal, s)} | received ${m(r.received, s)} | interest ${m(r.interest, s)} | total paid ${m(r.totalPaid, s)} | TOTAL COST ${m(r.totalCost, s)} | cost of borrowing ${m(r.costOfBorrowing, s)} | effective ${fmtNum(r.effectiveRatePct, 2)}% | UK/EU ${fmtNum(r.effectiveAnnualPct, 2)}%`,
   );
   return r;
 };

@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { UUID_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: UUID_SOURCES,
   "h1": "UUID Generator (v4)",
   "intro": "Generate cryptographically random UUIDs. Useful as primary keys, request IDs, file names.",
   "title": "UUID Generator - Random v4 UUIDs in Bulk",

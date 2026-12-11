@@ -2,8 +2,10 @@
 // Rewritten for US/UK/EU readers on 2026-11-30. Every figure comes from
 // tools/figures/loan-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { LOAN_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: LOAN_SOURCES,
   "h1": "Loan Calculator",
   "intro": "Work out the monthly payment, total interest and total cost of any loan.",
   "title": "Loan Calculator - Monthly Payment &amp; Total Interest",

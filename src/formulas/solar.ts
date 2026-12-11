@@ -30,6 +30,7 @@ export const SOLAR_SOURCES = {
   links: [
     { label: "Residential Clean Energy Credit", publisher: "IRS", url: "https://www.irs.gov/credits-deductions/residential-clean-energy-credit" },
     { label: "VAT on energy-saving materials and heating equipment (VAT Notice 708/6)", publisher: "GOV.UK", url: "https://www.gov.uk/guidance/vat-on-energy-saving-materials-and-heating-equipment-notice-7086" },
+    { label: "Photovoltaic degradation rates: an analytical review (median 0.5% a year)", publisher: "US Department of Energy (OSTI), NREL", url: "https://www.osti.gov/biblio/1045052" },
   ],
 };
 

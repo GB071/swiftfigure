@@ -1,8 +1,10 @@
 // Written for US/UK/EU readers on 2026-11-30. Every figure comes from
 // tools/figures/credit-card-payoff-calculator.mts.
 import type { ToolContent } from "@/site/types";
+import { CREDIT_CARD_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: CREDIT_CARD_SOURCES,
   h1: "Credit Card Payoff Calculator",
   intro: "See how long it takes to clear a credit card balance and how much interest you pay, or the monthly payment needed to clear it by a date.",
   title: "Credit Card Payoff Calculator - Time and Interest",

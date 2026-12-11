@@ -131,7 +131,7 @@ const content: ToolContent = {
     },
     {
       "ul": [
-        "<strong>Automatic termination at 78%.</strong> The servicer must end PMI on the date the balance is first scheduled to reach 78% of the home's original value, based on the original amortization schedule, provided you are current on payments. Because it uses the original schedule, extra payments do not bring this date forward.",
+        "<strong>Automatic termination at 78%.</strong> The servicer must end PMI on the date the balance is first scheduled to reach 78% of the home's original value, based on the original amortization schedule, provided you are current on payments. Because it uses the original schedule, extra payments do not bring this date forward. The 78% and 80% rules do not apply to loans the lender classes as high risk; on those, PMI must still end at the midpoint of the loan term.",
         "<strong>Cancellation on request at 80%.</strong> You can ask in writing to cancel PMI once the balance is scheduled to reach 80% of the original value, or earlier if extra payments bring the actual balance down to 80%. You need a good payment history, and the lender can require evidence that the home has not lost value and that there are no second liens.",
         "<strong>Final termination at the midpoint.</strong> PMI must end the month after the midpoint of the loan's amortization period, for example after 15 years of a 30-year loan, even if the balance is still above 78%."
       ]
@@ -293,7 +293,7 @@ const content: ToolContent = {
     },
     {
       "q": "When does PMI come off my mortgage?",
-      "a": "Under the US Homeowners Protection Act, the servicer must end PMI automatically when the balance is scheduled to reach 78% of the home's original value, if you are current. You can ask to cancel it earlier, at 80%, including when extra payments get you there sooner, subject to conditions. It must also end after the midpoint of the loan term."
+      "a": "Under the US Homeowners Protection Act, the servicer must end PMI automatically when the balance is scheduled to reach 78% of the home's original value, if you are current. You can ask to cancel it earlier, at 80%, including when extra payments get you there sooner, subject to conditions. It must also end after the midpoint of the loan term. The 78% and 80% rules do not apply to loans classed as high risk, but the midpoint rule does."
     },
     {
       "q": "Do extra payments remove PMI sooner?",

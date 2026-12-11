@@ -67,7 +67,7 @@ export const PLANS: Record<LoanPlan, PlanRules> = {
   },
   plan2: {
     label: "Plan 2",
-    who: "England or Wales, September 2012 to July 2023",
+    who: "England, September 2012 to July 2023, or Wales from September 2012",
     threshold: STUDENT_LOAN_THRESHOLDS.plan2,
     repayRate: STUDENT_LOAN_RATE,
     interest: null,
@@ -229,6 +229,8 @@ export const STUDENT_LOAN_SOURCES = {
     { label: "When your student loan gets written off or cancelled", publisher: "GOV.UK", url: "https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled" },
     { label: "How interest is calculated: Plan 2", publisher: "GOV.UK", url: "https://www.gov.uk/guidance/how-interest-is-calculated-plan-2" },
     { label: "Student loans interest rates and repayment threshold announcement (10 August 2026)", publisher: "GOV.UK", url: "https://www.gov.uk/government/news/student-loans-interest-rates-and-repayment-threshold-announcement--7" },
+    { label: "Which repayment plan you are on", publisher: "GOV.UK", url: "https://www.gov.uk/repaying-your-student-loan/which-repayment-plan-you-are-on" },
+    { label: "Payroll technical specifications: collection of student loans from 6 April 2026", publisher: "GOV.UK (HMRC)", url: "https://www.gov.uk/government/publications/payroll-technical-specifications-student-loans/collection-of-student-loans-from-6-april-2026" },
     { label: "Rates and thresholds for employers 2026 to 2027", publisher: "GOV.UK", url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" },
   ],
 };

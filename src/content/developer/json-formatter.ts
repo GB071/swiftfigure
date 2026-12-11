@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { JSON_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: JSON_SOURCES,
   "h1": "JSON Formatter",
   "intro": "Pretty-print, minify and validate JSON. Errors are flagged with line numbers.",
   "title": "JSON Formatter - Pretty Print &amp; Minify JSON",

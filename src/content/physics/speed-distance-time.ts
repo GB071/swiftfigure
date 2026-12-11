@@ -1,14 +1,16 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { SPEED_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: SPEED_SOURCES,
   "h1": "Speed, Distance & Time Calculator",
   "intro": "Enter any two values to find the third. v = d / t.",
   "title": "Speed Distance Time Calculator - Solve for Any One",
   "ogTitle": "Speed, Distance &amp; Time Calculator",
   "description": "Free speed, distance and time calculator. Enter any two values to find the third, with unit conversion, pace charts and worked examples.",
-  "keywords": "speed distance time calculator, average speed calculator, travel time calculator, distance formula, pace calculator, journey time",
-  "features": "Solve for speed distance or time, multiple units, pace conversion",
+  "keywords": "speed distance time calculator, average speed calculator, travel time calculator, distance formula, journey time",
+  "features": "Solve for speed distance or time, multiple units",
   "appCategory": "UtilitiesApplication",
   "howto": [
     {
@@ -227,7 +229,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "p": "Remember that real journeys include stops, traffic and speed limits. A calculated time is a lower bound, not a prediction - adding 15-20% for a long drive is a reasonable rule of thumb."
+      "p": "Remember that real journeys include stops, traffic and speed limits. A calculated time is a lower bound, not a prediction, so allow extra time for a long drive."
     }
   ],
   "faq": [
@@ -253,11 +255,11 @@ const content: ToolContent = {
     },
     {
       "q": "What is a knot?",
-      "a": "One nautical mile per hour, equal to 1.852 km/h. It is the standard speed unit in aviation and shipping, because a nautical mile corresponds to one minute of latitude, which makes navigation arithmetic simpler."
+      "a": "One nautical mile per hour, equal to 1.852 km/h. It is the standard speed unit in aviation and shipping, because a nautical mile (defined as exactly 1,852 m) is close to one minute of latitude, which makes navigation arithmetic simpler. The calculator itself works in km/h, mph and m/s."
     },
     {
       "q": "How long will my journey actually take?",
-      "a": "The calculated time assumes constant speed with no stops, so treat it as a minimum. For a long drive, adding 15 to 20 percent for traffic, junctions and breaks usually gives a realistic estimate."
+      "a": "The calculated time assumes constant speed with no stops, so treat it as a minimum. For a long drive, allow extra time for traffic, junctions and breaks."
     },
     {
       "q": "How do I calculate marathon finish time from pace?",

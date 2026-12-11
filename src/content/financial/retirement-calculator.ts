@@ -78,7 +78,7 @@ const content: ToolContent = {
       p: "<strong>3. Grow your existing savings</strong> at the pre-retirement return until retirement, and subtract them from the target to find the shortfall.",
     },
     {
-      p: "<strong>4. Find the monthly investment.</strong> The shortfall is spread over the months until retirement, with each payment made at the start of the month and compounding monthly at the pre-retirement return.",
+      p: "<strong>4. Find the monthly investment.</strong> The shortfall is spread over the months until retirement, with each payment made at the start of the month. The monthly rate is the one that compounds to the yearly return over 12 months, (1 + return)<sup>1/12</sup> - 1, so monthly saving and existing savings both grow at exactly the return you enter.",
     },
     { h2: "Worked example using the calculator's starting values", id: "example" },
     {
@@ -90,21 +90,21 @@ const content: ToolContent = {
         "Monthly expenses at retirement: $3,000 grown at 3% for 35 years = <strong>$8,442</strong>, or $101,299 in the first year",
         "Real return in retirement: 1.05 ÷ 1.03 - 1 ≈ 1.94%",
         "Savings needed at retirement: <strong>$1,665,734</strong>",
-        "Monthly investment required: <strong>$920</strong>",
+        "Monthly investment required: <strong>$968</strong>",
       ],
     },
     {
-      p: "The target looks large because it is in future money. $8,442 a month in 35 years buys roughly what $3,000 buys today if inflation averages 3%. Over 35 years, the $920 monthly payments add up to about $386,191 of your own money; the assumed returns supply the rest.",
+      p: "The target looks large because it is in future money. $8,442 a month in 35 years buys roughly what $3,000 buys today if inflation averages 3%. Over 35 years, the $968 monthly payments add up to about $406,491 of your own money; the assumed returns supply the rest.",
     },
     {
-      p: "If the same person already had $50,000 saved, the monthly amount would fall to $625. With $100,000 saved, it would be $330.",
+      p: "If the same person already had $50,000 saved, the monthly amount would fall to $658. With $100,000 saved, it would be $347.",
     },
     { h2: "How long will the money last?", id: "drawdown" },
     {
       p: "Saving is only half of retirement planning. The calculator also follows your savings after you stop work: each year the remaining balance earns the return during retirement, then that year's withdrawal is taken out. You set the withdrawal in today's money and it rises with inflation every year, so it keeps buying the same amount. The result is the age your money lasts until, or \"past age 100\" if it is still there at 100. The year-by-year table and chart below the calculator show both phases.",
     },
     {
-      p: "With the starting values the answer is age 85, because saving the required $920 a month builds exactly the $1,665,734 needed. The withdrawal starts at $36,000 a year in today's money ($3,000 × 12). Withdrawals are taken at the end of each year, so the first one, at age 66, is $104,338 in that year's prices, and the last, at age 85, is $182,957.",
+      p: "With the starting values the answer is age 85, because saving the required $968 a month builds exactly the $1,665,734 needed. The withdrawal starts at $36,000 a year in today's money ($3,000 × 12). Withdrawals are taken at the end of each year, so the first one, at age 66, is $104,338 in that year's prices, and the last, at age 85, is $182,957.",
     },
     {
       p: "The calculator also solves the question the other way round: the yearly withdrawal, in today's money, that your savings could pay until your life expectancy. With the starting values it is $36,000, the amount you planned to spend.",
@@ -115,19 +115,19 @@ const content: ToolContent = {
         head: ["Saved each month", "Savings at retirement", "Money lasts until", "Yearly withdrawal that lasts to 85"],
         num: [0, 1, 2, 3],
         rows: [
-          ["$500", "$905,780", "Age 74", "$19,576"],
-          ["$750", "$1,358,671", "Age 80", "$29,364"],
-          ["$920 (required)", "$1,665,734", "Age 85", "$36,000"],
-          ["$1,000", "$1,811,561", "Age 87", "$39,152"],
-          ["$1,250", "$2,264,451", "Age 94", "$48,940"],
-          ["$1,500", "$2,717,341", "Past age 100", "$58,727"],
+          ["$500", "$860,545", "Age 74", "$18,598"],
+          ["$750", "$1,290,818", "Age 79", "$27,897"],
+          ["$968 (required)", "$1,665,734", "Age 85", "$36,000"],
+          ["$1,000", "$1,721,090", "Age 85", "$37,196"],
+          ["$1,250", "$2,151,363", "Age 92", "$46,495"],
+          ["$1,500", "$2,581,635", "Past age 100", "$55,795"],
         ],
         note: "Age 30, retire at 65, withdrawing $36,000 a year in today's money rising with 3% inflation, 7% return before and 5% during retirement, no existing savings. Withdrawals in the last column are in today's money.",
       },
     },
     { h3: "If you withdraw a different amount" },
     {
-      p: "Keeping the required $920 a month, a smaller withdrawal stretches the money and a larger one shortens it: $30,000 a year in today's money lasts until age 90, $33,000 until 87, $40,000 until 82 and $45,000 until 80. The return during retirement matters too. Saving $920 a month and withdrawing $36,000, the money lasts until age 81 at a 3% return, 83 at 4% and 87 at 6%.",
+      p: "Keeping the required $968 a month, a smaller withdrawal stretches the money and a larger one shortens it: $30,000 a year in today's money lasts until age 90, $33,000 until 87, $40,000 until 82 and $45,000 until 80. The return during retirement matters too. Saving $968 a month and withdrawing $36,000, the money lasts until age 81 at a 3% return, 83 at 4% and 87 at 6%.",
     },
     {
       callout: "<strong>Real returns are not smooth.</strong> The calculator uses the same return every year. In practice a run of poor returns in the first years of retirement, while withdrawals continue, can empty a pot sooner than the average return suggests. Leaving a margin, by planning to a later age or withdrawing a little less, protects against this.",
@@ -140,7 +140,7 @@ const content: ToolContent = {
     {
       ul: [
         "<strong>Roth IRA (US).</strong> According to the IRS, you cannot deduct contributions to a Roth IRA, qualified distributions are tax-free if you satisfy the requirements, and you can leave amounts in your Roth IRA as long as you live.",
-        "<strong>Personal pensions and SIPPs (UK).</strong> GOV.UK says you cannot normally take money from a personal pension before 55, and that you can usually take up to 25% of the pot as a tax-free lump sum, up to £268,275 unless you have a protected allowance.",
+        "<strong>Personal pensions and SIPPs (UK).</strong> GOV.UK says you cannot normally take money from a personal pension before 55 (rising to 57 from 6 April 2028, per HMRC), and that you can usually take up to 25% of the pot as a tax-free lump sum, up to £268,275 unless you have a protected allowance.",
         "<strong>The UK State Pension.</strong> GOV.UK gives the full rate of the new State Pension as £241.30 a week. You need 10 qualifying years on your National Insurance record to get any new State Pension, and 35 qualifying years for the full rate if your record started after April 2016.",
       ],
     },
@@ -156,12 +156,12 @@ const content: ToolContent = {
         head: ["Start age", "Years to retire", "Savings needed", "Monthly investment", "Total you pay in"],
         num: [1, 2, 3, 4],
         rows: [
-          ["25", "40", "$1,931,042", "$731", "$351,082"],
-          ["30", "35", "$1,665,734", "$920", "$386,191"],
-          ["35", "30", "$1,436,877", "$1,171", "$421,547"],
-          ["40", "25", "$1,239,462", "$1,521", "$456,357"],
-          ["45", "20", "$1,069,171", "$2,041", "$489,729"],
-          ["50", "15", "$922,276", "$2,893", "$520,715"],
+          ["25", "40", "$1,931,042", "$777", "$372,921"],
+          ["30", "35", "$1,665,734", "$968", "$406,491"],
+          ["35", "30", "$1,436,877", "$1,222", "$439,836"],
+          ["40", "25", "$1,239,462", "$1,574", "$472,195"],
+          ["45", "20", "$1,069,171", "$2,095", "$502,739"],
+          ["50", "15", "$922,276", "$2,948", "$530,614"],
         ],
         note: "$3,000 a month in today's money, retire at 65, savings last to 85, 3% inflation, 7% return before and 5% after retirement, no existing savings.",
       },
@@ -178,15 +178,15 @@ const content: ToolContent = {
         head: ["Change from starting values", "Savings needed", "Monthly investment"],
         num: [1, 2],
         rows: [
-          ["None (starting values)", "$1,665,734", "$920"],
-          ["Inflation 2% instead of 3%", "$1,076,968", "$594"],
-          ["Inflation 4% instead of 3%", "$2,573,492", "$1,421"],
-          ["Return before retirement 5%", "$1,665,734", "$1,460"],
-          ["Return before retirement 8%", "$1,665,734", "$721"],
-          ["Return after retirement 3%", "$2,025,981", "$1,118"],
-          ["Return after retirement 6%", "$1,519,321", "$839"],
-          ["Savings last to 90", "$1,991,299", "$1,099"],
-          ["Savings last to 95", "$2,287,017", "$1,262"],
+          ["None (starting values)", "$1,665,734", "$968"],
+          ["Inflation 2% instead of 3%", "$1,076,968", "$626"],
+          ["Inflation 4% instead of 3%", "$2,573,492", "$1,495"],
+          ["Return before retirement 5%", "$1,665,734", "$1,497"],
+          ["Return before retirement 8%", "$1,665,734", "$772"],
+          ["Return after retirement 3%", "$2,025,981", "$1,177"],
+          ["Return after retirement 6%", "$1,519,321", "$883"],
+          ["Savings last to 90", "$1,991,299", "$1,157"],
+          ["Savings last to 95", "$2,287,017", "$1,329"],
         ],
         note: "Starting values: age 30, retire at 65, savings last to 85, $3,000 a month in today's money, no existing savings, 3% inflation, 7% return before and 5% after retirement.",
       },
@@ -203,23 +203,23 @@ const content: ToolContent = {
         head: ["Retirement age", "Years in retirement", "Savings needed", "Monthly investment"],
         num: [1, 2, 3],
         rows: [
-          ["60", "25", "$1,717,712", "$1,400"],
-          ["65", "20", "$1,665,734", "$920"],
-          ["67", "18", "$1,619,449", "$768"],
-          ["70", "15", "$1,515,529", "$574"],
+          ["60", "25", "$1,717,712", "$1,461"],
+          ["65", "20", "$1,665,734", "$968"],
+          ["67", "18", "$1,619,449", "$811"],
+          ["70", "15", "$1,515,529", "$610"],
         ],
         note: "Age 30 today, savings last to 85, $3,000 a month in today's money, 3% inflation, 7% return before and 5% after retirement, no existing savings.",
       },
     },
     {
-      p: "Retiring at 60 instead of 65 raises the monthly amount from $920 to $1,400. Working to 70 brings it down to $574.",
+      p: "Retiring at 60 instead of 65 raises the monthly amount from $968 to $1,461. Working to 70 brings it down to $610.",
     },
     { h2: "Other income reduces what you need", id: "other-income" },
     {
       p: "Most people will have some retirement income that does not come from their own savings: Social Security in the US, the State Pension in the UK, a state pension elsewhere in Europe, or a defined-benefit pension from an employer. The calculator does not ask for these separately, so subtract them from your expected spending before you enter it.",
     },
     {
-      p: "For example, if you expect to spend $3,000 a month and anticipate $1,000 a month from a state or employer pension in today's money, enter $2,000. With the other starting values unchanged, the target falls from $1,665,734 to $1,110,489 and the monthly investment from $920 to $613. Check your own expected pension through the official source for your country, since entitlement rules change.",
+      p: "For example, if you expect to spend $3,000 a month and anticipate $1,000 a month from a state or employer pension in today's money, enter $2,000. With the other starting values unchanged, the target falls from $1,665,734 to $1,110,489 and the monthly investment from $968 to $645. Check your own expected pension through the official source for your country, since entitlement rules change.",
     },
     { h2: "What the calculator does not include", id: "limits" },
     {
@@ -239,7 +239,7 @@ const content: ToolContent = {
   faq: [
     {
       q: "How long will my retirement savings last?",
-      a: "Enter your plan, then open More options and type what you will save each month and the yearly amount you plan to withdraw in today's money. The panel shows the age the money lasts until. With the starting values, saving $500 a month instead of the required $920 makes the money last until age 74 instead of 85.",
+      a: "Enter your plan, then open More options and type what you will save each month and the yearly amount you plan to withdraw in today's money. The panel shows the age the money lasts until. With the starting values, saving $500 a month instead of the required $968 makes the money last until age 74 instead of 85.",
     },
     {
       q: "How much do I need to retire?",
@@ -263,7 +263,7 @@ const content: ToolContent = {
     },
     {
       q: "How much does starting later cost?",
-      a: "A lot. With the starting assumptions, someone who starts at 25 needs $731 a month, someone who starts at 40 needs $1,521, and someone who starts at 50 needs $2,893, all to retire at 65.",
+      a: "A lot. With the starting assumptions, someone who starts at 25 needs $777 a month, someone who starts at 40 needs $1,574, and someone who starts at 50 needs $2,948, all to retire at 65.",
     },
     {
       q: "Why are there separate returns before and after retirement?",

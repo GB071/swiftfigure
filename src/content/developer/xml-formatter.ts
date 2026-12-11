@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { XML_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: XML_SOURCES,
   "h1": "XML Formatter",
   "intro": "Pretty-print XML with proper indentation, validate it, or minify to one line.",
   "title": "XML Formatter - Pretty Print, Minify &amp; Validate",
@@ -97,7 +99,7 @@ const content: ToolContent = {
         "<strong>Names are case-sensitive.</strong> <code>&lt;Name&gt;</code> and <code>&lt;name&gt;</code> are different elements.",
         "<strong>Attribute values must be quoted,</strong> with single or double quotes.",
         "<strong>Attribute names cannot repeat</strong> within the same element.",
-        "<strong>Names must start</strong> with a letter or underscore, never a digit, and cannot begin with \"xml\" in any casing."
+        "<strong>Names must start</strong> with a letter, underscore or colon, never a digit. Names beginning with \"xml\" in any casing are reserved for the standard, so avoid them."
       ]
     },
     {

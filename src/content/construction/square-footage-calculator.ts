@@ -2,8 +2,10 @@
 // tools/figures/square-footage-calculator.mts. Prices in the examples are
 // illustrations, not market prices.
 import type { ToolContent } from "@/site/types";
+import { SQUARE_FOOTAGE_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: SQUARE_FOOTAGE_SOURCES,
   h1: "Square Footage Calculator",
   intro: "Work out the area of a room, a whole floor or any space in square feet, square meters and square yards, with an optional cost estimate.",
   title: "Square Footage Calculator - Rooms, Floors and Flooring Cost",
@@ -31,7 +33,7 @@ const content: ToolContent = {
     },
     {
       takeaways: [
-        "Rectangle: length × width. Triangle: base × height ÷ 2. Circle: 3.14159 × diameter² ÷ 4.",
+        "Rectangle: length × width. Triangle: base × height ÷ 2. Circle: π (3.14159...) × diameter² ÷ 4.",
         "Split odd-shaped rooms into simple shapes and add them up.",
         "1 square meter is 10.7639 square feet; 1 square yard is 9 square feet.",
         "Measure in one unit. 6 inches is 0.5 feet, so 12 ft 6 in is 12.5 ft.",

@@ -188,7 +188,7 @@ const content: ToolContent = {
 
     { h2: "Social Security, Medicare and the Additional Medicare Tax", id: "fica" },
     {
-      p: "Social Security and Medicare together are called FICA taxes. Your employer pays a matching amount on top of your salary, but only your share comes out of your paycheck.",
+      p: "Social Security and Medicare together are called FICA taxes. Your employer pays a matching amount of Social Security and the 1.45% Medicare tax on top of your salary (there is no employer match for the 0.9% Additional Medicare Tax), but only your share comes out of your paycheck.",
     },
     {
       table: {
@@ -264,7 +264,7 @@ const content: ToolContent = {
     },
     {
       q: "Which states have no income tax on wages?",
-      a: "Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Choose one of them and the calculator charges no state income tax. Washington has a separate tax on capital gains, which does not affect wages.",
+      a: "Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming. Choose one of them and the calculator charges no state income tax.",
     },
     {
       q: "What are the 2026 federal tax brackets?",

@@ -1,9 +1,11 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { BASE64_SOURCES } from "@/formulas/tool-sources";
 
 const content: ToolContent = {
+  sources: BASE64_SOURCES,
   "h1": "Base64 Encoder & Decoder",
-  "intro": "Encode text/files to Base64 or decode back. Works with UTF-8 characters.",
+  "intro": "Encode text to Base64 or decode it back. Works with UTF-8 characters. For images, use the Image to Base64 tool.",
   "title": "Base64 Encoder &amp; Decoder - UTF-8 Safe",
   "ogTitle": "Base64 Encoder &amp; Decoder - UTF-8 Safe",
   "description": "Free Base64 encoder and decoder with full UTF-8 support. Convert text to Base64 and back instantly, entirely in your browser.",

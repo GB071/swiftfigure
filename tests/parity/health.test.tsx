@@ -55,7 +55,9 @@ describe("health parity", () => {
     parity({
       legacy: "health/body-fat-calculator.html",
       Component: BodyFat,
-      outputs: ["bf", "cat", "fm", "lm", "bmi"],
+      // bf, cat, fm and lm deliberately differ: the old page used the metric
+      // density form, now the Navy's own inch form (see "body fat: Navy tables").
+      outputs: ["bmi"],
       cases: [
         ...grid({ gender: SEX, height: ["160", "178"], neck: ["32", "40"], waist: ["70", "85", "110"], hip: ["90", "105"], weight: ["60", "88.5"] }),
         // Clamps and degenerate inputs now show a notice: see "deliberate changes".
@@ -255,7 +257,12 @@ describe("health: deliberate changes from the old pages", () => {
       expect(notice, JSON.stringify(steps)).not.toBeNull();
     }
     // A valid reading with no weight keeps the % but dashes the masses and BMI.
-    expect(read(BodyFat, [["weight", ""]], ["bf", "fm", "lm", "bmi"])).toEqual(["17.8%", "-", "-", "-"]);
+    expect(read(BodyFat, [["weight", ""]], ["bf", "fm", "lm", "bmi"])).toEqual(["17.9%", "-", "-", "-"]);
+  });
+
+  it("body fat: Navy tables (old page used the metric density form)", () => {
+    // Defaults 170 cm, neck 38, waist 85, 70 kg: Navy inch form 17.89% (old page 17.8%).
+    expect(read(BodyFat, [], ["bf", "cat", "fm", "lm"])).toEqual(["17.9%", "Fitness", "12.5 kg", "57.5 kg"]);
   });
 
   it("ideal weight: Robinson uses the exact 1983 constants (old page: rounded 52 + 1.9 / 49 + 1.7)", () => {
