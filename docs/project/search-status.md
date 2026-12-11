@@ -33,7 +33,8 @@ The owner requests indexing by hand (URL Inspection > Request indexing, about
     - https://swiftfigure.com/financial/australia-take-home-pay-calculator
     - https://swiftfigure.com/financial/uk-student-loan-calculator
     - https://swiftfigure.com/financial/rent-vs-buy-calculator
-  - Day 2:
+  - Day 2 (already on Google when checked 2026-12-11, found through the
+    sitemap and links from other pages; no request needed):
     - https://swiftfigure.com/financial/closing-costs-calculator
     - https://swiftfigure.com/financial/uk-mortgage-overpayment-calculator
     - https://swiftfigure.com/financial/germany-net-salary-calculator
@@ -59,12 +60,20 @@ The owner requests indexing by hand (URL Inspection > Request indexing, about
     states):
     - https://swiftfigure.com/financial/canada-take-home-pay-calculator
     - https://swiftfigure.com/security/password-strength
+  - Day 3 status (owner, 2026-12-11): solar payback, EV vs petrol,
+    paycheck, retirement and compound interest checked and done; /about
+    requested (new "How we check our numbers" section). **Still to request
+    (2026-12-12):** loan-calculator, text/markdown-html,
+    canada-take-home-pay-calculator, security/password-strength.
   - Bing: all 22 submitted by the owner via URL Submission on 2026-12-10.
     Check 3-4 of them with URL Inspection around 2026-12-15; look into any
     still not indexed after about two weeks.
 
 **What to do:**
 
+- **Check before requesting:** URL Inspection first. If it says "URL is on
+  Google" and the crawl date is after the last change, skip the request.
+  Google found the Day 2 pages on its own within a day (2026-12-11).
 - **Each new tool:** when it goes live, give the owner its full live URL to
   request. Money and tax pages come first, because they earn most from ads.
 - **Never request** embed pages, /saved, /more or /privacy-settings. They are
