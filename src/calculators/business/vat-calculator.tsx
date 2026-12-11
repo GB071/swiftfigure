@@ -99,9 +99,10 @@ export default function Calculator() {
           </div>
         </div>
         <Donut
+          money={true}
           segments={[
-            { value: r ? r.net : 0, color: CHART_COLORS.invested },
-            { value: r ? r.vat : 0, color: CHART_COLORS.returns },
+            { value: r ? r.net : 0, color: CHART_COLORS.invested, label: "Net (excl. VAT)" },
+            { value: r ? r.vat : 0, color: CHART_COLORS.returns, label: "VAT" },
           ]}
         />
         <div className="result-breakdown">

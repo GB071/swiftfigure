@@ -17,4 +17,5 @@ console.log(`floors: women ${k(calorieFloor("female"))}, men ${k(calorieFloor("m
 console.log("== Macros at the -500 target");
 const m = macros(targetCalories(bmr, 1.375, -500, "male").calories);
 console.log(`carbs ${k(m.carbs)} g | protein ${k(m.protein)} g | fat ${k(m.fat)} g`);
-console.log(`protein 1.6-2.2 g/kg at 70 kg: ${k(1.6 * 70)}-${k(2.2 * 70)} g`);
+// Dietary Guidelines for Americans 2025-2030: protein 1.2-1.6 g per kg of body weight a day.
+console.log(`protein goal 1.2-1.6 g/kg at 70 kg: ${k(1.2 * 70)}-${k(1.6 * 70)} g`);

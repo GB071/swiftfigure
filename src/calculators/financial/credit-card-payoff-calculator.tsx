@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Donut } from "@/components/charts";
+import { Donut, OverTimeChart } from "@/components/charts";
 import { CurrencyPicker, ModeTabs, Money, SliderField, MoreOptions } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
-import { useFormat } from "@/lib/currency";
+import { useCurrency, useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
 import {
   cardProblem,
@@ -40,6 +40,7 @@ export default function Calculator() {
   const [minFloor, setMinFloor] = useState("25");
   const [monthly, setMonthly] = useState(false);
   const f = useFormat();
+  const { symbol } = useCurrency();
 
   const B = num(balance);
   const APR = num(apr);
@@ -54,6 +55,11 @@ export default function Calculator() {
   const minimum = problem ? null : payoffMinimum(B, APR, num(minPct), num(minFloor));
   const ok = plan?.paysOff ? plan : null;
   const years = ok ? yearlySummary(ok.rows) : [];
+  // Chart by month for payoffs of two years or less, otherwise by year.
+  const byMonth = !!ok && ok.rows.length <= 24;
+  const chart = byMonth
+    ? (ok?.rows ?? []).map((row) => ({ label: String(row.month), principal: row.payment - row.interest, interest: row.interest, balance: Math.max(0, row.balance) }))
+    : years.map((row) => ({ label: String(row.year), principal: row.paid - row.interest, interest: row.interest, balance: Math.max(0, row.balance) }));
   const dash = <>-</>;
 
   return (
@@ -206,9 +212,10 @@ export default function Calculator() {
             </div>
           </div>
           <Donut
+            money={true}
             segments={[
-              { value: ok ? B : 0, color: CHART_COLORS.invested },
-              { value: ok ? ok.totalInterest : 0, color: CHART_COLORS.returns },
+              { value: ok ? B : 0, color: CHART_COLORS.invested, label: "Balance" },
+              { value: ok ? ok.totalInterest : 0, color: CHART_COLORS.returns, label: "Total interest" },
             ]}
           />
           <div className="result-breakdown">
@@ -273,6 +280,18 @@ export default function Calculator() {
       {ok && (
         <section className="calc-extra">
           <h2>Payoff schedule</h2>
+          <OverTimeChart
+            title={`Principal and interest paid each ${byMonth ? "month" : "year"}, and the balance left`}
+            labels={chart.map((c) => c.label)}
+            bars={[
+              { label: "Principal paid", color: CHART_COLORS.invested, values: chart.map((c) => c.principal) },
+              { label: "Interest paid", color: CHART_COLORS.returns, values: chart.map((c) => c.interest) },
+            ]}
+            line={{ label: "Balance left", color: CHART_COLORS.third, values: chart.map((c) => c.balance) }}
+            start={{ line: B }}
+            period={byMonth ? "Month" : "Year"}
+            prefix={symbol}
+          />
           <label style={TOGGLE}>
             <input type="checkbox" id="show-monthly" checked={monthly} onChange={(e) => setMonthly(e.target.checked)} /> Show every month
           </label>

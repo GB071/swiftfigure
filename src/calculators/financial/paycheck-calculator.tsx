@@ -297,10 +297,11 @@ export default function Calculator() {
             </div>
           </div>
           <Donut
+            money={"$"}
             segments={[
-              { value: a ? Math.max(a.net, 0) : 0, color: CHART_COLORS.returns },
-              { value: a ? a.federal + a.socialSecurity + a.medicare + a.state + a.local : 0, color: CHART_COLORS.third },
-              { value: a ? a.retirement + a.otherPreTax : 0, color: CHART_COLORS.invested },
+              { value: a ? Math.max(a.net, 0) : 0, color: CHART_COLORS.returns, label: "Take-home pay" },
+              { value: a ? a.federal + a.socialSecurity + a.medicare + a.state + a.local : 0, color: CHART_COLORS.third, label: "Taxes" },
+              { value: a ? a.retirement + a.otherPreTax : 0, color: CHART_COLORS.invested, label: "Pre-tax deductions" },
             ]}
           />
           <div className="result-breakdown">

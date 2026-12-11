@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Donut } from "@/components/charts";
+import { Donut, OverTimeChart } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, ModeTabs, Money, SliderField } from "@/components/controls";
 import { CHART_COLORS } from "@/lib/charts";
-import { useFormat } from "@/lib/currency";
+import { useCurrency, useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
 import { useShareInputs } from "@/lib/share-inputs";
 import { fundCostOf, fundWithFees, type FundInput } from "@/formulas/savings";
@@ -27,6 +27,7 @@ export default function Calculator() {
     fee: { value: fee, set: setFee },
   });
   const f = useFormat();
+  const { symbol } = useCurrency();
 
   const input: FundInput = {
     mode,
@@ -154,9 +155,10 @@ export default function Calculator() {
             </div>
           </div>
           <Donut
+            money={true}
             segments={[
-              { value: invested, color: CHART_COLORS.invested },
-              { value: Math.max(returns, 0), color: CHART_COLORS.returns },
+              { value: invested, color: CHART_COLORS.invested, label: "Invested amount" },
+              { value: Math.max(returns, 0), color: CHART_COLORS.returns, label: "Estimated returns" },
             ]}
           />
           <div className="result-breakdown">
@@ -191,6 +193,17 @@ export default function Calculator() {
       {rows.length > 0 && (
         <section className="calc-extra">
           <h2>What fees cost, year by year</h2>
+          {/* Each bar is the value with no fees: the part you keep plus the part fees took. */}
+          <OverTimeChart
+            title="Value after fees and the amount fees have cost, by year"
+            labels={rows.map((r) => String(r.year))}
+            bars={[
+              { label: "Value after fees", color: CHART_COLORS.invested, values: rows.map((r) => r.after) },
+              { label: "Fees have cost", color: "#ef4444", values: rows.map((r) => r.noCost - r.after) },
+            ]}
+            period="Year"
+            prefix={symbol}
+          />
           <div className="table-scroll">
             <table className="data-table" id="fee-table">
               <thead>

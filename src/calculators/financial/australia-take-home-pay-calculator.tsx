@@ -103,9 +103,10 @@ export default function Calculator() {
             </div>
           </div>
           <Donut
+            money={"$"}
             segments={[
-              { value: r ? Math.max(r.takeHome, 0) : 0, color: CHART_COLORS.returns },
-              { value: r ? r.totalTax : 0, color: CHART_COLORS.invested },
+              { value: r ? Math.max(r.takeHome, 0) : 0, color: CHART_COLORS.returns, label: "Take-home pay" },
+              { value: r ? r.totalTax : 0, color: CHART_COLORS.invested, label: "Income tax and Medicare" },
             ]}
           />
           <div className="result-breakdown">

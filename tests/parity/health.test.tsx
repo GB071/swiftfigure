@@ -81,7 +81,9 @@ describe("health parity", () => {
     parity({
       legacy: "health/ideal-weight-calculator.html",
       Component: IdealWeight,
-      outputs: ["avg", "dev", "rob", "mil", "bmi"],
+      // Robinson and the average use the exact 1983 constants since 2026-12-11:
+      // see "deliberate changes".
+      outputs: ["dev", "mil", "bmi"],
       cases: grid({ gender: SEX, height: ["120", "152.4", "160", "170", "183.7", "210"] }),
     });
   }, 120000);
@@ -91,7 +93,8 @@ describe("health parity", () => {
       legacy: "health/water-intake.html",
       Component: Water,
       // "oz" is now labelled "fl oz" and an empty weight shows dashes: see "deliberate changes".
-      outputs: ["result", "cups", "glasses", "hourly"],
+      // The hourly pace counts drinks only since 2026-12-11: see "deliberate changes".
+      outputs: ["result", "cups", "glasses"],
       cases: grid({ weight: ["45", "70", "112.5"], activity: ["0", "0.35", "0.7", "1.05"], climate: ["0", "0.3", "0.6"], pregnant: ["0", "0.3", "0.7"] }),
     });
   }, 120000);
@@ -255,6 +258,12 @@ describe("health: deliberate changes from the old pages", () => {
     expect(read(BodyFat, [["weight", ""]], ["bf", "fm", "lm", "bmi"])).toEqual(["17.8%", "-", "-", "-"]);
   });
 
+  it("ideal weight: Robinson uses the exact 1983 constants (old page: rounded 52 + 1.9 / 49 + 1.7)", () => {
+    // Robinson et al. 1983 abstract: men 51.65 kg + 1.85 kg/in over 5 ft, women 48.67 + 1.65.
+    expect(read(IdealWeight, [["gender", "male"], ["height", "175"]], ["rob", "avg"])).toEqual(["68.1 kg", "68.7 kg"]);
+    expect(read(IdealWeight, [["gender", "female"], ["height", "175"]], ["rob", "avg"])).toEqual(["63.4 kg", "65.5 kg"]);
+  });
+
   it("ideal weight: no height shows dashes; below 5 ft adds a notice", () => {
     for (const h of ["", "0"]) expect(read(IdealWeight, [["height", h]], ["avg", "dev", "rob", "mil", "bmi"]), h).toEqual(["-", "-", "-", "-", "-"]);
     expect(read(IdealWeight, [["height", "120"]], ["short-notice"])[0]).not.toBeNull();
@@ -266,7 +275,10 @@ describe("health: deliberate changes from the old pages", () => {
     expect(read(Water, [["weight", "70"]], ["oz"])).toEqual(["78 fl oz"]);
     // 112.5 kg + 0.7 + 0.6 + 0.7 = 5.7125 L x 33.814 = 193.2
     expect(read(Water, [["weight", "112.5"], ["activity", "0.7"], ["climate", "0.6"], ["pregnant", "0.7"]], ["oz"])).toEqual(["193 fl oz"]);
-    expect(read(Water, [["weight", ""]], ["result", "oz", "cups", "glasses", "hourly"])).toEqual(["-", "-", "-", "-", "-"]);
+    expect(read(Water, [["weight", ""]], ["result", "oz", "cups", "glasses", "hourly", "drinks"])).toEqual(["-", "-", "-", "-", "-", "-"]);
+    // The total includes about 20% from food, so the drinks figure and the
+    // hourly pace use 80% of it (the old page paced the whole total).
+    expect(read(Water, [["weight", "70"]], ["drinks", "hourly"])).toEqual(["1.85 L", "116 mL"]);
   });
 
   it("pregnancy: cycle length moves the due date (old page moved only conception)", () => {

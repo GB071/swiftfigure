@@ -50,7 +50,7 @@ const content: ToolContent = {
       "takeaways": [
         "Body fat percentage separates fat mass from lean mass; BMI cannot.",
         "The US Navy method uses neck and waist for men, plus hips for women, along with height.",
-        "Expect accuracy within roughly 3-4 percentage points against a DEXA scan.",
+        "Treat it as an estimate: tape methods can differ from a DEXA scan by several percentage points.",
         "Women naturally carry more essential fat than men, so the healthy ranges differ.",
         "Measurement technique matters - a 2 cm error at the waist meaningfully shifts the result."
       ]
@@ -131,13 +131,13 @@ const content: ToolContent = {
             "Typical of the general adult population"
           ],
           [
-            "Above average",
+            "Obese",
             "25%+",
             "32%+",
             "Associated with raised metabolic risk"
           ]
         ],
-        "note": "Women require substantially more essential fat than men for hormonal and reproductive function. Comparing a woman's percentage against male ranges is a common and misleading error."
+        "note": "These bands are a widely used fitness convention, not a medical standard, and published versions differ by a point or two. Women require substantially more essential fat than men for hormonal and reproductive function. Comparing a woman's percentage against male ranges is a common and misleading error."
       }
     },
     {
@@ -152,49 +152,49 @@ const content: ToolContent = {
       "table": {
         "head": [
           "Method",
-          "Typical accuracy",
+          "Accuracy",
           "Cost",
           "Practicality"
         ],
         "rows": [
           [
             "US Navy tape (this page)",
-            "±3-4 percentage points",
+            "Moderate",
             "Free",
             "Excellent - a tape measure and two minutes"
           ],
           [
             "Bioelectrical impedance scales",
-            "±4-8 points",
+            "Low to moderate",
             "Low",
             "Easy, but very sensitive to hydration"
           ],
           [
-            "Skinfold callipers",
-            "±3-5 points",
+            "Skinfold calipers",
+            "Moderate, depends on the tester",
             "Low",
             "Good in trained hands, poor in untrained ones"
           ],
           [
             "DEXA scan",
-            "±1-2 points",
+            "High",
             "High",
             "Requires a clinic appointment"
           ],
           [
             "Hydrostatic weighing",
-            "±2-3 points",
+            "High",
             "High",
             "Rarely available outside research settings"
           ],
           [
             "Air displacement (Bod Pod)",
-            "±2-3 points",
+            "High",
             "High",
             "Limited availability"
           ]
         ],
-        "note": "For tracking change over time, consistency beats absolute accuracy. A method that is reliably 3 points off will still show your progress correctly."
+        "note": "For tracking change over time, consistency beats absolute accuracy. A method that is consistently a few points off will still show your progress correctly."
       }
     },
     {
@@ -223,7 +223,7 @@ const content: ToolContent = {
     },
     {
       "q": "How accurate is the US Navy body fat method?",
-      "a": "It is typically within 3 to 4 percentage points of a DEXA scan, which makes it considerably more informative than BMI and roughly comparable to skinfold callipers. Its main weakness is sensitivity to tape placement, so consistent technique matters."
+      "a": "It is an estimate that can differ from a DEXA scan by several percentage points. It is more informative than BMI and roughly comparable to skinfold calipers. Its main weakness is sensitivity to tape placement, so consistent technique matters."
     },
     {
       "q": "What is a healthy body fat percentage?",

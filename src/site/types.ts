@@ -77,6 +77,10 @@ export type SidebarBox = { title: string; links: string[] };
 export type Sources = {
   note: string;
   links: readonly { label: string; publisher: string; url: string }[];
+  /** Set to false when some links are research papers or reference works
+   * rather than government or official bodies: the badge then says
+   * "sources", not "official sources". */
+  official?: false;
   /** When the figures were checked and when they must be checked again.
    * tests/rates-review.test.ts warns 30 days before `by` and fails after it.
    * Refresh calendar: docs/project/rate-calendar.md. */

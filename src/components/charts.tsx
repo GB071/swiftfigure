@@ -1,7 +1,37 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { compactNumber, drawGauge, labelEvery, niceScale, type DonutSegment, type GaugeRange } from "@/lib/charts";
+import { useCurrency, useFormat } from "@/lib/currency";
+import { fmtMoneyIn } from "@/lib/format";
+
+/** Clear the chart's highlight when the visitor taps or clicks anywhere else. */
+function useDismiss(ref: RefObject<Element | null>, open: boolean, close: () => void) {
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) close();
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [ref, open, close]);
+}
+
+/**
+ * Money in the chart's currency and the visitor's number format. Charts in
+ * the visitor's currency use it as-is; tools fixed to dollars or pounds pass
+ * that symbol as `prefix`.
+ */
+function useChartMoney(prefix: string, format?: (n: number) => string) {
+  const { symbol } = useCurrency();
+  const f = useFormat();
+  if (format) return format;
+  if (prefix && prefix === symbol) return (n: number) => f.money(n);
+  if (prefix === "£") return (n: number) => fmtMoneyIn(n, "£", "GBP", 0, f.locale);
+  if (prefix === "$") return (n: number) => fmtMoneyIn(n, "$", "USD", 0, f.locale);
+  if (prefix === "€") return (n: number) => fmtMoneyIn(n, "€", "EUR", 0, f.locale);
+  return (n: number) => prefix + f.num(n);
+}
 
 /** Redraw after every render and on window resize. */
 function useCanvas(draw: (c: HTMLCanvasElement) => void) {
@@ -31,15 +61,54 @@ const D_CIRC = 2 * Math.PI * D_MID;
  * version appeared about a second late, and where the result card is near
  * the top of the screen that delayed Google's Largest Contentful Paint. It
  * is decorative; every value it shows is also in the result text.
+ *
+ * Give every segment a `label` and pass `money` (or `format`) and hovering or
+ * tapping a slice shows its name, amount and share in the middle (2026-12-11). Screen
+ * readers skip the chart; the same figures are in the result text or table.
  */
-export function Donut({ segments, centerLabel, id = "chart", legend }: { segments: DonutSegment[]; centerLabel?: string; id?: string; legend?: ReactNode }) {
-  let total = segments.reduce((s, x) => s + Math.max(x.value, 0), 0);
-  if (total <= 0) total = 1;
+export function Donut({
+  segments,
+  centerLabel,
+  id = "chart",
+  legend,
+  format,
+  money,
+}: {
+  segments: DonutSegment[];
+  centerLabel?: string;
+  id?: string;
+  legend?: ReactNode;
+  /** Formats a segment's value for the hover read-out (for anything but money). */
+  format?: (n: number) => string;
+  /** Values are money: `true` for the visitor's currency, or the fixed symbol of
+   * a country-specific tool ("$", "£", "€"). Whole units, in the visitor's number format. */
+  money?: true | string;
+}) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const clear = () => setActive(null);
+  const { symbol } = useCurrency();
+  const fmt = useChartMoney(money === true ? symbol : (money ?? ""), format);
+  const interactive = (!!format || money !== undefined) && segments.every((x) => x.label);
+  const sum = segments.reduce((s, x) => s + Math.max(x.value, 0), 0);
+  const act = interactive && active != null && (segments[active]?.value ?? 0) > 0 ? active : null;
+  useDismiss(ref, act != null, clear);
+  const total = sum > 0 ? sum : 1;
+  const c = D_SIZE / 2;
   let start = 0;
   return (
     <div className={legend ? "chart-wrap has-legend" : "chart-wrap"}>
-      <svg id={id} viewBox={`0 0 ${D_SIZE} ${D_SIZE}`} style={{ display: "block", width: "100%", maxWidth: D_SIZE, height: "auto", margin: "0 auto" }} aria-hidden="true" focusable="false">
-        <g transform={`rotate(-90 ${D_SIZE / 2} ${D_SIZE / 2})`}>
+      <svg
+        id={id}
+        ref={ref}
+        viewBox={`0 0 ${D_SIZE} ${D_SIZE}`}
+        style={{ display: "block", width: "100%", maxWidth: D_SIZE, height: "auto", margin: "0 auto" }}
+        aria-hidden="true"
+        focusable="false"
+        className={interactive ? "donut-interactive" : undefined}
+        onPointerLeave={interactive ? (e) => e.pointerType === "mouse" && clear() : undefined}
+      >
+        <g transform={`rotate(-90 ${c} ${c})`}>
           {segments.map((seg, i) => {
             const len = (Math.max(seg.value, 0) / total) * D_CIRC;
             const offset = start;
@@ -48,22 +117,39 @@ export function Donut({ segments, centerLabel, id = "chart", legend }: { segment
             return (
               <circle
                 key={i}
-                cx={D_SIZE / 2}
-                cy={D_SIZE / 2}
+                cx={c}
+                cy={c}
                 r={D_MID}
                 fill="none"
                 stroke={seg.color}
                 strokeWidth={D_OUTER - D_INNER}
                 strokeDasharray={`${len} ${D_CIRC - len}`}
                 strokeDashoffset={-offset}
+                opacity={act == null || act === i ? 1 : 0.35}
+                onPointerEnter={interactive ? () => setActive(i) : undefined}
+                onPointerDown={interactive ? () => setActive(i) : undefined}
               />
             );
           })}
         </g>
-        {centerLabel && (
-          <text x={D_SIZE / 2} y={D_SIZE / 2} textAnchor="middle" dominantBaseline="central" fill="#18181B" fontWeight={700} fontSize={14}>
-            {centerLabel}
-          </text>
+        {act != null ? (
+          <>
+            <text x={c} y={c - 20} textAnchor="middle" dominantBaseline="central" fill="#71717A" fontSize={12}>
+              {segments[act].label}
+            </text>
+            <text x={c} y={c} textAnchor="middle" dominantBaseline="central" fill="#18181B" fontWeight={700} fontSize={17}>
+              {fmt(segments[act].value)}
+            </text>
+            <text x={c} y={c + 20} textAnchor="middle" dominantBaseline="central" fill="#71717A" fontSize={12}>
+              {((segments[act].value / total) * 100).toFixed(1)}%
+            </text>
+          </>
+        ) : (
+          centerLabel && (
+            <text x={c} y={c} textAnchor="middle" dominantBaseline="central" fill="#18181B" fontWeight={700} fontSize={14}>
+              {centerLabel}
+            </text>
+          )
         )}
       </svg>
       {legend}
@@ -109,7 +195,13 @@ export function OverTimeChart({
   title,
   id = "over-time-chart",
   start,
+  period,
+  format,
 }: {
+  /** Word before numeric period labels in the hover box: "Year" gives "Year 3". */
+  period?: string;
+  /** Formats values in the hover box; defaults to money in the `prefix` currency. */
+  format?: (n: number) => string;
   /** Optional starting point for the line at period 0 (label defaults to "0"). */
   start?: { line: number; label?: string; bars?: number[] };
   /** One per bar, e.g. "1", "2", ... or "2027". */
@@ -128,6 +220,14 @@ export function OverTimeChart({
   // 640-wide drawing (they read at about 6px on a 360px screen before 2026-12-10).
   const figRef = useRef<HTMLElement>(null);
   const [width, setWidth] = useState(640);
+  const money = useChartMoney(prefix, format);
+  // The highlighted period: set by hover, tap or the arrow keys (2026-12-11).
+  const [active, setActive] = useState<number | null>(null);
+  const [said, setSaid] = useState("");
+  // Series switched off from the legend, by label (2026-12-11).
+  const [hidden, setHidden] = useState<string[]>([]);
+  const tipRef = useRef<HTMLDivElement>(null);
+  const clear = () => setActive(null);
   useEffect(() => {
     const el = figRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
@@ -146,6 +246,17 @@ export function OverTimeChart({
     bars = bars.map((b, k) => ({ ...b, values: [start.bars?.[k] ?? 0, ...b.values] }));
     if (line) line = { ...line, values: [start.line, ...line.values] };
   }
+  // Everything below draws only the series still switched on; the legend
+  // lists them all. The axis rescales to what is shown.
+  const allSeries = line ? [...bars, line] : bars;
+  const fullLine = line;
+  const off = hidden.filter((h) => allSeries.some((s) => s.label === h));
+  bars = bars.filter((b) => !off.includes(b.label));
+  if (line && off.includes(line.label)) line = undefined;
+  const toggle = (label: string) => {
+    if (!off.includes(label) && off.length >= allSeries.length - 1) return; // keep one series on
+    setHidden(off.includes(label) ? off.filter((h) => h !== label) : [...off, label]);
+  };
   const n = labels.length;
   const totals = labels.map((_, i) => bars.reduce((s, b) => s + Math.max(0, b.values[i] ?? 0), 0));
   const top = Math.max(...totals, ...(line ? line.values.map((v) => Math.max(0, v)) : [0]), 0);
@@ -160,9 +271,49 @@ export function OverTimeChart({
   const grid: number[] = [];
   for (let v = 0; v <= max + step / 2; v += step) grid.push(v);
   const all = line ? [...bars, line] : bars;
+  const act = active != null && active < n ? active : null;
+  useDismiss(figRef, act != null, clear);
+  const heading = (i: number) => (period && /^\d/.test(labels[i]) ? `${period} ${labels[i]}` : labels[i]);
+  const readOut = (i: number) => [heading(i), ...all.map((s) => `${s.label} ${money(s.values[i] ?? 0)}`)].join(", ");
+  const onKey = (e: KeyboardEvent) => {
+    const keys: Record<string, (a: number | null) => number> = {
+      ArrowRight: (a) => Math.min(n - 1, (a ?? -1) + 1),
+      ArrowLeft: (a) => Math.max(0, (a ?? n) - 1),
+      Home: () => 0,
+      End: () => n - 1,
+    };
+    const go = keys[e.key];
+    if (!go || n === 0) return;
+    e.preventDefault();
+    const next = go(act);
+    setActive(next);
+    setSaid(readOut(next));
+  };
+  const tipLeft = act == null ? 0 : x(act) / W;
+  // Beside the highlighted period, on whichever side it fits, and never past
+  // the chart's edges (long series names on a phone are wider than half).
+  useLayoutEffect(() => {
+    const tip = tipRef.current, fig = figRef.current;
+    if (!tip || !fig) return;
+    const fw = fig.clientWidth, tw = tip.offsetWidth, at = tipLeft * fw, gap = 14;
+    let left = at + gap + tw <= fw ? at + gap : at - gap - tw;
+    left = Math.max(0, Math.min(left, fw - tw));
+    tip.style.left = `${left}px`;
+    tip.style.visibility = "visible";
+  });
   return (
-    <figure className="over-time-chart" ref={figRef}>
-      <svg id={id} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} style={{ display: "block", width: "100%", height: "auto" }}>
+    <figure className="over-time-chart" ref={figRef} onPointerLeave={(e) => e.pointerType === "mouse" && clear()}>
+      <svg
+        id={id}
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={`${title}. Use the left and right arrow keys to read each value.`}
+        tabIndex={0}
+        onKeyDown={onKey}
+        onBlur={clear}
+        style={{ display: "block", width: "100%", height: "auto" }}
+      >
+        {act != null && <rect x={L + slot * act} y={T} width={slot} height={plotH} fill="#F1F1F4" />}
         {grid.map((v) => (
           <g key={v}>
             <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke="#E8E8EC" strokeWidth={1} />
@@ -196,16 +347,51 @@ export function OverTimeChart({
               <rect x={L} y={0} width={plotW} height={T + plotH} />
             </clipPath>
             <polyline clipPath={`url(#${id}-clip)`} points={line.values.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke={line.color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
+            {/* A dot on every period where there is room (at least 24px each), so it is
+                clear the line meets each bar's top at its center (2026-12-11: with few
+                wide bars the straight segments looked as if they missed the tops). */}
+            {slot >= 24 &&
+              line.values.map((v, i) => (i === act ? null : <circle key={i} cx={x(i)} cy={y(v)} r={3.5} fill="#fff" stroke={line.color} strokeWidth={2} />))}
+            {act != null && <circle cx={x(act)} cy={y(line.values[act] ?? 0)} r={5} fill="#fff" stroke={line.color} strokeWidth={2.5} />}
           </>
         )}
-      </svg>
-      <figcaption className="chart-legend">
-        {all.map((s) => (
-          <span key={s.label} className="chart-legend-item">
-            <span className={s === line ? "chart-swatch line" : "chart-swatch"} style={{ background: s.color }} aria-hidden="true" />
-            {s.label}
-          </span>
+        {/* One invisible column per period, on top, to catch hover and taps. */}
+        {labels.map((_, i) => (
+          <rect key={i} x={L + slot * i} y={T} width={slot} height={plotH} fill="transparent" onPointerEnter={() => setActive(i)} onPointerDown={() => setActive(i)} />
         ))}
+      </svg>
+      {act != null && (
+        <div ref={tipRef} className="chart-tip" aria-hidden="true" style={{ left: 0, visibility: "hidden" }}>
+          <div className="chart-tip-title">{heading(act)}</div>
+          {all.map((s) => (
+            <div key={s.label} className="chart-tip-row">
+              <span className={s === line ? "chart-swatch line" : "chart-swatch"} style={{ background: s.color }} />
+              <span>{s.label}</span>
+              <strong>{money(s.values[act] ?? 0)}</strong>
+            </div>
+          ))}
+        </div>
+      )}
+      <span className="sr-only" aria-live="polite">
+        {said}
+      </span>
+      <figcaption className="chart-legend">
+        {allSeries.map((s) => {
+          const shown = !off.includes(s.label);
+          return (
+            <button
+              key={s.label}
+              type="button"
+              className={shown ? "chart-legend-item" : "chart-legend-item is-off"}
+              aria-pressed={shown}
+              title={shown ? `Hide ${s.label}` : `Show ${s.label}`}
+              onClick={() => toggle(s.label)}
+            >
+              <span className={s === fullLine ? "chart-swatch line" : "chart-swatch"} style={{ background: s.color }} aria-hidden="true" />
+              {s.label}
+            </button>
+          );
+        })}
       </figcaption>
     </figure>
   );

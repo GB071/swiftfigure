@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { PREGNANCY_SOURCES } from "@/formulas/health";
 
 const content: ToolContent = {
+  sources: PREGNANCY_SOURCES,
   "h1": "Pregnancy Due Date Calculator",
   "intro": "Estimate your baby's due date and track your current pregnancy week.",
   "title": "Due Date Calculator - Pregnancy Weeks &amp; Trimester",
@@ -77,7 +79,7 @@ const content: ToolContent = {
     {
       "formula": "EDD = First day of LMP + 1 year - 3 months + 7 days",
       "where": [
-        "Equivalent to simply adding 280 days",
+        "Close to adding 280 days: the month arithmetic gives 280 to 283 days depending on the months, so the calculator adds exactly 280",
         "Assumes a regular 28-day cycle with ovulation on day 14"
       ]
     },
@@ -111,8 +113,8 @@ const content: ToolContent = {
       "ul": [
         "EDD = 1 January + 280 days = <strong>8 October</strong>",
         "Estimated conception ≈ 15 January (about 14 days after the LMP)",
-        "End of first trimester ≈ 2 April (week 13)",
-        "End of second trimester ≈ 9 July (week 27)"
+        "Second trimester starts 2 April (13 weeks)",
+        "Third trimester starts 16 July (28 weeks)"
       ]
     },
     {
@@ -132,21 +134,21 @@ const content: ToolContent = {
         "rows": [
           [
             "First",
-            "1 - 13",
+            "Up to 12 weeks 6 days",
             "Organ formation; morning sickness and fatigue are common; the highest risk of miscarriage"
           ],
           [
             "Second",
-            "14 - 27",
+            "13 weeks to 27 weeks 6 days",
             "Often the most comfortable stage; movement usually first felt around weeks 18-22; anatomy scan takes place"
           ],
           [
             "Third",
-            "28 - 40+",
+            "28 weeks to birth",
             "Rapid fetal growth and weight gain; increasing physical discomfort; preparation for birth"
           ]
         ],
-        "note": "Trimester boundaries vary slightly between sources and countries; these are the most commonly used divisions."
+        "note": "The calculator follows the NHS: the second trimester starts at 13 weeks and the third at 28 weeks. Some US sources start the second trimester at 14 weeks."
       }
     },
     {
@@ -235,7 +237,7 @@ const content: ToolContent = {
     },
     {
       "q": "What are the three trimesters?",
-      "a": "The first trimester runs from weeks 1 to 13, the second from 14 to 27 and the third from 28 to birth. The divisions are conventional rather than biological, and they vary slightly between countries and sources."
+      "a": "Following the NHS, the first trimester runs to the end of week 12, the second from 13 weeks to the end of week 27 and the third from 28 weeks to birth. The divisions are conventional rather than biological, and some US sources start the second trimester at 14 weeks."
     },
     {
       "q": "How is a due date calculated for IVF?",

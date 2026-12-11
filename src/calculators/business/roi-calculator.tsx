@@ -78,10 +78,11 @@ export default function Calculator() {
           </div>
         </div>
         <Donut
+          money={true}
           segments={[
             // Net gain in purple, as its legend dot; the rest of the slice is what you invested (grey).
-            { value: Math.max(r.gain, 0), color: "#5738F5" },
-            { value: c, color: "#D4D4D8" },
+            { value: Math.max(r.gain, 0), color: "#5738F5", label: "Net gain" },
+            { value: c, color: "#D4D4D8", label: "Amount invested" },
           ]}
         />
         <div className="result-breakdown">

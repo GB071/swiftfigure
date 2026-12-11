@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Select } from "@/components/controls";
 import { num } from "@/lib/format";
-import { allPositive, waterLitres } from "@/formulas/health";
+import { allPositive, WATER_FROM_DRINKS, waterLitres } from "@/formulas/health";
 import { NumberField } from "./fields";
 
 export default function Calculator() {
@@ -72,12 +72,18 @@ export default function Calculator() {
 
       <aside className="calc-result">
         <div className="result-summary">
-          <div className="label">Daily water intake</div>
+          <div className="label">Total fluid a day (food and drinks)</div>
           <div className="value" id="result">
             {show(L.toFixed(2) + " L")}
           </div>
         </div>
         <div className="result-breakdown">
+          <div className="result-row">
+            <div className="key">To drink (about 80%)</div>
+            <div className="value" id="drinks">
+              {show((L * WATER_FROM_DRINKS).toFixed(2) + " L")}
+            </div>
+          </div>
           <div className="result-row principal">
             <div className="key">In US fluid ounces</div>
             <div className="value" id="oz">
@@ -97,9 +103,9 @@ export default function Calculator() {
             </div>
           </div>
           <div className="result-row total">
-            <div className="key">Per hour (16 awake)</div>
+            <div className="key">To drink per waking hour (16 h)</div>
             <div className="value" id="hourly">
-              {show(((L * 1000) / 16).toFixed(0) + " mL")}
+              {show(((L * WATER_FROM_DRINKS * 1000) / 16).toFixed(0) + " mL")}
             </div>
           </div>
         </div>

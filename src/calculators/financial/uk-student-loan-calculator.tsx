@@ -256,6 +256,7 @@ export default function Calculator() {
             ]}
             line={{ label: "Balance", color: CHART_COLORS.third, values: r.rows.map((row) => row.balance) }}
             start={{ line: input.balance }}
+            period="Year"
             prefix={GBP}
           />
           <div className="table-scroll">

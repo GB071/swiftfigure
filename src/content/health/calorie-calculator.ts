@@ -1,8 +1,10 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 // Figures: node tools/figures/calorie-calculator.mts (same formulas as the tool).
 import type { ToolContent } from "@/site/types";
+import { CALORIE_SOURCES } from "@/formulas/health";
 
 const content: ToolContent = {
+  sources: CALORIE_SOURCES,
   "h1": "Calorie Calculator",
   "intro": "Find out how many calories you need each day to maintain, lose or gain weight.",
   "title": "Calorie Calculator - Daily Calorie Needs &amp; Macros",
@@ -79,7 +81,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "p": "If the goal would take the target below that minimum, the calculator shows the minimum instead and says so. These are the lowest daily intakes generally advised without medical supervision. Anyone who wants a lower target should talk to a doctor or registered dietitian first."
+      "p": "If the goal would take the target below that minimum, the calculator shows the minimum instead and says so. These are the lower ends of the daily intakes US obesity guidelines recommend for weight loss: 1,200-1,500 calories for women and 1,500-1,800 for men. Anyone who wants a lower target should talk to a doctor or registered dietitian first; very low calorie diets, under 800 calories a day, are meant only for use under medical supervision."
     },
     {
       "p": "The Mifflin-St Jeor equation itself is (10 × kg) + (6.25 × cm) - (5 × age), plus 5 for men or minus 161 for women. See the <a href=\"/health/bmr-calculator\">BMR calculator</a> for a full explanation of that step."
@@ -168,7 +170,7 @@ const content: ToolContent = {
           [
             "Protein",
             "4",
-            "25-35% of calories",
+            "10-35% of calories",
             "Preserves muscle in a deficit and is the most filling"
           ],
           [
@@ -180,11 +182,11 @@ const content: ToolContent = {
           [
             "Carbohydrate",
             "4",
-            "The remainder",
+            "45-65% of calories",
             "The body's preferred fuel, especially for hard training"
           ]
         ],
-        "note": "A widely used protein guideline while dieting is roughly 1.6-2.2 g per kg of body weight - for the 70 kg example, about 112-154 g a day."
+        "note": "Ranges are the US Acceptable Macronutrient Distribution Ranges for adults. The calculator's split of 25% protein, 25% fat and 50% carbohydrate sits inside all three. The 2025-2030 Dietary Guidelines for Americans set a protein goal of 1.2-1.6 g per kg of body weight a day: 84-112 g for the 70 kg example."
       }
     },
     {
@@ -218,7 +220,7 @@ const content: ToolContent = {
     },
     {
       "q": "Is 1,200 calories a day safe?",
-      "a": "It is the lowest daily intake generally advised for women without medical supervision, and this calculator will not suggest less; for men the equivalent minimum is 1,500. For many adults even these figures are below their basal metabolic rate, which makes it hard to meet nutritional needs and risks muscle loss. Lower intakes are sometimes used clinically but should be supervised by a doctor or registered dietitian rather than self-prescribed."
+      "a": "It is the lower end of the 1,200-1,500 calories a day that US obesity guidelines recommend for women losing weight, and this calculator will not suggest less; for men the guideline range is 1,500-1,800. For many adults even these figures are below their basal metabolic rate, which makes it hard to meet nutritional needs and risks muscle loss. Very low calorie diets, under 800 calories a day, are used clinically but only under medical supervision, never self-prescribed."
     },
     {
       "q": "Why am I not losing weight in a calorie deficit?",
@@ -226,11 +228,11 @@ const content: ToolContent = {
     },
     {
       "q": "Do I need to count macros as well as calories?",
-      "a": "Not necessarily. Total calories determine whether you lose or gain weight. Macros influence how much of that change is muscle versus fat, and how full you feel. Getting adequate protein - roughly 1.6 to 2.2 g per kg while dieting - matters most; the rest can be flexible."
+      "a": "Not necessarily. Total calories determine whether you lose or gain weight. Macros influence how much of that change is muscle versus fat, and how full you feel. Getting enough protein matters most while dieting, because it helps keep muscle; the rest can be flexible."
     },
     {
       "q": "How accurate is a calorie calculator?",
-      "a": "It typically lands within about 10 percent of your true requirement, which is a good starting point but not a precise prescription. The reliable method is to eat at the calculated number for two to three weeks, track your weight trend and adjust from what actually happens."
+      "a": "The Mifflin-St Jeor equation behind it predicts resting energy use within 10 percent of measured values more often than other common equations, but your activity level is an estimate too, so treat the result as a starting point, not a precise prescription. The reliable method is to eat at the calculated number for two to three weeks, track your weight trend and adjust from what actually happens."
     },
     {
       "q": "Do I need to recalculate as I lose weight?",

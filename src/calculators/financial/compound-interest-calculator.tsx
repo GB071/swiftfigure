@@ -174,10 +174,11 @@ export default function Calculator() {
             </div>
           </div>
           <Donut
+            money={true}
             segments={[
-              { value: deposited, color: CHART_COLORS.invested },
-              { value: Math.max(interest, 0), color: CHART_COLORS.returns },
-              ...(paidOut && !problem ? [{ value: dividends, color: CHART_COLORS.third }] : []),
+              { value: deposited, color: CHART_COLORS.invested, label: "Total paid in" },
+              { value: Math.max(interest, 0), color: CHART_COLORS.returns, label: "Total interest" },
+              ...(paidOut && !problem ? [{ value: dividends, color: CHART_COLORS.third, label: "Dividends paid out" }] : []),
             ]}
           />
           <div className="result-breakdown">
@@ -225,6 +226,7 @@ export default function Calculator() {
             ]}
             line={{ label: "Balance", color: CHART_COLORS.third, values: schedule.map((row) => row.balance) }}
             start={{ line: input.principal, bars: [input.principal, 0] }}
+            period="Year"
             prefix={symbol}
           />
           <div className="table-scroll">

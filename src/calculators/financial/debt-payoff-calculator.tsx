@@ -283,6 +283,7 @@ export default function Calculator() {
             labels={["Now", ...yearIdx.map((k) => String(k + 1))]}
             bars={[{ label: "Avalanche balance", color: CHART_COLORS.invested, values: [start, ...yearIdx.map((k) => at(avaYears, k).balance)] }]}
             line={{ label: "Snowball balance", color: CHART_COLORS.third, values: [start, ...yearIdx.map((k) => at(snowYears, k).balance)] }}
+            period="Year"
             prefix={symbol}
           />
           <div className="table-scroll">

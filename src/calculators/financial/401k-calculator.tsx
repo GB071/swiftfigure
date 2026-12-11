@@ -3,7 +3,7 @@
 // 401(k) projection in dollars: the contribution limits are US rules.
 
 import { useState } from "react";
-import { Donut } from "@/components/charts";
+import { Donut, OverTimeChart } from "@/components/charts";
 import { SliderField } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
@@ -39,6 +39,15 @@ export default function Calculator() {
   const problem = k401Problem(input);
   const r = problem ? null : project401k(input);
   const anyCapped = r?.rows.some((row) => row.capped);
+  // Chart: running totals that add up to each year's end balance
+  // (starting balance + your contributions + employer's + growth).
+  const cum = { you: 0, employer: 0, growth: 0 };
+  const running = (r?.rows ?? []).map((row) => {
+    cum.you += row.employee;
+    cum.employer += row.employer;
+    cum.growth += row.growth;
+    return { ...cum };
+  });
   const dash = "-";
 
   return (
@@ -168,10 +177,11 @@ export default function Calculator() {
             </div>
           </div>
           <Donut
+            money={"$"}
             segments={[
-              { value: r ? r.startBalance + r.totalEmployee : 0, color: CHART_COLORS.invested },
-              { value: r ? r.totalEmployer : 0, color: CHART_COLORS.third },
-              { value: r ? Math.max(r.totalGrowth, 0) : 0, color: CHART_COLORS.returns },
+              { value: r ? r.startBalance + r.totalEmployee : 0, color: CHART_COLORS.invested, label: "Your money" },
+              { value: r ? r.totalEmployer : 0, color: CHART_COLORS.third, label: "Employer contributions" },
+              { value: r ? Math.max(r.totalGrowth, 0) : 0, color: CHART_COLORS.returns, label: "Investment growth" },
             ]}
           />
           <div className="result-breakdown">
@@ -206,6 +216,20 @@ export default function Calculator() {
       {r && r.rows.length > 0 && (
         <section className="calc-extra">
           <h2>Year-by-year projection</h2>
+          <OverTimeChart
+            title="Your contributions, employer contributions and growth so far at the end of each year, and the balance"
+            labels={r.rows.map((row) => String(row.year))}
+            bars={[
+              ...(r.startBalance > 0 ? [{ label: "Starting balance", color: "#A99BFA", values: r.rows.map(() => r.startBalance) }] : []),
+              { label: "You paid in", color: CHART_COLORS.invested, values: running.map((c) => c.you) },
+              { label: "Employer paid in", color: "#3b82f6", values: running.map((c) => c.employer) },
+              { label: "Growth", color: CHART_COLORS.returns, values: running.map((c) => c.growth) },
+            ]}
+            line={{ label: "Balance", color: CHART_COLORS.third, values: r.rows.map((row) => row.endBalance) }}
+            start={{ line: r.startBalance, bars: r.startBalance > 0 ? [r.startBalance, 0, 0, 0] : [0, 0, 0] }}
+            period="Year"
+            prefix="$"
+          />
           <div className="table-scroll">
             <table className="data-table" id="schedule">
               <thead>

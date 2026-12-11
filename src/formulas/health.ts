@@ -70,8 +70,9 @@ export function bmrMifflin(sex: string, weightKg: number, heightCm: number, age:
 
 /**
  * Lowest daily target the calorie calculator shows: 1,200 kcal for women and
- * 1,500 kcal for men, the minimums generally advised without medical
- * supervision (owner decision 2026-12-01; the old page used 1,000 for both).
+ * 1,500 kcal for men (owner decision 2026-12-01; the old page used 1,000 for
+ * both): the lower ends of the 2013 AHA/ACC/TOS weight-loss ranges, 1,200-1,500
+ * kcal/day for women and 1,500-1,800 for men (checked 2026-12-11).
  */
 export function calorieFloor(sex: string): number {
   return sex === "male" ? 1500 : 1200;
@@ -172,11 +173,11 @@ export function idealWeights(sex: string, cm: number): { devine: number; robinso
   let devine: number, robinson: number, miller: number;
   if (sex === "male") {
     devine = 50 + 2.3 * over5;
-    robinson = 52 + 1.9 * over5;
+    robinson = 51.65 + 1.85 * over5;
     miller = 56.2 + 1.41 * over5;
   } else {
     devine = 45.5 + 2.3 * over5;
-    robinson = 49 + 1.7 * over5;
+    robinson = 48.67 + 1.65 * over5;
     miller = 53.1 + 1.36 * over5;
   }
   const bmi22 = 22 * Math.pow(cm / 100, 2);
@@ -185,7 +186,14 @@ export function idealWeights(sex: string, cm: number): { devine: number; robinso
 
 /* ---------------------------------------------------------- Water intake */
 
-/** Litres per day: 33 mL per kg plus activity, climate and special additions (litres). */
+/**
+ * Share of total water that comes from drinks rather than food: "About 80
+ * percent of people's total water intake comes from drinking water and
+ * beverages" (US National Academies, 2004 water report; checked 2026-12-11).
+ */
+export const WATER_FROM_DRINKS = 0.8;
+
+/** Litres per day of total fluid (food and drinks): 33 mL per kg plus activity, climate and special additions (litres). */
 export function waterLitres(weightKg: number, activity: number, climate: number, special: number): number {
   return weightKg * 0.033 + activity + climate + special;
 }
@@ -230,7 +238,9 @@ export function pregnancy(method: string, dateValue: string, cycleDays: number, 
   const status: "ok" | "future" | "past" = days < 0 ? "future" : days > MAX_GESTATION_DAYS ? "past" : "ok";
   const weeks = Math.max(0, Math.floor(days / 7));
   const dayOfWeek = Math.max(0, days % 7);
-  const trimester = weeks < 13 ? "First" : weeks < 27 ? "Second" : "Third";
+  // NHS trimesters (checked 2026-12-11): the second starts at 13 weeks 0 days,
+  // the third at 28 weeks 0 days (the third started at 27 weeks until then).
+  const trimester = weeks < 13 ? "First" : weeks < 28 ? "Second" : "Third";
   const daysLeft = Math.max(0, Math.ceil((due.getTime() - t) / DAY));
   return { lmp, due, conc, weeks, dayOfWeek, trimester, daysLeft, status };
 }
@@ -244,3 +254,118 @@ export function cycleProblem(cycleDays: number): string | null {
   if (!(cycleDays >= 20 && cycleDays <= 45)) return "Cycle length must be between 20 and 45 days. With very irregular cycles, a dating scan is more reliable.";
   return null;
 }
+
+/* -------------------------------------------------------------- Sources */
+// Read on 2026-12-11. These are rules with no fixed period, so each is due for
+// a re-check a year later (tests/rates-review.test.ts). The body fat tool has
+// none yet: the US Navy equations' original reports could not be read.
+
+const HEALTH_REVIEW = { checked: "2026-12-11", by: "2027-12-11" } as const;
+
+const CDC_BMI_CATEGORIES = { label: "Adult BMI categories", publisher: "CDC", url: "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" };
+const MIFFLIN_1990 = {
+  label: "Mifflin et al. (1990), A new predictive equation for resting energy expenditure in healthy individuals",
+  publisher: "American Journal of Clinical Nutrition, via PubMed",
+  url: "https://pubmed.ncbi.nlm.nih.gov/2305711/",
+};
+
+export const BMI_SOURCES = {
+  review: HEALTH_REVIEW,
+  note: "Adult BMI categories and the healthy range from the CDC and WHO, and the lower thresholds the NHS uses for some ethnic groups.",
+  links: [
+    CDC_BMI_CATEGORIES,
+    { label: "BMI frequently asked questions", publisher: "CDC", url: "https://www.cdc.gov/bmi/faq/index.html" },
+    { label: "Obesity and overweight fact sheet", publisher: "World Health Organization", url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" },
+    { label: "What is the body mass index (BMI)?", publisher: "NHS", url: "https://www.nhs.uk/common-health-questions/lifestyle/what-is-the-body-mass-index-bmi/" },
+    { label: "Obesity", publisher: "NHS", url: "https://www.nhs.uk/conditions/obesity/" },
+  ],
+} as const;
+
+export const BMR_SOURCES = {
+  review: HEALTH_REVIEW,
+  official: false,
+  note: "The Mifflin-St Jeor equation from its 1990 paper, a review of how accurate it is, and FAO/WHO/UNU guidance on energy needs and activity levels.",
+  links: [
+    MIFFLIN_1990,
+    {
+      label: "Frankenfield et al. (2005), Comparison of predictive equations for resting metabolic rate: a systematic review",
+      publisher: "Journal of the American Dietetic Association, via PubMed",
+      url: "https://pubmed.ncbi.nlm.nih.gov/15883556/",
+    },
+    { label: "Human energy requirements, chapter 5", publisher: "FAO, WHO and UNU", url: "https://www.fao.org/4/y5686e/y5686e07.htm" },
+  ],
+} as const;
+
+export const CALORIE_SOURCES = {
+  review: HEALTH_REVIEW,
+  official: false,
+  note: "Energy needs from the Mifflin-St Jeor equation, US calorie ranges for weight loss, and US guidance on macronutrients and calories per gram.",
+  links: [
+    MIFFLIN_1990,
+    {
+      label: "2013 AHA/ACC/TOS guideline for the management of overweight and obesity in adults",
+      publisher: "Circulation, via PubMed Central",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889/",
+    },
+    { label: "Dietary Guidelines for Americans 2025-2030 (protein goal)", publisher: "USDA and HHS", url: "https://www.realfood.gov/documents/DGA.pdf" },
+    {
+      label: "Dietary Guidelines for Americans 2020-2025, Appendix 1 (macronutrient ranges)",
+      publisher: "USDA and HHS",
+      url: "https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf",
+    },
+    { label: "Food and Nutrition Information Center (calories per gram)", publisher: "USDA National Agricultural Library", url: "https://www.nal.usda.gov/programs/fnic" },
+  ],
+} as const;
+
+export const IDEAL_WEIGHT_SOURCES = {
+  review: HEALTH_REVIEW,
+  official: false,
+  note: "The Robinson formula from its 1983 paper, a review of where the ideal body weight formulas came from, and the CDC's healthy BMI range.",
+  links: [
+    {
+      label: "Robinson et al. (1983), Determination of ideal body weight for drug dosage calculations",
+      publisher: "American Journal of Hospital Pharmacy, via PubMed",
+      url: "https://pubmed.ncbi.nlm.nih.gov/6869387/",
+    },
+    {
+      label: "Pai and Paloucek (2000), The origin of the \"ideal\" body weight equations",
+      publisher: "Annals of Pharmacotherapy, via PubMed",
+      url: "https://pubmed.ncbi.nlm.nih.gov/10981254/",
+    },
+    CDC_BMI_CATEGORIES,
+  ],
+} as const;
+
+export const PREGNANCY_SOURCES = {
+  review: HEALTH_REVIEW,
+  official: false,
+  note: "Due date, trimester and term conventions from the NHS, ACOG and the MSD Manual. The calculator follows the NHS trimesters.",
+  links: [
+    { label: "Due date calculator", publisher: "NHS", url: "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" },
+    { label: "12 weeks pregnant", publisher: "NHS", url: "https://www.nhs.uk/pregnancy/week-by-week/1-to-12/12-weeks/" },
+    {
+      label: "ACOG Committee Opinion No. 579, Definition of term pregnancy",
+      publisher: "Obstetrics & Gynecology, via PubMed",
+      url: "https://pubmed.ncbi.nlm.nih.gov/24150030/",
+    },
+    {
+      label: "Detecting and dating a pregnancy",
+      publisher: "MSD Manual Consumer Version",
+      url: "https://www.msdmanuals.com/home/women-s-health-issues/normal-pregnancy/detecting-and-dating-a-pregnancy",
+    },
+  ],
+} as const;
+
+export const WATER_SOURCES = {
+  review: HEALTH_REVIEW,
+  note: "Total water reference values, including the extra for pregnancy and breastfeeding, from EFSA and the US National Academies, and NHS advice on drinks.",
+  links: [
+    { label: "Dietary Reference Values for nutrients: summary report (water)", publisher: "EFSA", url: "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf" },
+    {
+      label: "Report sets dietary intake levels for water, salt and potassium",
+      publisher: "US National Academies",
+      url: "https://www.nationalacademies.org/news/2004/02/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk",
+    },
+    { label: "Water, drinks and your health", publisher: "NHS", url: "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/" },
+  ],
+} as const;

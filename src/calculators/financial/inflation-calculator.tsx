@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { OverTimeChart } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, ModeTabs, Money, SliderField } from "@/components/controls";
 import { Notice } from "@/components/notice";
-import { useFormat } from "@/lib/currency";
+import { CHART_COLORS } from "@/lib/charts";
+import { useCurrency, useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
 import {
   cumulativeInflationPct,
@@ -22,6 +24,7 @@ export default function Calculator() {
   const [rate, setRate] = useState("3");
   const [years, setYears] = useState("10");
   const f = useFormat();
+  const { symbol } = useCurrency();
 
   const A = num(amount);
   const R = num(rate);
@@ -150,6 +153,24 @@ export default function Calculator() {
       {rows.length > 0 && (
         <section className="calc-extra">
           <h2>Year by year</h2>
+          {/* Bars follow the mode the visitor chose; the other measure is the line. */}
+          <OverTimeChart
+            title="Future cost and purchasing power by year"
+            labels={rows.map((row) => String(row.year))}
+            bars={[
+              mode === "cost"
+                ? { label: "Future cost", color: CHART_COLORS.invested, values: rows.map((row) => row.futureCost) }
+                : { label: "Purchasing power", color: CHART_COLORS.invested, values: rows.map((row) => row.purchasingPower) },
+            ]}
+            line={
+              mode === "cost"
+                ? { label: "Purchasing power", color: CHART_COLORS.third, values: rows.map((row) => row.purchasingPower) }
+                : { label: "Future cost", color: CHART_COLORS.third, values: rows.map((row) => row.futureCost) }
+            }
+            start={{ line: A, bars: [A] }}
+            period="Year"
+            prefix={symbol}
+          />
           <div className="table-scroll">
             <table className="data-table" id="schedule">
               <thead>

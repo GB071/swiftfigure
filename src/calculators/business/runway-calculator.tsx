@@ -258,6 +258,7 @@ export default function Calculator() {
               { label: "Profit", color: PROFIT_COLOR, values: periods.map((p) => Math.max(0, p.netCashFlow)) },
             ]}
             line={{ label: "Cash in the bank", color: CHART_COLORS.invested, values: periods.map((p) => p.cashEnd) }}
+            period={by === "month" ? "Month" : "Quarter"}
             prefix={symbol}
           />
           <div className="table-scroll">

@@ -4,6 +4,7 @@
 // purchase (Loan Estimate, Closing Disclosure, US transfer and property tax).
 
 import { useState } from "react";
+import { Donut } from "@/components/charts";
 import { MoreOptions, Select, SliderField } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { useFormat } from "@/lib/currency";
@@ -12,6 +13,21 @@ import { useShareInputs } from "@/lib/share-inputs";
 import { closingCosts, closingProblem, type ClosingInput, type TaxMode } from "@/formulas/closing-costs";
 
 const USD = "$";
+
+// One color per cost, in the order of closingCosts().items (2026-12-11).
+const ITEM_COLORS: Record<string, string> = {
+  lender: "#5738F5",
+  appraisal: "#00b386",
+  title: "#f59e0b",
+  recording: "#64748b",
+  transfer: "#ef4444",
+  tax: "#3b82f6",
+  insurance: "#ec4899",
+  interest: "#a855f7",
+  other: "#84cc16",
+};
+// Shorter names where the full one is too wide for the middle of the donut.
+const SHORT: Record<string, string> = { lender: "Lender fee", insurance: "Homeowners insurance" };
 const TAX_MODES: { value: TaxMode; label: string }[] = [
   { value: "pct", label: "% of the home price" },
   { value: "usd", label: "Dollars per year" },
@@ -346,6 +362,25 @@ export default function Calculator() {
               {problem ? dash : money(r.total)}
             </div>
           </div>
+          {!problem && r.total > 0 && (
+            <Donut
+              id="cost-chart"
+              format={(n) => money(n, 0)}
+              segments={r.items.map((x) => ({ value: x.amount, color: ITEM_COLORS[x.key], label: SHORT[x.key] ?? x.label }))}
+              legend={
+                <ul className="donut-legend">
+                  {r.items
+                    .filter((x) => x.amount > 0)
+                    .map((x) => (
+                      <li key={x.key}>
+                        <span className="chart-swatch" style={{ background: ITEM_COLORS[x.key] }} aria-hidden="true" />
+                        {SHORT[x.key] ?? x.label}
+                      </li>
+                    ))}
+                </ul>
+              }
+            />
+          )}
           <div className="result-breakdown">
             <div className="result-row">
               <div className="key">As a share of the price</div>

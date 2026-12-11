@@ -228,6 +228,7 @@ export default function Calculator() {
               { label: "Variable costs", color: CHART_COLORS.third, values: steps.map((u) => u * input.variableCost) },
             ]}
             line={{ label: "Sales", color: CHART_COLORS.returns, values: steps.map((u) => u * input.price) }}
+            period="Units sold:"
             prefix={symbol}
           />
           <h2>Profit at different sales volumes</h2>

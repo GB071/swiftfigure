@@ -1,6 +1,6 @@
 // Canvas gauge drawing, ported unchanged from the static site's main.js. (The donut is SVG since 2026-12-03: src/components/charts.tsx.)
 
-export type DonutSegment = { value: number; color: string };
+export type DonutSegment = { value: number; color: string; /** Shown on hover or tap when the Donut has `format`. */ label?: string };
 export type GaugeRange = { from: number; to: number | null; label: string; color: string };
 
 /** The page font (next/font gives it a generated family name). */

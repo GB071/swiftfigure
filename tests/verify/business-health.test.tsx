@@ -18,15 +18,17 @@
 //    + 36.76; women 163.205 log10(w + h - n) - 97.684 log10(ht) - 78.387).
 //  - ACE body fat chart (essential/athletes/fitness/average/obese).
 //  - Devine 1974 (50 / 45.5 + 2.3 kg per inch over 5 ft), Robinson 1983
-//    (52 + 1.9 / 49 + 1.7), Miller 1983 (56.2 + 1.41 / 53.1 + 1.36),
+//    (51.65 + 1.85 / 48.67 + 1.65, from the 1983 abstract; 52 + 1.9 / 49 + 1.7
+//    are rounded forms the tool used until 2026-12-11), Miller 1983 (56.2 + 1.41 / 53.1 + 1.36),
 //    Hamwi 1964 (48 + 2.7 / 45.5 + 2.2; not in the tool or the article).
 //  - EFSA Scientific Opinion on Dietary Reference Values for water (2010):
 //    +300 mL/day in pregnancy, +700 mL/day while breastfeeding.
 //    1 L = 33.814 US fl oz.
 //  - Naegele's rule: EDD = LMP + 280 days; cycle-length correction (Parikh):
-//    EDD = LMP + 280 + (cycle - 28) days; conception + 266 days. Trimester
-//    boundaries as the article states them (weeks 1-13, 14-27, 28+; NHS uses
-//    1-12 / 13-26 / 27+, ACOG ends the first at 13w6d).
+//    EDD = LMP + 280 + (cycle - 28) days; conception + 266 days. Trimesters
+//    follow the NHS (checked 2026-12-11: "Week 13 marks the start of the 2nd
+//    trimester"; third trimester weeks 28 to 41): second from 13w0d, third
+//    from 28w0d. Until 2026-12-11 the third started at 27w0d.
 import { act, fireEvent, render } from "@testing-library/react";
 import type { ComponentType } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -647,7 +649,7 @@ describe("ideal weight", () => {
     const over = 175 / 2.54 - 60;
     const r = idealWeights("male", 175);
     expect(r.devine).toBeCloseTo(50 + 2.3 * over, 9); // 70.47
-    expect(r.robinson).toBeCloseTo(52 + 1.9 * over, 9); // 68.91
+    expect(r.robinson).toBeCloseTo(51.65 + 1.85 * over, 9); // 68.11
     expect(r.miller).toBeCloseTo(56.2 + 1.41 * over, 9); // 68.75
     expect(r.bmi22).toBeCloseTo(22 * 1.75 ** 2, 9);
     // Hamwi (reference only, not shown): 48 + 2.7 x 8.898 = 72.0
@@ -658,14 +660,14 @@ describe("ideal weight", () => {
     const over = 165 / 2.54 - 60;
     const r = idealWeights("female", 165);
     expect(r.devine).toBeCloseTo(45.5 + 2.3 * over, 9);
-    expect(r.robinson).toBeCloseTo(49 + 1.7 * over, 9);
+    expect(r.robinson).toBeCloseTo(48.67 + 1.65 * over, 9);
     expect(r.miller).toBeCloseTo(53.1 + 1.36 * over, 9);
   });
 
   it("exactly 5 ft gives the base weights; below 5 ft is clamped (convention)", () => {
     const r = idealWeights("male", 152.4);
     expect(r.devine).toBeCloseTo(50, 9);
-    expect(r.robinson).toBeCloseTo(52, 9);
+    expect(r.robinson).toBeCloseTo(51.65, 9);
     expect(r.miller).toBeCloseTo(56.2, 9);
     expect(idealWeights("female", 145).devine).toBeCloseTo(45.5, 9);
   });
@@ -683,7 +685,7 @@ describe("ideal weight", () => {
     const d = mount(IdealWeight);
     const over = 170 / 2.54 - 60;
     expect(d.text("#dev")).toBe((50 + 2.3 * over).toFixed(1) + " kg"); // 66.0
-    expect(d.text("#rob")).toBe((52 + 1.9 * over).toFixed(1) + " kg"); // 64.7
+    expect(d.text("#rob")).toBe((51.65 + 1.85 * over).toFixed(1) + " kg"); // 64.5
     expect(d.text("#mil")).toBe((56.2 + 1.41 * over).toFixed(1) + " kg"); // 65.8
     expect(d.text("#bmi")).toBe("63.6 kg");
   });
@@ -705,7 +707,9 @@ describe("water intake", () => {
     expect(d.text("#result")).toBe("2.31 L");
     expect(d.text("#oz")).toBe("78 fl oz"); // 2.31 x 33.814 US fl oz
     expect(d.text("#cups")).toBe("9.2");
-    expect(d.text("#hourly")).toBe("144 mL");
+    // Since 2026-12-11 the hourly pace is for the drinks share (80%), not the total.
+    expect(d.text("#drinks")).toBe("1.85 L");
+    expect(d.text("#hourly")).toBe("116 mL");
     d.set("#activity", "0.7");
     d.set("#climate", "0.6");
     expect(d.text("#result")).toBe("3.61 L");
@@ -750,6 +754,12 @@ describe("pregnancy due date", () => {
     expect(iso(r.conc)).toBe("2026-01-08");
     expect(r.weeks * 7 + r.dayOfWeek + r.daysLeft).toBe(280);
   });
+  it("trimesters change at 13 and 28 weeks (NHS)", () => {
+    const start = Date.UTC(2027, 0, 1);
+    const at = (w: number, d: number) => start + (w * 7 + d) * 86_400_000 + 12 * 3_600_000;
+    const tri = (w: number, d: number) => pregnancy("lmp", "2027-01-01", 28, at(w, d))!.trimester;
+    expect([tri(12, 6), tri(13, 0), tri(27, 6), tri(28, 0)]).toEqual(["First", "Second", "Second", "Third"]);
+  });
   it("cycle length limits", () => {
     expect(cycleProblem(0)).toBeNull();
     expect(cycleProblem(20)).toBeNull();
@@ -758,13 +768,14 @@ describe("pregnancy due date", () => {
     expect(cycleProblem(46)).not.toBeNull();
   });
 
-  it("gestational age and trimester boundaries (article: weeks 1-13, 14-27, 28+)", () => {
+  it("gestational age and trimester boundaries (NHS: second from 13w0d, third from 28w0d)", () => {
     const p = (y: number, m: number, d: number) => pregnancy("lmp", "2026-01-01", 28, at(y, m, d))!;
     expect([p(2026, 3, 12).weeks, p(2026, 3, 12).dayOfWeek]).toEqual([10, 0]); // 70 days
     expect(p(2026, 4, 1).trimester).toBe("First"); // 12w6d
     expect(p(2026, 4, 2).trimester).toBe("Second"); // 13w0d = start of week 14
-    expect(p(2026, 7, 8).trimester).toBe("Second"); // 26w6d
-    expect(p(2026, 7, 9).trimester).toBe("Third"); // 27w0d
+    expect(p(2026, 7, 9).trimester).toBe("Second"); // 27w0d (Third until 2026-12-11)
+    expect(p(2026, 7, 15).trimester).toBe("Second"); // 27w6d
+    expect(p(2026, 7, 16).trimester).toBe("Third"); // 28w0d
     expect(p(2026, 10, 8).daysLeft).toBe(0);
     expect(p(2026, 3, 12).daysLeft).toBe(210);
   });

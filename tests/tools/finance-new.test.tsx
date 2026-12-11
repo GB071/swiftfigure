@@ -294,6 +294,38 @@ describe("SavingsGoalCalculator", () => {
     expect(d.q("#schedule")!.querySelectorAll("tbody tr")).toHaveLength(3);
   });
 
+  // Chart added 2026-12-11: one point per table row plus the start, and its
+  // read-out matches the table (balance = starting savings + deposits + interest).
+  it("draws the progress chart from the same rows as the table", () => {
+    const d = mount(SavingsGoalCalculator);
+    const fig = d.q("figure.over-time-chart")!;
+    expect([...fig.querySelectorAll("figcaption button")].map((b) => b.textContent)).toEqual(["Starting savings", "Deposited", "Interest", "Balance"]);
+    const cols = [...fig.querySelectorAll("svg > rect")].filter((r) => r.getAttribute("fill") === "transparent");
+    expect(cols).toHaveLength(4); // start + 3 years
+    act(() => {
+      fireEvent.pointerEnter(cols[3]);
+    });
+    const tip = [...fig.querySelectorAll(".chart-tip-row")].map((r) => r.textContent);
+    const last = d.q("#schedule")!.querySelectorAll("tbody tr")[2].querySelectorAll("td");
+    expect(fig.querySelector(".chart-tip-title")!.textContent).toBe("Year 3");
+    // The chart shows whole dollars, rounded from the table's cents.
+    const whole = (td: Element) => "$" + Math.round(Number(td.textContent!.replace(/[$,]/g, ""))).toLocaleString("en-US");
+    expect(tip).toEqual(["Starting savings$2,000", "Deposited" + whole(last[1]), "Interest" + whole(last[2]), "Balance$20,000"]);
+  });
+
+  it("counts in months when the plan does not end on a whole year, and drops empty starting savings", () => {
+    const d = mount(SavingsGoalCalculator);
+    d.set("#months", "6");
+    d.set("#current", "0");
+    const fig = d.q("figure.over-time-chart")!;
+    expect([...fig.querySelectorAll("figcaption button")].map((b) => b.textContent)).toEqual(["Deposited", "Interest", "Balance"]);
+    const cols = [...fig.querySelectorAll("svg > rect")].filter((r) => r.getAttribute("fill") === "transparent");
+    act(() => {
+      fireEvent.pointerEnter(cols[cols.length - 1]);
+    });
+    expect(fig.querySelector(".chart-tip-title")!.textContent).toBe("Month 42");
+  });
+
   it("reacts to input, shows on-track and invalid notices", () => {
     const d = mount(SavingsGoalCalculator);
     d.set("#rate", "0");

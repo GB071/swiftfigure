@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { BMR_SOURCES } from "@/formulas/health";
 
 const content: ToolContent = {
+  sources: BMR_SOURCES,
   "h1": "BMR Calculator",
   "intro": "Calculate your Basal Metabolic Rate - the calories your body burns at complete rest.",
   "title": "BMR Calculator - Basal Metabolic Rate &amp; TDEE",
@@ -37,7 +39,7 @@ const content: ToolContent = {
       "lead": "Basal Metabolic Rate (BMR) is the energy your body uses simply to stay alive - breathing, circulating blood, maintaining temperature, repairing tissue - measured at complete rest. Total Daily Energy Expenditure (TDEE) is BMR plus everything else you do: moving, working, exercising and digesting food."
     },
     {
-      "p": "BMR is the larger of the two by far. For most people it accounts for roughly 60-70% of the calories they burn in a day, which is why \"eating less than you burn\" is mostly a question of what your body does while you are sitting still."
+      "p": "BMR is the larger of the two by far. In adults it accounts for about 45-70% of the calories burned in a day, depending mostly on how active they are, which is why \"eating less than you burn\" is mostly a question of what your body does while you are sitting still."
     },
     {
       "p": "TDEE is the number that actually matters for diet planning. Eat at your TDEE and your weight stays roughly stable; eat consistently below it and you lose; above it and you gain."
@@ -48,7 +50,7 @@ const content: ToolContent = {
         "This calculator uses the Mifflin-St Jeor equation, currently the most accurate general-purpose formula.",
         "A deficit of about 500 calories a day corresponds to roughly 0.5 kg of weight loss a week.",
         "Most people overestimate their activity level - choosing one step lower is usually more accurate.",
-        "Individual metabolism varies by 10% or more either side of any equation."
+        "Even the best equation can be more than 10% out for an individual."
       ]
     },
     {
@@ -146,7 +148,7 @@ const content: ToolContent = {
             "3,133"
           ]
         ],
-        "note": "The gap between sedentary and extra active is over 1,150 calories a day for the same body - which is why choosing this honestly matters more than any other input."
+        "note": "These multipliers are a widely used convention, not an official standard. The gap between sedentary and extra active is over 1,150 calories a day for the same body - which is why choosing this honestly matters more than any other input."
       }
     },
     {
@@ -217,7 +219,7 @@ const content: ToolContent = {
   "faq": [
     {
       "q": "What is BMR?",
-      "a": "Basal Metabolic Rate is the number of calories your body burns at complete rest just to keep functioning - breathing, circulation, temperature regulation and tissue repair. It typically accounts for 60 to 70 percent of the calories most people burn in a day."
+      "a": "Basal Metabolic Rate is the number of calories your body burns at complete rest just to keep functioning - breathing, circulation, temperature regulation and tissue repair. It typically accounts for 45 to 70 percent of the calories adults burn in a day."
     },
     {
       "q": "What is the difference between BMR and TDEE?",
@@ -229,7 +231,7 @@ const content: ToolContent = {
     },
     {
       "q": "How accurate is a BMR calculator?",
-      "a": "For most people it lands within about 10 percent of measured values, which is close enough to plan from. It cannot account for body composition, thyroid function, medication or genetics, so treat the number as a starting estimate and adjust based on two or three weeks of real results."
+      "a": "A 2005 review found it predicted resting energy use within 10 percent of measured values for more people than any other common equation, which is close enough to plan from. It cannot account for body composition, thyroid function, medication or genetics, so treat the number as a starting estimate and adjust based on two or three weeks of real results."
     },
     {
       "q": "How many calories should I eat to lose weight?",

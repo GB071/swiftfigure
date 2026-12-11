@@ -1,8 +1,10 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 // Figures: node tools/figures/ideal-weight-calculator.mts (same formulas as the tool).
 import type { ToolContent } from "@/site/types";
+import { IDEAL_WEIGHT_SOURCES } from "@/formulas/health";
 
 const content: ToolContent = {
+  sources: IDEAL_WEIGHT_SOURCES,
   "h1": "Ideal Weight Calculator",
   "intro": "Calculate your ideal body weight with three established formulas and a BMI-based figure.",
   "title": "Ideal Weight Calculator - Devine, Robinson &amp; Miller",
@@ -46,7 +48,7 @@ const content: ToolContent = {
     {
       "takeaways": [
         "IBW formulas use only height and sex, so they cannot account for build or muscle.",
-        "Devine, Robinson and Miller agree to within about 2 kg near 165-175 cm but drift apart for shorter and taller people - more than 8 kg at 195 cm.",
+        "Devine, Robinson and Miller agree to within about 3 kg near 165-175 cm but drift apart for shorter and taller people - more than 8 kg at 195 cm.",
         "They were designed for clinical dosing, not for personal weight goals.",
         "A healthy BMI range is broader and more realistic than any single ideal figure.",
         "Body composition matters far more than hitting a specific number on the scale."
@@ -77,8 +79,8 @@ const content: ToolContent = {
           [
             "Robinson",
             "1983",
-            "52 kg + 1.9 kg per inch over 5 ft",
-            "49 kg + 1.7 kg per inch over 5 ft"
+            "51.65 kg + 1.85 kg per inch over 5 ft",
+            "48.67 kg + 1.65 kg per inch over 5 ft"
           ],
           [
             "Miller",
@@ -121,8 +123,8 @@ const content: ToolContent = {
           ],
           [
             "Robinson",
-            "52 + 1.9 × 8.9",
-            "68.9 kg"
+            "51.65 + 1.85 × 8.9",
+            "68.1 kg"
           ],
           [
             "Miller",
@@ -137,7 +139,7 @@ const content: ToolContent = {
           [
             "Average of the four",
             "",
-            "68.9 kg"
+            "68.7 kg"
           ]
         ],
         "note": "A spread of 3.1 kg between the highest and lowest estimate - for the same person, on the same day."

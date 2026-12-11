@@ -211,9 +211,10 @@ export default function Calculator() {
             )}
           </div>
           <Donut
+            money={true}
             segments={[
-              { value: problem ? 0 : plan.ownMoney, color: CHART_COLORS.invested },
-              { value: problem ? 0 : Math.max(plan.needed - plan.ownMoney, 0), color: CHART_COLORS.returns },
+              { value: problem ? 0 : plan.ownMoney, color: CHART_COLORS.invested, label: "What you pay in" },
+              { value: problem ? 0 : Math.max(plan.needed - plan.ownMoney, 0), color: CHART_COLORS.returns, label: "Investment growth" },
             ]}
             // The chart splits the fund needed into what you pay in and growth; the rows below are other figures.
             legend={
@@ -280,6 +281,7 @@ export default function Calculator() {
               { label: "Withdrawals", color: WITHDRAWAL_COLOR, values: rows.map((row) => row.withdrawal) },
             ]}
             line={{ label: "Balance", color: CHART_COLORS.third, values: rows.map((row) => row.end) }}
+            period="Age"
             prefix={symbol}
           />
           <div className="table-scroll">

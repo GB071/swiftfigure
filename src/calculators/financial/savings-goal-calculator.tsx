@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Donut } from "@/components/charts";
+import { Donut, OverTimeChart } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, Money, SliderField } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
-import { useFormat } from "@/lib/currency";
+import { useCurrency, useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
 import { savingsGoal, savingsGoalProblem, savingsGoalSchedule } from "@/formulas/savings-goal";
+
+/** Starting savings: a lighter purple than deposits, in the donut, rows and chart. */
+const START_COLOR = "#A99BFA";
 
 function period(months: number) {
   const y = Math.floor(months / 12);
@@ -25,6 +28,7 @@ export default function Calculator() {
   const [years, setYears] = useState("3");
   const [extraMonths, setExtraMonths] = useState("0");
   const f = useFormat();
+  const { symbol } = useCurrency();
 
   const input = {
     target: num(target),
@@ -36,6 +40,10 @@ export default function Calculator() {
   const r = problem ? null : savingsGoal(input);
   const rows = r ? savingsGoalSchedule(input.current, r.monthly, input.annualRatePct, input.months) : [];
   const dash = <>-</>;
+  // Chart points are the table's rows: each full year, plus the last month
+  // when the plan does not end on a whole year (then it counts in months).
+  const wholeYears = rows.every((row) => row.month % 12 === 0);
+  const chartLabels = rows.map((row) => String(wholeYears ? row.month / 12 : row.month));
 
   return (
     <>
@@ -142,10 +150,13 @@ export default function Calculator() {
               {r ? <Money value={r.monthly} decimals={2} /> : dash}
             </div>
           </div>
+          {/* Same three colors as the rows below and the progress chart (2026-12-11). */}
           <Donut
+            money
             segments={[
-              { value: r ? input.current + r.deposited : 0, color: CHART_COLORS.invested },
-              { value: r ? Math.max(r.interest, 0) : 0, color: CHART_COLORS.returns },
+              { value: r ? input.current : 0, color: START_COLOR, label: "Starting savings" },
+              { value: r ? r.deposited : 0, color: CHART_COLORS.invested, label: "Total deposited" },
+              { value: r ? Math.max(r.interest, 0) : 0, color: CHART_COLORS.returns, label: "Interest earned" },
             ]}
           />
           <div className="result-breakdown">
@@ -155,7 +166,7 @@ export default function Calculator() {
                 {r ? <Money value={r.deposited} decimals={2} /> : dash}
               </div>
             </div>
-            <div className="result-row principal">
+            <div className="result-row start">
               <div className="key">Starting savings</div>
               <div className="value" id="current-value">
                 {r ? <Money value={input.current} decimals={2} /> : dash}
@@ -180,6 +191,19 @@ export default function Calculator() {
       {rows.length > 0 && (
         <section className="calc-extra">
           <h2>Progress toward your goal</h2>
+          <OverTimeChart
+            title="Starting savings, deposits and interest by the end of each year, and the balance"
+            labels={chartLabels}
+            bars={[
+              ...(input.current > 0 ? [{ label: "Starting savings", color: START_COLOR, values: rows.map(() => input.current) }] : []),
+              { label: "Deposited", color: CHART_COLORS.invested, values: rows.map((row) => row.deposited) },
+              { label: "Interest", color: CHART_COLORS.returns, values: rows.map((row) => row.interest) },
+            ]}
+            line={{ label: "Balance", color: CHART_COLORS.third, values: rows.map((row) => row.balance) }}
+            start={{ line: input.current, bars: input.current > 0 ? [input.current, 0, 0] : [0, 0] }}
+            period={wholeYears ? "Year" : "Month"}
+            prefix={symbol}
+          />
           <div className="table-scroll">
             <table className="data-table" id="schedule">
               <thead>

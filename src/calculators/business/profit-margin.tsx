@@ -46,10 +46,11 @@ export default function Calculator() {
           </div>
         </div>
         <Donut
+          money={true}
           segments={[
             // Colors match the legend: profit purple, cost green.
-            { value: Math.max(profit, 0), color: "#5738F5" },
-            { value: c, color: "#00B386" },
+            { value: Math.max(profit, 0), color: "#5738F5", label: "Gross profit" },
+            { value: c, color: "#00B386", label: "Cost" },
           ]}
         />
         <div className="result-breakdown">

@@ -347,6 +347,7 @@ export default function Calculator() {
             labels={rows.map((x) => String(x.year))}
             bars={[{ label: "Electric car, total charging cost", color: CHART_COLORS.returns, values: rows.map((x) => x.ev) }]}
             line={{ label: "Petrol or diesel car, total fuel cost", color: CHART_COLORS.third, values: rows.map((x) => x.fuel) }}
+            period="Year"
             prefix={symbol}
           />
           <p className="form-hint">At today&apos;s prices: the totals do not include future price changes.</p>

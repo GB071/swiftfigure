@@ -1,7 +1,9 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 import type { ToolContent } from "@/site/types";
+import { BMI_SOURCES } from "@/formulas/health";
 
 const content: ToolContent = {
+  sources: BMI_SOURCES,
   "h1": "BMI Calculator",
   "intro": "Calculate your Body Mass Index (BMI) and find out if your weight is healthy.",
   "title": "BMI Calculator - Body Mass Index, Metric &amp; Imperial",
@@ -133,7 +135,7 @@ const content: ToolContent = {
             "Very severely raised risk"
           ]
         ],
-        "note": "Some health authorities apply lower thresholds for people of South Asian, Chinese and other Asian ancestry, where metabolic risk rises at a lower BMI - often using about 23 for overweight and 27.5 for obesity."
+        "note": "The NHS uses lower thresholds for people of South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean background, where health risks rise at a lower BMI: 23 to 27.4 for overweight and 27.5 or more for obesity."
       }
     },
     {
@@ -214,7 +216,7 @@ const content: ToolContent = {
         "<strong>It is unreliable for older adults,</strong> who lose muscle mass with age and can have a \"healthy\" BMI while carrying a high fat percentage.",
         "<strong>It does not apply to children</strong> without age- and sex-specific percentile charts.",
         "<strong>It is not valid in pregnancy.</strong>",
-        "<strong>Risk thresholds vary by ancestry,</strong> with several health bodies recommending lower cut-offs for people of Asian descent."
+        "<strong>Risk thresholds vary by ancestry,</strong> with the NHS using lower cut-offs for people of Asian, Middle Eastern, Black African or African-Caribbean background."
       ]
     },
     {
@@ -244,7 +246,7 @@ const content: ToolContent = {
     },
     {
       "q": "What is a healthy BMI?",
-      "a": "For most adults, 18.5 to 24.9 is considered the healthy range. Below 18.5 is classed as underweight, 25 to 29.9 as overweight and 30 or above as obesity. Several health authorities recommend lower thresholds for people of Asian ancestry, where metabolic risk rises at a lower BMI."
+      "a": "For most adults, 18.5 to 24.9 is considered the healthy range. Below 18.5 is classed as underweight, 25 to 29.9 as overweight and 30 or above as obesity. The NHS uses lower thresholds (23 for overweight, 27.5 for obesity) for people of Asian, Middle Eastern, Black African or African-Caribbean background, where health risks rise at a lower BMI."
     },
     {
       "q": "Is BMI accurate?",

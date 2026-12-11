@@ -1,8 +1,10 @@
 // Converted from the static site on 2026-11-30. This file is now the source.
 // Figures: node tools/figures/water-intake.mts (same formula as the tool).
 import type { ToolContent } from "@/site/types";
+import { WATER_SOURCES } from "@/formulas/health";
 
 const content: ToolContent = {
+  sources: WATER_SOURCES,
   "h1": "Water Intake Calculator",
   "intro": "Estimate daily water needs based on body weight, activity and climate.",
   "title": "Water Intake Calculator - Daily Hydration Needs",
@@ -30,7 +32,7 @@ const content: ToolContent = {
     },
     {
       "name": "Read your target",
-      "text": "The result shows liters per day along with cups, glasses and an hourly pace."
+      "text": "The result shows total fluid per day, the part of it to drink, cups, glasses and an hourly drinking pace."
     }
   ],
   "body": [
@@ -39,13 +41,13 @@ const content: ToolContent = {
       "id": "what"
     },
     {
-      "lead": "There is no single correct answer, which is why the familiar \"eight glasses a day\" advice has survived despite having no real evidence behind it. Fluid requirements scale with body size, how much you sweat, the climate you are in, and your physiological state."
+      "lead": "There is no single correct answer, which is why simple rules such as \"six to eight glasses a day\", the NHS guide, are only a starting point. Fluid requirements scale with body size, how much you sweat, the climate you are in, and your physiological state."
     },
     {
       "p": "This calculator starts from a weight-based baseline - around 33 ml per kilogram of body weight - and adds allowances for exercise, heat and pregnancy or breastfeeding. That produces a personalized target rather than a one-size-fits-all number."
     },
     {
-      "p": "One important clarification: this is total <em>fluid</em>, and roughly 20% of most people's intake comes from food. Fruit, vegetables, soup, milk, tea and coffee all count towards it."
+      "p": "One important clarification: the main figure is total <em>fluid</em>, and roughly 20% of most people's intake comes from food, so the calculator also shows the part to drink, about 80% of the total. Milk, tea and coffee count as drinks."
     },
     {
       "takeaways": [
@@ -203,7 +205,7 @@ const content: ToolContent = {
     },
     {
       "h2": "What counts towards your intake",
-      "id": "sources"
+      "id": "what-counts"
     },
     {
       "ul": [
@@ -256,7 +258,7 @@ const content: ToolContent = {
     },
     {
       "q": "Is eight glasses a day correct?",
-      "a": "It is a rough approximation that happens to land near the right figure for an average-sized sedentary adult, but it has no strong evidence behind it. Requirements scale with body size, activity and climate, so a 50 kg office worker and a 90 kg laborer in the heat need very different amounts."
+      "a": "It is a reasonable rough guide: the NHS suggests six to eight cups or glasses a day, and tea and coffee count. It is not a precise requirement, though. Requirements scale with body size, activity and climate, so a 50 kg office worker and a 90 kg laborer in the heat need very different amounts."
     },
     {
       "q": "Does tea or coffee count towards water intake?",

@@ -71,7 +71,7 @@ export default function Calculator() {
         </div>
         {raised && (
           <Notice tone="info" id="floor-notice">
-            Your target was raised to {fmt.num(calorieFloor(gender))} kcal a day, the minimum generally advised for {gender === "male" ? "men" : "women"} without medical supervision. If you want a lower target, talk to a doctor or registered dietitian first.
+            Your target was raised to {fmt.num(calorieFloor(gender))} kcal a day, the lower end of what US weight-loss guidelines recommend for {gender === "male" ? "men" : "women"}. If you want a lower target, talk to a doctor or registered dietitian first.
           </Notice>
         )}
       </div>
@@ -84,11 +84,12 @@ export default function Calculator() {
           </div>
         </div>
         <Donut
+          format={(n) => `${fmt.num(n)} kcal`}
           segments={[
             // Colors match the legend: carbs purple, protein green, fats amber.
-            { value: ok ? cal * 0.5 : 0, color: "#5738F5" },
-            { value: ok ? cal * 0.25 : 0, color: "#00B386" },
-            { value: ok ? cal * 0.25 : 0, color: "#F59E0B" },
+            { value: ok ? cal * 0.5 : 0, color: "#5738F5", label: "Carbs" },
+            { value: ok ? cal * 0.25 : 0, color: "#00B386", label: "Protein" },
+            { value: ok ? cal * 0.25 : 0, color: "#F59E0B", label: "Fats" },
           ]}
         />
         <div className="result-breakdown">

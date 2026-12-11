@@ -351,6 +351,7 @@ export default function Calculator() {
             ]}
             line={{ label: "Balance owed", color: CHART_COLORS.third, values: r.yearly.map((y) => y.balance) }}
             start={r.yearly.length ? { line: r.yearly[0].balance + r.yearly[0].principalPaid } : undefined}
+            period="Year"
             prefix={GBP}
           />
           <div className="table-scroll">

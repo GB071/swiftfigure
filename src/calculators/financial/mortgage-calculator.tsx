@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Donut } from "@/components/charts";
+import { Donut, OverTimeChart } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, ModeTabs, Money, Select, SliderField, MoreOptions } from "@/components/controls";
 import { Notice } from "@/components/notice";
 import { CHART_COLORS } from "@/lib/charts";
 import { num } from "@/lib/format";
-import { useFormat } from "@/lib/currency";
+import { useCurrency, useFormat } from "@/lib/currency";
 import { annualPropertyTax, downPaymentAmount, mortgage, yearsMonths, type PmiRule } from "@/formulas/mortgage";
 import { flag, useShareInputs } from "@/lib/share-inputs";
 
@@ -76,6 +76,7 @@ export default function Calculator() {
   }, []);
 
   const f = useFormat();
+  const { symbol } = useCurrency();
 
   const downMoney = (mode: Mode, value: string, p: string) => downPaymentAmount(mode, num(value), num(p));
 
@@ -408,9 +409,10 @@ export default function Calculator() {
           )}
         </div>
         <Donut
+          money={true}
           segments={[
-            { value: noLoan ? 0 : P, color: CHART_COLORS.invested },
-            { value: noLoan ? 0 : Math.max(r.interest, 0), color: CHART_COLORS.returns },
+            { value: noLoan ? 0 : P, color: CHART_COLORS.invested, label: "Loan amount" },
+            { value: noLoan ? 0 : Math.max(r.interest, 0), color: CHART_COLORS.returns, label: "Total interest" },
           ]}
         />
         <div className="result-breakdown" id="monthly-breakdown">
@@ -526,6 +528,20 @@ export default function Calculator() {
         <p id="schedule-note">
           Includes {f.money(r.extraMonthly, 2)} a month of extra payments, which are counted in principal paid. The loan is repaid after {r.months} payments instead of {r.baseMonths}.
         </p>
+      )}
+      {!noLoan && r.yearly.length > 0 && (
+        <OverTimeChart
+          title="Principal and interest paid each year, and the balance owed"
+          labels={r.yearly.map((row) => String(row.year))}
+          bars={[
+            { label: "Principal paid", color: CHART_COLORS.invested, values: r.yearly.map((row) => row.principalPaid) },
+            { label: "Interest paid", color: CHART_COLORS.returns, values: r.yearly.map((row) => row.interestPaid) },
+          ]}
+          line={{ label: "Balance", color: CHART_COLORS.third, values: r.yearly.map((row) => Math.max(0, row.balance)) }}
+          start={{ line: P }}
+          period="Year"
+          prefix={symbol}
+        />
       )}
       <div className="table-scroll">
         <table className="data-table" id="schedule">

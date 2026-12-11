@@ -124,9 +124,10 @@ export default function Calculator() {
           </div>
         </div>
         <Donut
+          money={true}
           segments={[
-            { value: r ? r.beforeTax : 0, color: CHART_COLORS.invested },
-            { value: r ? Math.max(r.saved, 0) : 0, color: CHART_COLORS.returns },
+            { value: r ? r.beforeTax : 0, color: CHART_COLORS.invested, label: "Price before tax" },
+            { value: r ? Math.max(r.saved, 0) : 0, color: CHART_COLORS.returns, label: "Total saved" },
           ]}
         />
         <div className="result-breakdown">

@@ -376,6 +376,7 @@ export default function Calculator() {
               { label: "Export income (cumulative)", color: CHART_COLORS.returns, values: r.rows.map((row) => row.cumulativeExport) },
             ]}
             line={{ label: "Cost after grants", color: CHART_COLORS.third, values: r.rows.map(() => r.netCost) }}
+            period="Year"
             prefix={symbol}
           />
           <div className="table-scroll">

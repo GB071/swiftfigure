@@ -281,6 +281,7 @@ export default function Calculator() {
             labels={r.rows.map((y) => String(y.year))}
             bars={[{ label: "Renting", color: CHART_COLORS.invested, values: r.rows.map((y) => y.rentNetCost) }]}
             line={{ label: "Buying", color: CHART_COLORS.third, values: r.rows.map((y) => y.buyNetCost) }}
+            period="Year"
             prefix={symbol}
           />
           <h2>Year by year</h2>

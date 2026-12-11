@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { OverTimeChart } from "@/components/charts";
 import { CurrencyPicker, CurrencySymbol, Money, SliderField } from "@/components/controls";
 import { Notice } from "@/components/notice";
-import { useFormat } from "@/lib/currency";
+import { CHART_COLORS } from "@/lib/charts";
+import { useCurrency, useFormat } from "@/lib/currency";
 import { num } from "@/lib/format";
 import { useShareInputs } from "@/lib/share-inputs";
 import { MAX_YEARS, cagr, cagrProblem, cagrSchedule } from "@/formulas/cagr";
@@ -18,6 +20,7 @@ export default function Calculator() {
     years: { value: years, set: setYears },
   });
   const f = useFormat();
+  const { symbol } = useCurrency();
 
   const input = { start: num(start), end: num(end), years: num(years) };
   const problem = cagrProblem(input);
@@ -119,6 +122,14 @@ export default function Calculator() {
       {r && (
         <section className="calc-extra">
           <h2>Year by year at {pct(r.rate)} a year</h2>
+          <OverTimeChart
+            title={`Value by year, growing at ${pct(r.rate)} a year`}
+            labels={rows.map((row) => String(row.year))}
+            bars={[{ label: "Value", color: CHART_COLORS.invested, values: rows.map((row) => row.value) }]}
+            start={{ line: 0, bars: [input.start] }}
+            period="Year"
+            prefix={symbol}
+          />
           <div className="table-scroll">
             <table className="data-table" id="year-table">
               <thead>

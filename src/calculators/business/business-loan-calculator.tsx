@@ -255,6 +255,7 @@ export default function Calculator() {
             ]}
             line={{ label: "Balance", color: CHART_COLORS.third, values: rows.map((row) => row.balance) }}
             start={rows.length ? { line: rows[0].balance + rows[0].principalPaid } : undefined}
+            period="Year"
             prefix={symbol}
           />
           <div className="table-scroll">

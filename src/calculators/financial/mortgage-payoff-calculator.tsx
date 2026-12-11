@@ -229,6 +229,7 @@ export default function Calculator() {
             bars={[{ label: "Balance paying extra", color: CHART_COLORS.invested, values: r.yearly.map((y) => y.balance) }]}
             line={{ label: "Balance on the normal schedule", color: CHART_COLORS.third, values: r.yearly.map((y) => y.baseBalance) }}
             start={{ line: input.balance, bars: [input.balance] }}
+            period="Year"
             prefix={USD}
           />
           <div className="table-scroll">

@@ -168,7 +168,7 @@ export function ToolPage({ id, content, children }: { id: string; content: ToolC
                   <span className="sb-long">Based on </span>
                   <strong>
                     {content.sources.links.length}
-                    <span className="sb-long"> official</span> {content.sources.links.length === 1 ? "source" : "sources"}
+                    {content.sources.official !== false && <span className="sb-long"> official</span>} {content.sources.links.length === 1 ? "source" : "sources"}
                   </strong>
                   {content.sources.review.checked && (
                     <span className="source-badge-date">
@@ -194,7 +194,8 @@ export function ToolPage({ id, content, children }: { id: string; content: ToolC
               </time>{" "}
               against{" "}
               <a href="#sources">
-                {content.sources.links.length === 1 ? "1 official source" : `${content.sources.links.length} official sources`}
+                {content.sources.links.length} {content.sources.official === false ? "" : "official "}
+                {content.sources.links.length === 1 ? "source" : "sources"}
               </a>
               .
             </p>

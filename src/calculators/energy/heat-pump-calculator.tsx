@@ -306,6 +306,7 @@ export default function Calculator() {
             labels={rows.map((row) => String(row.year))}
             bars={[{ label: "Heat pump (incl. installation after grant)", color: CHART_COLORS.invested, values: rows.map((row) => row.heatPump) }]}
             line={{ label: "Gas boiler", color: CHART_COLORS.third, values: rows.map((row) => row.boiler) }}
+            period="Year"
             prefix={symbol}
           />
           <div className="table-scroll">

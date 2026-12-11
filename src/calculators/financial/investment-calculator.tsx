@@ -139,9 +139,10 @@ export default function Calculator() {
           </div>
         </div>
         <Donut
+          money={true}
           segments={[
-            { value: invested, color: CHART_COLORS.invested },
-            { value: Math.max(returns, 0), color: CHART_COLORS.returns },
+            { value: invested, color: CHART_COLORS.invested, label: "Total contributed" },
+            { value: Math.max(returns, 0), color: CHART_COLORS.returns, label: "Estimated growth" },
           ]}
         />
         <div className="result-breakdown">
@@ -179,6 +180,7 @@ export default function Calculator() {
           ]}
           line={{ label: "Total value", color: CHART_COLORS.third, values: yearly.map((y) => y.value) }}
           start={mode === "monthly" ? { line: 0 } : { line: num(lump), bars: [num(lump), 0] }}
+          period="Year"
           prefix={symbol}
         />
         <div className="table-scroll">
