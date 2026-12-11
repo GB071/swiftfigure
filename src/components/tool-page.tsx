@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BookOpen } from "lucide-react";
 import { SideDeco } from "./site-deco";
 import { socialMeta } from "@/site/seo";
 import type { ReactNode } from "react";
@@ -8,6 +9,7 @@ import { RecentTracker, ResultBar } from "./app-shell";
 import { ToolActions } from "./share";
 import { Article } from "./article";
 import { LocalDates } from "./local-dates";
+import { ToolExtras } from "./tool-extras";
 import { ToolIcon } from "./tool-icon";
 import { absUrl, CATEGORIES, fullTitle, plain, POPULAR, SITE, decode } from "@/site/config";
 import { getTool, toolPath, toolsInCategory } from "@/site/registry";
@@ -143,30 +145,54 @@ export function ToolPage({ id, content, children }: { id: string; content: ToolC
         <header className="calc-header">
           <div className="calc-header-row">
             <h1 dangerouslySetInnerHTML={{ __html: content.h1 }} />
-            <ToolActions id={id} name={tool.name} />
+            <ToolActions id={id} name={tool.name} path={toolPath(id)} />
           </div>
           <p dangerouslySetInnerHTML={{ __html: content.intro }} />
+          <div className="tool-meta">
+            {content.sources && content.sources.links.length > 0 && (
+              <a className="source-badge" href="#sources" id="source-badge">
+                <BookOpen size={15} aria-hidden="true" />
+                <span>
+                  <span className="sb-long">Based on </span>
+                  <strong>
+                    {content.sources.links.length}
+                    <span className="sb-long"> official</span> {content.sources.links.length === 1 ? "source" : "sources"}
+                  </strong>
+                  {content.sources.review.checked && (
+                    <span className="source-badge-date">
+                      , checked{" "}
+                      <time dateTime={content.sources.review.checked} data-d="long">
+                        {longDate(content.sources.review.checked)}
+                      </time>
+                    </span>
+                  )}
+                </span>
+              </a>
+            )}
+            <ToolExtras id={id} name={tool.name} path={toolPath(id)} />
+          </div>
         </header>
         {children}
-        {(content.sources?.review.rates || DISCLAIMERS[tool.category]) && (
-          <div className="tool-fineprint">
-            {content.sources?.review.rates && (
-              <p className="tool-disclaimer rates-note">
-                Uses {content.sources.review.rates}. Checked{" "}
-                <time dateTime={content.sources.review.checked} data-d="long">
-                  {longDate(content.sources.review.checked)}
-                </time>{" "}
-                against{" "}
-                <a href="#sources">official sources</a>.
-              </p>
-            )}
-            {DISCLAIMERS[tool.category] && (
-              <p className="tool-disclaimer">
-                {DISCLAIMERS[tool.category]} <Link href="/terms">Terms of use</Link>
-              </p>
-            )}
-          </div>
-        )}
+        <div className="tool-fineprint">
+          {content.sources?.review.rates && (
+            <p className="tool-disclaimer rates-note">
+              Uses {content.sources.review.rates}. Checked{" "}
+              <time dateTime={content.sources.review.checked} data-d="long">
+                {longDate(content.sources.review.checked)}
+              </time>{" "}
+              against{" "}
+              <a href="#sources">
+                {content.sources.links.length === 1 ? "1 official source" : `${content.sources.links.length} official sources`}
+              </a>
+              .
+            </p>
+          )}
+          {DISCLAIMERS[tool.category] && (
+            <p className="tool-disclaimer">
+              {DISCLAIMERS[tool.category]} <Link href="/terms">Terms of use</Link>
+            </p>
+          )}
+        </div>
         <ResultBar />
         <LocalDates />
         <RecentTracker id={id} />

@@ -68,6 +68,7 @@ Detail in [tech-stack.md](tech-stack.md#migration-plan).
 - [ ] After going live: PageSpeed Insights on the real URL, Google Rich Results Test on a tool page, real iPhone and Android spot-check. 2026-12-10: homepage PageSpeed 100/100/100/100 on mobile and desktop (no field data yet); mortgage calculator and compress-image 100 everywhere except mortgage mobile performance 99 (FCP/LCP 1.7 s on slow 4G, CLS 0, TBT 0; left as is). Rich Results Test on the mortgage calculator: valid WebApplication, only "aggregateRating (optional)" missing, left out on purpose (no real reviews; made-up ratings break Google policy). Still to do: real iPhone and Android check
 - [x] Google Search Console + Bing Webmaster Tools (added separately); sitemap submitted, Google read 128 pages (2026-12-04). `/llms.txt` added for AI assistants
 - [x] Analytics: **Cloudflare Web Analytics** (2026-12-04), automatic setup (Cloudflare injects the beacon at the edge). Policies updated via `SITE.webAnalytics`
+- [x] Trust features on every tool (2026-12-11): sources badge ("Based on N official sources", on the 24 tools with a sources list), Report a mistake panel (sends the page and inputs via /api/contact), Cite this page (APA, MLA, Chicago, HTML), helpful votes in Cloudflare D1 (only the thumbs-up count is shown). Owner to do: create the D1 tables (one line in `worker/schema.sql`), then send one test report and one test vote on the live site. Later: sources for the other 115 tools, if the owner wants it.
 
 ## Phase 4 - Monetisation
 

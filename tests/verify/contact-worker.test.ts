@@ -1,6 +1,6 @@
 // Contact form Worker: input checks and the raw email it sends.
 import { describe, expect, it } from "vitest";
-import { CONTACT_LIMITS, buildMime, contactHtml, contactMail, encodeHeader, validateContact } from "../../worker/contact";
+import { CONTACT_LIMITS, REPORT_TOPIC, buildMime, contactHtml, contactMail, encodeHeader, validateContact } from "../../worker/contact";
 
 const good = { name: "Ada Lovelace", email: "ada@example.com", topic: "Bug report", message: "The loan chart is upside down." };
 const CRLF = "\r\n";
@@ -81,5 +81,49 @@ describe("email", () => {
     expect(html).not.toContain("<script>");
     expect(html).not.toContain("<img src=x");
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt; &amp; &#39;quotes&#39;");
+  });
+});
+
+// Added 2026-12-11: the Report a mistake panel on tool pages.
+describe("mistake reports", () => {
+  const report = { topic: REPORT_TOPIC, name: "", email: "", message: "The 2026 rate looks wrong.", page: "/financial/loan-calculator?amount=25000&rate=7" };
+  const opts = {
+    from: "form@swiftfigure.com",
+    to: "owner@example.com",
+    siteName: "SwiftFigure",
+    siteUrl: "https://swiftfigure.com",
+    date: new Date(Date.UTC(2026, 11, 11, 10, 0, 0)),
+    messageId: "<id2@swiftfigure.com>",
+  };
+
+  it("need only a message; name and email are optional, the page is kept", () => {
+    expect(validateContact(report)).toEqual({ ok: true, data: { ...report } });
+    expect(validateContact({ ...report, email: "ada@example.com" })).toMatchObject({ ok: true });
+    expect(validateContact({ ...report, email: "not-an-email" })).toMatchObject({ ok: false, error: "Please enter a valid email address." });
+    expect(validateContact({ ...report, message: " " })).toMatchObject({ ok: false, error: "Please write a message." });
+    // The contact form still needs a name and an email.
+    expect(validateContact({ ...good, name: "" })).toMatchObject({ ok: false, error: "Please enter your name." });
+    expect(validateContact({ ...good, email: "" })).toMatchObject({ ok: false });
+  });
+
+  it("accept only a path on this site as the page", () => {
+    for (const page of ["https://evil.example/x", "//evil.example", "/a b", '/x"><script>', "/x?a=<b>", "/x\nBcc: v@e.com", "/" + "a".repeat(CONTACT_LIMITS.page)])
+      expect(validateContact({ ...report, page }), page).toMatchObject({ ok: false, error: "Invalid page." });
+    expect(validateContact({ ...report, page: "/time/business-days" })).toMatchObject({ ok: true });
+  });
+
+  it("email: subject names the page, replies go to the owner when no email is given, the link opens the same inputs", () => {
+    const raw = buildMime(contactMail(report as never, opts));
+    const head = raw.slice(0, raw.indexOf(CRLF + CRLF));
+    expect(head).toContain("Subject: [SwiftFigure] Mistake report on /financial/loan-calculator");
+    expect(head).toContain("Reply-To: owner@example.com");
+    const text = decodePart(raw, "text/plain");
+    expect(text).toContain("Email: not given");
+    expect(text).toContain("Page: https://swiftfigure.com/financial/loan-calculator?amount=25000&rate=7");
+    const html = decodePart(raw, "text/html");
+    expect(html).toContain("Mistake reported from A visitor");
+    expect(html).toContain('href="https://swiftfigure.com/financial/loan-calculator?amount=25000&amp;rate=7"');
+    expect(html).toContain("Not given (no reply possible)");
+    expect(html).not.toContain("Reply to A visitor");
   });
 });

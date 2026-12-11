@@ -81,6 +81,14 @@ The owner requests indexing by hand (URL Inspection > Request indexing, about
   - Early top topics: age calculator (about 46 impressions), UK stamp duty
     price questions (about 21), remove duplicate lines (2 of 2 clicks), UUID
     generator, pregnancy due date, meta description checker.
+- **2026-12-11, first week:**
+  - Last 24 hours: 1,040 impressions, 3 clicks, CTR 0.3%, average
+    position 31.2.
+  - Last 7 days: 4,060 impressions, 15 clicks, CTR 0.4%, average position
+    34.1.
+  - Trend since 7 December: impressions up (about 900 to about 1,040 a
+    day), average position improving (36.6 to 31.2). Low CTR is expected at
+    positions around 30; clicks follow when pages reach the top 10.
 - **Decision:** wait a few days for more data. One day is too thin, and the
   daily view lags the hourly view by 1-2 days.
 - **Next:** analyze a 28-day CSV export saved in the gitignored `.bench/gsc/`.

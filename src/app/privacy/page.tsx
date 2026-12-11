@@ -32,7 +32,7 @@ export default function Page() {
           <ul>
             <li>Unless a tool&apos;s page says otherwise, it runs in your browser and what you type into it is never sent to us.</li>
             {SITE.webAnalytics ? (
-              <li>We do not set cookies or show ads. We count page views with Cloudflare Web Analytics, which uses no cookies and does not identify you.</li>
+              <li>We do not set cookies or show ads. We count page views with a cookieless analytics service from our hosting provider, which does not identify you.</li>
             ) : (
               <li>We do not set cookies, show ads or use analytics.</li>
             )}
@@ -63,27 +63,19 @@ export default function Page() {
 
           <h2>Hosting</h2>
           <p>
-            The site is delivered by Cloudflare, our hosting provider. Like any web host, Cloudflare processes technical
-            details such as your IP address and browser type in order to deliver pages and protect the site against
-            attacks. We do not use this to identify you. Our legal basis is our legitimate interest in running a secure,
-            working website. See{" "}
-            <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">
-              Cloudflare&apos;s privacy policy
-            </a>
-            .
+            The site is delivered by our hosting provider, which also runs the contact form, mistake reports and
+            helpful votes described below. Like any web host, it processes technical details such as your IP address
+            and browser type in order to deliver pages and protect the site against attacks. We do not use this to
+            identify you. Our legal basis is our legitimate interest in running a secure, working website.
           </p>
 
           <h2>If you email us</h2>
           {SITE.turnstileSiteKey ? (
             <p>
-              When you send the contact form, your name, email address, topic and message go through Cloudflare, our
-              hosting provider, and are delivered to our inbox as an email. Before sending, Cloudflare Turnstile checks
-              that the form is not being sent by a bot; Cloudflare processes technical details such as your IP address
-              and browser for that check only (see the{" "}
-              <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener" target="_blank">
-                Turnstile privacy addendum
-              </a>
-              ). The same applies if you email us directly. We use what you send only to reply, and delete it when it is
+              When you send the contact form, your name, email address, topic and message go through our hosting
+              provider and are delivered to our inbox as an email. Before sending, an anti-spam check from our hosting
+              provider confirms that the form is not being sent by a bot; it processes technical details such as your
+              IP address and browser for that check only. The same applies if you email us directly. We use what you send only to reply, and delete it when it is
               no longer needed for that. Our legal basis is our legitimate interest in answering you.
             </p>
           ) : (
@@ -94,6 +86,30 @@ export default function Page() {
             </p>
           )}
 
+          <h2>Reporting a mistake</h2>
+          <p>
+            The Report a mistake button under each tool sends your message to our inbox in the same way as the contact
+            form{SITE.turnstileSiteKey ? ", with the same anti-spam check" : ""}. It also sends the address of
+            the page, including the numbers you entered in the calculator, so we can check the same calculation. Your
+            email address is optional; give it only if you would like a reply. We use a report only to check and fix the
+            tool and, if you gave an email address, to reply, and delete it when it is no longer needed for that. Our
+            legal basis is our legitimate interest in keeping the tools accurate.
+          </p>
+
+          <h2>Helpful votes</h2>
+          <p>
+            When you press thumbs up or thumbs down on a tool, we add one to that tool&apos;s count in a database
+            run by our hosting provider. We store only the tool, the count and the time of the last vote. Your browser makes
+            a random voter code that is sent with your votes, so each person counts once and can change or take
+            back their vote that day. For that day we also store your vote under a one-way code made from the voter
+            code, and a count of new votes under a one-way code made from your IP address, so one network cannot
+            flood a tool with votes. Both codes are made with a random value that changes every day, cannot be
+            turned back into the voter code or your IP address, and are deleted the next day. We show only the
+            number of people who found a tool helpful. Your browser remembers which tools you voted on (see the{" "}
+            <Link href="/cookies">Cookie Policy</Link>), so you are not asked again. Our legal basis is our
+            legitimate interest in knowing which tools work for people.
+          </p>
+
           <h2>Sharing a page</h2>
           <p>
             The Share button uses your device&apos;s share menu or opens the service you pick (for example WhatsApp,
@@ -103,11 +119,7 @@ export default function Page() {
           <h2>Ads and analytics</h2>
           {SITE.webAnalytics ? (
             <p>
-              We use{" "}
-              <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">
-                Cloudflare Web Analytics
-              </a>{" "}
-              to see which pages are visited and roughly where from (country), which browsers and devices are used and
+              We use a cookieless analytics service from our hosting provider to see which pages are visited and roughly where from (country), which browsers and devices are used and
               how fast pages load. It sets no cookies, stores nothing on your device, does not use fingerprinting and
               does not track you across sites. We only see totals, not individual visitors. Our legitimate interest is
               understanding which tools are used so we can improve them.
@@ -123,16 +135,19 @@ export default function Page() {
 
           <h2>International transfers</h2>
           <p>
-            Our hosting provider may process data outside the UK and the European Economic Area. Where it does, it uses
-            the safeguards the law requires, such as standard contractual clauses.
+            Our hosting provider may process data outside the UK and the European Economic Area, including in the
+            United States. Those transfers are covered by the EU-US Data Privacy Framework and its UK extension, under
+            which our provider is certified, and otherwise by the standard contractual clauses approved for the EU and
+            the UK.
           </p>
 
           <h2>Your rights</h2>
           <p>
             If you are in the UK or the EU, you have the right to ask for a copy of the personal data we hold about you,
             to have it corrected or deleted, to restrict or object to how we use it, and to withdraw consent at any time.
-            Because the tools do not send us what you type, in practice the only personal data we may hold is an email
-            you sent us. To use any of these rights, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+            Because the tools do not send us what you type, in practice the only personal data we may hold is a message
+            or mistake report you sent us; votes are kept without anything that identifies you. To use any of these
+            rights, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
           </p>
           <p>
             You can also complain to a data protection authority: in the UK the{" "}

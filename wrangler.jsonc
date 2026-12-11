@@ -20,6 +20,12 @@
   // Contact form mail. The receiving inbox is the CONTACT_TO secret and must be
   // a verified Email Routing destination address.
   "send_email": [{ "name": "CONTACT_EMAIL" }],
+  // Helpful votes and later visitor data (docs/project/decisions.md, 2026-12-11).
+  // Tables: worker/schema.sql. Keep the binding here, not only in the dashboard,
+  // or the next deploy drops it.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "swiftfigure", "database_id": "0ef073e9-77e4-45a3-8516-8a1df5ae29d5" }
+  ],
   // CONTACT_TO and TURNSTILE_SECRET are set in the Cloudflare dashboard; keep
   // them when a push deploys new code.
   "keep_vars": true,

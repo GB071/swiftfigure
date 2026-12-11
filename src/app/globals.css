@@ -639,6 +639,10 @@ section { padding: 40px 0; }
 
 @media (min-width: 900px) {
   .calc-result { position: sticky; top: 88px; display: block; }
+  /* Only beside the inputs: a card placed straight in the page (full-width
+     results such as Speed or Area) would otherwise follow the reader down
+     the whole article. */
+  .container > .calc-result { position: static; }
   /* On desktop, keep the original document order: Summary, Chart, Breakdown */
   .calc-result > .chart-wrap,
   .calc-result > .gauge-wrap { margin-top: 0; margin-bottom: 24px; }
@@ -1887,7 +1891,8 @@ div.contact-link { cursor: default; }
 
 /* Form fields nicely styled */
 .contact-form-wrap .form-label { font-size: 13px; margin-bottom: 8px; }
-.contact-form-wrap textarea {
+.contact-form-wrap textarea,
+.report-form textarea {
   width: 100%;
   padding: 14px;
   border: 1.5px solid var(--border);
@@ -1899,7 +1904,7 @@ div.contact-link { cursor: default; }
   color: var(--text);
   transition: all var(--t-fast);
 }
-.contact-form-wrap textarea:focus { outline: none; border-color: var(--primary); box-shadow: var(--shadow-glow); }
+.contact-form-wrap textarea:focus, .report-form textarea:focus { outline: none; border-color: var(--primary); box-shadow: var(--shadow-glow); }
 
 /* === MOBILE: force rigid grids to stack === */
 @media (max-width: 640px) {
@@ -2090,6 +2095,44 @@ div.contact-link { cursor: default; }
 /* Small print under every calculator: one block, one rhythm. */
 .tool-fineprint { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border-soft); }
 .tool-fineprint > * + * { margin-top: 6px; }
+/* Under the intro: the sources badge, plus Report and Cite chips on phones
+   and tablets (desktop has them in the header bar, share.tsx). 2026-12-11. */
+.tool-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.source-badge, .tool-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 34px; padding: 5px 12px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg); color: var(--text-muted);
+  font-size: 13px; line-height: 1.4; text-decoration: none;
+}
+.tool-chip { gap: 6px; font-weight: 600; }
+.source-badge strong { color: var(--text); font-weight: 600; }
+.source-badge svg, .tool-chip svg { color: var(--primary); flex: none; }
+.source-badge:hover, .tool-chip:hover { border-color: var(--border-strong); color: var(--text); }
+@media (min-width: 1024px) { .tool-meta .tool-chip { display: none; } }
+/* Helpful votes (tool-extras.tsx HelpfulVote). */
+.vote {
+  display: inline-flex; align-items: center; gap: 2px;
+  min-height: 34px; padding: 2px 4px 2px 12px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg); color: var(--text-muted);
+  font-size: 13px; font-weight: 600; line-height: 1.4;
+}
+.vote-q { margin-right: 4px; }
+.vote-btn { width: 30px; height: 28px; display: grid; place-items: center; border-radius: 999px; color: var(--text-muted); }
+.vote-btn:hover { background: var(--surface-1); color: var(--primary); }
+.vote-share { margin: 0 8px 0 4px; font-weight: 500; }
+.vote-btn.is-on { background: var(--primary-light, #EEF0FF); color: var(--primary); }
+.vote-btn:disabled { opacity: 0.6; }
+.vote-better { margin: 0 8px 0 4px; color: var(--primary); font-weight: 600; text-decoration: underline; }
+/* Phones and tablets: "43 sources", so it fits on one line with Report and
+   Cite; the date is in the note under the calculator. */
+@media (max-width: 1023px) { .source-badge-date, .sb-long { display: none; } }
+.cite-text {
+  margin: 0; padding: 10px 12px; border-radius: 10px;
+  background: var(--surface-1); font-size: 13px; line-height: 1.5;
+  overflow-wrap: anywhere; user-select: all;
+}
 .tool-disclaimer a { color: inherit; text-decoration: underline; }
 
 .updated-note {
@@ -3074,6 +3117,9 @@ main { scroll-margin-top: 120px; }
   padding: 16px max(18px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
   box-shadow: var(--shadow-xl);
   animation: sheet-in 0.2s ease-out;
+  /* Tall panels (Report a mistake) scroll on short screens and with the keyboard open. */
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
 }
 @media (min-width: 640px) {
   .share-backdrop { align-items: center; }

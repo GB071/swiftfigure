@@ -33,9 +33,10 @@ export default function Page() {
           <p>
             {SITE.name} does not set any cookies. There are no advertising, analytics or tracking cookies.
             {SITE.webAnalytics
-              ? " We count page views with Cloudflare Web Analytics, which is cookieless and stores nothing on your device."
+              ? " We count page views with a cookieless analytics service from our hosting provider, which stores nothing on your device."
               : ""}{" "}
-            The contact form uses Cloudflare Turnstile to block spam; it loads only when you start filling in the form.
+            The contact form and the Report a mistake panel use an anti-spam check from our hosting provider; it loads
+            only when you start filling in the form or open the panel.
           </p>
 
           <h2>What we store in your browser</h2>

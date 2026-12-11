@@ -5,46 +5,17 @@
 // Without one it falls back to opening the visitor's email app with the
 // message filled in. Messages show in the page; no alert().
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { SITE } from "@/site/config";
+import { useState, type FormEvent } from "react";
 import { CONTACT_LIMITS, CONTACT_TOPICS } from "../../worker/contact";
 import { Select } from "./controls";
 import { Notice } from "./notice";
+import { useTurnstile } from "./turnstile";
 
 const TOPICS = CONTACT_TOPICS.map((t) => ({ value: t, label: t }));
-
-type Turnstile = {
-  render(el: HTMLElement, opts: { sitekey: string; callback: (t: string) => void; "expired-callback": () => void; "error-callback": () => void }): string;
-  reset(id: string): void;
-};
-declare global {
-  interface Window {
-    turnstile?: Turnstile;
-  }
-}
-
-const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-
-/** Loads the Turnstile script once; resolves when window.turnstile exists. */
-function loadTurnstile(): Promise<Turnstile> {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
-  return new Promise((resolve, reject) => {
-    let s = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
-    if (!s) {
-      s = document.createElement("script");
-      s.src = TURNSTILE_SRC;
-      s.async = true;
-      document.head.appendChild(s);
-    }
-    s.addEventListener("load", () => (window.turnstile ? resolve(window.turnstile) : reject(new Error("turnstile"))));
-    s.addEventListener("error", () => reject(new Error("turnstile")));
-  });
-}
 
 type Status = { tone: "success" | "error"; text: string } | null;
 
 export function ContactForm({ to }: { to: string }) {
-  const siteKey = SITE.turnstileSiteKey;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState<string>(TOPICS[0].value);
@@ -53,36 +24,8 @@ export function ContactForm({ to }: { to: string }) {
   const [opened, setOpened] = useState(false); // mailto fallback used
   const [status, setStatus] = useState<Status>(null);
   const [sending, setSending] = useState(false);
-  const [token, setToken] = useState("");
   const [wantCheck, setWantCheck] = useState(false);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const widgetRef = useRef<string | null>(null);
-
-  // Load the bot check only once someone starts on the form, so the page
-  // itself stays light.
-  useEffect(() => {
-    if (!siteKey || !wantCheck || widgetRef.current !== null) return;
-    let cancelled = false;
-    loadTurnstile()
-      .then((ts) => {
-        if (cancelled || !boxRef.current || widgetRef.current !== null) return;
-        widgetRef.current = ts.render(boxRef.current, {
-          sitekey: siteKey,
-          callback: setToken,
-          "expired-callback": () => setToken(""),
-          "error-callback": () => setToken(""),
-        });
-      })
-      .catch(() => setStatus({ tone: "error", text: "The anti-spam check could not load." }));
-    return () => {
-      cancelled = true;
-    };
-  }, [siteKey, wantCheck]);
-
-  const resetCheck = () => {
-    setToken("");
-    if (widgetRef.current !== null) window.turnstile?.reset(widgetRef.current);
-  };
+  const { siteKey, token, failed, boxRef, reset: resetCheck } = useTurnstile(wantCheck);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -164,6 +107,11 @@ export function ContactForm({ to }: { to: string }) {
       <button type="submit" className="btn btn-primary" style={{ width: "100%" }} disabled={sending}>
         {sending ? "Sending..." : "Send message"}
       </button>
+      {failed && !status && (
+        <div style={{ marginTop: 16 }}>
+          <Notice tone="error">The anti-spam check could not load.</Notice>
+        </div>
+      )}
       {status && (
         <div style={{ marginTop: 16 }}>
           <Notice tone={status.tone} onClose={() => setStatus(null)} id="contactStatus">

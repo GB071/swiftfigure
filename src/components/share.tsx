@@ -10,6 +10,7 @@ import { copyText } from "./controls";
 import { useSavedTools } from "@/lib/saved";
 import { shareUrl } from "@/lib/share-inputs";
 import { embedPath, embedSnippet, isEmbeddable } from "@/site/embeds";
+import { ToolExtras } from "./tool-extras";
 
 const OPEN_SHARE = "sf-open-share";
 type ShareDetail = { title: string; url: string };
@@ -156,8 +157,8 @@ function EmbedSheet({ id, name, onClose }: { id: string; name: string; onClose: 
   );
 }
 
-/** Save, Share and Embed buttons beside a tool's title (desktop; phones use the app bar). */
-export function ToolActions({ id, name }: { id: string; name: string }) {
+/** Save, Share, Embed, Report and Cite beside a tool's title (desktop; phones use the app bar and the row under the tool). */
+export function ToolActions({ id, name, path }: { id: string; name: string; path: string }) {
   const { isSaved, toggleSaved } = useSavedTools();
   const saved = isSaved(id);
   const [embedOpen, setEmbedOpen] = useState(false);
@@ -178,6 +179,7 @@ export function ToolActions({ id, name }: { id: string; name: string }) {
           Embed
         </button>
       )}
+      <ToolExtras name={name} path={path} variant="header" />
       {embedOpen && <EmbedSheet id={id} name={name} onClose={closeEmbed} />}
     </div>
   );

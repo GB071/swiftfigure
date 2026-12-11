@@ -200,7 +200,7 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - Old-page bugs found during the port are fixed (see
   [docs/migration-notes.md](docs/migration-notes.md)). No alert/confirm/prompt:
   in-page notices only (`src/components/notice.tsx`), enforced by a test.
-- Live at swiftfigure.com since 2026-12-04; no ads, no analytics yet. `hello@swiftfigure.com` forwards to the owner (Cloudflare Email Routing);
+- Live at swiftfigure.com since 2026-12-04; no ads; cookieless Cloudflare Web Analytics on (described generically in the policies). Report a mistake, Cite and helpful votes on every tool (2026-12-11); votes live in Cloudflare D1 (`worker/votes.ts`, tables in `worker/schema.sql`). `hello@swiftfigure.com` forwards to the owner (Cloudflare Email Routing);
   the contact form emails the owner via `worker/` (Turnstile-protected). Privacy/Cookie policies describe a cookie-free site;
   update them before ads (see `docs/project/privacy-compliance.md`). Any new
   localStorage key goes in `src/lib/site-storage.ts` (a test enforces it).
