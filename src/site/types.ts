@@ -27,6 +27,13 @@ export type Tool = {
   desc: string;
   icon: string;
   color: CardColor | string;
+  /**
+   * Set when the tool sends what the visitor enters to a server (none do
+   * on 2026-12-11). tests/browser-claims.test.ts then fails while its page,
+   * card or category text still promises it runs in the browser or that
+   * nothing is uploaded. Update the privacy policy in the same change.
+   */
+  usesServer?: true;
 };
 
 export type HomeSection = {

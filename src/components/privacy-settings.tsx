@@ -151,7 +151,7 @@ export function PrivacySettings() {
         </div>
       )}
       <p className="settings-help settings-privacy">
-        These items live only in this browser and are never sent to us. What you type into the tools is not stored
+        These items live only in this browser. The only one ever sent to us is the voter code, with a helpful vote you make. What you type into the tools is not stored
         unless the tool says so.
       </p>
     </div>

@@ -41,7 +41,9 @@ export default function Page() {
 
           <h2>What we store in your browser</h2>
           <p>
-            Some features use your browser&apos;s local storage, which works like a cookie but is never sent to a server.
+            Some features use your browser&apos;s local storage, which works like a cookie but is not sent to a server
+            automatically. The only item we ever receive is the random voter code, sent with a helpful vote you choose
+            to make.
             Each item is only created when you use the feature, stays on your device, and is needed for that feature to
             work, so it does not require consent.
           </p>

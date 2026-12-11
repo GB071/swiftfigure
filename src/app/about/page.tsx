@@ -3,7 +3,7 @@ import Link from "next/link";
 import { socialMeta } from "@/site/seo";
 import { BadgeCheck, Calculator, Globe, Lock, Smartphone, Zap, type LucideIcon } from "lucide-react";
 import { description, title } from "@/content/info/about";
-import { SITE } from "@/site/config";
+import { SITE, absUrl } from "@/site/config";
 import { SideDeco } from "@/components/site-deco";
 
 export const metadata: Metadata = {
@@ -22,9 +22,37 @@ const POINTS: { Icon: LucideIcon; title: string; text: string }[] = [
   { Icon: BadgeCheck, title: "Free", text: "No sign-up, no paywall and no premium version." },
 ];
 
+const CHECKS: { title: string; text: string }[] = [
+  {
+    title: "One formula, used everywhere",
+    text: "Each calculator's formula is written once and used both by the calculator and to produce the worked examples and tables in its guide, so the figures in the article match what the tool works out.",
+  },
+  {
+    title: "Official sources, with dates",
+    text: "Tax and rate tools are built from official publications, such as tax authority and government pages. Each lists its sources and when they were last checked, and our automated checks flag it when the next check is due.",
+  },
+  {
+    title: "Tested before changes go live",
+    text: "Automated tests check the calculators' results before we publish a change to the site.",
+  },
+  {
+    title: "Tell us when we are wrong",
+    text: "Every tool has a Report a mistake button. We check each report against the official source and fix confirmed mistakes.",
+  },
+];
+
 export default function Page() {
+  const aboutPage = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `About ${SITE.name}`,
+    url: absUrl("/about"),
+    description,
+    about: { "@type": "Organization", "@id": absUrl("/#organization"), name: SITE.name, url: absUrl("/") },
+  };
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPage) }} />
       <section className="info-hero">
         <SideDeco />
         <div className="container">
@@ -48,11 +76,23 @@ export default function Page() {
                 <div className="icon">
                   <Icon size={20} strokeWidth={2} aria-hidden="true" />
                 </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
               </div>
             ))}
           </div>
+
+          <h2 id="how-we-check">How we check our numbers</h2>
+          <ol className="check-steps">
+            {CHECKS.map(({ title, text }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
 
           <h2>Disclaimer</h2>
           <p>

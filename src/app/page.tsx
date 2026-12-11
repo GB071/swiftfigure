@@ -47,6 +47,8 @@ export default function Home() {
     name: SITE.name,
     url: absUrl("/"),
     logo: { "@type": "ImageObject", url: absUrl("/icon-512.png"), width: 512, height: 512 },
+    // How figures are produced, sourced, tested and corrected.
+    publishingPrinciples: absUrl("/about#how-we-check"),
     sameAs: SITE.social,
   };
   return (

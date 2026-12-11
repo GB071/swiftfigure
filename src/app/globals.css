@@ -1792,52 +1792,68 @@ input[type="date"], input[type="datetime-local"] {
 /* Value prop cards for About */
 .value-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin: 20px 0 32px;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 20px 0 36px;
 }
-@media (min-width: 640px) { .value-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
-@media (min-width: 900px) { .value-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) { .value-grid { grid-template-columns: repeat(2, 1fr); } }
 .value-card {
-  padding: 16px 14px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
-  transition: all var(--t-base);
-  position: relative;
-  overflow: hidden;
 }
-.value-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--primary-light) 0%, transparent 70%);
-  opacity: 0;
-  transition: opacity var(--t-base);
-  pointer-events: none;
-}
-.value-card:hover { border-color: var(--primary-soft); transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.value-card:hover::before { opacity: 0.5; }
-.value-card > * { position: relative; z-index: 1; }
 .value-card .icon {
-  width: 36px;
-  height: 36px;
+  flex: none;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   background: var(--primary-light);
   color: var(--primary-dark);
-  border-radius: 9px;
-  font-size: 18px;
-  margin-bottom: 10px;
+  border-radius: 10px;
 }
-.value-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.01em; }
-.value-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin: 0; }
-@media (min-width: 640px) {
-  .value-card { padding: 22px; }
-  .value-card .icon { width: 44px; height: 44px; font-size: 22px; border-radius: 11px; margin-bottom: 14px; }
-  .value-card h3 { font-size: 16px; margin-bottom: 6px; }
-  .value-card p { font-size: 14px; line-height: 1.55; }
+.value-card h3 { font-size: 15px; font-weight: 700; margin: 2px 0 4px; letter-spacing: -0.01em; }
+.value-card p { font-size: 14px; color: var(--text-muted); line-height: 1.55; margin: 0; }
+
+/* About: how we check our numbers */
+.check-steps { list-style: none; counter-reset: step; margin: 20px 0 36px; padding: 0; }
+.check-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 22px 52px;
+  margin: 0;
 }
+.check-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+.check-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 40px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--border-soft);
+}
+.check-steps li:last-child { padding-bottom: 0; }
+.check-steps h3 { font-size: 16px; font-weight: 700; margin: 5px 0 4px; }
+.check-steps p { margin: 0; color: var(--text-muted); font-size: 15px; line-height: 1.6; }
 
 /* Contact layout */
 .contact-layout {

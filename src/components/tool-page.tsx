@@ -44,6 +44,18 @@ function jsonLd(id: string, c: ToolContent) {
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url },
       description: plain(c.schemaDescription || c.description),
       ...(c.features ? { featureList: c.features } : {}),
+      publisher: { "@type": "Organization", "@id": absUrl("/#organization"), name: SITE.name, url: absUrl("/") },
+      // The official publications the figures come from (the Sources list on the page).
+      ...(c.sources?.links.length
+        ? {
+            citation: c.sources.links.map((l) => ({
+              "@type": "CreativeWork",
+              name: l.label,
+              url: l.url,
+              publisher: { "@type": "Organization", name: l.publisher },
+            })),
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",

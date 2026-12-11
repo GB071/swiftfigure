@@ -158,6 +158,7 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - **Set Open Graph tags only through `socialMeta()`** (`src/site/seo.ts`). Next.js
   replaces a parent's `openGraph` when a page sets its own, which silently
   dropped the share image from every tool page until 2026-12-01.
+- **"Runs in your browser" is a promise.** About 230 places say a tool works on the device or that nothing is uploaded. If a tool ever sends what the visitor enters to a server, set `usesServer: true` on it in `src/site/tools.ts`; `tests/browser-claims.test.ts` then fails until its card, article and category text stop making that promise. Update the privacy policy in the same change. Report a mistake and votes are the only things that send data today, and only when the visitor chooses (2026-12-11).
 - **Category pages follow the homepage order** (`src/site/home.ts`), not
   alphabetical; reorder there.
 

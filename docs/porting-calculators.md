@@ -112,6 +112,11 @@ an old term. Leave the article body alone; it is rewritten separately.
 
 ## Do not
 
+- Promise "runs in your browser", "never uploaded" or "nothing is sent"
+  for a tool that sends the visitor's input to a server. Mark such a tool
+  `usesServer: true` in `src/site/tools.ts`; `tests/browser-claims.test.ts`
+  lists every promise to reword, including its category text. Update the
+  privacy policy before it goes live.
 - Use `alert()`, `confirm()` or `prompt()`, ever. Show messages in the page
   with `<Notice>` or `useFlash()` from `src/components/notice.tsx`; for
   invalid input, show a notice and disable the action button (see

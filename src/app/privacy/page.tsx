@@ -30,7 +30,7 @@ export default function Page() {
 
           <h2>The short version</h2>
           <ul>
-            <li>Unless a tool&apos;s page says otherwise, it runs in your browser and what you type into it is never sent to us.</li>
+            <li>Unless a tool&apos;s page says otherwise, it runs in your browser and what you type into it is not sent to us, unless you choose to send it in a mistake report.</li>
             {SITE.webAnalytics ? (
               <li>We do not set cookies or show ads. We count page views with a cookieless analytics service from our hosting provider, which does not identify you.</li>
             ) : (
@@ -48,14 +48,15 @@ export default function Page() {
           <h2>What you type into the tools</h2>
           <p>
             Calculations, conversions, formatting and generators all work inside your browser. The numbers, text, files
-            and images you enter are processed on your device and are not uploaded to us or to anyone else.
+            and images you enter are processed on your device and are not uploaded to us or to anyone else. The only
+            exception is a mistake report you choose to send, which includes the numbers on the page (see below).
           </p>
 
           <h2>What is stored on your device</h2>
           <p>
             Some features save information in your browser&apos;s local storage so it is there next time: your saved and
             recently used tools, your currency, and the contents of the to-do list, pros and cons list, world clock and
-            Pomodoro timer. This stays on your device and is never sent to us. It is needed for features you choose to
+            Pomodoro timer. This stays on your device; the only item ever sent to us is the random voter code that goes with a helpful vote (see below). It is needed for features you choose to
             use, so it does not require consent. The full list is in our <Link href="/cookies">Cookie Policy</Link>, and
             you can clear any of it on the <Link href="/privacy-settings">Privacy settings</Link> page or in your browser
             settings.
