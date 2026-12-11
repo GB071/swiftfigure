@@ -147,7 +147,7 @@ const content: ToolContent = {
       a: "No. Use a full URL starting with https://. The platform's crawler fetches the image separately and does not resolve paths like /img/card.png against your page, so a relative path usually means no image.",
     },
   ],
-  related: ["developer/meta-tag-generator", "seo/serp-preview", "seo/meta-title", "seo/meta-description", "seo/schema-markup-generator", "seo/utm-builder", "seo/hashtag-generator", "developer/image-base64"],
+  related: ["seo/meta-tag-generator", "seo/serp-preview", "seo/meta-title", "seo/meta-description", "seo/schema-markup-generator", "seo/utm-builder", "seo/hashtag-generator", "developer/image-base64"],
 };
 
 export default content;

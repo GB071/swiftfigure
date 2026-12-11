@@ -4,8 +4,8 @@ import { expectParity, reactDriver, type Case } from "./harness";
 import FreelanceRate from "@/calculators/business/freelance-rate";
 import ProfitMargin from "@/calculators/business/profit-margin";
 import RoiCalculator from "@/calculators/business/roi-calculator";
-import SalaryCalculator from "@/calculators/business/salary-calculator";
-import TipCalculator from "@/calculators/business/tip-calculator";
+import SalaryCalculator from "@/calculators/financial/salary-calculator";
+import TipCalculator from "@/calculators/everyday/tip-calculator";
 
 /** One case setting every listed input, in order. */
 const setAll = (values: Record<string, string>, name?: string): Case => ({

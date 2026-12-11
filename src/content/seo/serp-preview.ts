@@ -223,7 +223,7 @@ const content: ToolContent = {
   "related": [
     "seo/meta-title",
     "seo/meta-description",
-    "developer/meta-tag-generator",
+    "seo/meta-tag-generator",
     "text/slug-generator",
     "seo/keyword-density",
     "seo/utm-builder",

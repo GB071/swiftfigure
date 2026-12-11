@@ -1,5 +1,5 @@
 // Heat pump vs gas boiler running costs. Used by the Heat Pump Calculator
-// (src/calculators/financial/heat-pump-calculator.tsx) and its figure script
+// (src/calculators/energy/heat-pump-calculator.tsx) and its figure script
 // (tools/figures/heat-pump-calculator.mts).
 //
 // The heat a home needs is the gas it burns times the boiler's efficiency.

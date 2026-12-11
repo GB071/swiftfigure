@@ -1,4 +1,4 @@
-// Figures for src/content/business/pay-raise-calculator.ts.
+// Figures for src/content/financial/pay-raise-calculator.ts.
 // Run: node tools/figures/pay-raise-calculator.mts
 // Uses the calculator's own functions. All pay figures are examples.
 import {

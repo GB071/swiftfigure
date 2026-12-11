@@ -138,6 +138,16 @@ and specific-search pages decide the outcome more than the number of tools.
 
 ## Phase 5 - Growth (from the strategy plan)
 
+- [x] **Final tool addresses and five new categories (2026-12-11).** 17 tools
+  moved to the address of the category they belong in (old URLs 301; list in
+  `src/site/moved-tools.json`). New category pages: construction, conversion,
+  physics, energy, everyday. They are listed on /categories, in the 404 page
+  and in the sitemap, but not on the homepage grid or footer
+  (`src/site/home-page.ts`) until each has about 4-5 tools. Reserved for later:
+  `ecology` (carbon footprint, recycling). Next: grow these categories from
+  keyword data (construction: concrete, paint, tile, flooring, gravel,
+  roofing, drywall, fence, deck), then add them to the homepage grid.
+
 | Period | Focus |
 | --- | --- |
 | Month 1-2 | Launch, indexing, 20-30 supporting guides for top tools; restart tool building from Search Console and keyword data (a few well-built tools a week) |

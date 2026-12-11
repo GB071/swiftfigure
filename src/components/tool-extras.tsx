@@ -13,6 +13,7 @@ import { Notice } from "./notice";
 import { useTurnstile } from "./turnstile";
 import { shareUrl } from "@/lib/share-inputs";
 import { SITE } from "@/site/config";
+import { formerToolIds } from "@/site/moved";
 
 /** In-page panel; Escape, the backdrop or the X closes it. */
 function Sheet({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
@@ -231,7 +232,9 @@ function voterCode(): string {
 
 function storedVote(id: string): Vote | null {
   try {
-    const v = (JSON.parse(localStorage.getItem(VOTES_KEY) || "{}") as Record<string, string>)[id];
+    const all = JSON.parse(localStorage.getItem(VOTES_KEY) || "{}") as Record<string, string>;
+    // A vote made before the tool moved category is stored under its old id.
+    const v = all[id] ?? formerToolIds(id).map((old) => all[old]).find(Boolean);
     return v === "up" || v === "down" ? v : null;
   } catch {
     return null;
@@ -241,6 +244,7 @@ function storedVote(id: string): Vote | null {
 function storeVote(id: string, v: Vote | null) {
   try {
     const all = JSON.parse(localStorage.getItem(VOTES_KEY) || "{}") as Record<string, string>;
+    for (const old of formerToolIds(id)) delete all[old];
     if (v) all[id] = v;
     else delete all[id];
     if (Object.keys(all).length) localStorage.setItem(VOTES_KEY, JSON.stringify(all));

@@ -2,14 +2,15 @@
 // from tools/figures/uk-take-home-pay-calculator.mts; the rates and
 // thresholds and their gov.uk sources are in src/formulas/uk-tax.ts.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { UK_TAX_SOURCES } from "@/formulas/uk-tax";
 
 const content: ToolContent = {
   h1: "UK Take-Home Pay Calculator",
-  intro: "Work out your UK salary after Income Tax, National Insurance, pension and student loan for the 2026/27 tax year.",
-  title: "UK Take-Home Pay Calculator 2026/27 - Salary After Tax",
+  intro: "Work out your UK salary after Income Tax, National Insurance, pension and student loan for the {year} tax year.",
+  title: "UK Take-Home Pay Calculator {year} - Salary After Tax",
   description:
-    "Free UK take-home pay calculator for 2026/27. See your salary after Income Tax, National Insurance, pension and student loan, per year, month and week.",
+    "Free UK take-home pay calculator for {year}. See your salary after Income Tax, National Insurance, pension and student loan, per year, month and week.",
   keywords:
     "uk take home pay calculator, salary after tax uk, uk tax calculator 2026/27, net pay calculator uk, income tax and national insurance calculator, scottish tax calculator, student loan repayment calculator",
   features:
@@ -255,7 +256,7 @@ const content: ToolContent = {
     },
   ],
   related: [
-    "business/salary-calculator",
+    "financial/salary-calculator",
     "financial/paycheck-calculator",
     "financial/stamp-duty-calculator",
     "financial/mortgage-calculator",
@@ -264,4 +265,4 @@ const content: ToolContent = {
   ],
 };
 
-export default content;
+export default withYears(content);

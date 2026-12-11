@@ -1,4 +1,4 @@
-// Figures for src/content/math/square-footage-calculator.ts.
+// Figures for src/content/construction/square-footage-calculator.ts.
 // Run: node tools/figures/square-footage-calculator.mts
 // Uses the calculator's own functions; areas to 2 decimals.
 import { shapeArea, squareFootage, SQ_M_PER_SQ_FT, toSquareFeet, type AreaRow, type SquareFootageInput } from "../../src/formulas/square-footage.ts";

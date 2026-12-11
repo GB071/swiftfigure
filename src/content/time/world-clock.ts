@@ -250,8 +250,8 @@ const content: ToolContent = {
     "time/unix-timestamp",
     "time/countdown-timer",
     "time/business-days",
-    "math/date-calculator",
-    "math/age-calculator",
+    "time/date-calculator",
+    "time/age-calculator",
     "productivity/pomodoro-timer",
     "productivity/todo-list"
   ]

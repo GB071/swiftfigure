@@ -355,10 +355,10 @@ const content: ToolContent = {
     "math/percentage-calculator",
     "math/area-calculator",
     "math/volume-calculator",
-    "math/length-converter",
-    "math/temperature-converter",
-    "math/speed-distance-time",
-    "math/random-number",
+    "conversion/length-converter",
+    "conversion/temperature-converter",
+    "physics/speed-distance-time",
+    "generators/random-number",
     "financial/compound-interest-calculator"
   ]
 };

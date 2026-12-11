@@ -24,7 +24,7 @@ import JsMinifier from "@/calculators/developer/js-minifier";
 import JsonFormatter from "@/calculators/developer/json-formatter";
 import JsonToCsv from "@/calculators/developer/json-to-csv";
 import JsonValidator from "@/calculators/developer/json-validator";
-import MetaTagGenerator from "@/calculators/developer/meta-tag-generator";
+import MetaTagGenerator from "@/calculators/seo/meta-tag-generator";
 import RegexTester from "@/calculators/developer/regex-tester";
 import UrlEncodeDecode from "@/calculators/developer/url-encode-decode";
 import XmlFormatter from "@/calculators/developer/xml-formatter";

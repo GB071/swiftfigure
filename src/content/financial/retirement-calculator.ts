@@ -287,7 +287,7 @@ const content: ToolContent = {
     "financial/inflation-calculator",
     "financial/investment-calculator",
     "financial/cd-calculator",
-    "business/salary-calculator",
+    "financial/salary-calculator",
     "financial/loan-calculator",
     "financial/mortgage-calculator",
     "math/percentage-calculator"

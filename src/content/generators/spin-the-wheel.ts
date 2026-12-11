@@ -170,7 +170,7 @@ const content: ToolContent = {
     },
   ],
   related: [
-    "math/random-number",
+    "generators/random-number",
     "generators/random-name",
     "productivity/pros-cons",
     "time/countdown-timer",

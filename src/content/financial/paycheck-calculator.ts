@@ -5,15 +5,16 @@
 // 2026-12-10 from src/formulas/us-state-tax.ts; stage 3 (Ohio, New Jersey,
 // Virginia, Minnesota) added the same day.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { US_TAX_SOURCES } from "@/formulas/us-tax";
 import { STATE_TAX_SOURCES } from "@/formulas/us-state-tax";
 
 const content: ToolContent = {
   h1: "Paycheck Calculator",
   intro: "Estimate your US take-home pay per paycheck and per year after federal income tax, Social Security, Medicare, 401(k) and state tax.",
-  title: "Paycheck Calculator 2026 - US Take-Home Pay After Taxes",
+  title: "Paycheck Calculator {year} - US Take-Home Pay After Taxes",
   description:
-    "Free 2026 US paycheck calculator with state tax. Enter a salary or hourly wage to see federal and state tax, Social Security, Medicare and take-home pay.",
+    "Free {year} US paycheck calculator with state tax. Enter a salary or hourly wage to see federal and state tax, Social Security, Medicare and take-home pay.",
   keywords:
     "paycheck calculator, take home pay calculator, salary after tax calculator, net pay calculator, hourly paycheck calculator, 2026 tax brackets, biweekly paycheck calculator, FICA calculator",
   features:
@@ -253,6 +254,7 @@ const content: ToolContent = {
       checked: US_TAX_SOURCES.review.checked < STATE_TAX_SOURCES.review.checked ? US_TAX_SOURCES.review.checked : STATE_TAX_SOURCES.review.checked,
       by: US_TAX_SOURCES.review.by < STATE_TAX_SOURCES.review.by ? US_TAX_SOURCES.review.by : STATE_TAX_SOURCES.review.by,
       rates: "US federal and state tax rates for the 2026 tax year",
+      years: ["2026"],
     },
   },
   faq: [
@@ -294,7 +296,7 @@ const content: ToolContent = {
     },
   ],
   related: [
-    "business/salary-calculator",
+    "financial/salary-calculator",
     "financial/401k-calculator",
     "financial/uk-take-home-pay-calculator",
     "financial/retirement-calculator",
@@ -303,4 +305,4 @@ const content: ToolContent = {
   ],
 };
 
-export default content;
+export default withYears(content);

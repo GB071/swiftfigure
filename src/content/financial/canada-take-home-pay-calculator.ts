@@ -3,15 +3,16 @@
 // comes from tools/figures/canada-take-home-pay-calculator.mts; the rates and
 // thresholds and their canada.ca sources are in src/formulas/canada-tax.ts.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { CANADA_TAX_SOURCES } from "@/formulas/canada-tax";
 
 const content: ToolContent = {
   h1: "Canada Take-Home Pay Calculator",
   intro:
-    "Work out your Canadian salary after federal and provincial income tax, CPP and EI for 2026, in every province and territory except Quebec.",
-  title: "Canada Take-Home Pay Calculator 2026 - Salary After Tax",
+    "Work out your Canadian salary after federal and provincial income tax, CPP and EI for {year}, in every province and territory except Quebec.",
+  title: "Canada Take-Home Pay Calculator {year} - Salary After Tax",
   description:
-    "Free Canadian take-home pay calculator for 2026. Salary after federal and provincial tax, CPP and EI in every province and territory except Quebec.",
+    "Free Canadian take-home pay calculator for {year}. Salary after federal and provincial tax, CPP and EI in every province and territory except Quebec.",
   keywords:
     "canada take home pay calculator, salary after tax canada, canadian income tax calculator 2026, ontario take home pay, bc take home pay, alberta take home pay, manitoba take home pay, saskatchewan take home pay, nova scotia take home pay, cpp ei calculator, net pay calculator canada",
   features:
@@ -297,10 +298,10 @@ const content: ToolContent = {
   related: [
     "financial/paycheck-calculator",
     "financial/uk-take-home-pay-calculator",
-    "business/salary-calculator",
-    "business/pay-raise-calculator",
+    "financial/salary-calculator",
+    "financial/pay-raise-calculator",
     "financial/retirement-calculator",
   ],
 };
 
-export default content;
+export default withYears(content);

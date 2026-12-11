@@ -6,16 +6,16 @@ import type { CategoryId } from "./types";
 export const HOME_CATEGORIES: { id: CategoryId; label: string }[] = [
   { id: "financial", label: "Finance" },
   { id: "business", label: "Business" },
+  { id: "energy", label: "Energy" },
   { id: "health", label: "Health" },
   { id: "math", label: "Math" },
+  { id: "conversion", label: "Conversion" },
   { id: "image", label: "Image & PDF" },
   { id: "text", label: "Text" },
   { id: "developer", label: "Developer" },
   { id: "seo", label: "SEO" },
   { id: "security", label: "Security" },
   { id: "time", label: "Time & Date" },
-  { id: "generators", label: "Generators" },
-  { id: "productivity", label: "Productivity" },
 ];
 
 /** Popular-tools tabs: 6 hand-picked tools each, then a link to the full list. */

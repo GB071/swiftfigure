@@ -227,7 +227,7 @@ const content: ToolContent = {
   "related": [
     "developer/hex-rgb",
     "developer/css-minifier",
-    "developer/meta-tag-generator",
+    "seo/meta-tag-generator",
     "developer/image-base64",
     "developer/js-minifier",
     "developer/json-formatter",

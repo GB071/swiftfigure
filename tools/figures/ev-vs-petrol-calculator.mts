@@ -1,4 +1,4 @@
-// Figures for src/content/financial/ev-vs-petrol-calculator.ts.
+// Figures for src/content/energy/ev-vs-petrol-calculator.ts.
 // Run: node tools/figures/ev-vs-petrol-calculator.mts
 // Uses the calculator's own functions. Every price is an EXAMPLE, not a
 // market price: GBP 1.40 per liter and GBP 0.25 per kWh (UK), $3.50 per

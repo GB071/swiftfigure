@@ -1,2 +1,20 @@
 # Permanent redirects (Cloudflare static assets). Keep old URLs working when a tool moves.
 /generators/decision-maker /generators/spin-the-wheel 301
+# Tools whose address moved (src/site/moved-tools.json; tests/moved-tools.test.ts checks this list)
+/math/age-calculator /time/age-calculator 301
+/math/date-calculator /time/date-calculator 301
+/math/random-number /generators/random-number 301
+/developer/meta-tag-generator /seo/meta-tag-generator 301
+/business/salary-calculator /financial/salary-calculator 301
+/business/overtime-calculator /financial/overtime-calculator 301
+/business/pay-raise-calculator /financial/pay-raise-calculator 301
+/business/tip-calculator /everyday/tip-calculator 301
+/business/discount-calculator /everyday/discount-calculator 301
+/math/square-footage-calculator /construction/square-footage-calculator 301
+/math/length-converter /conversion/length-converter 301
+/math/temperature-converter /conversion/temperature-converter 301
+/math/weight-converter /conversion/weight-converter 301
+/math/speed-distance-time /physics/speed-distance-time 301
+/financial/heat-pump-calculator /energy/heat-pump-calculator 301
+/financial/solar-payback-calculator /energy/solar-payback-calculator 301
+/financial/ev-vs-petrol-calculator /energy/ev-vs-petrol-calculator 301

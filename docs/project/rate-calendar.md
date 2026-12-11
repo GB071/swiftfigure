@@ -51,10 +51,17 @@ the Ofgem cap for April), **June** (Australia), and each quarter for Ofgem.
    pages as PDFs in Downloads.
 2. Update the numbers and the dated header comment in `src/formulas/<file>.ts`.
    Never type a number that was not read on an official page.
-3. Update `review.checked`, `review.by` and `review.rates`, and the year in
-   the `note`.
+3. Update `review.checked`, `review.by`, `review.rates` and `review.years`,
+   and the year in the `note`. The title, description, heading and intro
+   take their year from `review.years` through the `{year}` slot
+   (`src/site/years.ts`), so they need no edit; the page address never
+   changes. `tests/title-years.test.ts` fails if a year is typed into a
+   title or description, or is missing from `review.rates` (2026-12-11).
+   During a changeover list both years (`["2026", "2027"]`, shown as
+   "2026 and 2027") until the old year's filing deadline, then drop it; run
+   `npm run seo`, as two years can make a title too wide.
 4. Run the figure script (`node tools/figures/<slug>.mts`) and paste its new
-   output into the article. Update any year in the title, description and FAQ.
+   output into the article. Update any year in the FAQ and article text.
 5. Update the hand-worked test cases in `tests/tools/<slug>.test.tsx`.
 6. Run `npm run check` (vitest with `--maxWorkers=2` on this PC).
 7. Add the refresh to `docs/project/decisions.md` with the date.

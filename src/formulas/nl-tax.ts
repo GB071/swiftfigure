@@ -205,7 +205,7 @@ export function nlNetSalary(input: NlInput): NlNetSalary {
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const NL_TAX_SOURCES = {
-  review: { checked: "2026-12-10", by: "2026-12-31", rates: "Dutch tax rates for the 2026 tax year" },
+  review: { checked: "2026-12-10", by: "2026-12-31", rates: "Dutch tax rates for the 2026 tax year", years: ["2026"] },
   note: "Dutch box 1 rates, tax credits and 30% ruling figures for the 2026 tax year (1 January to 31 December 2026), and the statutory holiday allowance, checked 10 December 2026.",
   links: [
     { label: "Box 1: uitleg en tarieven (box 1 rates)", publisher: "Belastingdienst", url: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1" },

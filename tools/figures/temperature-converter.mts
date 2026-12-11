@@ -1,4 +1,4 @@
-// Figures for src/content/math/temperature-converter.ts.
+// Figures for src/content/conversion/temperature-converter.ts.
 // Run: node tools/figures/temperature-converter.mts
 import { convertTemperature } from "../../src/formulas/units.ts";
 

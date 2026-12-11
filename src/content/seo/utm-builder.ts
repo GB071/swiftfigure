@@ -258,7 +258,7 @@ const content: ToolContent = {
     "seo/meta-title",
     "seo/meta-description",
     "seo/hashtag-generator",
-    "developer/meta-tag-generator",
+    "seo/meta-tag-generator",
     "seo/keyword-density"
   ]
 };

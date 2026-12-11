@@ -267,7 +267,7 @@ const content: ToolContent = {
     "financial/mortgage-calculator",
     "financial/personal-loan-calculator",
     "financial/compound-interest-calculator",
-    "business/salary-calculator",
+    "financial/salary-calculator",
     "financial/cd-calculator",
     "financial/investment-calculator"
   ]

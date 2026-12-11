@@ -2,7 +2,7 @@
 // plus a render test of the component.
 import { act, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import EvCalculator from "@/calculators/financial/ev-vs-petrol-calculator";
+import EvCalculator from "@/calculators/energy/ev-vs-petrol-calculator";
 import {
   costOverTime,
   evProblem,
@@ -113,7 +113,7 @@ describe("EV vs petrol calculator component", () => {
   });
 
   it("a link with all public charging shows the extra cost", () => {
-    window.history.replaceState({}, "", "/financial/ev-vs-petrol-calculator?share=0");
+    window.history.replaceState({}, "", "/energy/ev-vs-petrol-calculator?share=0");
     const d = mount();
     // 2539.683 kWh x 0.70 = 1777.78; 1131.47 - 1777.78 = -646.31
     expect(d.text("#saving-year")).toBe("$646.31");

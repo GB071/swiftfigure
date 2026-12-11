@@ -27,6 +27,9 @@ export const HOME_SECTIONS: HomeSection[] = [
       "financial/germany-net-salary-calculator",
       "financial/france-net-salary-calculator",
       "financial/netherlands-net-salary-calculator",
+      "financial/salary-calculator",
+      "financial/pay-raise-calculator",
+      "financial/overtime-calculator",
       "financial/uk-student-loan-calculator",
       "financial/car-loan-calculator",
       "financial/personal-loan-calculator",
@@ -38,6 +41,8 @@ export const HOME_SECTIONS: HomeSection[] = [
       "financial/401k-calculator",
       "financial/savings-goal-calculator",
       "financial/inflation-calculator",
+      "everyday/discount-calculator",
+      "everyday/tip-calculator",
       "financial/capital-gains-tax-calculator",
       "financial/uk-capital-gains-tax-calculator",
       "financial/gold-value-calculator",
@@ -45,21 +50,16 @@ export const HOME_SECTIONS: HomeSection[] = [
       "financial/stock-average-calculator",
       "financial/rental-yield-calculator",
       "financial/stamp-duty-calculator",
-      "financial/heat-pump-calculator",
-      "financial/solar-payback-calculator",
-      "financial/ev-vs-petrol-calculator",
+      "energy/heat-pump-calculator",
+      "energy/solar-payback-calculator",
+      "energy/ev-vs-petrol-calculator",
       "business/profit-margin",
       "business/break-even-calculator",
       "business/business-loan-calculator",
       "business/roi-calculator",
       "business/runway-calculator",
-      "business/salary-calculator",
-      "business/pay-raise-calculator",
-      "business/overtime-calculator",
       "business/freelance-rate",
-      "business/discount-calculator",
-      "business/vat-calculator",
-      "business/tip-calculator"
+      "business/vat-calculator"
     ]
   },
   {
@@ -104,7 +104,6 @@ export const HOME_SECTIONS: HomeSection[] = [
       "developer/css-minifier",
       "developer/js-minifier",
       "developer/image-base64",
-      "developer/meta-tag-generator",
       "developer/html-formatter",
       "developer/color-picker",
       "developer/hex-rgb"
@@ -139,16 +138,15 @@ export const HOME_SECTIONS: HomeSection[] = [
       "health/body-fat-calculator",
       "health/ideal-weight-calculator",
       "health/pregnancy-due-date-calculator",
-      "math/speed-distance-time",
-      "math/square-footage-calculator",
+      "physics/speed-distance-time",
+      "construction/square-footage-calculator",
       "math/area-calculator",
       "math/volume-calculator",
       "health/water-intake",
-      "math/temperature-converter",
-      "math/length-converter",
-      "math/weight-converter",
-      "math/scientific-calculator",
-      "math/random-number"
+      "conversion/temperature-converter",
+      "conversion/length-converter",
+      "conversion/weight-converter",
+      "math/scientific-calculator"
     ]
   },
   {
@@ -157,8 +155,8 @@ export const HOME_SECTIONS: HomeSection[] = [
     "title": "Time & Date Tools",
     "subtitle": "Time zones, dates, calendars",
     "tools": [
-      "math/age-calculator",
-      "math/date-calculator",
+      "time/age-calculator",
+      "time/date-calculator",
       "time/unix-timestamp",
       "time/business-days",
       "time/time-card-calculator",
@@ -176,6 +174,7 @@ export const HOME_SECTIONS: HomeSection[] = [
     "tools": [
       "seo/meta-title",
       "seo/meta-description",
+      "seo/meta-tag-generator",
       "seo/serp-preview",
       "seo/keyword-density",
       "seo/hashtag-generator",
@@ -196,7 +195,8 @@ export const HOME_SECTIONS: HomeSection[] = [
       "generators/random-name",
       "generators/business-name",
       "generators/quote-generator",
-      "generators/spin-the-wheel"
+      "generators/spin-the-wheel",
+      "generators/random-number"
     ]
   },
   {

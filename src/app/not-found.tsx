@@ -25,7 +25,7 @@ const POPULAR = [
   "image/compress-image",
 ];
 
-const CATEGORY_ORDER: CategoryId[] = ["financial", "business", "health", "math", "developer", "text", "seo", "security", "time", "generators", "image", "productivity"];
+const CATEGORY_ORDER: CategoryId[] = ["financial", "business", "health", "math", "developer", "text", "seo", "security", "time", "generators", "image", "productivity", "energy", "everyday", "construction", "conversion", "physics"];
 
 export default function NotFound() {
   return (

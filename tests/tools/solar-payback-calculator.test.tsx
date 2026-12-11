@@ -2,7 +2,7 @@
 // a render test of the component.
 import { act, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import SolarCalculator from "@/calculators/financial/solar-payback-calculator";
+import SolarCalculator from "@/calculators/energy/solar-payback-calculator";
 import { estimateGeneration, paybackYears, solarPayback, solarProblem, solarSchedule, type SolarInput } from "@/formulas/solar";
 
 const close = (a: number, b: number, digits = 6) => expect(a).toBeCloseTo(b, digits);
@@ -101,7 +101,7 @@ describe("solar calculator component", () => {
   });
 
   it("a link with a known yearly kWh and no rise or loss", () => {
-    window.history.replaceState({}, "", "/financial/solar-payback-calculator?mode=known&kwh=8000&rise=0&loss=0");
+    window.history.replaceState({}, "", "/energy/solar-payback-calculator?mode=known&kwh=8000&rise=0&loss=0");
     const d = mount();
     // 4000 x 0.25 + 4000 x 0.08 = 1320; 12000 / 1320 = 9.09
     expect(d.text("#first-year")).toBe("$1,320.00");

@@ -8,6 +8,7 @@ export const dynamic = "force-static";
 const CATEGORY_PRIORITY: Record<string, number> = {
   financial: 0.85, health: 0.8, math: 0.75, business: 0.75, developer: 0.7, security: 0.7,
   text: 0.7, seo: 0.7, time: 0.65, generators: 0.65, image: 0.7, productivity: 0.6,
+  energy: 0.75, everyday: 0.65, construction: 0.7, conversion: 0.6, physics: 0.6,
 };
 const PAGE_PRIORITY: Record<string, number> = {
   "financial/loan-calculator": 0.95,

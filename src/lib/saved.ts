@@ -5,6 +5,7 @@
 // including from another tab.
 
 import { useCallback, useEffect, useState } from "react";
+import { currentToolId } from "@/site/moved";
 
 const SAVED_KEY = "sf_saved";
 const RECENT_KEY = "sf_recent";
@@ -14,7 +15,9 @@ const EVENT = "sf-saved-change";
 function read(key: string): string[] {
   try {
     const v = JSON.parse(localStorage.getItem(key) || "[]");
-    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+    if (!Array.isArray(v)) return [];
+    // Ids from before a tool moved category read as its new id.
+    return [...new Set(v.filter((x): x is string => typeof x === "string").map(currentToolId))];
   } catch {
     return [];
   }

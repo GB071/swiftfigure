@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ...socialMeta({ title: `All Categories - Free Calculators and Online Tools | ${SITE.name}`, description: "Browse every SwiftFigure category: financial, business, health and math calculators, developer, security, text, SEO and time tools, generators and more.", path: "/categories" }),
 };
 
-const ORDER: CategoryId[] = ["financial", "business", "health", "math", "developer", "text", "seo", "security", "time", "generators", "image", "productivity"];
+const ORDER: CategoryId[] = ["financial", "business", "health", "math", "developer", "text", "seo", "security", "time", "generators", "image", "productivity", "energy", "everyday", "construction", "conversion", "physics"];
 
 export default function Page() {
   return (

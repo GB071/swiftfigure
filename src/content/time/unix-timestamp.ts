@@ -292,10 +292,10 @@ const content: ToolContent = {
   "related": [
     "time/timezone-converter",
     "time/world-clock",
-    "math/date-calculator",
+    "time/date-calculator",
     "time/countdown-timer",
     "time/business-days",
-    "math/age-calculator",
+    "time/age-calculator",
     "productivity/todo-list",
     "productivity/pomodoro-timer"
   ]

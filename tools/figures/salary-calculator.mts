@@ -1,4 +1,4 @@
-// Figures for src/content/business/salary-calculator.ts.
+// Figures for src/content/financial/salary-calculator.ts.
 // Run: node tools/figures/salary-calculator.mts
 import { salaryBreakdown } from "../../src/formulas/business.ts";
 import { fmtNum } from "../../src/lib/format.ts";

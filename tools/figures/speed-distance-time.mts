@@ -1,4 +1,4 @@
-// Figures for src/content/math/speed-distance-time.ts.
+// Figures for src/content/physics/speed-distance-time.ts.
 // Run: node tools/figures/speed-distance-time.mts
 import { speedDistanceTime } from "../../src/formulas/units.ts";
 

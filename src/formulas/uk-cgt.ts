@@ -48,7 +48,7 @@ export const CGT_HIGHER_RATE = 24;
 export const BASIC_RATE_BAND = BANDS.ruk[1].from; // 37,700
 
 export const UK_CGT_SOURCES = {
-  review: { checked: "2026-12-10", by: "2027-04-05", rates: "UK Capital Gains Tax rates for 2026/27 (6 April 2026 to 5 April 2027)" },
+  review: { checked: "2026-12-10", by: "2027-04-05", rates: "UK Capital Gains Tax rates for 2026/27 (6 April 2026 to 5 April 2027)", years: ["2026/27"] },
   note: "Capital Gains Tax rates, the tax-free allowance and the basic rate band for the 2026/27 tax year (6 April 2026 to 5 April 2027), checked 10 December 2026.",
   links: [
     { label: "Capital Gains Tax rates", publisher: "GOV.UK", url: "https://www.gov.uk/capital-gains-tax/rates" },

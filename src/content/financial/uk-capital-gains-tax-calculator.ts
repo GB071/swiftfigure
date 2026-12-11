@@ -3,14 +3,15 @@
 // tax-free allowance and their gov.uk sources are in src/formulas/uk-cgt.ts.
 // Prices in the worked examples are examples, not market figures.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { UK_CGT_SOURCES } from "@/formulas/uk-cgt";
 
 const content: ToolContent = {
   h1: "UK Capital Gains Tax Calculator",
-  intro: "Work out the Capital Gains Tax on shares, a second home or other assets you sell, using the 2026/27 rates and tax-free allowance.",
-  title: "UK Capital Gains Tax Calculator 2026/27 - Shares and Property",
+  intro: "Work out the Capital Gains Tax on shares, a second home or other assets you sell, using the {year} rates and tax-free allowance.",
+  title: "UK Capital Gains Tax Calculator {year} - Shares and Property",
   description:
-    "Free UK Capital Gains Tax calculator for 2026/27. See your gain, the £3,000 allowance, the parts taxed at 18% and 24%, and the tax on shares or property.",
+    "Free UK Capital Gains Tax calculator for {year}. See your gain, the £3,000 allowance, the parts taxed at 18% and 24%, and the tax on shares or property.",
   keywords:
     "capital gains tax calculator, uk capital gains tax calculator, cgt calculator, capital gains tax on shares uk, capital gains tax on property uk, capital gains tax rates 2026/27, capital gains tax allowance, how much capital gains tax will i pay",
   features:
@@ -200,4 +201,4 @@ const content: ToolContent = {
   ],
 };
 
-export default content;
+export default withYears(content);

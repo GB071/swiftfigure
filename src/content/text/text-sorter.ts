@@ -148,7 +148,7 @@ const content: ToolContent = {
     "text/remove-extra-spaces",
     "text/case-converter",
     "text/reverse-text",
-    "math/random-number",
+    "generators/random-number",
     "generators/spin-the-wheel",
   ],
 };

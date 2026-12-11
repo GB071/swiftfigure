@@ -344,11 +344,11 @@ const content: ToolContent = {
     "business/roi-calculator",
     "math/percentage-calculator",
     "business/freelance-rate",
-    "business/salary-calculator",
+    "financial/salary-calculator",
     "financial/compound-interest-calculator",
-    "business/tip-calculator",
+    "everyday/tip-calculator",
     "financial/loan-calculator",
-    "business/discount-calculator"
+    "everyday/discount-calculator"
   ]
 };
 

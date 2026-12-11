@@ -2,9 +2,9 @@
 // render test of the component.
 import { act, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import PayRaiseCalculator from "@/calculators/business/pay-raise-calculator";
+import PayRaiseCalculator from "@/calculators/financial/pay-raise-calculator";
 import { applyRaise, payRaise, raisePercent, raiseProblem, toYearly } from "@/formulas/pay-raise";
-import content from "@/content/business/pay-raise-calculator";
+import content from "@/content/financial/pay-raise-calculator";
 
 const close = (a: number, b: number, digits = 6) => expect(a).toBeCloseTo(b, digits);
 const base = { pay: 60000, period: "year" as const, mode: "percent" as const, raise: 4, hoursPerWeek: 40 };
@@ -106,7 +106,7 @@ describe("pay raise calculator component", () => {
   });
 
   it("a shared link with hourly pay and a raise amount", () => {
-    window.history.replaceState({}, "", "/business/pay-raise-calculator?pay=20&per=hour&by=amount&amount=1.5");
+    window.history.replaceState({}, "", "/financial/pay-raise-calculator?pay=20&per=hour&by=amount&amount=1.5");
     const d = mount();
     expect(d.text("#new-pay")).toBe("$21.50");
     expect(d.text("#raise-year")).toBe("$3,120.00");

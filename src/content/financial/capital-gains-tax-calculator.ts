@@ -3,14 +3,15 @@
 // IRS sources are in src/formulas/capital-gains-us.ts (and us-tax.ts for the
 // ordinary brackets and standard deductions).
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { CGT_SOURCES } from "@/formulas/capital-gains-us";
 
 const content: ToolContent = {
   h1: "Capital Gains Tax Calculator (US)",
-  intro: "Work out the federal tax on selling stocks, funds, crypto or property in 2026, long-term or short-term, and see how much you keep.",
-  title: "Capital Gains Tax Calculator 2026 - US Federal Rates",
+  intro: "Work out the federal tax on selling stocks, funds, crypto or property in {year}, long-term or short-term, and see how much you keep.",
+  title: "Capital Gains Tax Calculator {year} - US Federal Rates",
   description:
-    "Free US capital gains tax calculator for 2026. Enter the purchase and sale price, how long you held it and your income to see the federal tax you owe.",
+    "Free US capital gains tax calculator for {year}. Enter the purchase and sale price, how long you held it and your income to see the federal tax you owe.",
   keywords:
     "capital gains tax calculator, capital gains tax calculator 2026, long term capital gains tax calculator, short term capital gains tax, how much tax on stock sale, capital gains tax rates 2026, net investment income tax calculator",
   features:
@@ -188,4 +189,4 @@ const content: ToolContent = {
   ],
 };
 
-export default content;
+export default withYears(content);

@@ -247,7 +247,7 @@ const content: ToolContent = {
     "generators/quote-generator",
     "text/slug-generator",
     "text/lorem-ipsum",
-    "math/random-number",
+    "generators/random-number",
     "seo/utm-builder"
   ]
 };

@@ -4,14 +4,15 @@
 // src/formulas/uk-student-loan.ts. Balances, salaries and pay rises in the
 // examples are labelled as examples.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { STUDENT_LOAN_SOURCES } from "@/formulas/uk-student-loan";
 
 const content: ToolContent = {
   h1: "UK Student Loan Repayment Calculator",
   intro: "See what you repay each month on a Plan 1, 2, 4 or 5 student loan or a Postgraduate Loan, when it would be paid off, and how much could be written off.",
-  title: "UK Student Loan Repayment Calculator - Plan 1, 2, 4, 5, PGL",
+  title: "UK Student Loan Repayment Calculator {year} - Plan 1, 2, 4, 5",
   description:
-    "Free UK student loan calculator for Plans 1, 2, 4, 5 and Postgraduate Loans. See your monthly repayment, years to clear and the amount written off.",
+    "Free UK student loan calculator for {year}: Plans 1, 2, 4, 5 and Postgraduate Loans. See your monthly repayment, years to clear and the amount written off.",
   keywords:
     "student loan repayment calculator, uk student loan calculator, plan 2 student loan calculator, plan 5 student loan calculator, postgraduate loan repayment, will i pay off my student loan, student loan write off",
   features:
@@ -223,4 +224,4 @@ const content: ToolContent = {
   ],
 };
 
-export default content;
+export default withYears(content);

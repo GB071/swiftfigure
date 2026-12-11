@@ -1,4 +1,4 @@
-// Figures for src/content/financial/solar-payback-calculator.ts.
+// Figures for src/content/energy/solar-payback-calculator.ts.
 // Run: node tools/figures/solar-payback-calculator.mts
 // Uses the calculator's own functions. Every price, cost and sun-hours value
 // here is an EXAMPLE, not a market figure.

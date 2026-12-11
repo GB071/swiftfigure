@@ -2,14 +2,15 @@
 // figure comes from tools/figures/australia-take-home-pay-calculator.mts; the
 // rates and thresholds and their ato.gov.au sources are in src/formulas/au-tax.ts.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { AU_TAX_SOURCES } from "@/formulas/au-tax";
 
 const content: ToolContent = {
   h1: "Australia Take-Home Pay Calculator",
-  intro: "Work out your Australian salary after income tax and the Medicare levy for the 2026-27 income year, plus the super your employer pays.",
-  title: "Australia Take-Home Pay Calculator 2026-27 - Salary After Tax",
+  intro: "Work out your Australian salary after income tax and the Medicare levy for the {year} income year, plus the super your employer pays.",
+  title: "Australia Take-Home Pay Calculator {year} - Salary After Tax",
   description:
-    "Free Australian take-home pay calculator for 2026-27. See your salary after income tax and Medicare levy, per year, month, fortnight and week.",
+    "Free Australian take-home pay calculator for {year}. See your salary after income tax and Medicare levy, per year, month, fortnight and week.",
   keywords:
     "australia take home pay calculator, salary after tax australia, australian tax calculator 2026-27, pay calculator australia, fortnightly pay calculator, medicare levy calculator, super guarantee calculator",
   features:
@@ -199,10 +200,10 @@ const content: ToolContent = {
   related: [
     "financial/uk-take-home-pay-calculator",
     "financial/paycheck-calculator",
-    "business/salary-calculator",
-    "business/pay-raise-calculator",
+    "financial/salary-calculator",
+    "financial/pay-raise-calculator",
     "financial/retirement-calculator",
   ],
 };
 
-export default content;
+export default withYears(content);

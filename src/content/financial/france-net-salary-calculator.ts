@@ -2,14 +2,15 @@
 // figure comes from tools/figures/france-net-salary-calculator.mts; the rates
 // and their official sources are in src/formulas/france-tax.ts.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { FRANCE_TAX_SOURCES } from "@/formulas/france-tax";
 
 const content: ToolContent = {
   h1: "France Net Salary Calculator",
   intro: "Turn a French gross salary (salaire brut) into net pay before and after income tax, per year and per month.",
-  title: "France Net Salary Calculator 2026 - Gross to Net Pay",
+  title: "France Net Salary Calculator {year} - Gross to Net Pay",
   description:
-    "Free France net salary calculator for 2026. Turn a gross salary (brut) into net pay before and after income tax, with family shares, per year and month.",
+    "Free France net salary calculator for {year}. Turn a gross salary (brut) into net pay before and after income tax, with family shares, per year and month.",
   keywords:
     "france net salary calculator, salaire brut en net, gross to net salary france, french salary after tax, france take home pay calculator, french income tax calculator, net avant impot",
   features:
@@ -208,10 +209,10 @@ const content: ToolContent = {
   related: [
     "financial/uk-take-home-pay-calculator",
     "financial/paycheck-calculator",
-    "business/salary-calculator",
-    "business/pay-raise-calculator",
+    "financial/salary-calculator",
+    "financial/pay-raise-calculator",
     "financial/retirement-calculator",
     "business/vat-calculator",
   ],
 };
-export default content;
+export default withYears(content);

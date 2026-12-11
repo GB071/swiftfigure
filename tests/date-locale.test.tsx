@@ -10,7 +10,7 @@ import type { ReactElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { CurrencyProvider } from "@/lib/currency";
 import { DateInput } from "@/components/date-input";
-import Age from "@/calculators/math/age-calculator";
+import Age from "@/calculators/time/age-calculator";
 import BusinessDays from "@/calculators/time/business-days";
 
 const original = Object.getOwnPropertyDescriptor(Navigator.prototype, "languages");

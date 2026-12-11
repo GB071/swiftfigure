@@ -157,8 +157,8 @@ export const TOOLS: Tool[] = [
     "color": "purple"
   },
   {
-    "id": "math/age-calculator",
-    "category": "math",
+    "id": "time/age-calculator",
+    "category": "time",
     "name": "Age Calculator",
     "short": "Age",
     "desc": "Exact age in years, months and days",
@@ -175,8 +175,8 @@ export const TOOLS: Tool[] = [
     "color": "orange"
   },
   {
-    "id": "math/date-calculator",
-    "category": "math",
+    "id": "time/date-calculator",
+    "category": "time",
     "name": "Date Calculator",
     "short": "Date",
     "desc": "Days between dates, or add and subtract days",
@@ -184,8 +184,8 @@ export const TOOLS: Tool[] = [
     "color": "purple"
   },
   {
-    "id": "math/length-converter",
-    "category": "math",
+    "id": "conversion/length-converter",
+    "category": "conversion",
     "name": "Length Converter",
     "short": "Length",
     "desc": "Convert meters, feet, miles and more",
@@ -202,8 +202,8 @@ export const TOOLS: Tool[] = [
     "color": "pink"
   },
   {
-    "id": "math/random-number",
-    "category": "math",
+    "id": "generators/random-number",
+    "category": "generators",
     "name": "Random Number Generator",
     "short": "Random Number",
     "desc": "Random whole numbers in any range",
@@ -220,8 +220,8 @@ export const TOOLS: Tool[] = [
     "color": "orange"
   },
   {
-    "id": "math/speed-distance-time",
-    "category": "math",
+    "id": "physics/speed-distance-time",
+    "category": "physics",
     "name": "Speed Distance Time Calculator",
     "short": "Speed & Distance",
     "desc": "Solve for speed, distance or time",
@@ -229,8 +229,8 @@ export const TOOLS: Tool[] = [
     "color": ""
   },
   {
-    "id": "math/temperature-converter",
-    "category": "math",
+    "id": "conversion/temperature-converter",
+    "category": "conversion",
     "name": "Temperature Converter",
     "short": "Temperature",
     "desc": "Convert Celsius, Fahrenheit and Kelvin",
@@ -247,8 +247,8 @@ export const TOOLS: Tool[] = [
     "color": "blue"
   },
   {
-    "id": "math/weight-converter",
-    "category": "math",
+    "id": "conversion/weight-converter",
+    "category": "conversion",
     "name": "Weight Converter",
     "short": "Weight Converter",
     "desc": "Convert kilograms, pounds, ounces and grams",
@@ -283,8 +283,8 @@ export const TOOLS: Tool[] = [
     "color": "blue"
   },
   {
-    "id": "business/salary-calculator",
-    "category": "business",
+    "id": "financial/salary-calculator",
+    "category": "financial",
     "name": "Salary Calculator",
     "short": "Salary",
     "desc": "Convert pay between hourly, monthly and yearly",
@@ -292,8 +292,8 @@ export const TOOLS: Tool[] = [
     "color": "orange"
   },
   {
-    "id": "business/tip-calculator",
-    "category": "business",
+    "id": "everyday/tip-calculator",
+    "category": "everyday",
     "name": "Tip Calculator",
     "short": "Tip",
     "desc": "Tip amount and how to split the bill",
@@ -301,8 +301,8 @@ export const TOOLS: Tool[] = [
     "color": "pink"
   },
   {
-    "id": "business/discount-calculator",
-    "category": "business",
+    "id": "everyday/discount-calculator",
+    "category": "everyday",
     "name": "Discount Calculator",
     "short": "Discount",
     "desc": "Sale price, savings and stacked discounts",
@@ -391,8 +391,8 @@ export const TOOLS: Tool[] = [
     "color": "blue"
   },
   {
-    "id": "developer/meta-tag-generator",
-    "category": "developer",
+    "id": "seo/meta-tag-generator",
+    "category": "seo",
     "name": "Meta Tag Generator",
     "short": "Meta Tags",
     "desc": "Build SEO, Open Graph and Twitter meta tags",
@@ -940,8 +940,8 @@ export const TOOLS: Tool[] = [
     "color": "purple"
   },
   {
-    "id": "business/overtime-calculator",
-    "category": "business",
+    "id": "financial/overtime-calculator",
+    "category": "financial",
     "name": "Overtime Calculator",
     "short": "Overtime",
     "desc": "Overtime rate and total weekly pay at 1.5× or 2×",
@@ -949,8 +949,8 @@ export const TOOLS: Tool[] = [
     "color": "orange"
   },
   {
-    "id": "business/pay-raise-calculator",
-    "category": "business",
+    "id": "financial/pay-raise-calculator",
+    "category": "financial",
     "name": "Pay Raise Calculator",
     "short": "Pay Raise",
     "desc": "New pay after a raise, per month, week and hour",
@@ -1012,8 +1012,8 @@ export const TOOLS: Tool[] = [
     "color": "orange"
   },
   {
-    "id": "financial/solar-payback-calculator",
-    "category": "financial",
+    "id": "energy/solar-payback-calculator",
+    "category": "energy",
     "name": "Solar Panel Payback Calculator",
     "short": "Solar Payback",
     "desc": "Payback year and 25-year savings from solar panels",
@@ -1030,8 +1030,8 @@ export const TOOLS: Tool[] = [
     "color": "blue"
   },
   {
-    "id": "financial/ev-vs-petrol-calculator",
-    "category": "financial",
+    "id": "energy/ev-vs-petrol-calculator",
+    "category": "energy",
     "name": "EV vs Petrol Cost Calculator",
     "short": "EV vs Petrol",
     "desc": "Electric car charging cost vs petrol or diesel",
@@ -1057,8 +1057,8 @@ export const TOOLS: Tool[] = [
     "color": "orange"
   },
   {
-    "id": "financial/heat-pump-calculator",
-    "category": "financial",
+    "id": "energy/heat-pump-calculator",
+    "category": "energy",
     "name": "Heat Pump vs Gas Boiler Calculator",
     "short": "Heat Pump",
     "desc": "Running costs of a heat pump vs a gas boiler",
@@ -1183,8 +1183,8 @@ export const TOOLS: Tool[] = [
     "color": "purple"
   },
   {
-    "id": "math/square-footage-calculator",
-    "category": "math",
+    "id": "construction/square-footage-calculator",
+    "category": "construction",
     "name": "Square Footage Calculator",
     "short": "Square Footage",
     "desc": "Square feet and meters of rooms and floors, with cost",

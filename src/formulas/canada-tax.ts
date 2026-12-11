@@ -439,7 +439,7 @@ const round1 = (x: number) => Math.round(x * 10) / 10;
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const CANADA_TAX_SOURCES = {
-  review: { checked: "2026-12-10", by: "2026-12-31", rates: "Canadian federal and provincial rates for the 2026 tax year" },
+  review: { checked: "2026-12-10", by: "2026-12-31", rates: "Canadian federal and provincial rates for the 2026 tax year", years: ["2026"] },
   note: "Federal and provincial income tax, CPP and EI figures for the 2026 tax year (1 January to 31 December 2026), checked 10 December 2026.",
   links: [
     {

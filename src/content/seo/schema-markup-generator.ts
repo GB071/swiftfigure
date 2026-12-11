@@ -163,7 +163,7 @@ const content: ToolContent = {
       a: "One line per set of days with a two-letter day code and a 24-hour time range, for example Mo-Fr 09:00-17:00 or Sa,Su 10:00-14:00. Each line becomes an OpeningHoursSpecification. Lines in any other format are listed as errors.",
     },
   ],
-  related: ["seo/open-graph-preview", "seo/xml-sitemap-generator", "seo/robots-txt-generator", "developer/meta-tag-generator", "developer/json-formatter", "developer/json-validator", "seo/serp-preview", "developer/html-formatter"],
+  related: ["seo/open-graph-preview", "seo/xml-sitemap-generator", "seo/robots-txt-generator", "seo/meta-tag-generator", "developer/json-formatter", "developer/json-validator", "seo/serp-preview", "developer/html-formatter"],
 };
 
 export default content;

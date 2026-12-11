@@ -180,7 +180,7 @@ const content: ToolContent = {
     "productivity/todo-list",
     "productivity/pros-cons",
     "generators/qr-code",
-    "math/random-number"
+    "generators/random-number"
   ]
 };
 

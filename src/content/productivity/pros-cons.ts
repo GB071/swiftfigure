@@ -234,9 +234,9 @@ const content: ToolContent = {
     "productivity/todo-list",
     "productivity/pomodoro-timer",
     "generators/quote-generator",
-    "math/random-number",
+    "generators/random-number",
     "time/business-days",
-    "math/date-calculator",
+    "time/date-calculator",
     "time/countdown-timer"
   ]
 };

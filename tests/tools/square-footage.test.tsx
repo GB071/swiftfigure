@@ -2,7 +2,7 @@
 // rows, and a render test.
 import { act, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import SquareFootageCalculator from "@/calculators/math/square-footage-calculator";
+import SquareFootageCalculator from "@/calculators/construction/square-footage-calculator";
 import { decodeRows, encodeRows, shapeArea, squareFootage, squareFootageProblem, toSquareFeet } from "@/formulas/square-footage";
 
 const close = (a: number, b: number, digits = 6) => expect(a).toBeCloseTo(b, digits);
@@ -86,7 +86,7 @@ describe("square footage component", () => {
   });
 
   it("waste and price from a shared link", () => {
-    window.history.replaceState({}, "", "/math/square-footage-calculator?areas=r12x14&waste=10&price=4.5");
+    window.history.replaceState({}, "", "/construction/square-footage-calculator?areas=r12x14&waste=10&price=4.5");
     const d = mount();
     expect(d.text("#buy-sqft")).toBe("184.80 sq ft (17.17 m²)");
     expect(d.text("#cost")).toBe("$831.60");

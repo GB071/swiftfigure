@@ -207,7 +207,7 @@ const content: ToolContent = {
     "generators/spin-the-wheel",
     "time/business-days",
     "time/countdown-timer",
-    "math/date-calculator",
+    "time/date-calculator",
     "generators/quote-generator",
     "time/timezone-converter"
   ]

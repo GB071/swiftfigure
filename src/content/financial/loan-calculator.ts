@@ -278,7 +278,7 @@ const content: ToolContent = {
     "financial/compound-interest-calculator",
     "financial/cd-calculator",
     "financial/investment-calculator",
-    "business/salary-calculator"
+    "financial/salary-calculator"
   ]
 };
 

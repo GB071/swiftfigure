@@ -3,14 +3,15 @@
 // the rates, ceilings and their official sources are in
 // src/formulas/germany-net-salary.ts.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { GERMANY_NET_SOURCES } from "@/formulas/germany-net-salary";
 
 const content: ToolContent = {
   h1: "Germany Net Salary Calculator (Brutto Netto)",
-  intro: "Work out your German net salary after income tax, solidarity surcharge, church tax and social insurance for 2026, in English.",
-  title: "Germany Net Salary Calculator 2026 - Brutto Netto in English",
+  intro: "Work out your German net salary after income tax, solidarity surcharge, church tax and social insurance for {year}, in English.",
+  title: "Germany Net Salary Calculator {year} - Brutto Netto in English",
   description:
-    "Free German net salary calculator for 2026 in English. See take-home pay after income tax, soli, church tax and social insurance, per year and month.",
+    "Free German net salary calculator for {year} in English. See take-home pay after income tax, soli, church tax and social insurance, per year and month.",
   keywords:
     "germany net salary calculator, brutto netto rechner english, german salary after tax, germany take home pay calculator, german tax calculator 2026, net salary germany, gross to net germany",
   features:
@@ -229,10 +230,10 @@ const content: ToolContent = {
   related: [
     "financial/uk-take-home-pay-calculator",
     "financial/paycheck-calculator",
-    "business/salary-calculator",
-    "business/pay-raise-calculator",
+    "financial/salary-calculator",
+    "financial/pay-raise-calculator",
     "financial/retirement-calculator",
   ],
 };
 
-export default content;
+export default withYears(content);

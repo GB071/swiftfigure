@@ -325,7 +325,7 @@ const content: ToolContent = {
     "developer/color-picker",
     "developer/css-minifier",
     "developer/image-base64",
-    "developer/meta-tag-generator",
+    "seo/meta-tag-generator",
     "developer/js-minifier",
     "developer/json-formatter",
     "developer/regex-tester",

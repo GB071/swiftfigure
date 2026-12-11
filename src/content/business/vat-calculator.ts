@@ -179,11 +179,11 @@ const content: ToolContent = {
     },
   ],
   related: [
-    "business/discount-calculator",
+    "everyday/discount-calculator",
     "business/profit-margin",
     "math/percentage-calculator",
     "business/freelance-rate",
-    "business/salary-calculator",
+    "financial/salary-calculator",
   ],
 };
 

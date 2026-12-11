@@ -2,14 +2,15 @@
 // Every figure comes from tools/figures/ireland-take-home-pay-calculator.mts;
 // the rates and their gov.ie and revenue.ie sources are in src/formulas/ie-tax.ts.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { IE_TAX_SOURCES } from "@/formulas/ie-tax";
 
 const content: ToolContent = {
   h1: "Ireland Take-Home Pay Calculator",
-  intro: "Work out your salary in Ireland after income tax, USC and PRSI for 2027, using the rates announced in Budget 2027.",
-  title: "Ireland Take-Home Pay Calculator 2027 - Salary After Tax",
+  intro: "Work out your salary in Ireland after income tax, USC and PRSI for {year}, using the rates announced in Budget {year}.",
+  title: "Ireland Take-Home Pay Calculator {year} - Salary After Tax",
   description:
-    "Free Ireland take-home pay calculator for 2027. See your salary after income tax, USC and PRSI per year, month and week, single or married.",
+    "Free Ireland take-home pay calculator for {year}. See your salary after income tax, USC and PRSI per year, month and week, single or married.",
   keywords:
     "ireland take home pay calculator, salary after tax ireland, irish tax calculator 2027, net pay calculator ireland, usc calculator, prsi calculator, budget 2027 tax calculator",
   features:
@@ -249,10 +250,10 @@ const content: ToolContent = {
   related: [
     "financial/uk-take-home-pay-calculator",
     "financial/paycheck-calculator",
-    "business/salary-calculator",
-    "business/pay-raise-calculator",
+    "financial/salary-calculator",
+    "financial/pay-raise-calculator",
     "financial/retirement-calculator",
   ],
 };
 
-export default content;
+export default withYears(content);

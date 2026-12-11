@@ -145,7 +145,7 @@ const content: ToolContent = {
       a: "Paths in Allow and Disallow rules must start with a forward slash, such as /private/ or /*.pdf$, and cannot contain spaces. Paths that break these rules are left out of the file and listed so you can fix them.",
     },
   ],
-  related: ["seo/xml-sitemap-generator", "seo/schema-markup-generator", "seo/open-graph-preview", "seo/meta-title", "seo/meta-description", "seo/serp-preview", "developer/meta-tag-generator", "developer/regex-tester"],
+  related: ["seo/xml-sitemap-generator", "seo/schema-markup-generator", "seo/open-graph-preview", "seo/meta-title", "seo/meta-description", "seo/serp-preview", "seo/meta-tag-generator", "developer/regex-tester"],
 };
 
 export default content;

@@ -255,8 +255,8 @@ const content: ToolContent = {
     }
   ],
   "related": [
-    "math/date-calculator",
-    "math/age-calculator",
+    "time/date-calculator",
+    "time/age-calculator",
     "time/countdown-timer",
     "time/timezone-converter",
     "time/unix-timestamp",

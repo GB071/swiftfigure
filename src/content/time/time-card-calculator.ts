@@ -210,7 +210,7 @@ const content: ToolContent = {
   ],
   related: [
     "time/time-duration-calculator",
-    "business/salary-calculator",
+    "financial/salary-calculator",
     "financial/paycheck-calculator",
     "financial/uk-take-home-pay-calculator",
     "math/percentage-calculator",

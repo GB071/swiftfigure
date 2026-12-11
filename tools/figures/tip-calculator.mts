@@ -1,4 +1,4 @@
-// Figures for src/content/business/tip-calculator.ts.
+// Figures for src/content/everyday/tip-calculator.ts.
 // Run: node tools/figures/tip-calculator.mts
 import { tipSplit } from "../../src/formulas/business.ts";
 import { fmtNum } from "../../src/lib/format.ts";

@@ -230,7 +230,7 @@ const content: ToolContent = {
     "developer/js-minifier",
     "developer/color-picker",
     "developer/hex-rgb",
-    "developer/meta-tag-generator",
+    "seo/meta-tag-generator",
     "developer/json-formatter",
     "developer/image-base64",
     "developer/regex-tester",

@@ -256,13 +256,13 @@ const content: ToolContent = {
   ],
   "related": [
     "math/volume-calculator",
-    "math/length-converter",
+    "conversion/length-converter",
     "math/scientific-calculator",
     "math/percentage-calculator",
-    "math/weight-converter",
-    "math/temperature-converter",
-    "math/speed-distance-time",
-    "math/random-number"
+    "conversion/weight-converter",
+    "conversion/temperature-converter",
+    "physics/speed-distance-time",
+    "generators/random-number"
   ]
 };
 

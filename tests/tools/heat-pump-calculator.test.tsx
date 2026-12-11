@@ -2,7 +2,7 @@
 // values, plus a render test of the component.
 import { act, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import HeatPumpCalculator from "@/calculators/financial/heat-pump-calculator";
+import HeatPumpCalculator from "@/calculators/energy/heat-pump-calculator";
 import { heatPump, heatPumpOverTime, heatPumpProblem, type HeatPumpInput } from "@/formulas/heat-pump";
 
 const close = (a: number, b: number, digits = 6) => expect(a).toBeCloseTo(b, digits);
@@ -92,7 +92,7 @@ describe("heat pump calculator component", () => {
   });
 
   it("a link with gas disconnected, a quote and a grant", () => {
-    window.history.replaceState({}, "", "/financial/heat-pump-calculator?scop=3.5&disconnect=1&install=13000&grant=7500");
+    window.history.replaceState({}, "", "/energy/heat-pump-calculator?scop=3.5&disconnect=1&install=13000&grant=7500");
     const d = mount();
     expect(d.text("#saving")).toBe("$470.74");
     expect(d.text("#standing-saved")).toBe("$108.22");
@@ -101,7 +101,7 @@ describe("heat pump calculator component", () => {
   });
 
   it("a low SCOP shows the extra cost", () => {
-    window.history.replaceState({}, "", "/financial/heat-pump-calculator?scop=2");
+    window.history.replaceState({}, "", "/energy/heat-pump-calculator?scop=2");
     const d = mount();
     expect(d.container.textContent).toContain("Extra yearly cost with a heat pump");
     expect(d.text("#saving")).toBe("$351.99"); // 5100 x 0.3269 - 1315.20

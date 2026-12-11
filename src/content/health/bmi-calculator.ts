@@ -281,8 +281,8 @@ const content: ToolContent = {
     "health/body-fat-calculator",
     "health/ideal-weight-calculator",
     "health/water-intake",
-    "math/weight-converter",
-    "math/age-calculator",
+    "conversion/weight-converter",
+    "time/age-calculator",
     "health/pregnancy-due-date-calculator"
   ]
 };

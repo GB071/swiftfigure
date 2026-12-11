@@ -231,7 +231,7 @@ export function ukTakeHome(input: TakeHomeInput): TakeHome {
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const UK_TAX_SOURCES = {
-  review: { checked: "2026-11-30", by: "2027-04-05", rates: "UK tax rates for 2026/27 (6 April 2026 to 5 April 2027)" },
+  review: { checked: "2026-11-30", by: "2027-04-05", rates: "UK tax rates for 2026/27 (6 April 2026 to 5 April 2027)", years: ["2026/27"] },
   note: "Income Tax, National Insurance and student loan rates for the 2026/27 tax year (6 April 2026 to 5 April 2027), checked 30 November 2026.",
   links: [
     { label: "Income Tax rates and allowances: current and past", publisher: "GOV.UK", url: "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past" },

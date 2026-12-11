@@ -159,6 +159,7 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
   replaces a parent's `openGraph` when a page sets its own, which silently
   dropped the share image from every tool page until 2026-12-01.
 - **"Runs in your browser" is a promise.** About 230 places say a tool works on the device or that nothing is uploaded. If a tool ever sends what the visitor enters to a server, set `usesServer: true` on it in `src/site/tools.ts`; `tests/browser-claims.test.ts` then fails until its card, article and category text stop making that promise. Update the privacy policy in the same change. Report a mistake and votes are the only things that send data today, and only when the visitor chooses (2026-12-11).
+- **Moving a tool to another category changes its URL.** Add the old and new id to `src/site/moved-tools.json` and a 301 line to `public/_redirects`; `tests/moved-tools.test.ts` checks both (one hop, no chains), and saved, recent and vote storage read old ids as new (`src/site/moved.ts`). Move its D1 votes row too (`UPDATE votes SET tool = ...`). 17 tools moved 2026-12-11. Five categories (construction, conversion, physics, energy, everyday) have pages but are left out of `HOME_CATEGORIES` until they have about 4-5 tools; new tools of those kinds go straight into them.
 - **Category pages follow the homepage order** (`src/site/home.ts`), not
   alphabetical; reorder there.
 
@@ -186,6 +187,7 @@ node tools/clean-chars.js [--check] <path>  # normalise typography to ASCII
 - Pop-up panels (Select dropdown, date picker) render into `document.body`
   and are placed by `usePopover` (`src/components/popover.ts`), so no card
   can clip them on phones. Keep any new pop-up on the same hook.
+- Titles with a tax year use the `{year}` slot, filled from `sources.review.years` (`src/site/years.ts`); never type the year. The URL never has a year in it.
 - Tax and rate tools hold dated official rates with source URLs in
   `src/formulas/`, each `*_SOURCES` with `review: { checked, by, rates }`.
   The test fails after `by`; `node tools/dev/rates-due.mjs` lists what is due.

@@ -3,14 +3,15 @@
 // tools/figures/netherlands-net-salary-calculator.mts; the rates and their
 // Belastingdienst and Rijksoverheid sources are in src/formulas/nl-tax.ts.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { NL_TAX_SOURCES } from "@/formulas/nl-tax";
 
 const content: ToolContent = {
   h1: "Netherlands Net Salary Calculator",
-  intro: "Work out your Dutch salary after income tax, national insurance and tax credits for 2026, with or without the 30% ruling.",
-  title: "Netherlands Net Salary Calculator 2026 - Dutch Take-Home Pay",
+  intro: "Work out your Dutch salary after income tax, national insurance and tax credits for {year}, with or without the 30% ruling.",
+  title: "Netherlands Net Salary Calculator {year} - Dutch Take-Home Pay",
   description:
-    "Free Netherlands net salary calculator for 2026. See Dutch take-home pay after income tax, national insurance and tax credits, with a 30% ruling option.",
+    "Free Netherlands net salary calculator for {year}. See Dutch take-home pay after income tax, national insurance and tax credits, with a 30% ruling option.",
   keywords:
     "netherlands net salary calculator, dutch salary calculator, net salary netherlands 2026, bruto netto calculator, dutch tax calculator, 30% ruling calculator, take home pay netherlands",
   features:
@@ -217,11 +218,11 @@ const content: ToolContent = {
   related: [
     "financial/uk-take-home-pay-calculator",
     "financial/paycheck-calculator",
-    "business/salary-calculator",
-    "business/pay-raise-calculator",
+    "financial/salary-calculator",
+    "financial/pay-raise-calculator",
     "financial/savings-calculator",
     "financial/inflation-calculator",
   ],
 };
 
-export default content;
+export default withYears(content);

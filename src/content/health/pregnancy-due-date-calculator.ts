@@ -247,14 +247,14 @@ const content: ToolContent = {
     }
   ],
   "related": [
-    "math/age-calculator",
+    "time/age-calculator",
     "health/bmi-calculator",
     "health/water-intake",
     "health/calorie-calculator",
     "health/bmr-calculator",
     "health/ideal-weight-calculator",
     "health/body-fat-calculator",
-    "math/weight-converter"
+    "conversion/weight-converter"
   ]
 };
 

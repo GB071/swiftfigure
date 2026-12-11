@@ -220,7 +220,7 @@ const content: ToolContent = {
   ],
   "related": [
     "generators/business-name",
-    "math/random-number",
+    "generators/random-number",
     "text/lorem-ipsum",
     "generators/qr-code",
     "generators/spin-the-wheel",

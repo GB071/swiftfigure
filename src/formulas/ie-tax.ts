@@ -247,7 +247,7 @@ export function ieTakeHome(input: IeInput): IeResult {
 // Shown on the page as the article's Sources section. Keep in step with the
 // source notes at the top of this file when the rates are refreshed.
 export const IE_TAX_SOURCES = {
-  review: { checked: "2026-12-10", by: "2027-12-31", rates: "Irish tax rates for the 2027 tax year (Budget 2027)" },
+  review: { checked: "2026-12-10", by: "2027-12-31", rates: "Irish tax rates for the 2027 tax year (Budget 2027)", years: ["2027"] },
   note: "Income tax, USC and PRSI for the 2027 tax year as announced in Budget 2027 (October 2026), with the PRSI rules in force from 1 October 2026. Checked 10 December 2026.",
   links: [
     { label: "Budget 2027 Tax Policy Changes", publisher: "Department of Finance, gov.ie", url: "https://assets.gov.ie/static/documents/c6792805/20261012_Budget_2027_Tax_Policy_Changes_Book.pdf" },

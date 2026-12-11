@@ -3,7 +3,7 @@
 import { act, fireEvent, render } from "@testing-library/react";
 import type { ComponentType } from "react";
 import { describe, expect, it } from "vitest";
-import DiscountCalculator from "@/calculators/business/discount-calculator";
+import DiscountCalculator from "@/calculators/everyday/discount-calculator";
 import TimeDurationCalculator from "@/calculators/time/time-duration-calculator";
 import { applyDiscounts, combinedDiscountPct, discountProblem } from "@/formulas/discount";
 import {

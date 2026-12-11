@@ -2,14 +2,15 @@
 // comes from tools/figures/401k-calculator.mts; official limits and their
 // sources are in src/formulas/retirement-401k.ts.
 import type { ToolContent } from "@/site/types";
+import { withYears } from "@/site/years";
 import { K401_SOURCES } from "@/formulas/retirement-401k";
 
 const content: ToolContent = {
   h1: "401(k) Calculator",
   intro: "Project your 401(k) balance at retirement from your salary, contribution rate, employer match and expected return.",
-  title: "401(k) Calculator - Balance at Retirement With Employer Match",
+  title: "401(k) Calculator {year} - Balance With Employer Match",
   description:
-    "Free 401(k) calculator. See your balance at retirement with salary raises, employer match, 2026 contribution limits and catch-ups, plus a year-by-year table.",
+    "Free 401(k) calculator. See your balance at retirement with salary raises, employer match, {year} contribution limits and catch-ups, plus a year-by-year table.",
   keywords:
     "401k calculator, 401(k) calculator, 401k retirement calculator, employer match calculator, 401k growth calculator, 401k contribution limit 2026, catch-up contributions, 403b calculator",
   features:
@@ -221,8 +222,8 @@ const content: ToolContent = {
     "financial/compound-interest-calculator",
     "financial/investment-calculator",
     "financial/inflation-calculator",
-    "business/salary-calculator",
+    "financial/salary-calculator",
   ],
 };
 
-export default content;
+export default withYears(content);

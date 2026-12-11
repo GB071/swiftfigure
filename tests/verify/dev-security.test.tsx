@@ -41,7 +41,7 @@ import CssMinifier from "@/calculators/developer/css-minifier";
 import JsMinifier from "@/calculators/developer/js-minifier";
 import HtmlFormatter from "@/calculators/developer/html-formatter";
 import ImageBase64 from "@/calculators/developer/image-base64";
-import MetaTagGenerator from "@/calculators/developer/meta-tag-generator";
+import MetaTagGenerator from "@/calculators/seo/meta-tag-generator";
 
 import {
   base64Convert,
@@ -1361,7 +1361,7 @@ describe("developer/image-base64", () => {
 
 /* =================================================== Meta tag generator */
 
-describe("developer/meta-tag-generator", () => {
+describe("seo/meta-tag-generator", () => {
   const F = { title: "", desc: "", url: "", img: "", site: "", twitter: "" };
   it("escapes & \" < > in every value", () => {
     const out = metaTags({ ...F, title: 'Tom & "Jerry" <3>', desc: "a&b", url: "https://x.com/?a=1&b=2", site: "S'1" });

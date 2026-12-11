@@ -69,6 +69,38 @@ The owner requests indexing by hand (URL Inspection > Request indexing, about
     Check 3-4 of them with URL Inspection around 2026-12-15; look into any
     still not indexed after about two weeks.
 
+- **2026-12-11: 17 tools got final addresses (old URLs 301 to new) and five
+  new category pages went up.** The old addresses drop out on their own;
+  Google also finds the new ones through the redirects and sitemap.
+  Requesting only speeds it up, about 10 a day, money pages first. Bing:
+  nothing to do, Cloudflare Crawler Hints is on (owner, 2026-12-11) and
+  tells Bing about changed pages through IndexNow.
+  - First (money pages):
+    - https://swiftfigure.com/financial/salary-calculator
+    - https://swiftfigure.com/financial/pay-raise-calculator
+    - https://swiftfigure.com/financial/overtime-calculator
+    - https://swiftfigure.com/energy/heat-pump-calculator
+    - https://swiftfigure.com/energy/solar-payback-calculator
+    - https://swiftfigure.com/energy/ev-vs-petrol-calculator
+  - Then:
+    - https://swiftfigure.com/time/age-calculator
+    - https://swiftfigure.com/time/date-calculator
+    - https://swiftfigure.com/generators/random-number
+    - https://swiftfigure.com/seo/meta-tag-generator
+    - https://swiftfigure.com/everyday/tip-calculator
+    - https://swiftfigure.com/everyday/discount-calculator
+    - https://swiftfigure.com/construction/square-footage-calculator
+    - https://swiftfigure.com/conversion/length-converter
+    - https://swiftfigure.com/conversion/temperature-converter
+    - https://swiftfigure.com/conversion/weight-converter
+    - https://swiftfigure.com/physics/speed-distance-time
+  - New category pages (optional):
+    - https://swiftfigure.com/construction
+    - https://swiftfigure.com/conversion
+    - https://swiftfigure.com/physics
+    - https://swiftfigure.com/energy
+    - https://swiftfigure.com/everyday
+
 **What to do:**
 
 - **Check before requesting:** URL Inspection first. If it says "URL is on

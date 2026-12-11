@@ -367,12 +367,12 @@ const content: ToolContent = {
   "related": [
     "financial/compound-interest-calculator",
     "business/profit-margin",
-    "business/tip-calculator",
+    "everyday/tip-calculator",
     "math/scientific-calculator",
-    "math/age-calculator",
-    "math/date-calculator",
+    "time/age-calculator",
+    "time/date-calculator",
     "health/bmi-calculator",
-    "business/discount-calculator"
+    "everyday/discount-calculator"
   ]
 };
 

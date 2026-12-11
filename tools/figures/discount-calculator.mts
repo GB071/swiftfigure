@@ -1,4 +1,4 @@
-// Figures for src/content/business/discount-calculator.ts.
+// Figures for src/content/everyday/discount-calculator.ts.
 // Run: node tools/figures/discount-calculator.mts
 // Uses the calculator's own functions and rounds the way it displays
 // (money to 2 decimals, effective discount via +toFixed(2)).

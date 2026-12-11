@@ -164,7 +164,7 @@ export function capitalGainsTax(i: CgtInput): CgtResult {
 }
 
 export const CGT_SOURCES = {
-  review: { checked: "2026-12-10", by: "2026-12-31", rates: "US federal tax rates for the 2026 tax year" },
+  review: { checked: "2026-12-10", by: "2026-12-31", rates: "US federal tax rates for the 2026 tax year", years: ["2026"] },
   note: `US federal rates for tax year ${TAX_YEAR}, checked 10 December 2026. State income tax on capital gains is not included.`,
   links: [
     { label: "Revenue Procedure 2025-32 (2026 brackets, standard deductions and capital gains breakpoints)", publisher: "IRS", url: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" },

@@ -146,7 +146,7 @@ const content: ToolContent = {
       a: "An inline element that contains block elements, such as a link wrapped around a whole card, behaves like a block in the layout, so the formatter indents it and its children as a block.",
     },
   ],
-  related: ["developer/css-minifier", "developer/js-minifier", "developer/xml-formatter", "developer/json-formatter", "text/html-text", "text/markdown-html", "developer/meta-tag-generator", "seo/schema-markup-generator"],
+  related: ["developer/css-minifier", "developer/js-minifier", "developer/xml-formatter", "developer/json-formatter", "text/html-text", "text/markdown-html", "seo/meta-tag-generator", "seo/schema-markup-generator"],
 };
 
 export default content;

@@ -300,7 +300,7 @@ const content: ToolContent = {
     "security/uuid-generator",
     "security/jwt-decoder",
     "security/base64",
-    "math/random-number"
+    "generators/random-number"
   ]
 };
 

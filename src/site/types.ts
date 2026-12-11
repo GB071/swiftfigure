@@ -10,7 +10,13 @@ export type CategoryId =
   | "time"
   | "generators"
   | "productivity"
-  | "image";
+  | "image"
+  // Own pages, not on the homepage grid (2026-12-11).
+  | "construction"
+  | "conversion"
+  | "physics"
+  | "energy"
+  | "everyday";
 
 export type CardColor = "" | "blue" | "orange" | "purple" | "pink";
 
@@ -84,6 +90,10 @@ export type Sources = {
     /** For pages whose maths uses dated rates: what they are, shown under
      * the calculator ("Uses <rates>. Checked <date>."). */
     rates?: string;
+    /** Tax years the rates are for ("2026", "2026/27"). Fills "{year}" in the
+     * page's title, description, heading and intro (src/site/years.ts).
+     * Two during a changeover, then one again. Each must appear in `rates`. */
+    years?: readonly string[];
   };
 };
 

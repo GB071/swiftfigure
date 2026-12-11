@@ -171,7 +171,7 @@ const content: ToolContent = {
     "business/profit-margin",
     "business/roi-calculator",
     "business/freelance-rate",
-    "business/discount-calculator",
+    "everyday/discount-calculator",
     "business/vat-calculator",
   ],
 };

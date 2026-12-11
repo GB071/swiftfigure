@@ -232,7 +232,7 @@ const content: ToolContent = {
     "security/random-string",
     "security/uuid-generator",
     "security/password-strength",
-    "math/random-number",
+    "generators/random-number",
     "security/hash-generator",
     "security/base64",
     "security/jwt-decoder"

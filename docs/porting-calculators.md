@@ -120,7 +120,7 @@ an old term. Leave the article body alone; it is rewritten separately.
 - Use `alert()`, `confirm()` or `prompt()`, ever. Show messages in the page
   with `<Notice>` or `useFlash()` from `src/components/notice.tsx`; for
   invalid input, show a notice and disable the action button (see
-  `src/calculators/math/random-number.tsx`). `tests/no-native-dialogs.test.ts`
+  `src/calculators/generators/random-number.tsx`). `tests/no-native-dialogs.test.ts`
   fails the build if a dialog call appears.
 - Change behaviour or fix a maths bug silently. If the old script is wrong,
   port it as is and report it.

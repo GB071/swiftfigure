@@ -205,7 +205,7 @@ const content: ToolContent = {
   "related": [
     "seo/meta-title",
     "seo/serp-preview",
-    "developer/meta-tag-generator",
+    "seo/meta-tag-generator",
     "text/character-counter",
     "seo/keyword-density",
     "text/slug-generator",

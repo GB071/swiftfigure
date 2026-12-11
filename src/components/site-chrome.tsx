@@ -34,8 +34,8 @@ function Logo({ priority }: { priority?: boolean }) {
  */
 type NavItem = { href: string; label: string; sections: string[] };
 const NAV: NavItem[] = [
-  { href: "/financial", label: "Finance", sections: ["financial", "business"] },
-  { href: "/math", label: "Calculators", sections: ["health", "math"] },
+  { href: "/financial", label: "Finance", sections: ["financial", "business", "energy", "everyday"] },
+  { href: "/math", label: "Calculators", sections: ["health", "math", "conversion", "physics", "construction"] },
   { href: "/text", label: "Text", sections: ["text"] },
   { href: "/developer", label: "Dev", sections: ["developer"] },
   { href: "/image", label: "Image", sections: ["image"] },

@@ -150,11 +150,11 @@ const content: ToolContent = {
   "related": [
     "time/timezone-converter",
     "time/world-clock",
-    "math/date-calculator",
+    "time/date-calculator",
     "time/unix-timestamp",
     "time/business-days",
     "productivity/pomodoro-timer",
-    "math/age-calculator",
+    "time/age-calculator",
     "productivity/todo-list"
   ]
 };

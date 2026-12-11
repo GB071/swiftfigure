@@ -2,7 +2,7 @@
 // render test of the component.
 import { act, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import OvertimeCalculator from "@/calculators/business/overtime-calculator";
+import OvertimeCalculator from "@/calculators/financial/overtime-calculator";
 import { overtimePay, overtimeProblem } from "@/formulas/overtime";
 
 const close = (a: number, b: number, digits = 6) => expect(a).toBeCloseTo(b, digits);
@@ -67,7 +67,7 @@ describe("overtime calculator component", () => {
   });
 
   it("a link with double time, a custom multiplier and double-time hours", () => {
-    window.history.replaceState({}, "", "/business/overtime-calculator?ot=other&custom=1.25&double=2");
+    window.history.replaceState({}, "", "/financial/overtime-calculator?ot=other&custom=1.25&double=2");
     const d = mount();
     // 800 + 5 x 25 + 2 x 40 = 1005
     expect(d.text("#ot-rate-value")).toBe("$25.00");

@@ -266,7 +266,7 @@ const content: ToolContent = {
     "security/hash-generator",
     "security/jwt-decoder",
     "security/base64",
-    "math/random-number"
+    "generators/random-number"
   ]
 };
 

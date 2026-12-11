@@ -267,7 +267,7 @@ const content: ToolContent = {
     "security/base64",
     "security/jwt-decoder",
     "security/password-strength",
-    "math/random-number"
+    "generators/random-number"
   ]
 };
 

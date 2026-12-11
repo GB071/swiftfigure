@@ -234,7 +234,7 @@ const content: ToolContent = {
       ]
     },
     {
-      "p": "For flat measurements use the <a href=\"/math/area-calculator\">area calculator</a>; for converting the resulting dimensions between systems, the <a href=\"/math/length-converter\">length converter</a>."
+      "p": "For flat measurements use the <a href=\"/math/area-calculator\">area calculator</a>; for converting the resulting dimensions between systems, the <a href=\"/conversion/length-converter\">length converter</a>."
     }
   ],
   "faq": [
@@ -273,13 +273,13 @@ const content: ToolContent = {
   ],
   "related": [
     "math/area-calculator",
-    "math/length-converter",
-    "math/weight-converter",
+    "conversion/length-converter",
+    "conversion/weight-converter",
     "math/scientific-calculator",
     "math/percentage-calculator",
-    "math/temperature-converter",
-    "math/speed-distance-time",
-    "math/random-number"
+    "conversion/temperature-converter",
+    "physics/speed-distance-time",
+    "generators/random-number"
   ]
 };
 

@@ -1,0 +1,19 @@
+{
+  "math/age-calculator": "time/age-calculator",
+  "math/date-calculator": "time/date-calculator",
+  "math/random-number": "generators/random-number",
+  "developer/meta-tag-generator": "seo/meta-tag-generator",
+  "business/salary-calculator": "financial/salary-calculator",
+  "business/overtime-calculator": "financial/overtime-calculator",
+  "business/pay-raise-calculator": "financial/pay-raise-calculator",
+  "business/tip-calculator": "everyday/tip-calculator",
+  "business/discount-calculator": "everyday/discount-calculator",
+  "math/square-footage-calculator": "construction/square-footage-calculator",
+  "math/length-converter": "conversion/length-converter",
+  "math/temperature-converter": "conversion/temperature-converter",
+  "math/weight-converter": "conversion/weight-converter",
+  "math/speed-distance-time": "physics/speed-distance-time",
+  "financial/heat-pump-calculator": "energy/heat-pump-calculator",
+  "financial/solar-payback-calculator": "energy/solar-payback-calculator",
+  "financial/ev-vs-petrol-calculator": "energy/ev-vs-petrol-calculator"
+}

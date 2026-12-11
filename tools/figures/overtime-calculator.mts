@@ -1,4 +1,4 @@
-// Figures for src/content/business/overtime-calculator.ts.
+// Figures for src/content/financial/overtime-calculator.ts.
 // Run: node tools/figures/overtime-calculator.mts
 // Uses the calculator's own functions. Pay rates are EXAMPLES.
 import { overtimePay, type OvertimeInput } from "../../src/formulas/overtime.ts";

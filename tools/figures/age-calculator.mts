@@ -1,4 +1,4 @@
-// Figures for src/content/math/age-calculator.ts.
+// Figures for src/content/time/age-calculator.ts.
 // Run: node tools/figures/age-calculator.mts
 import { ageBetween, dayValue } from "../../src/formulas/dates.ts";
 

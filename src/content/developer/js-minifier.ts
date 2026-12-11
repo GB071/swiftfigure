@@ -239,7 +239,7 @@ const content: ToolContent = {
     "developer/json-formatter",
     "developer/regex-tester",
     "developer/color-picker",
-    "developer/meta-tag-generator",
+    "seo/meta-tag-generator",
     "developer/image-base64",
     "developer/hex-rgb",
     "security/base64"

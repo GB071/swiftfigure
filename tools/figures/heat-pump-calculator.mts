@@ -1,4 +1,4 @@
-// Figures for src/content/financial/heat-pump-calculator.ts.
+// Figures for src/content/energy/heat-pump-calculator.ts.
 // Run: node tools/figures/heat-pump-calculator.mts
 // Uses the calculator's own functions. Prices are the Ofgem price cap
 // averages (sourced in src/formulas/heat-pump.ts); gas use, boiler

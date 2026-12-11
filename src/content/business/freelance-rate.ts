@@ -337,14 +337,14 @@ const content: ToolContent = {
     }
   ],
   "related": [
-    "business/salary-calculator",
+    "financial/salary-calculator",
     "business/profit-margin",
     "business/roi-calculator",
     "math/percentage-calculator",
     "financial/compound-interest-calculator",
     "financial/investment-calculator",
     "financial/loan-calculator",
-    "business/tip-calculator"
+    "everyday/tip-calculator"
   ]
 };
 
