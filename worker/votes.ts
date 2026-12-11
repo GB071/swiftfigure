@@ -15,7 +15,7 @@
 
 import { TOOLS } from "../src/site/tools";
 
-export const IP_DAILY_LIMIT = 10;
+export const IP_DAILY_LIMIT = 3;
 
 /** The parts of the D1 API this file uses (also met by the test adapter). */
 export interface D1Statement {
