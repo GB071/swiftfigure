@@ -101,6 +101,31 @@ The owner requests indexing by hand (URL Inspection > Request indexing, about
     - https://swiftfigure.com/energy
     - https://swiftfigure.com/everyday
 
+- **2026-12-12: re-requests after the source audit** (commit fb6f1c1:
+  the calculation or figures changed). Optional; Google recrawls on its own,
+  this only speeds it up. Check URL Inspection first.
+  - https://swiftfigure.com/health/body-fat-calculator (now the Navy's own equations)
+  - https://swiftfigure.com/financial/retirement-calculator (all figures changed)
+  - https://swiftfigure.com/business/freelance-rate (tax on profit only)
+  - https://swiftfigure.com/financial/personal-loan-calculator (UK/EU APR added)
+  - https://swiftfigure.com/business/business-loan-calculator (UK/EU APR added)
+  - https://swiftfigure.com/financial/ireland-take-home-pay-calculator (credit cap)
+  - https://swiftfigure.com/financial/germany-net-salary-calculator (chart added)
+  - https://swiftfigure.com/financial/france-net-salary-calculator (chart added)
+  - https://swiftfigure.com/time/business-days (holiday years)
+  - Owner, 2026-12-12: freelance, personal loan, business loan, Ireland,
+    Germany, France, business days and markdown-html are on Google;
+    security/password-strength is not and needs a request. For the pages on
+    Google, re-request only if URL Inspection's last crawl is before
+    2026-12-11 (when the audit went live).
+  - Owner, 2026-12-12: last crawl is 10 December, so re-request freelance,
+    personal loan, business loan, Ireland and business days, plus a first
+    request for password-strength. Germany, France and markdown-html can
+    wait for Google's next crawl.
+  - Requested 2026-12-12: password-strength, freelance-rate (daily quota
+    then ran out). **Still to request:** personal-loan, business-loan,
+    Ireland, business-days.
+
 **What to do:**
 
 - **Check before requesting:** URL Inspection first. If it says "URL is on
