@@ -299,7 +299,8 @@ describe("SavingsGoalCalculator", () => {
   it("draws the progress chart from the same rows as the table", () => {
     const d = mount(SavingsGoalCalculator);
     const fig = d.q("figure.over-time-chart")!;
-    expect([...fig.querySelectorAll("figcaption button")].map((b) => b.textContent)).toEqual(["Starting savings", "Deposited", "Interest", "Balance"]);
+    expect([...fig.querySelectorAll("figcaption button")].map((b) => b.textContent)).toEqual(["Starting savings", "Deposited", "Interest"]); // Balance = the bar total: in the read-out, not drawn
+    expect(fig.querySelector("polyline")).toBeNull();
     const cols = [...fig.querySelectorAll("svg > rect")].filter((r) => r.getAttribute("fill") === "transparent");
     expect(cols).toHaveLength(4); // start + 3 years
     act(() => {
@@ -318,7 +319,7 @@ describe("SavingsGoalCalculator", () => {
     d.set("#months", "6");
     d.set("#current", "0");
     const fig = d.q("figure.over-time-chart")!;
-    expect([...fig.querySelectorAll("figcaption button")].map((b) => b.textContent)).toEqual(["Deposited", "Interest", "Balance"]);
+    expect([...fig.querySelectorAll("figcaption button")].map((b) => b.textContent)).toEqual(["Deposited", "Interest"]);
     const cols = [...fig.querySelectorAll("svg > rect")].filter((r) => r.getAttribute("fill") === "transparent");
     act(() => {
       fireEvent.pointerEnter(cols[cols.length - 1]);

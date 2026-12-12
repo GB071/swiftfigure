@@ -53,7 +53,21 @@ const D_SIZE = 260;
 const D_OUTER = D_SIZE / 2 - 8;
 const D_INNER = D_OUTER * 0.68;
 const D_MID = (D_OUTER + D_INNER) / 2;
-const D_CIRC = 2 * Math.PI * D_MID;
+
+/**
+ * One donut slice as a filled ring segment, from `a0` to `a1` radians
+ * clockwise from 12 o'clock. Slices were dashed circles until 2026-12-12, but
+ * Android Chrome drew a small wedge where a dash met the circle's start point
+ * at 12 o'clock; filled shapes have no dashes and no joins.
+ */
+function donutSlice(c: number, a0: number, a1: number): string {
+  const pt = (r: number, a: number) => `${(c + r * Math.sin(a)).toFixed(3)} ${(c - r * Math.cos(a)).toFixed(3)}`;
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  return (
+    `M ${pt(D_OUTER, a0)} A ${D_OUTER} ${D_OUTER} 0 ${large} 1 ${pt(D_OUTER, a1)} ` +
+    `L ${pt(D_INNER, a1)} A ${D_INNER} ${D_INNER} 0 ${large} 0 ${pt(D_INNER, a0)} Z`
+  );
+}
 
 /**
  * Donut chart as SVG (was canvas until 2026-12-03). SVG is part of the page
@@ -108,33 +122,24 @@ export function Donut({
         className={interactive ? "donut-interactive" : undefined}
         onPointerLeave={interactive ? (e) => e.pointerType === "mouse" && clear() : undefined}
       >
-        <g transform={`rotate(-90 ${c} ${c})`}>
+        <g>
           {segments.map((seg, i) => {
-            const len = (Math.max(seg.value, 0) / total) * D_CIRC;
-            const offset = start;
-            start += len;
-            if (len <= 0) return null;
-            return (
-              <circle
-                key={i}
-                cx={c}
-                cy={c}
-                r={D_MID}
-                /* The dash lengths assume the circumference is D_CIRC. Android
-                   Chrome measures its circle path slightly longer, so without
-                   pathLength the first slice's dash pattern repeated in the gap
-                   at 12 o'clock as a small square (2026-12-12). */
-                pathLength={D_CIRC}
-                fill="none"
-                stroke={seg.color}
-                strokeWidth={D_OUTER - D_INNER}
-                strokeDasharray={`${len} ${D_CIRC - len}`}
-                strokeDashoffset={-offset}
-                opacity={act == null || act === i ? 1 : 0.35}
-                onPointerEnter={interactive ? () => setActive(i) : undefined}
-                onPointerDown={interactive ? () => setActive(i) : undefined}
-              />
-            );
+            const frac = Math.max(seg.value, 0) / total;
+            const a0 = start * 2 * Math.PI;
+            start += frac;
+            if (frac <= 0) return null;
+            const common = {
+              className: "donut-slice",
+              opacity: act == null || act === i ? 1 : 0.35,
+              onPointerEnter: interactive ? () => setActive(i) : undefined,
+              onPointerDown: interactive ? () => setActive(i) : undefined,
+            };
+            // A single slice is the whole ring: a plain stroked circle (no dash).
+            if (frac > 0.9999) return <circle key={i} cx={c} cy={c} r={D_MID} fill="none" stroke={seg.color} strokeWidth={D_OUTER - D_INNER} {...common} />;
+            // Run each slice a hair into the next so no background line shows
+            // between them; the next slice is drawn on top.
+            const a1 = Math.min(start * 2 * Math.PI + 0.004, a0 + 2 * Math.PI - 0.001);
+            return <path key={i} d={donutSlice(c, a0, a1)} fill={seg.color} {...common} />;
           })}
         </g>
         {act != null ? (
@@ -251,6 +256,17 @@ export function OverTimeChart({
     bars = bars.map((b, k) => ({ ...b, values: [start.bars?.[k] ?? 0, ...b.values] }));
     if (line) line = { ...line, values: [start.line, ...line.values] };
   }
+  // A line that is just the stacked total (Paid in + Growth = Total value) is
+  // not drawn: it can only meet each bar at its center, so it sloped across
+  // the flat tops and looked as if it floated above them (2026-12-12). The
+  // bar tops already show it; it stays in the hover read-out. A line with its
+  // own meaning (a loan balance) is still drawn.
+  const totalLine =
+    line && line.values.length > 0 &&
+    line.values.every((v, i) => Math.abs(v - bars.reduce((s, b) => s + Math.max(0, b.values[i] ?? 0), 0)) <= Math.max(1, Math.abs(v) * 0.002))
+      ? line
+      : undefined;
+  if (totalLine) line = undefined;
   // Everything below draws only the series still switched on; the legend
   // lists them all. The axis rescales to what is shown.
   const allSeries = line ? [...bars, line] : bars;
@@ -275,7 +291,7 @@ export function OverTimeChart({
   const every = labelEvery(n, Math.max(4, Math.min(12, Math.floor(plotW / 44))));
   const grid: number[] = [];
   for (let v = 0; v <= max + step / 2; v += step) grid.push(v);
-  const all = line ? [...bars, line] : bars;
+  const all = line ? [...bars, line] : totalLine ? [...bars, totalLine] : bars;
   const act = active != null && active < n ? active : null;
   useDismiss(figRef, act != null, clear);
   const heading = (i: number) => (period && /^\d/.test(labels[i]) ? `${period} ${labels[i]}` : labels[i]);
@@ -384,7 +400,7 @@ export function OverTimeChart({
           </div>
           {all.map((s) => (
             <div key={s.label} className="chart-tip-row">
-              <span className={s === line ? "chart-swatch line" : "chart-swatch"} style={{ background: s.color }} />
+              <span className={s === line || s === totalLine ? "chart-swatch line" : "chart-swatch"} style={{ background: s === totalLine ? "transparent" : s.color }} />
               <span className="chart-tip-label">{s.label}</span>
               <strong>{money(s.values[shown] ?? 0)}</strong>
             </div>

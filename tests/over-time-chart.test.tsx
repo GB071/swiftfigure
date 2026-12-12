@@ -151,6 +151,25 @@ describe("OverTimeChart legend switches series on and off", () => {
   });
 });
 
+describe("line equal to the bar total", () => {
+  it("is left out of the drawing and legend but kept in the read-out", () => {
+    const bars = [
+      { label: "Paid in", color: "#111", values: [100, 200] },
+      { label: "Growth", color: "#222", values: [5, 20] },
+    ];
+    const { container } = render(<OverTimeChart title="t" labels={["1", "2"]} bars={bars} line={{ label: "Total value", color: "#333", values: [105, 220] }} prefix="$" />);
+    expect(container.querySelector("polyline")).toBeNull();
+    expect([...container.querySelectorAll("figcaption button")].map((b) => b.textContent)).toEqual(["Paid in", "Growth"]);
+    fireEvent.pointerDown(container.querySelectorAll("svg > rect[fill=transparent]")[1]);
+    expect([...container.querySelectorAll(".chart-tip-row")].map((r) => r.textContent)).toEqual(["Paid in$200", "Growth$20", "Total value$220"]);
+  });
+  it("a line with its own meaning (a balance) is still drawn", () => {
+    const bars = [{ label: "Principal", color: "#111", values: [100, 100] }];
+    const { container } = render(<OverTimeChart title="t" labels={["1", "2"]} bars={bars} line={{ label: "Balance", color: "#333", values: [900, 800] }} prefix="$" />);
+    expect(container.querySelector("polyline")).not.toBeNull();
+  });
+});
+
 describe("Donut read-out", () => {
   const segs = [
     { value: 300, color: "#111", label: "Fees" },
@@ -159,20 +178,22 @@ describe("Donut read-out", () => {
   ];
   it("labelled segments show name, amount and share on hover", () => {
     const { container } = render(<Donut segments={segs} format={(n) => "$" + n} />);
-    expect(container.querySelectorAll("circle").length).toBe(2); // zero skipped
-    fireEvent.pointerEnter(container.querySelectorAll("circle")[1]);
+    expect(container.querySelectorAll(".donut-slice").length).toBe(2); // zero skipped
+    // Filled slices, not dashed circles (Android drew a wedge at a dash end).
+    expect(container.querySelector("[stroke-dasharray]")).toBeNull();
+    fireEvent.pointerEnter(container.querySelectorAll(".donut-slice")[1]);
     expect([...container.querySelectorAll("text")].map((t) => t.textContent)).toEqual(["Tax", "$100", "25.0%"]);
     fireEvent.pointerDown(document.body);
     expect(container.querySelectorAll("text").length).toBe(0);
   });
   it("a money symbol formats amounts as whole dollars", () => {
     const { container } = render(<Donut money="$" segments={[{ value: 1234.56, color: "#111", label: "Loan" }, { value: 400, color: "#222", label: "Interest" }]} />);
-    fireEvent.pointerEnter(container.querySelectorAll("circle")[0]);
+    fireEvent.pointerEnter(container.querySelectorAll(".donut-slice")[0]);
     expect([...container.querySelectorAll("text")].map((t) => t.textContent)).toEqual(["Loan", "$1,235", "75.5%"]);
   });
   it("without labels or a formatter it stays a plain picture", () => {
     const { container } = render(<Donut segments={segs.map(({ value, color }) => ({ value, color }))} centerLabel="Total" />);
-    fireEvent.pointerEnter(container.querySelectorAll("circle")[0]);
+    fireEvent.pointerEnter(container.querySelectorAll(".donut-slice")[0]);
     expect([...container.querySelectorAll("text")].map((t) => t.textContent)).toEqual(["Total"]);
   });
 });

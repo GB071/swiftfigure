@@ -3521,7 +3521,7 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: .5; cur
 .chart-tip-row + .chart-tip-row { margin-top: 4px; }
 .chart-tip .chart-swatch.line { width: 12px; }
 .chart-tip-row strong { margin-left: auto; padding-left: 12px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.donut-interactive circle { cursor: pointer; transition: opacity 0.15s; -webkit-tap-highlight-color: transparent; }
+.donut-interactive .donut-slice { cursor: pointer; transition: opacity 0.15s; -webkit-tap-highlight-color: transparent; }
 /* Closing costs donut legend: one row per cost. */
 .donut-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--text-muted); }
 .donut-legend li { display: flex; align-items: center; gap: 6px; min-width: 0; }
