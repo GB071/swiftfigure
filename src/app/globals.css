@@ -1347,6 +1347,14 @@ input[type="date"], input[type="datetime-local"] {
   border-bottom: 1px solid var(--border-soft);
 }
 @media (min-width: 768px) { .data-table th, .data-table td { padding: 13px 16px; } }
+/* Phones: year-by-year tables were a few pixels too wide, so the last column
+   was cut mid-number ("VALU", "£6,232.4"). Tighter cells fit four money
+   columns on a 360px screen; wider tables still scroll (2026-12-12). */
+@media (max-width: 600px) {
+  .table-scroll .data-table th, .table-scroll .data-table td { padding: 9px 8px; }
+  .table-scroll .data-table { font-size: 13.5px; }
+  .table-scroll .data-table th { font-size: 11.5px; letter-spacing: 0.02em; }
+}
 .data-table th {
   background: var(--surface-1);
   font-weight: 600;
@@ -3504,7 +3512,12 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: .5; cur
 .over-time-chart svg:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 6px; }
 .chart-tip { position: absolute; top: 4px; z-index: 2; pointer-events: none; min-width: 180px; max-width: min(340px, 92%); padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 6px 20px rgba(24, 24, 27, 0.12); font-size: 13px; line-height: 1.35; }
 .chart-tip-title { font-weight: 700; color: var(--text); margin-bottom: 6px; }
-.chart-tip-row { display: flex; align-items: center; gap: 8px; color: var(--text-muted); white-space: nowrap; }
+.chart-tip-row { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+/* Long series names wrap instead of pushing the amount out of the box (2026-12-12). */
+.chart-tip-label { min-width: 0; }
+/* Phones: the read-out sits under the chart, full width (see OverTimeChart). */
+.chart-tip.is-docked { position: static; max-width: none; min-width: 0; margin: 8px 0 4px; box-shadow: none; background: var(--surface-1); }
+.chart-tip-hint { font-weight: 400; color: var(--text-muted); }
 .chart-tip-row + .chart-tip-row { margin-top: 4px; }
 .chart-tip .chart-swatch.line { width: 12px; }
 .chart-tip-row strong { margin-left: auto; padding-left: 12px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }

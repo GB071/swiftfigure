@@ -120,6 +120,11 @@ export function Donut({
                 cx={c}
                 cy={c}
                 r={D_MID}
+                /* The dash lengths assume the circumference is D_CIRC. Android
+                   Chrome measures its circle path slightly longer, so without
+                   pathLength the first slice's dash pattern repeated in the gap
+                   at 12 o'clock as a small square (2026-12-12). */
+                pathLength={D_CIRC}
                 fill="none"
                 stroke={seg.color}
                 strokeWidth={D_OUTER - D_INNER}
@@ -289,12 +294,23 @@ export function OverTimeChart({
     setActive(next);
     setSaid(readOut(next));
   };
+  // On a phone the floating box covered the axis and much of the plot, so
+  // below 520px it sits under the chart instead, always shown, reading the
+  // last period until a bar is tapped (2026-12-12). Its height stays the same
+  // either way, so the page does not jump.
+  const docked = width < 520;
+  const shown = act ?? (docked && n > 0 ? n - 1 : null);
   const tipLeft = act == null ? 0 : x(act) / W;
   // Beside the highlighted period, on whichever side it fits, and never past
   // the chart's edges (long series names on a phone are wider than half).
   useLayoutEffect(() => {
     const tip = tipRef.current, fig = figRef.current;
     if (!tip || !fig) return;
+    if (docked) {
+      tip.style.left = "";
+      tip.style.visibility = "visible";
+      return;
+    }
     const fw = fig.clientWidth, tw = tip.offsetWidth, at = tipLeft * fw, gap = 14;
     let left = at + gap + tw <= fw ? at + gap : at - gap - tw;
     left = Math.max(0, Math.min(left, fw - tw));
@@ -360,14 +376,17 @@ export function OverTimeChart({
           <rect key={i} x={L + slot * i} y={T} width={slot} height={plotH} fill="transparent" onPointerEnter={() => setActive(i)} onPointerDown={() => setActive(i)} />
         ))}
       </svg>
-      {act != null && (
-        <div ref={tipRef} className="chart-tip" aria-hidden="true" style={{ left: 0, visibility: "hidden" }}>
-          <div className="chart-tip-title">{heading(act)}</div>
+      {shown != null && (
+        <div ref={tipRef} className={docked ? "chart-tip is-docked" : "chart-tip"} aria-hidden="true" style={{ left: 0, visibility: "hidden" }}>
+          <div className="chart-tip-title">
+            {heading(shown)}
+            {docked && act == null && <span className="chart-tip-hint"> - tap the chart for others</span>}
+          </div>
           {all.map((s) => (
             <div key={s.label} className="chart-tip-row">
               <span className={s === line ? "chart-swatch line" : "chart-swatch"} style={{ background: s.color }} />
-              <span>{s.label}</span>
-              <strong>{money(s.values[act] ?? 0)}</strong>
+              <span className="chart-tip-label">{s.label}</span>
+              <strong>{money(s.values[shown] ?? 0)}</strong>
             </div>
           ))}
         </div>
