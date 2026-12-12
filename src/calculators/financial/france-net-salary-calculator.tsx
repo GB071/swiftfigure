@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { ModeTabs, SliderField, MoreOptions } from "@/components/controls";
+import { Donut } from "@/components/charts";
 import { Facts } from "@/components/facts";
 import { Notice } from "@/components/notice";
+import { CHART_COLORS } from "@/lib/charts";
 import { useFormat } from "@/lib/currency";
 import { fmtMoneyIn, num } from "@/lib/format";
 import { flag, useShareInputs } from "@/lib/share-inputs";
@@ -148,6 +150,14 @@ export default function Calculator() {
               {r ? money(r.netAfterTax / 12, 2) : dash}
             </div>
           </div>
+          <Donut
+            money={"€"}
+            segments={[
+              { value: r ? Math.max(r.netAfterTax, 0) : 0, color: CHART_COLORS.returns, label: "Net after tax" },
+              { value: c ? c.total : 0, color: CHART_COLORS.invested, label: "Social contributions" },
+              { value: r ? r.incomeTax : 0, color: CHART_COLORS.third, label: "Income tax" },
+            ]}
+          />
           <div className="result-breakdown">
             <div className="result-row interest">
               <div className="key">Net before income tax per month</div>

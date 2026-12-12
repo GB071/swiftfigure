@@ -676,7 +676,12 @@ section { padding: 40px 0; }
   letter-spacing: -0.005em;
 }
 
+/* A hint that does not fit beside its label moves to its own line instead of
+   squeezing into a narrow column (home affordability PMI, 2026-12-12). */
+.form-label { flex-wrap: wrap; column-gap: 12px; row-gap: 2px; }
 .form-label .label-hint {
+  flex-shrink: 0;
+  max-width: 100%;
   font-size: 12px;
   color: var(--text-muted);
   font-weight: 500;
@@ -1369,7 +1374,10 @@ input[type="date"], input[type="datetime-local"] {
 .data-table td.num { font-variant-numeric: tabular-nums; }
 /* The label column should only take the width it needs, so numeric columns
    are not stretched apart by an over-wide first column. */
-.data-table th:first-child, .data-table td:first-child { width: 1%; white-space: nowrap; }
+.data-table:has(td.num) th:first-child, .data-table:has(td.num) td:first-child { width: 1%; white-space: nowrap; }
+/* Text tables (rules, notes): the first column wraps too, or a long label
+   squeezed the second column to a few letters (Australia, 2026-12-12). */
+.data-table:not(:has(td.num)) td:first-child { min-width: 8em; }
 .data-table td:first-child { font-weight: 500; }
 /* Totals row: reads as the sum of the rows above, not as another header. */
 .data-table tfoot th, .data-table tfoot td {
@@ -2709,7 +2717,9 @@ div.contact-link { cursor: default; }
   /* Header becomes the app bar. */
   .site-header {
     padding-top: env(safe-area-inset-top);
-    background: rgba(255, 255, 255, 0.9);
+    /* Solid: at 90% the page title showed through when scrolled and looked
+       cut off (iPhone, 2026-12-12). */
+    background: #fff;
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     backdrop-filter: saturate(180%) blur(14px);
   }
@@ -2745,9 +2755,7 @@ div.contact-link { cursor: default; }
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
     height: calc(60px + env(safe-area-inset-bottom));
     padding: 0 max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px, env(safe-area-inset-left));
-    background: rgba(255, 255, 255, 0.92);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
-    backdrop-filter: saturate(180%) blur(14px);
+    background: #fff;
     border-top: 1px solid var(--border);
   }
   .bottom-nav-item {

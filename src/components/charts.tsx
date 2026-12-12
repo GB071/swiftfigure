@@ -248,7 +248,7 @@ export function OverTimeChart({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const W = width, H = width < 480 ? 240 : 300, L = 56, R = 12, T = 14, B = 34;
+  const W = width, H = width < 480 ? 240 : 300, R = 12, T = 14, B = 34;
   // `start` adds a period-0 point (e.g. the amount borrowed) so the line begins
   // where the user's money begins, not at the end of year 1. No bars are drawn there.
   if (start) {
@@ -282,6 +282,11 @@ export function OverTimeChart({
   const totals = labels.map((_, i) => bars.reduce((s, b) => s + Math.max(0, b.values[i] ?? 0), 0));
   const top = Math.max(...totals, ...(line ? line.values.map((v) => Math.max(0, v)) : [0]), 0);
   const { max, step } = niceScale(top);
+  const grid: number[] = [];
+  for (let v = 0; v <= max + step / 2; v += step) grid.push(v);
+  // Left margin sized to the longest axis label: a fixed 56px cut off
+  // "CHF400k" (2026-12-12). About 7px a character at 12px, plus the gap.
+  const L = Math.max(40, Math.ceil(Math.max(...grid.map((v) => (prefix + compactNumber(v)).length)) * 7.2) + 12);
   const plotW = W - L - R, plotH = H - T - B;
   const slot = plotW / Math.max(1, n);
   const barW = Math.max(2, Math.min(36, slot * 0.7));
@@ -289,8 +294,6 @@ export function OverTimeChart({
   const x = (i: number) => L + slot * i + slot / 2;
   // About one year label per 44px, so short screens show fewer.
   const every = labelEvery(n, Math.max(4, Math.min(12, Math.floor(plotW / 44))));
-  const grid: number[] = [];
-  for (let v = 0; v <= max + step / 2; v += step) grid.push(v);
   const all = line ? [...bars, line] : totalLine ? [...bars, totalLine] : bars;
   const act = active != null && active < n ? active : null;
   useDismiss(figRef, act != null, clear);
